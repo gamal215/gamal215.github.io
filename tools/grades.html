@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقسيم كشوف الدرجات — أدوات جمال</title>
+<meta name="description" content="كشف Excel أو CSV واحد يطلعلك ملف لكل طالب أو لكل فصل أو كل عدد صفوف. في المتصفح، من غير رفع لأي سيرفر.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>تقسيم كشوف الدرجات</h1>
+    <p class="lede">عندك كشف Excel فيه كل الفصل؟ طلّع منه ملف لكل طالب تبعته لوليّ الأمر، أو ملف لكل فصل، أو قسّمه على عدد صفوف تحدده للطباعة.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop-sheet" tabindex="0">
+      <b>اختار كشف Excel أو CSV</b>
+      <small>أو اسحبه هنا، xlsx أو xls أو csv.</small>
+      <input type="file" id="in-sheet" accept=".xlsx,.xls,.csv,text/csv" hidden>
+    </label>
+
+    <p class="msg" id="msg-sheet" hidden></p>
+
+    <div id="sheet-opts" hidden>
+      <p class="hint" id="sheet-info"></p>
+
+      <label class="fld"><span>طريقة التقسيم</span>
+        <select id="split-mode">
+          <option value="column">حسب عمود (مثلًا الفصل أو المجموعة)</option>
+          <option value="rows">كل عدد صفوف أختاره</option>
+        </select>
+      </label>
+
+      <label class="fld" id="fld-col" hidden><span>العمود اللي نقسّم عليه</span>
+        <select id="col-select"></select>
+      </label>
+
+      <label class="fld" id="fld-rows" hidden><span>عدد الصفوف في كل ملف</span>
+        <input type="number" id="rows-count" min="1" value="10" inputmode="numeric">
+      </label>
+
+      <label class="fld"><span>صيغة الملفات الناتجة</span>
+        <select id="out-format">
+          <option value="csv" selected>CSV، وبيفتح في Excel على طول</option>
+          <option value="xlsx">Excel (xlsx)</option>
+        </select>
+      </label>
+
+      <label class="fld"><span><input type="checkbox" id="has-header" checked> الصف الأول عناوين (يتكرر في كل ملف)</span></label>
+
+      <div class="row"><button class="btn" id="btn-split">قسّم الكشف</button></div>
+
+      <div class="result" id="res-sheet" hidden>
+        <p><b id="res-head">جاهز.</b> <span id="res-text"></span></p>
+        <button class="btn" id="dl-sheet">تنزيل الملفات في ZIP</button>
+      </div>
+
+      <div id="preview-box" hidden>
+        <p class="hint">أول صفوف من الكشف:</p>
+        <table class="preview" id="preview"></table>
+      </div>
+    </div>
+
+    <p class="hint">الكشف بيتقرا على جهازك، ومش بيتبعت لأي مكان. لو عندك أكتر من شيت واحد في الملف، هنشتغل على أول شيت.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، وكشوفك ما بتطلعش من جهازك.</div>
+  </div>
+</footer>
+
+<script src="vendor/xlsx.min.js"></script>
+<script src="vendor/fflate.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/grades.js"></script>
+</body>
+</html>

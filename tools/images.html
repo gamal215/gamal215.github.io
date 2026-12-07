@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ضغط الصور — أدوات جمال</title>
+<meta name="description" content="اضغط صورك وقلّل حجمها قبل ما تبعتها أو تحطها في ورقة عمل. في المتصفح، من غير رفع لأي سيرفر.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>ضغط الصور</h1>
+    <p class="lede">صوّر ورقة الشيت بالموبايل وحجمها كبير؟ قلّلها هنا قبل ما تبعتها على واتساب أو تحطها في ملف. الصور بتتظبط على جهازك، ومش بتطلع منه.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop-img" tabindex="0">
+      <b>اختار الصور</b>
+      <small>أو اسحبهم هنا. تقدر تختار أكتر من صورة مرة واحدة، JPG أو PNG أو WebP.</small>
+      <input type="file" id="in-img" accept="image/*" multiple hidden>
+    </label>
+
+    <label class="fld"><span>أقصى عرض أو طول للصورة</span>
+      <select id="opt-size">
+        <option value="2000">2000 بكسل (وضوح عالي)</option>
+        <option value="1600" selected>1600 بكسل (مناسب للشيت والواتساب)</option>
+        <option value="1200">1200 بكسل (أخف)</option>
+        <option value="800">800 بكسل (أصغر حجم)</option>
+        <option value="0">سيب المقاس زي ما هو</option>
+      </select>
+    </label>
+
+    <label class="fld"><span>الجودة: <b id="q-val">75%</b></span>
+      <input type="range" id="opt-q" min="40" max="95" step="5" value="75">
+    </label>
+
+    <label class="fld"><span>الصيغة</span>
+      <select id="opt-type">
+        <option value="image/jpeg" selected>JPG (الأخف، والأشهر)</option>
+        <option value="image/webp">WebP (أخف بكتير، وبيحفظ الشفافية)</option>
+      </select>
+    </label>
+
+    <div class="row">
+      <button class="btn" id="btn-img" disabled>اضغط الصور</button>
+      <button class="btn ghost small" id="clear-img" hidden>امسح الكل</button>
+    </div>
+    <p class="msg" id="msg-img" hidden></p>
+
+    <ul class="files" id="list-img" hidden></ul>
+
+    <div class="result" id="res-img" hidden>
+      <p><b id="res-img-head">جاهز.</b> <span id="res-img-text"></span></p>
+      <button class="btn" id="dl-img-all">تنزيل كل الصور في ملف ZIP</button>
+    </div>
+
+    <p class="hint">لو الصورة فيها شفافية، زي شعار PNG، اختار WebP عشان تفضل شفافة. صور الآيفون بصيغة HEIC مش بتفتح في المتصفح، حوّلها لـJPG الأول من الإعدادات.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، وصورك ما بتطلعش من جهازك.</div>
+  </div>
+</footer>
+
+<script src="vendor/fflate.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/images.js"></script>
+</body>
+</html>

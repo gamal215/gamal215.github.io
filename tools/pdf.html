@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دمج وتقسيم PDF — أدوات جمال</title>
+<meta name="description" content="ادمج ملفات PDF في ملف واحد، أو قسّم ملف لصفحات وملفات أصغر. كل حاجة في المتصفح، من غير رفع لأي سيرفر.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>دمج وتقسيم PDF</h1>
+    <p class="lede">اجمع ملفاتك في ملف واحد، أو طلّع صفحات معيّنة، أو قسّم الملف لملفات أصغر. الملفات بتتقرا على جهازك، ومش بتطلع منه.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="نوع العملية">
+    <button class="tab" id="tab-merge" role="tab" aria-selected="true" aria-controls="p-merge">دمج الملفات</button>
+    <button class="tab" id="tab-split" role="tab" aria-selected="false" aria-controls="p-split">تقسيم ملف</button>
+  </div>
+
+  <!-- دمج -->
+  <section class="panel" id="p-merge" role="tabpanel" aria-labelledby="tab-merge">
+    <h2>الملفات بالترتيب اللي تحبه</h2>
+    <label class="drop" id="drop-merge" tabindex="0">
+      <b>اختار ملفات PDF</b>
+      <small>أو اسحبهم هنا. تقدر تختار أكتر من ملف مرة واحدة.</small>
+      <input type="file" id="in-merge" accept="application/pdf,.pdf" multiple hidden>
+    </label>
+
+    <ul class="files" id="list-merge" hidden></ul>
+
+    <div class="row">
+      <button class="btn" id="btn-merge" disabled>ادمج الملفات</button>
+      <button class="btn ghost small" id="clear-merge" hidden>امسح الكل</button>
+    </div>
+    <p class="msg" id="msg-merge" hidden></p>
+
+    <div class="result" id="res-merge" hidden>
+      <p><b>الملف جاهز.</b> <span id="res-merge-text"></span></p>
+      <button class="btn" id="dl-merge">تنزيل الملف</button>
+    </div>
+    <p class="hint">الترتيب اللي فوق هو ترتيب الصفحات في الملف النهائي. غيّره بالسهمين.</p>
+  </section>
+
+  <!-- تقسيم -->
+  <section class="panel" id="p-split" role="tabpanel" aria-labelledby="tab-split" hidden>
+    <h2>ملف واحد، وتقسمه زي ما تحب</h2>
+    <label class="drop" id="drop-split" tabindex="0">
+      <b>اختار ملف PDF واحد</b>
+      <small>أو اسحبه هنا.</small>
+      <input type="file" id="in-split" accept="application/pdf,.pdf" hidden>
+    </label>
+
+    <p class="msg" id="msg-split" hidden></p>
+
+    <div id="split-opts" hidden>
+      <p class="hint" id="split-info"></p>
+
+      <label class="fld"><span>إزاي نقسّمه؟</span>
+        <select id="split-mode">
+          <option value="each">صفحة واحدة في كل ملف</option>
+          <option value="ranges">مدى صفحات أختاره</option>
+          <option value="chunks">كل عدد صفحات أختاره</option>
+        </select>
+      </label>
+
+      <label class="fld" id="fld-ranges" hidden><span>اكتب المدى، مثال: 1-3, 5, 8-10</span>
+        <input type="text" id="split-ranges" inputmode="numeric" placeholder="1-3, 5, 8-10">
+      </label>
+
+      <label class="fld" id="fld-chunks" hidden><span>عدد الصفحات في كل ملف</span>
+        <input type="number" id="split-chunk" min="1" value="5" inputmode="numeric">
+      </label>
+
+      <div class="row"><button class="btn" id="btn-split">قسّم الملف</button></div>
+
+      <div class="result" id="res-split" hidden>
+        <p><b>جاهز.</b> <span id="res-split-text"></span></p>
+        <button class="btn" id="dl-split">تنزيل</button>
+      </div>
+      <p class="hint">لو الناتج أكتر من ملف، هننزّلهم لك في ملف مضغوط واحد بصيغة ZIP.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، وملفاتك ما بتطلعش من جهازك.</div>
+  </div>
+</footer>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/fflate.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/pdf.js"></script>
+</body>
+</html>

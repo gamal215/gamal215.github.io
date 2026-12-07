@@ -1,0 +1,122 @@
+/* أدوات جمال — مساعدات مشتركة */
+(function () {
+  'use strict';
+
+  var AD = {};
+
+  AD.fmtSize = function (bytes) {
+    if (!bytes && bytes !== 0) return '—';
+    if (bytes < 1024) return bytes + ' بايت';
+    var kb = bytes / 1024;
+    if (kb < 1024) return (kb < 10 ? kb.toFixed(1) : Math.round(kb)) + ' ك.ب';
+    var mb = kb / 1024;
+    return (mb < 10 ? mb.toFixed(1) : Math.round(mb)) + ' م.ب';
+  };
+
+  AD.safeName = function (name, fallback) {
+    var s = String(name || '')
+      .replace(/[\\/:*?"<>|\r\n\t]+/g, '-')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!s) s = fallback || 'ملف';
+    return s.slice(0, 90);
+  };
+
+  AD.download = function (blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+      a.remove();
+    }, 6000);
+  };
+
+  /* entries: [{name, data: Uint8Array}] */
+  AD.zipAndDownload = function (entries, zipName) {
+    var obj = {};
+    var used = {};
+    entries.forEach(function (e, i) {
+      var n = e.name;
+      if (used[n]) { used[n]++; n = n.replace(/(\.[^.]+)$/, '-' + used[n] + '$1'); }
+      else used[n] = 1;
+      obj[n] = e.data;
+    });
+    var out = fflate.zipSync(obj, { level: 6 });
+    AD.download(new Blob([out], { type: 'application/zip' }), zipName);
+    return out.length;
+  };
+
+  AD.readArrayBuffer = function (file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(r.result); };
+      r.onerror = function () { reject(new Error('تعذّر قراءة الملف')); };
+      r.readAsArrayBuffer(file);
+    });
+  };
+
+  /* جمع عربي مبسّط: ١ / ٢ / ٣+ */
+  AD.count = function (n, one, two, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    return n + ' ' + many;
+  };
+
+  AD.setBusy = function (btn, busy, busyLabel) {
+    if (!btn) return;
+    if (busy) {
+      btn.dataset.label = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span> ' + (busyLabel || 'لحظة…');
+    } else {
+      btn.disabled = false;
+      if (btn.dataset.label) btn.innerHTML = btn.dataset.label;
+    }
+  };
+
+  AD.showError = function (el, text) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.hidden = !text;
+  };
+
+  /* drop zone wiring: onFiles(filesArray) */
+  AD.wireDrop = function (zone, input, onFiles) {
+    function handle(list) {
+      var files = Array.prototype.slice.call(list || []);
+      if (files.length) onFiles(files);
+    }
+    zone.addEventListener('click', function (e) {
+      if (e.target === input) return;
+      input.click();
+    });
+    zone.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+    });
+    input.addEventListener('change', function () {
+      handle(input.files);
+      input.value = '';
+    });
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('over'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove('over'); });
+    });
+    zone.addEventListener('drop', function (e) {
+      if (e.dataTransfer && e.dataTransfer.files) handle(e.dataTransfer.files);
+    });
+  };
+
+  window.AD = AD;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var y = document.querySelectorAll('[data-year]');
+    for (var i = 0; i < y.length; i++) y[i].textContent = new Date().getFullYear();
+  });
+})();

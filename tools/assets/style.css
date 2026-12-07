@@ -30,8 +30,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 
 /* hero */
 .hero{padding:34px 0 8px}
-h1{font-size:2.15rem;line-height:1.35;margin:0 0 .35em;color:var(--acc)}
-.lede{font-size:1.08rem;color:var(--mut);margin:0 0 1.1em;max-width:34em}
+h1{font-size:2.15rem;line-height:1.35;margin:0 0 .35em;color:var(--acc);text-wrap:balance}
+.lede{font-size:1.08rem;color:var(--mut);margin:0 0 1.1em;max-width:34em;text-wrap:pretty}
 .rule{width:64px;height:3px;background:var(--acc);border-radius:2px;margin:0 0 1.6em;opacity:.85}
 
 /* cards */

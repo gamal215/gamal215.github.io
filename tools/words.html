@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عدّ الكلمات والحروف — أدوات جمال</title>
+<meta name="description" content="عدّ الكلمات والحروف والجُمل في أي نص عربي، مع وقت القراءة التقريبي. في المتصفح، بدون رفع النص لأي سيرفر.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>عدّ الكلمات والحروف</h1>
+    <p class="lede">الصق النص وهتلاقي العدد بيتحدّث وأنت بتكتب: كلمات، حروف، جُمل، ووقت القراءة. مفيد في موضوع التعبير، وفي تجهيز نص لامتحان أو نشاط.</p>
+  </section>
+
+  <section class="panel">
+    <label class="fld"><span>النص</span>
+      <textarea id="text" rows="9" placeholder="اكتب أو الصق النص هنا…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;line-height:1.9;min-height:180px"></textarea>
+    </label>
+
+    <div class="row">
+      <button class="btn ghost small" id="btn-clear">امسح النص</button>
+      <button class="btn ghost small" id="btn-copy">انسخ النتيجة</button>
+    </div>
+
+    <ul class="grid" style="margin-top:18px" id="stats">
+      <li class="card"><h3>الكلمات</h3><p style="font-size:1.9rem;color:var(--acc);font-weight:700" id="s-words">0</p><p>الكلمة = أي جزء بين مسافتين.</p></li>
+      <li class="card"><h3>الحروف</h3><p style="font-size:1.9rem;color:var(--acc);font-weight:700" id="s-chars">0</p><p>بدون المسافات. ومع المسافات: <b id="s-chars-sp">0</b>.</p></li>
+      <li class="card"><h3>الجُمل</h3><p style="font-size:1.9rem;color:var(--acc);font-weight:700" id="s-sent">0</p><p>بتقسيم النص عند النقطة وعلامات الاستفهام والتعجب.</p></li>
+      <li class="card"><h3>الفقرات</h3><p style="font-size:1.9rem;color:var(--acc);font-weight:700" id="s-para">0</p><p>كل سطر فيه كلام = فقرة.</p></li>
+    </ul>
+
+    <p class="hint" id="reading">وقت القراءة التقريبي: <b>0 دقيقة</b> · وقت الإلقاء: <b>0 دقيقة</b>. (القراءة 180 كلمة/دقيقة، والإلقاء 120 كلمة/دقيقة تقريبًا.)</p>
+    <p class="hint">النص بيفضل في المتصفح بس، ومش بيتبعت لأي مكان. لو قفلت الصفحة بيروح.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، ونصّك ما بيطلعش من جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/words.js"></script>
+</body>
+</html>

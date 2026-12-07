@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل نص لصورة — أدوات جمال</title>
+<meta name="description" content="حوّل حكمة أو آية أو كارت دعائي لصورة جاهزة للنشر، بخلفية ومقاس تختارهما. في المتصفح، بدون رفع.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>تحويل نص لصورة</h1>
+    <p class="lede">اكتب حكمة أو آية أو دعوة لنشاط، واختار الخلفية والمقاس، وهتطلعلك صورة جاهزة للنشر على واتساب أو فيسبوك.</p>
+  </section>
+
+  <section class="panel">
+    <label class="fld"><span>النص</span>
+      <textarea id="ctext" rows="4" placeholder="اكتب النص هنا…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;line-height:1.9;min-height:110px">العلمُ نورٌ، والجهلُ ظلامٌ.</textarea>
+    </label>
+
+    <label class="fld"><span>الخلفية</span>
+      <select id="bg">
+        <option value="teal" selected>أخضر غامق</option>
+        <option value="cream">كريمي هادئ</option>
+        <option value="night">أزرق ليلي</option>
+        <option value="sunset">تدرّج غروب</option>
+        <option value="sand">رملي فاتح</option>
+      </select>
+    </label>
+
+    <label class="fld"><span>المقاس</span>
+      <select id="size">
+        <option value="1080x1080" selected>مربع 1080×1080 (فيسبوك وإنستجرام)</option>
+        <option value="1080x1920">ستوري 1080×1920 (واتساب وإنستجرام)</option>
+        <option value="1200x630">عريض 1200×630 (بوست فيسبوك)</option>
+      </select>
+    </label>
+
+    <label class="fld"><span>حجم الخط: <b id="fs-val">64</b></span>
+      <input type="range" id="fs" min="32" max="110" step="2" value="64">
+    </label>
+
+    <div class="row">
+      <button class="btn" id="btn-dl">تنزيل الصورة</button>
+    </div>
+    <p class="msg" id="cmsg" hidden></p>
+
+    <p class="hint">المعاينة تحت بنفس المقاس النهائي بالظبط. اسمك «© جمال أيمن» بيتحط أسفل الصورة تلقائيًا.</p>
+  </section>
+
+  <section class="panel" style="padding:12px">
+    <canvas id="cv" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)"></canvas>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، والصورة بتتولد على جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/card.js"></script>
+</body>
+</html>

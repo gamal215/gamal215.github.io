@@ -1,7 +1,26 @@
 /* دمج وتقسيم PDF */
 (function () {
   'use strict';
-  var PDFLib = window.PDFLib;
+  var libPromise = null;
+  function loadLib() {
+    if (window.PDFLib) return Promise.resolve(window.PDFLib);
+    if (libPromise) return libPromise;
+    libPromise = new Promise(function (resolve, reject) {
+      var state = document.getElementById('lib-state');
+      if (state) state.hidden = false;
+      function done() { if (state) state.hidden = true; }
+      var s = document.createElement('script');
+      s.src = 'vendor/pdf-lib.min.js';
+      s.onload = function () { done(); resolve(window.PDFLib); };
+      s.onerror = function () {
+        done();
+        libPromise = null;
+        reject(new Error('تعذّر تجهيز أداة PDF. اتأكد من الاتصال وجرّب تاني.'));
+      };
+      document.head.appendChild(s);
+    });
+    return libPromise;
+  }
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- tabs ---------- */
@@ -19,7 +38,9 @@
 
   /* ---------- shared ---------- */
   function loadPdf(bytes) {
-    return PDFLib.PDFDocument.load(bytes).catch(function (err) {
+    return loadLib().then(function (lib) {
+      return lib.PDFDocument.load(bytes);
+    }).catch(function (err) {
       var m = String(err && err.message || err);
       if (/encrypt/i.test(m)) throw new Error('الملف محمي بكلمة سر. شيل الحماية الأول وبعدها جرّب تاني.');
       if (/not a pdf|parse|header/i.test(m)) throw new Error('ده مش ملف PDF سليم. اتأكد من الملف وجرّب تاني.');
@@ -121,7 +142,8 @@
     AD.setBusy(btnMerge, true, 'بندمج…');
     AD.showError(msgMerge, '');
     try {
-      var out = await PDFLib.PDFDocument.create();
+      var lib = await loadLib();
+      var out = await lib.PDFDocument.create();
       for (var i = 0; i < mergeFiles.length; i++) {
         var src = await loadPdf(mergeFiles[i].bytes);
         var pages = await out.copyPages(src, src.getPageIndices());
@@ -221,7 +243,7 @@
       var base = AD.safeName((splitFile.name || 'ملف').replace(/\.pdf$/i, ''), 'ملف');
 
       if (groups.length === 1) {
-        var one = await PDFLib.PDFDocument.create();
+        var one = await (await loadLib()).PDFDocument.create();
         var src1 = await loadPdf(splitBytes);
         var pp = await one.copyPages(src1, groups[0]);
         pp.forEach(function (p) { one.addPage(p); });
@@ -233,7 +255,7 @@
       } else {
         var entries = [];
         for (var k = 0; k < groups.length; k++) {
-          var doc2 = await PDFLib.PDFDocument.create();
+          var doc2 = await (await loadLib()).PDFDocument.create();
           var src2 = await loadPdf(splitBytes);
           var pgs = await doc2.copyPages(src2, groups[k]);
           pgs.forEach(function (p) { doc2.addPage(p); });

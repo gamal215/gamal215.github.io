@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مذكرة وورقة عمل للطباعة — أدوات جمال</title>
+<meta name="description" content="اعمل ورقة عمل أو مذكرة أو اختبار قصير جاهز للطباعة في دقيقة، بترويسة وبيانات الطالب وأسطر إجابة.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/worksheet-print.css">
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap noprint">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>مذكرة وورقة عمل للطباعة</h1>
+    <p class="lede">اكتب الأسئلة سطر سطر، واختار شكل الورقة، واطبعها أو احفظها PDF من نافذة الطباعة. كل حاجة بتتظبط على جهازك.</p>
+  </section>
+
+  <section class="panel">
+    <label class="fld"><span>نوع الورقة</span>
+      <select id="w-type">
+        <option value="worksheet" selected>ورقة عمل</option>
+        <option value="notes">مذكرة شرح</option>
+        <option value="quiz">اختبار قصير</option>
+      </select>
+    </label>
+
+    <label class="fld"><span>العنوان</span>
+      <input type="text" id="w-title" value="ورقة عمل" maxlength="80">
+    </label>
+
+    <label class="fld"><span>المادة والصف</span>
+      <input type="text" id="w-subject" value="اللغة العربية · الصف الثالث الابتدائي" maxlength="90">
+    </label>
+
+    <label class="fld"><span>اسم المعلم</span>
+      <input type="text" id="w-teacher" value="جمال أيمن" maxlength="50">
+    </label>
+
+    <label class="fld"><span>الأسئلة أو البنود (كل سطر بند، والسطر اللي بيبدأ بـ# يبقى عنوان فرعي)</span>
+      <textarea id="w-body" rows="8" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;line-height:1.9;min-height:170px"># السؤال الأول: ضع علامة صح أو خطأ
+الشمس تشرق من الشرق.
+القمر كوكب مضيء بذاته.
+# السؤال الثاني: أكمل
+الكتاب مفيد، لأنه ...
+# السؤال الثالث: اكتب فقرة عن مدرستك</textarea>
+    </label>
+
+    <label class="fld"><span>عدد أسطر الإجابة تحت كل بند: <b id="w-lines-val">2</b></span>
+      <input type="range" id="w-lines" min="0" max="8" step="1" value="2">
+    </label>
+
+    <label class="fld"><span><input type="checkbox" id="w-student" checked> بيانات الطالب (الاسم والفصل والتاريخ)</span></label>
+    <label class="fld"><span><input type="checkbox" id="w-grade" checked> خانة الدرجة</span></label>
+
+    <div class="row">
+      <button class="btn" id="w-print">اطبع أو احفظ PDF</button>
+    </div>
+    <p class="msg" id="w-msg" hidden></p>
+    <p class="hint">لو ظهرت لك خانة «الترويسة والتذييل» في نافذة الطباعة، اقفلها عشان الورقة تطلع نضيفة. الورقة مقاس A4.</p>
+  </section>
+</main>
+
+<!-- الورقة نفسها -->
+<div class="sheet-wrap">
+  <article class="sheet" id="sheet">
+    <div class="sheet-head">
+      <div class="sheet-grade" id="s-grade">الدرجة: ....... من .......</div>
+      <h2 id="s-title">ورقة عمل</h2>
+      <div class="sheet-sub" id="s-subject">اللغة العربية · الصف الثالث الابتدائي</div>
+      <div class="sheet-teacher" id="s-teacher">إعداد: جمال أيمن</div>
+    </div>
+    <div class="sheet-student" id="s-student">الاسم: ..................................... الفصل: ............. التاريخ: ..............</div>
+    <div class="sheet-body" id="s-body"></div>
+    <div class="sheet-foot">© جمال أيمن · أدوات جمال</div>
+  </article>
+</div>
+
+<script src="assets/common.js"></script>
+<script src="assets/worksheet.js"></script>
+</body>
+</html>

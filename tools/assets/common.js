@@ -13,6 +13,16 @@
     return (mb < 10 ? mb.toFixed(1) : Math.round(mb)) + ' م.ب';
   };
 
+  /* الأحجام بأرقام عربية-هندية زي باقي الموقع */
+  (function () {
+    var base = AD.fmtSize;
+    AD.fmtSize = function (b) {
+      return String(base(b)).replace(/[0-9]/g, function (d) {
+        return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+d);
+      });
+    };
+  })();
+
   AD.safeName = function (name, fallback) {
     var s = String(name || '')
       .replace(/[\\/:*?"<>|\r\n\t]+/g, '-')

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدول الحصص — أدوات جمال</title>
+<meta name="description" content="اعمل جدول حصص جاهز للطباعة: اكتب المادة والفصل في كل خانة، واطبع A4.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .tt-wrap{max-width:900px;margin:20px auto 60px;padding:0 18px}
+  .tt{background:#fff;color:#141414;border:1px solid #cfcfcf;border-radius:6px;padding:16px;font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif}
+  .tt h2{margin:0;text-align:center;color:#0f5c55;font-size:1.35rem}
+  .tt .sub{text-align:center;color:#555;font-size:.9rem;margin:2px 0 12px}
+  table.tgrid{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.tgrid th,table.tgrid td{border:1px solid #9a9a9a;padding:6px 4px;text-align:center;font-size:.9rem;vertical-align:middle;height:44px}
+  table.tgrid th{background:#eaf1ef;color:#0f5c55;font-weight:700}
+  table.tgrid td[contenteditable]{outline:none;cursor:text}
+  table.tgrid td[contenteditable]:focus{background:#f3f8f6;box-shadow:inset 0 0 0 2px #0f5c55}
+  table.tgrid td:empty::before{content:"—";color:#c4c4c4}
+  .tt-foot{margin-top:10px;text-align:center;font-size:.7rem;color:#777}
+  @media print{
+    html,body{background:#fff}
+    @page{size:A4 portrait;margin:12mm}
+    .noprint{display:none !important}
+    .tt-wrap{margin:0;padding:0;max-width:none}
+    .tt{border:0;border-radius:0;padding:0}
+    table.tgrid th,table.tgrid td{height:56px;font-size:11pt}
+    table.tgrid td:empty::before{content:""}
+    .tt h2{font-size:16pt}
+  }
+</style>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap noprint">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>جدول الحصص</h1>
+    <p class="lede">اكتب في كل خانة المادة والفصل (مثلًا: عربي ٣/١)، واطبع الجدول على ورقة A4 واحدة.</p>
+  </section>
+
+  <section class="panel">
+    <label class="fld"><span>العنوان</span>
+      <input type="text" id="t-title" value="جدول الحصص" maxlength="50">
+    </label>
+    <label class="fld"><span>سطر تحت العنوان (المدرسة أو الفصل)</span>
+      <input type="text" id="t-sub" value="مدرسة برمبال الجديدة الابتدائية · الفصل الدراسي الأول" maxlength="90">
+    </label>
+    <label class="fld"><span>عدد الحصص في اليوم</span>
+      <select id="t-periods">
+        <option>5</option><option>6</option><option selected>7</option><option>8</option>
+      </select>
+    </label>
+    <label class="fld"><span><input type="checkbox" id="t-sat"> ضيف يوم السبت</span></label>
+
+    <div class="row">
+      <button class="btn" id="t-print">اطبع الجدول</button>
+      <button class="btn ghost small" id="t-clear">امسح الخانات</button>
+    </div>
+    <p class="hint">الخانات بتتكتب فيها على طول. الجدول مش محفوظ بعد ما تقفل الصفحة، فاطبعه أو صوّره قبل ما تخرج.</p>
+  </section>
+</main>
+
+<div class="tt-wrap">
+  <article class="tt" id="tt">
+    <h2 id="s-title">جدول الحصص</h2>
+    <p class="sub" id="s-sub">مدرسة برمبال الجديدة الابتدائية · الفصل الدراسي الأول</p>
+    <table class="tgrid" id="grid"></table>
+    <div class="tt-foot">© جمال أيمن</div>
+  </article>
+</div>
+
+<footer class="noprint">
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>أدوات مجانية بالكامل. بدون إعلانات، وبدون تسجيل، وبدون أي بيانات عنك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'السبت'];
+  var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
+
+  function build() {
+    var periods = parseInt($('t-periods').value, 10);
+    var days = DAYS.slice(0, $('t-sat').checked ? 6 : 5);
+    var grid = $('grid');
+    grid.innerHTML = '';
+
+    var thead = document.createElement('thead');
+    var tr = document.createElement('tr');
+    var th0 = document.createElement('th');
+    th0.textContent = 'الحصة';
+    th0.style.width = '64px';
+    tr.appendChild(th0);
+    days.forEach(function (d) {
+      var th = document.createElement('th');
+      th.textContent = d;
+      tr.appendChild(th);
+    });
+    thead.appendChild(tr);
+    grid.appendChild(thead);
+
+    var tb = document.createElement('tbody');
+    for (var p = 1; p <= periods; p++) {
+      var row = document.createElement('tr');
+      var thp = document.createElement('th');
+      thp.textContent = ar(p);
+      row.appendChild(thp);
+      days.forEach(function (d) {
+        var td = document.createElement('td');
+        td.contentEditable = 'true';
+        td.setAttribute('aria-label', d + ' الحصة ' + ar(p));
+        row.appendChild(td);
+      });
+      tb.appendChild(row);
+    }
+    grid.appendChild(tb);
+  }
+
+  $('t-periods').addEventListener('change', build);
+  $('t-sat').addEventListener('change', build);
+
+  $('t-title').addEventListener('input', function () { $('s-title').textContent = this.value || 'جدول الحصص'; });
+  $('t-sub').addEventListener('input', function () { $('s-sub').textContent = this.value; });
+
+  $('t-clear').addEventListener('click', function () {
+    var cells = document.querySelectorAll('#grid td[contenteditable]');
+    for (var i = 0; i < cells.length; i++) cells[i].textContent = '';
+  });
+
+  $('t-print').addEventListener('click', function () {
+    try { window.print(); } catch (e) { }
+  });
+
+  build();
+})();
+</script>
+</body>
+</html>

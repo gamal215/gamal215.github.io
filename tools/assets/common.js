@@ -51,6 +51,23 @@
     return out.length;
   };
 
+  /* تحميل مكتبة عند الحاجة فقط */
+  AD._scripts = {};
+  AD.loadScript = function (src) {
+    if (AD._scripts[src]) return AD._scripts[src];
+    AD._scripts[src] = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { resolve(); };
+      s.onerror = function () {
+        delete AD._scripts[src];
+        reject(new Error('تعذّر تجهيز الأداة. اتأكد من الاتصال وجرّب تاني.'));
+      };
+      document.head.appendChild(s);
+    });
+    return AD._scripts[src];
+  };
+
   AD.readArrayBuffer = function (file) {
     return new Promise(function (resolve, reject) {
       var r = new FileReader();

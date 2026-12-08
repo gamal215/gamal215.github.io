@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صور إلى PDF — أدوات جمال</title>
+<meta name="description" content="حوّل صور الشيت أو التصوير لملف PDF واحد جاهز للطباعة أو الإرسال. في المتصفح، بدون رفع.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>صور إلى PDF</h1>
+    <p class="lede">صوّرت شيت أو سبورة أو واجب؟ حوّل الصور لملف PDF واحد مرتب، جاهز للطباعة أو الإرسال على واتساب.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop" tabindex="0">
+      <b>اختار الصور</b>
+      <small>أو اسحبهم هنا. تقدر تختار أكتر من صورة، والترتيب تحت زي ما تحب.</small>
+      <input type="file" id="inp" accept="image/*" multiple hidden>
+    </label>
+
+    <ul class="files" id="list" hidden></ul>
+
+    <label class="fld"><span>مقاس الصفحة</span>
+      <select id="psize">
+        <option value="a4p" selected>A4 عمودي (الأنسب للطباعة)</option>
+        <option value="a4l">A4 أفقي</option>
+        <option value="fit">بمقاس الصورة نفسها</option>
+      </select>
+    </label>
+
+    <label class="fld"><span>الهامش</span>
+      <select id="margin">
+        <option value="0">بدون هامش</option>
+        <option value="24" selected>هامش صغير</option>
+        <option value="40">هامش واسع</option>
+      </select>
+    </label>
+
+    <div class="row">
+      <button class="btn" id="go" disabled>اعمل PDF</button>
+      <button class="btn ghost small" id="clear" hidden>امسح الكل</button>
+    </div>
+    <p class="hint" id="libstate" hidden>بنجهّز أداة PDF… أول مرة بس.</p>
+    <p class="msg" id="msg" hidden></p>
+
+    <div class="result" id="res" hidden>
+      <p><b>الملف جاهز.</b> <span id="restext"></span></p>
+      <button class="btn" id="dl">تنزيل الـPDF</button>
+    </div>
+
+    <p class="hint">الصور بتتحوّل جوّه جهازك. صور الآيفون بصيغة HEIC محتاجة تتحوّل لـJPG الأول من إعدادات الكاميرا.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، وصورك ما بتطلعش من جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var items = [], pending = null;
+
+  function render() {
+    var list = $('list');
+    list.innerHTML = '';
+    items.forEach(function (it, i) {
+      var li = document.createElement('li');
+      var img = document.createElement('img');
+      img.src = it.thumb; img.alt = '';
+      img.style.cssText = 'width:40px;height:40px;object-fit:cover;border-radius:7px;flex:none;border:1px solid var(--line)';
+      var box = document.createElement('span');
+      box.className = 'fmeta';
+      var n = document.createElement('span'); n.className = 'name'; n.textContent = it.file.name;
+      var m = document.createElement('span'); m.className = 'meta';
+      m.textContent = 'صفحة ' + (i + 1) + ' · ' + AD.fmtSize(it.file.size);
+      box.appendChild(n); box.appendChild(m);
+      li.appendChild(img); li.appendChild(box);
+
+      var up = document.createElement('button');
+      up.className = 'iconbtn'; up.type = 'button'; up.title = 'لفوق'; up.textContent = '↑';
+      up.disabled = i === 0;
+      up.onclick = function () { var t = items[i - 1]; items[i - 1] = items[i]; items[i] = t; render(); };
+      var dn = document.createElement('button');
+      dn.className = 'iconbtn'; dn.type = 'button'; dn.title = 'لتحت'; dn.textContent = '↓';
+      dn.disabled = i === items.length - 1;
+      dn.onclick = function () { var t = items[i + 1]; items[i + 1] = items[i]; items[i] = t; render(); };
+      var rm = document.createElement('button');
+      rm.className = 'iconbtn'; rm.type = 'button'; rm.title = 'شيل'; rm.textContent = '×';
+      rm.onclick = function () { URL.revokeObjectURL(it.thumb); items.splice(i, 1); render(); };
+      li.appendChild(up); li.appendChild(dn); li.appendChild(rm);
+      list.appendChild(li);
+    });
+    list.hidden = items.length === 0;
+    $('clear').hidden = items.length === 0;
+    $('go').disabled = items.length === 0;
+    $('res').hidden = true;
+  }
+
+  AD.wireDrop($('drop'), $('inp'), function (files) {
+    AD.showError($('msg'), '');
+    var bad = [];
+    files.forEach(function (f) {
+      if (/heic|heif/i.test(f.type) || /\.hei[cf]$/i.test(f.name)) { bad.push(f.name); return; }
+      if (!/^image\//.test(f.type)) { bad.push(f.name); return; }
+      items.push({ file: f, thumb: URL.createObjectURL(f) });
+    });
+    if (bad.length) AD.showError($('msg'), 'مش هقدر أفتح: ' + bad.join('، ') + '.');
+    render();
+  });
+
+  $('clear').onclick = function () {
+    items.forEach(function (it) { URL.revokeObjectURL(it.thumb); });
+    items = []; render();
+  };
+
+  function toJpeg(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var c = document.createElement('canvas');
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        var x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) {
+          if (!b) return reject(new Error('تعذّر تجهيز الصورة'));
+          b.arrayBuffer().then(function (ab) { resolve({ bytes: new Uint8Array(ab), w: c.width, h: c.height }); });
+        }, 'image/jpeg', 0.9);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('مش قادر أفتح الصورة')); };
+      img.src = url;
+    });
+  }
+
+  $('go').onclick = async function () {
+    if (!items.length) return;
+    AD.setBusy($('go'), true, 'بنعمل الملف…');
+    AD.showError($('msg'), '');
+    $('libstate').hidden = false;
+    try {
+      await AD.loadScript('vendor/pdf-lib.min.js');
+      $('libstate').hidden = true;
+      var lib = window.PDFLib;
+      var doc = await lib.PDFDocument.create();
+      var mode = $('psize').value, margin = parseInt($('margin').value, 10);
+      var A4 = [595.28, 841.89];
+
+      for (var i = 0; i < items.length; i++) {
+        var j = await toJpeg(items[i].file);
+        var img = await doc.embedJpg(j.bytes);
+        var pw, ph;
+        if (mode === 'fit') { pw = j.w + margin * 2; ph = j.h + margin * 2; }
+        else if (mode === 'a4l') { pw = A4[1]; ph = A4[0]; }
+        else { pw = A4[0]; ph = A4[1]; }
+        var page = doc.addPage([pw, ph]);
+        var maxW = pw - margin * 2, maxH = ph - margin * 2;
+        var sc = Math.min(maxW / j.w, maxH / j.h);
+        var w = j.w * sc, h = j.h * sc;
+        page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+      }
+
+      var bytes = await doc.save();
+      var blob = new Blob([bytes], { type: 'application/pdf' });
+      var d = new Date();
+      var stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      pending = { blob: blob, name: 'صور - ' + stamp + '.pdf' };
+      $('restext').textContent = AD.count(items.length, 'صفحة واحدة', 'صفحتين', 'صفحات') + '، ' + AD.fmtSize(blob.size) + '.';
+      $('res').hidden = false;
+    } catch (e) {
+      AD.showError($('msg'), e.message || 'حصلت مشكلة.');
+    } finally {
+      $('libstate').hidden = true;
+      AD.setBusy($('go'), false);
+    }
+  };
+
+  $('dl').onclick = function () { if (pending) AD.download(pending.blob, pending.name); };
+})();
+</script>
+</body>
+</html>

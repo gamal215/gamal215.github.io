@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة درجات الفصل — أدوات جمال</title>
+<meta name="description" content="الصق درجات الفصل واعرف المتوسط وأعلى وأقل درجة ونسبة النجاح وتوزيع التقديرات، من غير ما تسجّل.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>حاسبة درجات الفصل</h1>
+    <p class="lede">الصق درجات الفصل زي ما هي من الكشف، وهتلاقي المتوسط وأعلى وأقل درجة ونسبة النجاح وتوزيع التقديرات.</p>
+  </section>
+
+  <section class="panel">
+    <label class="fld"><span>الدرجة النهائية للمادة</span>
+      <input type="number" id="total" value="20" min="1" step="1" inputmode="numeric">
+    </label>
+
+    <label class="fld"><span>درجات الطلاب (كل درجة في سطر، أو مفصولة بمسافة أو فاصلة)</span>
+      <textarea id="marks" rows="6" placeholder="18&#10;15&#10;20&#10;12" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;line-height:1.9;min-height:140px"></textarea>
+    </label>
+
+    <div class="row">
+      <button class="btn" id="calc">احسب</button>
+      <button class="btn ghost small" id="clear">امسح</button>
+      <button class="btn ghost small" id="copy">انسخ الملخص</button>
+    </div>
+    <p class="msg" id="msg" hidden></p>
+
+    <div id="out" hidden>
+      <ul class="grid" style="margin-top:18px">
+        <li class="card"><h3>عدد الطلاب</h3><p style="font-size:1.8rem;color:var(--acc);font-weight:700" id="s-n">0</p></li>
+        <li class="card"><h3>المتوسط</h3><p style="font-size:1.8rem;color:var(--acc);font-weight:700" id="s-avg">0</p><p id="s-avgp">—</p></li>
+        <li class="card"><h3>أعلى درجة</h3><p style="font-size:1.8rem;color:var(--acc);font-weight:700" id="s-max">0</p></li>
+        <li class="card"><h3>أقل درجة</h3><p style="font-size:1.8rem;color:var(--acc);font-weight:700" id="s-min">0</p></li>
+        <li class="card"><h3>نسبة النجاح</h3><p style="font-size:1.8rem;color:var(--acc);font-weight:700" id="s-pass">0%</p><p id="s-passn">—</p></li>
+      </ul>
+
+      <p class="hint">توزيع التقديرات:</p>
+      <table class="preview" id="dist"></table>
+
+      <p class="hint">درجات الطلاب بالنسبة المئوية:</p>
+      <table class="preview" id="table"></table>
+    </div>
+
+    <p class="hint">التقديرات: ممتاز من ٩٠٪، جيد جدًا من ٨٠٪، جيد من ٦٥٪، مقبول من ٥٠٪، وضعيف أقل من كده. الدرجات بتتحسب على جهازك ومش بتتبعت لأي مكان.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، ودرجاتك ما بتطلعش من جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var lastSummary = '';
+
+  function ar(n, dec) {
+    var v = dec ? n.toFixed(dec) : String(Math.round(n));
+    return v.replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }).replace('.', '٫');
+  }
+
+  function grade(p) {
+    if (p >= 90) return 'ممتاز';
+    if (p >= 80) return 'جيد جدًا';
+    if (p >= 65) return 'جيد';
+    if (p >= 50) return 'مقبول';
+    return 'ضعيف';
+  }
+
+  function parseMarks(text) {
+    return text.split(/[\s,،;؛\n\r\t]+/).map(function (s) {
+      return s.trim();
+    }).filter(function (s) { return s.length; }).map(function (s) {
+      var n = Number(s.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace('٫', '.'));
+      return n;
+    }).filter(function (n) { return isFinite(n); });
+  }
+
+  function table(el, head, rows) {
+    el.innerHTML = '';
+    var thead = document.createElement('thead');
+    var tr = document.createElement('tr');
+    head.forEach(function (h) {
+      var th = document.createElement('th');
+      th.textContent = h;
+      tr.appendChild(th);
+    });
+    thead.appendChild(tr);
+    el.appendChild(thead);
+    var tb = document.createElement('tbody');
+    rows.forEach(function (r) {
+      var row = document.createElement('tr');
+      r.forEach(function (c) {
+        var td = document.createElement('td');
+        td.textContent = c;
+        row.appendChild(td);
+      });
+      tb.appendChild(row);
+    });
+    el.appendChild(tb);
+  }
+
+  $('calc').onclick = function () {
+    AD.showError($('msg'), '');
+    var total = Number($('total').value);
+    if (!total || total <= 0) { AD.showError($('msg'), 'اكتب الدرجة النهائية الأول.'); return; }
+    var marks = parseMarks($('marks').value);
+    if (!marks.length) { AD.showError($('msg'), 'مفيش درجات. الصق درجات الفصل.'); return; }
+    var bad = marks.filter(function (m) { return m < 0 || m > total; });
+    if (bad.length) { AD.showError($('msg'), 'فيه درجات أكبر من النهائية (' + ar(total) + '): ' + bad.slice(0, 5).map(function (m) { return ar(m); }).join('، ')); return; }
+
+    var n = marks.length;
+    var sum = marks.reduce(function (a, b) { return a + b; }, 0);
+    var avg = sum / n;
+    var max = Math.max.apply(null, marks);
+    var min = Math.min.apply(null, marks);
+    var passed = marks.filter(function (m) { return (m / total) * 100 >= 50; }).length;
+
+    $('s-n').textContent = ar(n);
+    $('s-avg').textContent = ar(avg, avg % 1 ? 1 : 0);
+    $('s-avgp').textContent = 'النسبة ' + ar((avg / total) * 100, 1) + '٪ من الدرجة النهائية';
+    $('s-max').textContent = ar(max);
+    $('s-min').textContent = ar(min);
+    $('s-pass').textContent = ar((passed / n) * 100, 1) + '٪';
+    $('s-passn').textContent = ar(passed) + ' من ' + ar(n) + ' طالب';
+
+    var buckets = [
+      ['ممتاز', 90, 101], ['جيد جدًا', 80, 90], ['جيد', 65, 80], ['مقبول', 50, 65], ['ضعيف', 0, 50]
+    ];
+    table($('dist'), ['التقدير', 'المدى', 'عدد الطلاب'],
+      buckets.map(function (b) {
+        var c = marks.filter(function (m) {
+          var p = (m / total) * 100;
+          return p >= b[1] && p < b[2];
+        }).length;
+        return [b[0], ar(b[1]) + '٪ إلى ' + ar(b[2] === 101 ? 100 : b[2]) + '٪', ar(c)];
+      }));
+
+    table($('table'), ['الطالب', 'الدرجة', 'النسبة', 'التقدير'],
+      marks.map(function (m, i) {
+        var p = (m / total) * 100;
+        return [ar(i + 1), ar(m), ar(p, 1) + '٪', grade(p)];
+      }));
+
+    $('out').hidden = false;
+    lastSummary = 'عدد الطلاب: ' + ar(n) + ' · المتوسط: ' + ar(avg, 1) + ' من ' + ar(total) +
+      ' (' + ar((avg / total) * 100, 1) + '٪) · أعلى: ' + ar(max) + ' · أقل: ' + ar(min) +
+      ' · النجاح: ' + ar(passed) + ' من ' + ar(n) + ' (' + ar((passed / n) * 100, 1) + '٪)';
+  };
+
+  $('clear').onclick = function () {
+    $('marks').value = '';
+    $('out').hidden = true;
+    AD.showError($('msg'), '');
+  };
+
+  $('copy').onclick = function () {
+    var btn = this;
+    if (!lastSummary) { AD.showError($('msg'), 'احسب الأول.'); return; }
+    function done() { btn.textContent = 'اتنسخ ✓'; setTimeout(function () { btn.textContent = 'انسخ الملخص'; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastSummary).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = lastSummary;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { }
+      ta.remove();
+    }
+  };
+})();
+</script>
+</body>
+</html>

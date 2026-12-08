@@ -137,3 +137,5 @@ img,canvas,table{max-width:100%}
   .row .btn{width:100%}
   .card .go{font-size:.95rem}
 }
+
+.back,.top nav a{display:inline-flex;align-items:center;min-height:44px}

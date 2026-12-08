@@ -112,3 +112,10 @@ table.preview th{background:var(--acc-soft);font-weight:700}
 footer{margin:40px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem;text-align:center;line-height:1.9}
 footer .copy{color:var(--ink);font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* توقيع جمال (مخفي، بيظهر لما حد يكتب اسمه) */
+.ad-sign{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--acc);font-size:.92rem;display:flex;gap:8px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.12);opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;pointer-events:none;z-index:99}
+.ad-sign.on{opacity:1;transform:none}
+.ad-sign b{font-weight:700}
+.ad-sign span{color:var(--mut);font-size:.8rem}
+@media print{.ad-sign{display:none !important}}

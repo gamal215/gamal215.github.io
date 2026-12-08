@@ -107,7 +107,10 @@
     var used = {};
     var order = shuffle(sents.slice(), rnd);
 
-    for (var i = 0; i < order.length && out.length < count; i++) {
+    var guard = 0;
+    var maxGuard = count * 12;
+    for (var i = 0; i < order.length && out.length < count; i = (i + 1) % order.length) {
+      if (++guard > maxGuard) break;
       var parts = tokenize(order[i]);
       var spots = [];
       for (var k = 0; k < parts.length; k++) {

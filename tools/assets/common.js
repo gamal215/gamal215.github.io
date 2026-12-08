@@ -81,7 +81,9 @@
   AD.count = function (n, one, two, many) {
     if (n === 1) return one;
     if (n === 2) return two;
-    return n + ' ' + many;
+    /* أرقام عربية-هندية زي باقي الموقع */
+    var ar = String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
+    return ar + ' ' + many;
   };
 
   AD.setBusy = function (btn, busy, busyLabel) {
@@ -135,5 +137,49 @@
   document.addEventListener('DOMContentLoaded', function () {
     var y = document.querySelectorAll('[data-year]');
     for (var i = 0; i < y.length; i++) y[i].textContent = new Date().getFullYear();
+  });
+})();
+
+/* توقيع جمال: كتابة اسمه على أي صفحة بتطلّع توقيع صغير وبيختفي */
+(function () {
+  'use strict';
+  var CODES = ['\u062c\u0645\u0627\u0644', 'gamal']; /* جمال */
+  var buf = '';
+  var lastShown = 0;
+
+  function isField(el) {
+    if (!el || !el.tagName) return false;
+    var t = el.tagName;
+    return t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || el.isContentEditable === true;
+  }
+
+  function reveal() {
+    var now = Date.now();
+    if (now - lastShown < 5000) return;
+    lastShown = now;
+    var d = document.createElement('div');
+    d.className = 'ad-sign';
+    d.setAttribute('aria-hidden', 'true');
+    var b = document.createElement('b');
+    b.textContent = '\u062c\u0645\u0627\u0644 \u0623\u064a\u0645\u0646';
+    var s = document.createElement('span');
+    s.textContent = '\u00a9 ' + new Date().getFullYear();
+    d.appendChild(b);
+    d.appendChild(s);
+    document.body.appendChild(d);
+    requestAnimationFrame(function () { d.classList.add('on'); });
+    setTimeout(function () { d.classList.remove('on'); }, 2400);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3200);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isField(e.target)) return;
+    if (!e.key || e.key.length !== 1) return;
+    buf = (buf + e.key).slice(-10);
+    for (var i = 0; i < CODES.length; i++) {
+      var c = CODES[i];
+      if (buf.slice(-c.length) === c) { buf = ''; reveal(); return; }
+    }
   });
 })();

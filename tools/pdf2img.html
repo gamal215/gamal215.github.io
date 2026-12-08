@@ -1,0 +1,277 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  أول نسخة من الموقع: ٧ ديسمبر ٢٠٢٦.
+  Built by Gamal Ayman. First version: 7 December 2026.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل PDF لصور — أدوات جمال</title>
+<meta name="description" content="حوّل صفحات ملف PDF لصور PNG أو JPG على جهازك، صفحة صفحة أو الكل في ملف مضغوط، من غير رفع الملف.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  ul.thumbs{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  @media(min-width:640px){ul.thumbs{grid-template-columns:1fr 1fr 1fr}}
+  ul.thumbs li{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+  ul.thumbs img{width:100%;height:auto;border-radius:8px;display:block;background:#fff}
+  ul.thumbs .tmeta{font-size:.82rem;color:var(--mut);display:flex;justify-content:space-between;gap:6px;align-items:center}
+  ul.thumbs .dl{font-weight:700;font-size:.85rem;color:var(--acc)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>تحويل PDF لصور</h1>
+    <p class="lede">حوّل كل صفحة في ملف PDF لصورة PNG أو JPG. مفيد لو عايز تحط صفحة من كتاب في ورقة عمل أو في واتساب.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop" for="file" tabindex="0">
+      <b>اختار ملف PDF</b>
+      <small>أو اسحبه هنا. الملف بيتقرا على جهازك ومش بيتحمّل على أي سيرفر.</small>
+      <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+    </label>
+
+    <p class="hint" id="finfo">لسه مفيش ملف.</p>
+
+    <div style="display:grid;gap:0 12px;grid-template-columns:1fr 1fr">
+      <label class="fld"><span>الصفحات</span>
+        <input type="text" id="range" placeholder="الكل أو ١-٣،٥">
+      </label>
+      <label class="fld"><span>نوع الصورة</span>
+        <select id="fmt">
+          <option value="png" selected>PNG (أوضح)</option>
+          <option value="jpeg">JPG (أصغر)</option>
+        </select>
+      </label>
+      <label class="fld"><span>الدقة</span>
+        <select id="quality">
+          <option value="1.5">عادية</option>
+          <option value="2.2" selected>عالية</option>
+          <option value="3">أعلى</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="go" disabled>حوّل لصور</button>
+      <button class="btn small ghost" id="clear" hidden>امسح</button>
+    </div>
+    <p class="hint" id="msg">محتاج ملف PDF الأول.</p>
+  </section>
+
+  <section class="panel" id="res" hidden>
+    <h2>الصور</h2>
+    <p class="hint" id="resline" style="margin-top:0"></p>
+    <ul class="thumbs" id="thumbs"></ul>
+    <div class="row">
+      <button class="btn" id="zip">نزّل كل الصور (ZIP)</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، وملفك ما بيسيبش جهازك.</div>
+  </div>
+</footer>
+
+<script src="vendor/fflate.min.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var pdfFile = null;
+  var results = [];
+  var baseName = 'صفحة';
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR.charAt(+d); }); }
+
+  function setMsg(t) { $('msg').textContent = t; }
+
+  function parseRange(text, total) {
+    var t = String(text || '').trim();
+    if (!t || t === 'الكل' || t === 'كل') {
+      var all = [];
+      for (var i = 1; i <= total; i++) all.push(i);
+      return all;
+    }
+    t = t.replace(/[٠-٩]/g, function (d) { return String(AR.indexOf(d)); });
+    var out = [];
+    t.split(/[,،\s]+/).forEach(function (part) {
+      var m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+      if (m) {
+        var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+        if (a > b) { var tmp = a; a = b; b = tmp; }
+        for (var i = a; i <= b && i <= total; i++) if (i >= 1) out.push(i);
+      } else if (/^\d+$/.test(part)) {
+        var n = parseInt(part, 10);
+        if (n >= 1 && n <= total) out.push(n);
+      }
+    });
+    var uniq = [];
+    out.forEach(function (n) { if (uniq.indexOf(n) < 0) uniq.push(n); });
+    uniq.sort(function (x, y) { return x - y; });
+    return uniq;
+  }
+
+  function loadPdfLib() {
+    if (window.pdfjsLib) return Promise.resolve();
+    return AD.loadScript('vendor/pdf.min.js').then(function () {
+      if (!window.pdfjsLib) throw new Error('مقدرتش أجهز قارئ الـPDF.');
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
+    });
+  }
+
+  AD.wireDrop($('drop'), $('file'), function (files) {
+    var f = files[0];
+    if (!f) return;
+    if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') {
+      setMsg('الملف ده مش PDF.');
+      return;
+    }
+    pdfFile = f;
+    baseName = AD.safeName(f.name.replace(/\.pdf$/i, ''), 'ملف');
+    $('finfo').textContent = 'الملف: ' + f.name + ' · ' + AD.fmtSize(f.size);
+    $('go').disabled = false;
+    $('clear').hidden = false;
+    $('res').hidden = true;
+    results = [];
+    setMsg('جاهز. دوس «حوّل لصور».');
+  });
+
+  $('clear').addEventListener('click', function () {
+    pdfFile = null;
+    results = [];
+    $('file').value = '';
+    $('finfo').textContent = 'لسه مفيش ملف.';
+    $('go').disabled = true;
+    $('clear').hidden = true;
+    $('res').hidden = true;
+    $('thumbs').innerHTML = '';
+    setMsg('محتاج ملف PDF الأول.');
+  });
+
+  $('go').addEventListener('click', function () {
+    if (!pdfFile) return;
+    var btn = $('go');
+    var fmt = $('fmt').value;
+    var scale = parseFloat($('quality').value) || 2;
+    var mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
+    var ext = fmt === 'png' ? '.png' : '.jpg';
+
+    AD.setBusy(btn, true, 'بحوّل…');
+    setMsg('بجهز القارئ…');
+    results = [];
+    $('thumbs').innerHTML = '';
+    $('res').hidden = true;
+
+    AD.readArrayBuffer(pdfFile)
+      .then(function (buf) { return loadPdfLib().then(function () { return buf; }); })
+      .then(function (buf) {
+        return window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+      })
+      .then(function (pdf) {
+        var pages = parseRange($('range').value, pdf.numPages);
+        if (!pages.length) throw new Error('مفيش صفحات بالشكل ده. اكتب مثلًا: ١-٣،٥');
+        var chain = Promise.resolve();
+        pages.forEach(function (num, i) {
+          chain = chain.then(function () {
+            setMsg('بحوّل صفحة ' + ar(num) + ' من ' + ar(pages.length) + '…');
+            return pdf.getPage(num).then(function (page) {
+              var vp = page.getViewport({ scale: scale });
+              var canvas = document.createElement('canvas');
+              canvas.width = Math.ceil(vp.width);
+              canvas.height = Math.ceil(vp.height);
+              var ctx = canvas.getContext('2d');
+              if (mime === 'image/jpeg') {
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+              }
+              return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+                return new Promise(function (res) {
+                  canvas.toBlob(function (blob) { res(blob); }, mime, 0.92);
+                });
+              }).then(function (blob) {
+                var name = baseName + '-صفحة-' + num + ext;
+                results.push({ name: name, blob: blob, page: num });
+                addThumb(name, blob, num);
+              });
+            });
+          });
+        });
+        return chain.then(function () { return pdf.numPages; });
+      })
+      .then(function (total) {
+        $('res').hidden = false;
+        $('resline').textContent = AD.count(results.length, 'صفحة واحدة', 'صفحتين', 'صفحات') +
+          ' من أصل ' + ar(total) + ' في الملف، كل صورة لوحدها.';
+        setMsg('خلص. نزّل الصور اللي تحت.');
+        $('res').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      })
+      .catch(function (err) {
+        setMsg(err && err.message ? err.message : 'حصلت مشكلة في الملف. جرّب ملف تاني.');
+      })
+      .then(function () { AD.setBusy(btn, false); });
+  });
+
+  function addThumb(name, blob, num) {
+    var li = document.createElement('li');
+    var img = document.createElement('img');
+    img.src = URL.createObjectURL(blob);
+    img.alt = 'صفحة ' + ar(num);
+    img.loading = 'lazy';
+    var meta = document.createElement('div');
+    meta.className = 'tmeta';
+    var span = document.createElement('span');
+    span.textContent = 'صفحة ' + ar(num) + ' · ' + AD.fmtSize(blob.size);
+    var a = document.createElement('a');
+    a.className = 'dl';
+    a.href = img.src;
+    a.download = name;
+    a.textContent = 'تنزيل';
+    meta.appendChild(span);
+    meta.appendChild(a);
+    li.appendChild(img);
+    li.appendChild(meta);
+    $('thumbs').appendChild(li);
+  }
+
+  $('zip').addEventListener('click', function () {
+    if (!results.length) return;
+    var btn = $('zip');
+    AD.setBusy(btn, true, 'بجهز الملف…');
+    Promise.all(results.map(function (r) {
+      return r.blob.arrayBuffer().then(function (buf) { return { name: r.name, data: new Uint8Array(buf) }; });
+    })).then(function (entries) {
+      AD.zipAndDownload(entries, baseName + '-صور.zip');
+      setMsg('ملف الـZIP اتنزل.');
+      AD.setBusy(btn, false);
+    }).catch(function () {
+      setMsg('مقدرتش أجهز الـZIP. جرّب تنزّل الصور واحدة واحدة.');
+      AD.setBusy(btn, false);
+    });
+  });
+})();
+</script>
+</body>
+</html>

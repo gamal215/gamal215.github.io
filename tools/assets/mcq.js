@@ -121,17 +121,41 @@
       var pick = spots[Math.floor(rnd() * spots.length)];
       var answer = parts[pick].v;
 
-      var near = pool.filter(function (w) {
-        return w !== answer && Math.abs(bare(w).length - bare(answer).length) <= 4;
+      /* كلمات الجملة نفسها ما تبقاش اختيارات، والإجابة نفسها طبعًا */
+      var inSentence = {};
+      parts.forEach(function (pt) { if (pt.t === 'word') inSentence[bare(pt.v)] = 1; });
+      var answerBare = bare(answer);
+      var answerDef = /^ال/.test(answerBare) ? 1 : 0;
+
+      /* أفعل التفضيل (أطول، أكبر) ما ينفعش يكون اختيار لمكان اسم */
+      function isAfal(b) { return /^أ[\u0621-\u064A]{3}$/.test(b); }
+      var answerAfal = isAfal(answerBare);
+
+      function usable(w) {
+        var b = bare(w);
+        if (b === answerBare) return false;
+        if (inSentence[b]) return false;
+        if (!answerAfal && isAfal(b)) return false;
+        return true;
+      }
+      var cands = pool.filter(usable);
+      /* الأقرب في الشكل: نفس التعريف (بالـ«ال» أو لأ) ونفس طول الكلمة تقريبًا */
+      var sameDef = cands.filter(function (w) {
+        var b = bare(w);
+        return (/^ال/.test(b) ? 1 : 0) === answerDef && Math.abs(b.length - answerBare.length) <= 3;
       });
-      if (near.length < 3) near = pool.filter(function (w) { return w !== answer; });
+      var loose = cands.filter(function (w) {
+        return Math.abs(bare(w).length - answerBare.length) <= 4;
+      });
+      var near = sameDef.length >= 3 ? sameDef : (loose.length >= 3 ? loose : cands);
+      if (near.length < 3) continue;
 
       var opts = [];
       var seen = {};
-      seen[answer] = 1;
-      for (var t = 0; t < 40 && opts.length < 3; t++) {
+      seen[answerBare] = 1;
+      for (var t = 0; t < 60 && opts.length < 3; t++) {
         var cand = near[Math.floor(rnd() * near.length)];
-        if (cand && !seen[cand]) { seen[cand] = 1; opts.push(cand); }
+        if (cand && !seen[bare(cand)]) { seen[bare(cand)] = 1; opts.push(cand); }
       }
       if (opts.length < 3) continue;
 

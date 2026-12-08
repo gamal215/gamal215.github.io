@@ -30,7 +30,8 @@
   .rline{position:relative;height:var(--rh);border-bottom:1.5px solid #9fb3af;margin-bottom:0}
   .rline::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #c3d0cd}
   .rline.plain::before{display:none}
-  .rline .model{position:absolute;right:8px;bottom:1px;color:#c9d6d3;white-space:nowrap;letter-spacing:0;font-size:var(--mf);line-height:1}
+  .rline .models{display:flex;justify-content:space-between;align-items:flex-end;height:100%;padding:0 8px}
+  .rline .model{color:#c9d6d3;white-space:nowrap;letter-spacing:0;font-size:var(--mf);line-height:1;padding-bottom:1px}
   .rline:first-child{border-top:1px solid #dfe7e5}
   .sheet .foot{margin-top:14px;text-align:center;font-size:.72rem;color:#777}
   @media print{
@@ -78,7 +79,8 @@
       <label class="fld"><span>النموذج اللي في أول السطر</span><input type="text" id="f-model" value="مدرسة"></label>
       <label class="fld"><span>عدد السطور</span>
         <select id="f-count">
-          <option>6</option><option>8</option><option>10</option><option selected>12</option><option>14</option>
+          <option value="auto">تلقائي (يملأ الصفحة)</option>
+          <option>6</option><option>8</option><option>10</option><option selected>12</option><option>14</option><option>18</option>
         </select>
       </label>
       <label class="fld"><span>نوع السطر</span>
@@ -92,6 +94,14 @@
           <option value="sm">صغير</option>
           <option value="md" selected>وسط</option>
           <option value="lg">كبير</option>
+        </select>
+      </label>
+      <label class="fld"><span>تكرار النموذج في السطر</span>
+        <select id="f-repeat">
+          <option value="1" selected>مرة</option>
+          <option value="2">مرتين</option>
+          <option value="3">٣ مرات</option>
+          <option value="4">٤ مرات</option>
         </select>
       </label>
       <label class="fld"><span>النموذج</span>
@@ -140,9 +150,12 @@
     var title = $('f-title').value.trim() || 'تدريب على الكتابة';
     var cls = $('f-class').value.trim();
     var model = $('f-model').value.trim();
-    var n = parseInt($('f-count').value, 10) || 8;
-    var kind = $('f-line').value;
     var sizeCls = SIZE[$('f-size').value] || SIZE.md;
+    var nRaw = $('f-count').value;
+    var rowMM = { 'sz-sm': 11, 'sz-md': 14, 'sz-lg': 18 }[sizeCls] || 14;
+    var n = nRaw === 'auto' ? Math.max(4, Math.floor(230 / rowMM)) : (parseInt(nRaw, 10) || 8);
+    var repeat = parseInt($('f-repeat').value, 10) || 1;
+    var kind = $('f-line').value;
     var show = $('f-show').value;
 
     $('s-title').textContent = title;
@@ -154,18 +167,23 @@
     for (var i = 0; i < n; i++) {
       var row = document.createElement('div');
       row.className = 'rline' + (kind === 'plain' ? ' plain' : '');
-      var useModel = model && show === 'all' || (model && show === 'first' && i === 0);
+      var useModel = (model && show === 'all') || (model && show === 'first' && i === 0);
       if (useModel) {
-        var m = document.createElement('span');
-        m.className = 'model';
-        m.textContent = model;
-        row.appendChild(m);
+        var wrap = document.createElement('div');
+        wrap.className = 'models';
+        for (var r = 0; r < repeat; r++) {
+          var m = document.createElement('span');
+          m.className = 'model';
+          m.textContent = model;
+          wrap.appendChild(m);
+        }
+        row.appendChild(wrap);
       }
       box.appendChild(row);
     }
   }
 
-  ['f-title', 'f-class', 'f-model', 'f-count', 'f-line', 'f-size', 'f-show'].forEach(function (id) {
+  ['f-title', 'f-class', 'f-model', 'f-count', 'f-line', 'f-size', 'f-show', 'f-repeat'].forEach(function (id) {
     $(id).addEventListener('input', draw);
     $(id).addEventListener('change', draw);
   });

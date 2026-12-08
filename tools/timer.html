@@ -29,6 +29,7 @@
   .presets button{font-size:1rem;padding:12px 6px}
   .presets button.on{background:#0f5c55;color:#faf7f0;border-color:#0f5c55}
   .ctrl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ctrl #plus{grid-column:1 / -1}
   .ctrl .btn{font-size:1.05rem;padding:15px 8px}
   .state{text-align:center;color:var(--mut,#6b7a78);font-size:.9rem;margin:10px 0 0;min-height:1.2em}
 </style>
@@ -63,6 +64,7 @@
       <button class="btn small ghost" data-min="10">١٠ دقايق</button>
       <button class="btn small ghost" data-min="15">١٥ دقيقة</button>
       <button class="btn small ghost" data-min="20">٢٠ دقيقة</button>
+      <button class="btn small ghost" data-min="45">٤٥ دقيقة</button>
     </div>
 
     <label class="fld"><span>أو اكتب الدقايق بنفسك</span>
@@ -72,6 +74,7 @@
     <div class="ctrl">
       <button class="btn" id="start">ابدأ</button>
       <button class="btn small ghost" id="reset">صفّر</button>
+      <button class="btn small ghost" id="plus">+ دقيقة</button>
     </div>
     <p class="state" id="state">جاهز. دوس «ابدأ».</p>
   </section>
@@ -90,7 +93,18 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
-  var total = 300, left = 300, timer = null, running = false;
+  var total = 300, left = 300, timer = null, running = false, lock = null;
+
+  function keepAwake() {
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function letSleep() {
+    try { if (lock) { lock.release(); lock = null; } } catch (e) {}
+  }
 
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR.charAt(+d); }); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -104,6 +118,7 @@
   }
 
   function stop() {
+    letSleep();
     if (timer) clearInterval(timer);
     timer = null;
     running = false;
@@ -150,6 +165,7 @@
     if (running) { stop(); $('state').textContent = 'وقفنا. كمّل لما تحب.'; return; }
     if (left <= 0) { setTotal(); }
     running = true;
+    keepAwake();
     $('start').textContent = 'وقّف';
     $('clock').dataset.state = 'run';
     $('clock').className = 'clock run';
@@ -168,6 +184,10 @@
   }
 
   $('start').addEventListener('click', start);
+  $('plus').addEventListener('click', function () {
+    left += 60; total += 60; show();
+    $('state').textContent = running ? 'زوّدنا دقيقة.' : 'زوّدنا دقيقة. دوس «ابدأ».';
+  });
   $('reset').addEventListener('click', function () {
     stop();
     setTotal();

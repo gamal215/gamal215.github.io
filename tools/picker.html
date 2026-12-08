@@ -1,0 +1,164 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  أول نسخة من الموقع: ٧ ديسمبر ٢٠٢٦.
+  Built by Gamal Ayman. First version: 7 December 2026.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختيار طالب عشوائي — أدوات جمال</title>
+<meta name="description" content="اكتب أسماء الفصل واضغط زر، ويطلعلك اسم طالب عشوائي من غير تكرار. تشتغل على الموبايل في الحصة.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .big{
+    background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;
+    padding:26px 16px;margin:14px 0;text-align:center;
+    font-size:clamp(1.9rem,9vw,3rem);font-weight:700;color:var(--acc,#0f5c55);
+    min-height:118px;display:flex;align-items:center;justify-content:center;
+    line-height:1.4;word-break:break-word;
+  }
+  .big.idle{color:var(--mut,#6b7a78);font-size:1.05rem;font-weight:400}
+  #pick{width:100%;font-size:1.15rem;padding:16px}
+  .left{margin:0;color:var(--mut,#6b7a78);font-size:.9rem;text-align:center}
+  .opt{display:flex;align-items:center;gap:8px;margin:10px 0 14px;font-size:.95rem}
+  .opt input{width:20px;height:20px;accent-color:#0f5c55}
+</style>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>اختيار طالب عشوائي</h1>
+    <p class="lede">اكتب أسماء الفصل مرة واحدة، وبعد كده كل ضغطة تطلعلك طالب. مفيدة لسؤال سريع في الحصة أو لتوزيع المهام من غير ما حد يزعل.</p>
+  </section>
+
+  <section class="panel">
+    <div class="big idle" id="out" data-done="0">لسه مفيش اختيار. دوس «اختار طالب».</div>
+    <button class="btn" id="pick">اختار طالب</button>
+    <p class="left" id="left"></p>
+
+    <div class="opt">
+      <input type="checkbox" id="norepeat" checked>
+      <label for="norepeat">من غير تكرار (كل طالب مرة واحدة)</label>
+    </div>
+
+    <label class="fld"><span>أسماء التلاميذ، اسم في كل سطر</span>
+      <textarea id="names" rows="8" style="font-size:1rem"></textarea>
+    </label>
+    <div class="row">
+      <button class="btn small ghost" id="reset">ابدأ من الأول</button>
+    </div>
+    <p class="hint">الأسماء بتتخزن على جهازك بس، ومفيش أي حاجة بتتبعت لأي مكان.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، وأسماء فصلك ما بتسيبش جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'ad-names-picker';
+  var used = [];
+  var SAMPLE = ['أحمد', 'مريم', 'يوسف', 'سلمى', 'عمر', 'ملك', 'زياد', 'نور'];
+
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+d); });
+  }
+
+  function namesList() {
+    return $('names').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function setOut(text, idle) {
+    var out = $('out');
+    out.textContent = text;
+    out.className = 'big' + (idle ? ' idle' : '');
+  }
+
+  function updateLeft() {
+    var all = namesList();
+    var left = all.length - used.length;
+    if (!all.length) { $('left').textContent = ''; return; }
+    if (!$('norepeat').checked) { $('left').textContent = 'معاك ' + ar(all.length) + ' اسم في القائمة.'; return; }
+    if (left <= 0) { $('left').textContent = 'خلصت الـ' + ar(all.length) + ' اسم. دوس «ابدأ من الأول» لو عايز تبدأ من جديد.'; return; }
+    $('left').textContent = 'فاضل ' + ar(left) + ' من ' + ar(all.length) + ' اسم.';
+  }
+
+  function pick() {
+    var all = namesList();
+    if (!all.length) { setOut('اكتب أسماء التلاميذ الأول، اسم في كل سطر.', true); return; }
+    var norepeat = $('norepeat').checked;
+    var pool = norepeat ? all.filter(function (n) { return used.indexOf(n) < 0; }) : all.slice();
+    if (!pool.length) { setOut('خلصت كل الأسماء. دوس «ابدأ من الأول».', true); return; }
+
+    var btn = $('pick');
+    btn.disabled = true;
+    $('out').dataset.done = '0';
+    var ticks = 8, i = 0;
+    var timer = setInterval(function () {
+      $('out').className = 'big';
+      $('out').textContent = pool[Math.floor(Math.random() * pool.length)];
+      if (++i >= ticks) {
+        clearInterval(timer);
+        var name = pool[Math.floor(Math.random() * pool.length)];
+        $('out').textContent = name;
+        $('out').dataset.done = '1';
+        $('out').dataset.picked = name;
+        if (norepeat) used.push(name);
+        btn.disabled = false;
+        updateLeft();
+      }
+    }, 70);
+  }
+
+  $('pick').addEventListener('click', pick);
+
+  $('reset').addEventListener('click', function () {
+    used = [];
+    $('out').dataset.done = '0';
+    $('out').dataset.picked = '';
+    setOut('ابدأ من جديد. دوس «اختار طالب».', true);
+    updateLeft();
+  });
+
+  $('names').addEventListener('input', function () {
+    used = used.filter(function (n) { return namesList().indexOf(n) > -1; });
+    try { localStorage.setItem(KEY, $('names').value); } catch (e) {}
+    updateLeft();
+  });
+
+  $('norepeat').addEventListener('change', function () {
+    used = [];
+    updateLeft();
+  });
+
+  var saved = '';
+  try { saved = localStorage.getItem(KEY) || ''; } catch (e) {}
+  $('names').value = saved || SAMPLE.join('\n');
+  updateLeft();
+})();
+</script>
+</body>
+</html>

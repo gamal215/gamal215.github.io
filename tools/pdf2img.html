@@ -74,6 +74,7 @@
       <button class="btn small ghost" id="clear" hidden>امسح</button>
     </div>
     <p class="hint" id="msg">محتاج ملف PDF الأول.</p>
+    <p class="hint">أول مرة بس بيتحمّل قارئ الـPDF (حوالي ١.٤ ميجا)، وبعد كده بيتخزن على جهازك. الدقة الافتراضية على الموبايل «عادية» عشان توفّر الذاكرة.</p>
   </section>
 
   <section class="panel" id="res" hidden>
@@ -100,6 +101,11 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var AR = '٠١٢٣٤٥٦٧٨٩';
+  /* على شاشة الموبايل نبدأ بدقة أخف عشان الذاكرة */
+  if (window.innerWidth < 420) {
+    var q = document.getElementById('quality');
+    if (q) q.value = '1.5';
+  }
   var pdfFile = null;
   var results = [];
   var baseName = 'صفحة';

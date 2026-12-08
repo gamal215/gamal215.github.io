@@ -79,7 +79,7 @@ h1{font-size:2.15rem;line-height:1.35;margin:0 0 .35em;color:var(--acc);text-wra
 @media (prefers-color-scheme:dark){.btn{color:#0b1414}}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--acc)}
-.btn.small{padding:6px 14px;min-height:38px;font-size:.9rem}
+.btn.small{padding:8px 16px;min-height:42px;font-size:.9rem}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 
 label.fld{display:block;margin:12px 0 0;font-size:.95rem}
@@ -119,3 +119,21 @@ footer .copy{color:var(--ink);font-weight:700}
 .ad-sign b{font-weight:700}
 .ad-sign span{color:var(--mut);font-size:.8rem}
 @media print{.ad-sign{display:none !important}}
+
+/* ---- لمس أسهل على الموبايل (شاشة ضيقة) ---- */
+button,select,input:not([type=checkbox]):not([type=radio]),textarea{min-height:44px}
+button.iconbtn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;padding:0;
+  border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--acc);
+  font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer
+}
+button.iconbtn:active{background:#e6eeec}
+.card .go{display:inline-flex;align-items:center;min-height:44px}
+img,canvas,table{max-width:100%}
+@media (max-width:420px){
+  .btn{width:100%}
+  .row{gap:8px}
+  .row .btn{width:100%}
+  .card .go{font-size:.95rem}
+}

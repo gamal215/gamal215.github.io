@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مولّد أسئلة اختيار من متعدد — أدوات جمال</title>
+<meta name="description" content="الصق نص الدرس أو كلمات ومعانيها، واطلع ورقة أسئلة اختيار من متعدد بأربع اختيارات ومفتاح إجابة، جاهزة للطباعة.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .sheet-wrap{max-width:840px;margin:0 auto;padding:0 18px}
+  .sheet{
+    background:#fff;color:#141414;border:1px solid #d8d8d8;border-radius:10px;
+    padding:26px 24px;margin:18px 0;
+    font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif;
+  }
+  .sheet h2{margin:0 0 4px;font-size:1.35rem;color:#0f5c55;text-align:center}
+  .sheet .sub{text-align:center;color:#555;font-size:.9rem;margin:0 0 14px}
+  .sheet .lines{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.9rem;color:#333;border-bottom:1px solid #e2e2e2;padding-bottom:10px;margin-bottom:16px}
+  .sheet .lines span{flex:1 1 40%;min-width:140px}
+  ol.qs{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+  ol.qs > li{border-bottom:1px dashed #e8e8e8;padding-bottom:10px}
+  ol.qs > li:last-child{border-bottom:0}
+  .qt{margin:0 0 6px;font-size:1.02rem;line-height:2}
+  .qt .num{display:inline-block;min-width:1.6em;color:#0f5c55;font-weight:700}
+  .blank{display:inline-block;min-width:5.5em;border-bottom:1.5px solid #555;height:1.1em;vertical-align:-3px}
+  ul.opts{list-style:none;margin:0;padding:0 1.9em 0 0;display:grid;grid-template-columns:1fr;gap:2px}
+  @media(min-width:620px){ul.opts{grid-template-columns:1fr 1fr}}
+  ul.opts li{font-size:.98rem;line-height:1.9;display:flex;gap:8px}
+  ul.opts .ol{color:#0f5c55;font-weight:700;flex:none;min-width:1.2em}
+  .key table{width:100%;border-collapse:collapse;font-size:.95rem}
+  .key th,.key td{border:1px solid #cfcfcf;padding:6px 8px;text-align:right}
+  .key th{background:#eaf1ef;color:#0f5c55}
+  .sheet .foot{margin-top:16px;text-align:center;font-size:.72rem;color:#777}
+  .count-line{margin:6px 0 0;color:var(--mut);font-size:.92rem}
+  @media print{
+    html,body{background:#fff}
+    .noprint{display:none !important}
+    @page{size:A4 portrait;margin:14mm}
+    .sheet-wrap{max-width:none;padding:0;margin:0}
+    .sheet{border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+    .sheet h2{font-size:16pt}
+    .qt{font-size:12pt}
+    ul.opts li{font-size:11.5pt}
+    ol.qs > li{break-inside:avoid;page-break-inside:avoid}
+    .key{page-break-before:always;break-before:page}
+    body.no-key #key{display:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap noprint">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>مولّد أسئلة اختيار من متعدد</h1>
+    <p class="lede">الصق نص الدرس، أو كلمات الدرس ومعانيها، وتطلع ورقة أسئلة بأربع اختيارات ومفتاح إجابة جاهز للطباعة. الأسئلة كلها من كلامك، مفيش معلومة من برّه النص.</p>
+  </section>
+
+  <section class="panel">
+    <div class="tabs" role="tablist" aria-label="نوع المدخل">
+      <button class="tab" id="t-text" role="tab" aria-selected="true">من نص الدرس</button>
+      <button class="tab" id="t-defs" role="tab" aria-selected="false">من كلمات ومعانيها</button>
+    </div>
+
+    <label class="fld"><span id="in-lbl">نص الدرس</span>
+      <textarea id="src" rows="7" placeholder="الصق هنا نص الدرس، جملتين تلاتة على الأقل."></textarea>
+    </label>
+
+    <div class="row">
+      <label class="fld" style="margin:0;flex:0 0 auto">
+        <span>عدد الأسئلة</span>
+        <select id="count" style="min-width:120px">
+          <option value="5">٥</option>
+          <option value="10" selected>١٠</option>
+          <option value="15">١٥</option>
+        </select>
+      </label>
+      <button class="btn" id="make" style="align-self:flex-end">اعمل الأسئلة</button>
+      <button class="btn small ghost" id="sample" style="align-self:flex-end">مثال</button>
+    </div>
+    <p class="hint" id="msg">الأسئلة بتتولد من النص اللي بتكتبه، والإجابة الصح دايمًا كلمة موجودة في النص.</p>
+  </section>
+</main>
+
+<div class="sheet-wrap">
+  <section class="sheet" id="sheet" hidden>
+    <h2>أسئلة اختيار من متعدد</h2>
+    <p class="sub" id="sheet-sub">اختر الإجابة الصحيحة</p>
+    <div class="lines">
+      <span>الاسم: .................................</span>
+      <span>الصف: .................................</span>
+      <span>التاريخ: .................................</span>
+      <span>الدرجة: .......... من ..........</span>
+    </div>
+    <ol class="qs" id="qs"></ol>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+
+  <section class="sheet key" id="key" hidden>
+    <h2>مفتاح الإجابة</h2>
+    <p class="sub" id="key-sub"></p>
+    <table>
+      <thead><tr><th style="width:70px">السؤال</th><th style="width:90px">الإجابة</th><th>الكلمة الصحيحة</th></tr></thead>
+      <tbody id="key-body"></tbody>
+    </table>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+</div>
+
+<main class="wrap noprint" id="actions" hidden>
+  <section class="panel">
+    <div class="row" style="margin-top:0">
+      <button class="btn" id="print">اطبع الورقة</button>
+      <button class="btn small ghost" id="printkey">اطبع مع مفتاح الإجابة</button>
+      <button class="btn small ghost" id="copy">انسخ الأسئلة</button>
+    </div>
+    <p class="hint">الطباعة A4 رأسية. لو ظهرت «الترويسة والتذييل» في نافذة الطباعة اقفلها.</p>
+  </section>
+</main>
+
+<footer class="noprint">
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، والنص اللي بتكتبه ما بيسيبش جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/mcq.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var LETTERS = ['أ', 'ب', 'ج', 'د'];
+  var mode = 'text';
+  var questions = [];
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR.charAt(+d); }); }
+
+  function setMode(m) {
+    mode = m;
+    $('t-text').setAttribute('aria-selected', m === 'text' ? 'true' : 'false');
+    $('t-defs').setAttribute('aria-selected', m === 'defs' ? 'true' : 'false');
+    $('in-lbl').textContent = m === 'text' ? 'نص الدرس' : 'الكلمات ومعانيها (سطر لكل كلمة)';
+    $('src').placeholder = m === 'text'
+      ? 'الصق هنا نص الدرس، جملتين تلاتة على الأقل.'
+      : 'مثال:\nالنيل: أطول نهر في العالم\nالسد العالي: سد في أسوان\nالتربة: الطبقة السطحية من الأرض\nالمناخ: حالة الجو في مكان لفترة طويلة';
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; });
+  }
+
+  function render() {
+    var list = $('qs');
+    list.innerHTML = '';
+    var keyBody = $('key-body');
+    keyBody.innerHTML = '';
+
+    questions.forEach(function (q, i) {
+      var li = document.createElement('li');
+      var p = document.createElement('p');
+      p.className = 'qt';
+      p.innerHTML = '<span class="num">' + ar(i + 1) + ')</span>' +
+        esc(q.pre) + '<span class="blank"></span>' + esc(q.post);
+      li.appendChild(p);
+
+      var ul = document.createElement('ul');
+      ul.className = 'opts';
+      q.options.forEach(function (opt, j) {
+        var o = document.createElement('li');
+        o.innerHTML = '<span class="ol">' + LETTERS[j] + ')</span><span>' + esc(opt) + '</span>';
+        ul.appendChild(o);
+      });
+      li.appendChild(ul);
+      list.appendChild(li);
+
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + ar(i + 1) + '</td><td>' + LETTERS[q.answer] + '</td><td>' + esc(q.options[q.answer]) + '</td>';
+      keyBody.appendChild(tr);
+    });
+
+    $('sheet').hidden = false;
+    $('key').hidden = false;
+    $('actions').hidden = false;
+    $('key-sub').textContent = ar(questions.length) + ' أسئلة، والإجابة الصح بكلمة واحدة من النص.';
+    $('msg').textContent = 'جاهز: ' + ar(questions.length) + ' سؤال. راجعهم قبل الطباعة، ولو عايز تشكيلة تانية دوس «اعمل الأسئلة» تاني.';
+  }
+
+  function make() {
+    var text = $('src').value;
+    var n = parseInt($('count').value, 10) || 10;
+    var qs = mode === 'text' ? Mcq.cloze(text, n) : Mcq.defs(text, n);
+
+    if (!qs.length) {
+      questions = [];
+      $('sheet').hidden = true;
+      $('key').hidden = true;
+      $('actions').hidden = true;
+      $('msg').textContent = mode === 'text'
+        ? 'النص قصير أو مش فيه كلام كفاية. اكتب ٣ جمل على الأقل، كل جملة ٥ كلمات أو أكتر.'
+        : 'محتاج ٤ سطور على الأقل بالشكل ده: الكلمة: المعنى. كل سطر فيه كلمة ونقطتين وبعدهم المعنى.';
+      return;
+    }
+    questions = qs;
+    render();
+    $('sheet').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('t-text').addEventListener('click', function () { setMode('text'); });
+  $('t-defs').addEventListener('click', function () { setMode('defs'); });
+  $('make').addEventListener('click', make);
+
+  $('sample').addEventListener('click', function () {
+    $('src').value = mode === 'text'
+      ? 'النيل أطول أنهار العالم تقريبًا، ويمر بمصر والسودان. تقوم الزراعة في مصر على مياه النيل منذ آلاف السنين. يبدأ النيل من هضبة الحبشة وبحيرة فيكتوريا، ويصب في البحر المتوسط. بنى المصريون القدماء السد العالي في أسوان لحفظ المياه.'
+      : 'النيل: أطول نهر في العالم\nالسد العالي: سد في أسوان\nالتربة: الطبقة السطحية من الأرض\nالمناخ: حالة الجو في مكان لفترة طويلة\nالفوتوسنتز: عملية تصنع بها النبتة غذاءها';
+    make();
+  });
+
+  $('print').addEventListener('click', function () {
+    document.body.classList.add('no-key');
+    window.print();
+  });
+
+  $('printkey').addEventListener('click', function () {
+    document.body.classList.remove('no-key');
+    window.print();
+  });
+
+  $('copy').addEventListener('click', function () {
+    if (!questions.length) return;
+    var lines = ['أسئلة اختيار من متعدد', ''];
+    questions.forEach(function (q, i) {
+      lines.push(ar(i + 1) + ') ' + q.pre + '( ...... )' + q.post);
+      q.options.forEach(function (opt, j) { lines.push('   ' + LETTERS[j] + ') ' + opt); });
+      lines.push('');
+    });
+    lines.push('مفتاح الإجابة:');
+    questions.forEach(function (q, i) { lines.push(ar(i + 1) + ') ' + LETTERS[q.answer]); });
+    var text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        $('msg').textContent = 'الأسئلة اتنسخت.';
+      }, function () {
+        $('msg').textContent = 'مقدرتش أنسخ لوحدي، اختار الكلام بصباعك وانسخه.';
+      });
+    } else {
+      $('msg').textContent = 'مقدرتش أنسخ لوحدي، اختار الكلام بصباعك وانسخه.';
+    }
+  });
+
+  setMode('text');
+})();
+</script>
+</body>
+</html>

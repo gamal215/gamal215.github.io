@@ -35,6 +35,8 @@ h1{font-size:2.15rem;line-height:1.35;margin:0 0 .35em;color:var(--acc);text-wra
 .rule{width:64px;height:3px;background:var(--acc);border-radius:2px;margin:0 0 1.6em;opacity:.85}
 
 /* sections on the home page */
+.count-line{margin:-4px 0 18px;color:var(--mut);font-size:.98rem}
+.count-line b{color:var(--acc);font-size:1.12rem}
 .sec{font-size:1.18rem;margin:30px 0 12px;border-bottom:1px solid var(--line);padding-bottom:.25em;color:var(--ink)}
 
 /* cards */

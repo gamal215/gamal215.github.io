@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /ilmara-7q4k/
+Allow: /

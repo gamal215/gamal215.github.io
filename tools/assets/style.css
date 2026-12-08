@@ -84,6 +84,7 @@ label.fld{display:block;margin:12px 0 0;font-size:.95rem}
 label.fld span{display:block;color:var(--mut);font-size:.88rem;margin-bottom:5px}
 input[type=text],input[type=number],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;min-height:44px}
 input[type=range]{width:100%;accent-color:var(--acc);min-height:36px}
+textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;line-height:1.8;resize:vertical;min-height:96px}
 input[type=radio],input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;vertical-align:-4px;margin-inline-end:7px}
 
 ul.files{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}

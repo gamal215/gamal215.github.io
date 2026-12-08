@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تفقيط المبالغ — أدوات جمال</title>
+<meta name="description" content="اكتب المبلغ بالأرقام وطلعيه بالكلام العربي صحيح، جاهز للإيصالات والشيكات، مع الجنيه والقرش.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .big{font-size:1.2rem;line-height:2.1;margin:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--acc-soft);word-break:break-word;min-height:64px}
+  .big:empty::before{content:"الكلام هيظهر هنا";color:var(--mut)}
+  .digits-line{margin:10px 0 0;color:var(--mut);font-size:.95rem}
+  .digits-line b{color:var(--ink);font-size:1.1rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>تفقيط المبالغ</h1>
+    <p class="lede">اكتب المبلغ بالأرقام، وهيطلع بالكلام العربي صح، جاهز تكتبه في إيصال أو شيك. الكلام بيتظبط لوحده: مئة، مئتان، آلاف، ملايين.</p>
+  </section>
+
+  <section class="panel">
+    <label class="fld"><span>المبلغ بالأرقام</span>
+      <input type="text" id="num" inputmode="decimal" value="5275.60" placeholder="مثال: 5275.60">
+    </label>
+
+    <label class="fld"><span>العملة</span>
+      <select id="cur">
+        <option value="egp" selected>جنيه مصري</option>
+        <option value="sar">ريال سعودي</option>
+        <option value="aed">درهم إماراتي</option>
+        <option value="kwd">دينار كويتي</option>
+        <option value="usd">دولار أمريكي</option>
+        <option value="none">بدون عملة (أرقام بالكلام)</option>
+      </select>
+    </label>
+
+    <div class="row">
+      <button class="btn small ghost" data-fill="1">جنيه واحد</button>
+      <button class="btn small ghost" data-fill="250">٢٥٠</button>
+      <button class="btn small ghost" data-fill="5275.60">٥٢٧٥٫٦٠</button>
+      <button class="btn small ghost" data-fill="1234567">١٢٣٤٥٦٧</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>الكلام</h2>
+    <p class="big" id="out" dir="auto"></p>
+    <p class="digits-line" id="digits-line"></p>
+    <div class="row">
+      <button class="btn" id="copy">انسخ الكلام</button>
+    </div>
+    <p class="hint" id="msg">اكتب المبلغ بالأرقام العربية أو الإنجليزية، الاتنين بيشتغلوا.</p>
+  </section>
+
+  <section class="panel">
+    <h2>قبل ما تكتب الشيك</h2>
+    <p class="hint" style="margin-top:0">الكلام اللي فوق بيقف عند «لا غير» زي ما بيتكتب في الشيكات والإيصالات. لو المبلغ فيه كسور، القروش بتتكتب لوحدها بعد الجنيهات.</p>
+    <p class="hint">الكسور بتتقرب لأقرب قرش. يعني ١٠٫٥٦٧ تبقى ١٠ جنيهات و٥٧ قرش.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، والمبلغ ما بيسيبش جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/tafqeet.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+
+  function toArabicDigits(s) {
+    return String(s).replace(/[0-9]/g, function (d) { return AR.charAt(+d); });
+  }
+
+  function arabicNumber(p) {
+    var whole = toArabicDigits(String(p.int).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
+    if (!p.frac) return whole;
+    var f = String(p.frac);
+    if (f.length === 1) f = '0' + f;
+    return whole + '٫' + toArabicDigits(f);
+  }
+
+  function run() {
+    var raw = $('num').value;
+    var code = $('cur').value;
+    var p = Tafqeet.parse(raw);
+    if (!p) {
+      $('out').textContent = '';
+      $('digits-line').textContent = '';
+      $('msg').textContent = raw.trim()
+        ? 'مش قادر أقرا الرقم ده. اكتب أرقام بس، من غير حروف.'
+        : 'اكتب المبلغ الأول.';
+      return;
+    }
+    var text = code === 'none' ? Tafqeet.plain(raw) : Tafqeet.tafqeet(raw, code);
+    $('out').textContent = text;
+    $('digits-line').innerHTML = 'بالأرقام: <b>' + arabicNumber(p) + '</b>';
+    $('msg').textContent = code === 'none'
+      ? 'الكلام من غير عملة، زي ما بيقولوا الرقم في الرياضيات.'
+      : 'جاهز للنسخ. راجع المبلغ قبل ما تكتبه في الشيك.';
+  }
+
+  $('num').addEventListener('input', run);
+  $('cur').addEventListener('change', run);
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fill]'), function (b) {
+    b.addEventListener('click', function () {
+      $('num').value = b.getAttribute('data-fill');
+      run();
+      $('num').focus();
+    });
+  });
+
+  $('copy').addEventListener('click', function () {
+    var text = $('out').textContent;
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        $('msg').textContent = 'الكلام اتنسخ.';
+      }, function () {
+        $('msg').textContent = 'مقدرتش أنسخ لوحدي، اختار الكلام بصباعك وانسخه.';
+      });
+    } else {
+      $('msg').textContent = 'مقدرتش أنسخ لوحدي، اختار الكلام بصباعك وانسخه.';
+    }
+  });
+
+  run();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل الأرقام — أدوات جمال</title>
+<meta name="description" content="حوّل الأرقام العربية ٠١٢٣ لأرقام إنجليزية 0123 وبالعكس، مع الفاصلة العشرية والألفية، والتحويل بيحصل وأنت بتكتب.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .big{font-size:1.25rem;line-height:2;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--acc-soft);word-break:break-word}
+  .big:empty::before{content:"النتيجة هتظهر هنا";color:var(--mut)}
+  table.map{width:100%;border-collapse:collapse;font-size:1rem;margin-top:6px}
+  table.map td,table.map th{border:1px solid var(--line);padding:6px;text-align:center}
+  table.map th{background:var(--acc-soft);font-size:.85rem;color:var(--mut);font-weight:700}
+  table.map td{font-size:1.15rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>تحويل الأرقام</h1>
+    <p class="lede">حوّل الأرقام العربية (٠١٢٣) لأرقام إنجليزية (0123) وبالعكس. التحويل بيحصل وأنت بتكتب، والحروف زي ما هي.</p>
+  </section>
+
+  <section class="panel">
+    <div class="tabs" role="tablist" aria-label="اتجاه التحويل">
+      <button class="tab" id="t-ar" role="tab" aria-selected="true">عربي ← إنجليزي</button>
+      <button class="tab" id="t-en" role="tab" aria-selected="false">إنجليزي ← عربي</button>
+    </div>
+
+    <label class="fld"><span id="in-lbl">اكتب أو الصق الكلام اللي فيه أرقام عربية</span>
+      <textarea id="src" rows="4" placeholder="مثال: الدرجة ١٨ من ٢٠، والنسبة ٩٠٪"></textarea>
+    </label>
+
+    <div class="row">
+      <button class="btn small ghost" id="sample">مثال</button>
+      <button class="btn small ghost" id="clear">امسح</button>
+      <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--mut)">
+        <input type="checkbox" id="sep" checked> حوّل الفواصل كمان (٫ و ٬)
+      </label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>النتيجة</h2>
+    <p class="big" id="out" dir="auto"></p>
+    <div class="row">
+      <button class="btn" id="copy">انسخ النتيجة</button>
+    </div>
+    <p class="hint" id="msg">لسه مفيش حاجة. اكتب في الخانة اللي فوق.</p>
+  </section>
+
+  <section class="panel">
+    <h2>خريطة الأرقام</h2>
+    <table class="map">
+      <thead><tr><th>عربي</th><th>إنجليزي</th></tr></thead>
+      <tbody>
+        <tr><td>٠١٢٣٤</td><td>01234</td></tr>
+        <tr><td>٥٦٧٨٩</td><td>56789</td></tr>
+        <tr><td>٫ (فاصلة عشرية)</td><td>.</td></tr>
+        <tr><td>٬ (فاصلة ألفية)</td><td>,</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">الفكرة إن بعض البرامج بتقرا الأرقام العربية على إنها كلام، وبعضها بيقلبها. التحويل هنا بيخلي الرقم يطلع صح في الوورد والإكسل وأي مكان.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، وكل حاجة بتحصل على جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  var dir = 'ar'; /* ar = عربي إلى إنجليزي */
+
+  function toLatin(s) {
+    return s
+      .replace(/[٠-٩]/g, function (d) { return String(AR.indexOf(d)); })
+      .replace(/[۰-۹]/g, function (d) { return String(FA.indexOf(d)); });
+  }
+
+  function toArabic(s) {
+    return s.replace(/[0-9]/g, function (d) { return AR.charAt(+d); });
+  }
+
+  function convert(s) {
+    var sep = $('sep').checked;
+    var out = dir === 'ar' ? toLatin(s) : toArabic(s);
+    if (sep) {
+      if (dir === 'ar') out = out.replace(/٫/g, '.').replace(/٬/g, ',');
+      else out = out.replace(/\./g, '٫').replace(/,/g, '٬');
+    }
+    return out;
+  }
+
+  function countLabel(n) {
+    var s = String(n).replace(/[0-9]/g, function (d) { return AR.charAt(+d); });
+    if (n === 1) return 'رقم واحد';
+    if (n === 2) return 'رقمين';
+    if (n <= 10) return s + ' أرقام';
+    return s + ' رقم';
+  }
+
+  function countDigits(s) {
+    var m = s.match(/[0-9٠-٩۰-۹]/g);
+    return m ? m.length : 0;
+  }
+
+  function run() {
+    var src = $('src').value;
+    var out = convert(src);
+    $('out').textContent = out;
+    var n = countDigits(src);
+    if (!src.trim()) {
+      $('msg').textContent = 'لسه مفيش حاجة. اكتب في الخانة اللي فوق.';
+    } else if (!n) {
+      $('msg').textContent = 'مفيش أرقام في الكلام اللي كتبته، فالنتيجة زي المدخل.';
+    } else {
+      $('msg').textContent = 'اتحوّل ' + countLabel(n) + '.';
+    }
+  }
+
+  function setDir(d) {
+    dir = d;
+    $('t-ar').setAttribute('aria-selected', d === 'ar' ? 'true' : 'false');
+    $('t-en').setAttribute('aria-selected', d === 'en' ? 'true' : 'false');
+    $('in-lbl').textContent = d === 'ar'
+      ? 'اكتب أو الصق الكلام اللي فيه أرقام عربية'
+      : 'اكتب أو الصق الكلام اللي فيه أرقام إنجليزية';
+    run();
+  }
+
+  $('t-ar').addEventListener('click', function () { setDir('ar'); });
+  $('t-en').addEventListener('click', function () { setDir('en'); });
+  $('src').addEventListener('input', run);
+  $('sep').addEventListener('change', run);
+
+  $('sample').addEventListener('click', function () {
+    $('src').value = dir === 'ar'
+      ? 'الدرجة ١٨ من ٢٠، والنسبة ٩٠٪، والمجموع ١٤٤٥٫٥ جنيه.'
+      : 'Class 3B, 18 out of 20, total 1,445.5 EGP.';
+    run();
+  });
+
+  $('clear').addEventListener('click', function () {
+    $('src').value = '';
+    $('src').focus();
+    run();
+  });
+
+  $('copy').addEventListener('click', function () {
+    var text = $('out').textContent;
+    if (!text) return;
+    var done = function () { $('msg').textContent = 'النتيجة اتنسخت.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        $('msg').textContent = 'مقدرتش أنسخ لوحدي، اختار النتيجة بصباعك وانسخها.';
+      });
+    } else {
+      $('msg').textContent = 'مقدرتش أنسخ لوحدي، اختار النتيجة بصباعك وانسخها.';
+    }
+  });
+
+  setDir('ar');
+})();
+</script>
+</body>
+</html>

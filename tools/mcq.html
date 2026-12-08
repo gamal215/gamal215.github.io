@@ -45,9 +45,13 @@
     @page{size:A4 portrait;margin:14mm}
     .sheet-wrap{max-width:none;padding:0;margin:0}
     .sheet{border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
-    .sheet h2{font-size:16pt}
-    .qt{font-size:12pt}
-    ul.opts li{font-size:11.5pt}
+    .sheet h2{font-size:15pt}
+    /* على الموبايل عرض الشاشة ٣٦٠ فقاعدة العمودين مش بتشتغل في الطباعة، فبنفرضها هنا */
+    ul.opts{grid-template-columns:1fr 1fr;gap:0 5mm}
+    ol.qs{gap:4mm}
+    ol.qs > li{padding-bottom:2mm}
+    .qt{font-size:11pt;line-height:1.6;margin:0 0 1mm}
+    ul.opts li{font-size:10pt;line-height:1.45}
     ol.qs > li{break-inside:avoid;page-break-inside:avoid}
     .key{page-break-before:always;break-before:page}
     body.no-key #key{display:none !important}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الإعراب المساعد — أدوات جمال</title>
+<meta name="description" content="اكتب جملة عربية وشوف نوع كل كلمة وإعرابها وعلامة الإعراب، بشرح مدرسي بسيط لكل كلمة.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .kind-chip{display:inline-block;font-size:.78rem;font-weight:700;border:1px solid var(--line);background:var(--acc-soft);color:var(--acc);border-radius:999px;padding:2px 10px;line-height:1.7}
+  .conf-chip{display:inline-block;font-size:.75rem;border-radius:999px;padding:2px 9px;line-height:1.7;border:1px solid var(--line);color:var(--mut)}
+  .conf-chip.low{color:var(--warn);border-color:var(--warn)}
+  ul.words{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  ul.words li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+  ul.words .wtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  ul.words .wtop b{font-size:1.25rem;color:var(--acc)}
+  ul.words .ir{margin:0;font-size:.98rem;line-height:1.8}
+  ul.words .nt{margin:6px 0 0;font-size:.85rem;color:var(--mut);line-height:1.7}
+  .summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 4px;font-size:.95rem;color:var(--mut)}
+  .summary b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>الإعراب المساعد</h1>
+    <p class="lede">اكتب جملة، وشوف كل كلمة نوعها إيه وموقعها في الجملة وعلامة إعرابها، مع سبب مختصر. النتيجة بتظهر وأنت بتكتب.</p>
+  </section>
+
+  <section class="panel">
+    <label class="fld"><span>الجملة</span>
+      <textarea id="src" rows="3" placeholder="مثال: كتب التلميذ الدرس"></textarea>
+    </label>
+    <div class="row">
+      <button class="btn small ghost" data-s="كتب التلميذ الدرس">مثال ١</button>
+      <button class="btn small ghost" data-s="الطالب يقرأ الدرس">مثال ٢</button>
+      <button class="btn small ghost" data-s="إن العلم نور">مثال ٣</button>
+      <button class="btn small ghost" data-s="ذهب أحمد إلى المدرسة">مثال ٤</button>
+      <button class="btn small ghost" id="clear">امسح</button>
+    </div>
+  </section>
+
+  <section class="panel" id="res" hidden>
+    <h2>الإعراب</h2>
+    <p class="summary" id="summary"></p>
+    <ul class="words" id="words"></ul>
+    <div class="row">
+      <button class="btn" id="copy">انسخ الإعراب</button>
+    </div>
+    <p class="hint" id="msg"></p>
+  </section>
+
+  <section class="panel">
+    <h2>قبل ما تعتمد النتيجة</h2>
+    <p class="hint" style="margin-top:0">الأداة دي مساعد بيمشي على قواعد النحو المدرسي، ومش بديل عن المدرس. الكلمات اللي عليها علامة «راجعه» محتاجة نظرة منك، لأن الجملة ممكن يكون فيها تقديم أو حذف أو فاعل مستتر.</p>
+    <p class="hint">بتحل الجمل الاسمية والفعلية، وكان وأخواتها وإن وأخواتها، وحروف الجر والعطف، والمثنى وجمع المذكر السالم وجمع المؤنث السالم.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، وجملتك ما بتسيبش جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/irab.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var last = null;
+
+  function render(data) {
+    var list = $('words');
+    list.innerHTML = '';
+    data.rows.forEach(function (r) {
+      var li = document.createElement('li');
+
+      var top = document.createElement('div');
+      top.className = 'wtop';
+      var b = document.createElement('b');
+      b.textContent = r.shown || r.word;
+      var k = document.createElement('span');
+      k.className = 'kind-chip';
+      k.textContent = r.kind;
+      var c = document.createElement('span');
+      c.className = 'conf-chip' + (r.conf === 'راجعه' ? ' low' : '');
+      c.textContent = r.conf;
+      top.appendChild(b);
+      top.appendChild(k);
+      top.appendChild(c);
+
+      var ir = document.createElement('p');
+      ir.className = 'ir';
+      ir.textContent = r.irab;
+
+      li.appendChild(top);
+      li.appendChild(ir);
+
+      if (r.note) {
+        var nt = document.createElement('p');
+        nt.className = 'nt';
+        nt.textContent = r.note;
+        li.appendChild(nt);
+      }
+      list.appendChild(li);
+    });
+
+    var cnt = AD.count(data.rows.length, 'كلمة واحدة', 'كلمتين', 'كلمات')
+      .replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
+    $('summary').innerHTML = 'الجملة <b>' + data.clause + '</b> · ' + cnt;
+  }
+
+  function run() {
+    var text = $('src').value.trim();
+    if (!text) {
+      $('res').hidden = true;
+      last = null;
+      return;
+    }
+    var data = Irab.analyze(text);
+    if (!data.rows.length) {
+      $('res').hidden = true;
+      last = null;
+      return;
+    }
+    last = data;
+    $('res').hidden = false;
+    render(data);
+  }
+
+  $('src').addEventListener('input', run);
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-s]'), function (btn) {
+    btn.addEventListener('click', function () {
+      $('src').value = btn.getAttribute('data-s');
+      run();
+      $('res').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  $('clear').addEventListener('click', function () {
+    $('src').value = '';
+    $('src').focus();
+    run();
+  });
+
+  $('copy').addEventListener('click', function () {
+    if (!last) return;
+    var lines = ['الجملة ' + last.clause];
+    last.rows.forEach(function (r) {
+      lines.push((r.shown || r.word) + ': ' + r.kind + '، ' + r.irab);
+    });
+    var text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        $('msg').textContent = 'الإعراب اتنسخ.';
+      }, function () {
+        $('msg').textContent = 'مقدرتش أنسخ لوحدي، اختار الكلام بصباعك وانسخه.';
+      });
+    } else {
+      $('msg').textContent = 'مقدرتش أنسخ لوحدي، اختار الكلام بصباعك وانسخه.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

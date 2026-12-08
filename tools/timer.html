@@ -1,0 +1,196 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  أول نسخة من الموقع: ٧ ديسمبر ٢٠٢٦.
+  Built by Gamal Ayman. First version: 7 December 2026.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مؤقّت الحصة — أدوات جمال</title>
+<meta name="description" content="مؤقّت كبير للسبورة أو الموبايل: اختار الدقايق ودوس ابدأ، وبيرن في آخر الوقت.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .clock{
+    background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;
+    padding:26px 12px;margin:14px 0 10px;text-align:center;
+    font-size:clamp(3rem,20vw,6rem);font-weight:700;color:var(--acc,#0f5c55);
+    font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:1px;
+    direction:ltr;unicode-bidi:isolate;
+  }
+  .clock.done{color:#b3261e}
+  .clock.run{color:#0f5c55}
+  .bar{height:10px;background:#e3eae8;border-radius:99px;overflow:hidden;margin:0 0 14px}
+  .bar i{display:block;height:100%;width:100%;background:var(--acc,#0f5c55);border-radius:99px;transition:width .3s linear}
+  .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .presets button{font-size:1rem;padding:12px 6px}
+  .presets button.on{background:#0f5c55;color:#faf7f0;border-color:#0f5c55}
+  .ctrl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ctrl .btn{font-size:1.05rem;padding:15px 8px}
+  .state{text-align:center;color:var(--mut,#6b7a78);font-size:.9rem;margin:10px 0 0;min-height:1.2em}
+</style>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>مؤقّت الحصة</h1>
+    <p class="lede">اختار دقايق وابدأ، والأرقام كبيرة تنفع تتحط جنب السبورة أو على الموبايل. في آخر الوقت بيرن ويعلم «خلص الوقت».</p>
+  </section>
+
+  <section class="panel">
+    <div class="clock" id="clock" data-state="idle">05:00</div>
+    <div class="bar"><i id="bar"></i></div>
+
+    <div class="presets" id="presets">
+      <button class="btn small ghost" data-min="1">دقيقة</button>
+      <button class="btn small ghost" data-min="3">٣ دقايق</button>
+      <button class="btn small ghost" data-min="5">٥ دقايق</button>
+      <button class="btn small ghost" data-min="10">١٠ دقايق</button>
+      <button class="btn small ghost" data-min="15">١٥ دقيقة</button>
+      <button class="btn small ghost" data-min="20">٢٠ دقيقة</button>
+    </div>
+
+    <label class="fld"><span>أو اكتب الدقايق بنفسك</span>
+      <input type="number" id="mins" min="1" max="180" value="5" inputmode="numeric">
+    </label>
+
+    <div class="ctrl">
+      <button class="btn" id="start">ابدأ</button>
+      <button class="btn small ghost" id="reset">صفّر</button>
+    </div>
+    <p class="state" id="state">جاهز. دوس «ابدأ».</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، والمؤقّت بيشتغل على جهازك لوحده.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  var total = 300, left = 300, timer = null, running = false;
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR.charAt(+d); }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function show() {
+    var m = Math.floor(left / 60), s = left % 60;
+    /* الساعة بأرقام عادية عشان تبان من آخر الفصل */
+    $('clock').textContent = pad(m) + ':' + pad(s);
+    var pct = total > 0 ? Math.max(0, Math.min(100, (left / total) * 100)) : 0;
+    $('bar').style.width = pct + '%';
+  }
+
+  function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    running = false;
+    $('start').textContent = 'ابدأ';
+    $('clock').dataset.state = left === 0 ? 'done' : 'idle';
+    $('clock').className = 'clock' + (left === 0 ? ' done' : '');
+  }
+
+  function beep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      [0, 0.35, 0.7].forEach(function (t) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.value = 880;
+        g.gain.value = 0.0001;
+        o.connect(g); g.connect(ctx.destination);
+        var at = ctx.currentTime + t;
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(0.25, at + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + 0.28);
+        o.start(at); o.stop(at + 0.3);
+      });
+      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 1400);
+    } catch (e) {}
+  }
+
+  function tick() {
+    left -= 1;
+    if (left <= 0) {
+      left = 0;
+      show();
+      stop();
+      $('state').textContent = 'خلص الوقت.';
+      beep();
+      return;
+    }
+    show();
+  }
+
+  function start() {
+    if (running) { stop(); $('state').textContent = 'وقفنا. كمّل لما تحب.'; return; }
+    if (left <= 0) { setTotal(); }
+    running = true;
+    $('start').textContent = 'وقّف';
+    $('clock').dataset.state = 'run';
+    $('clock').className = 'clock run';
+    $('state').textContent = 'شغال…';
+    timer = setInterval(tick, 1000);
+  }
+
+  function setTotal() {
+    var m = parseInt($('mins').value, 10);
+    if (!m || m < 1) m = 5;
+    if (m > 180) m = 180;
+    total = m * 60;
+    left = total;
+    stop();
+    show();
+  }
+
+  $('start').addEventListener('click', start);
+  $('reset').addEventListener('click', function () {
+    stop();
+    setTotal();
+    $('state').textContent = 'صفّرنا. دوس «ابدأ».';
+  });
+  $('mins').addEventListener('change', function () {
+    Array.prototype.forEach.call($('presets').querySelectorAll('button'), function (x) { x.classList.remove('on'); });
+    if (!running) setTotal();
+  });
+
+  Array.prototype.forEach.call($('presets').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call($('presets').querySelectorAll('button'), function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      $('mins').value = b.dataset.min;
+      stop();
+      setTotal();
+      $('state').textContent = 'جاهز على ' + ar(b.dataset.min) + ' دقيقة. دوس «ابدأ».';
+    });
+  });
+
+  show();
+})();
+</script>
+</body>
+</html>

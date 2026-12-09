@@ -101,14 +101,21 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     },
     onstate: function(on){ document.getElementById('speak').textContent = on ? 'بتتكلم…' : 'خلّيها تتكلم'; }
   });
-  document.getElementById('speak').onclick = function(){ ctl.speak(txt.value); };
+  var stageEl = document.getElementById('stage');
+  function ensureVisible(){
+    var r = stageEl.getBoundingClientRect();
+    if (r.top < -40 || r.bottom < 140) {
+      try { stageEl.scrollIntoView({behavior:'smooth', block:'center'}); } catch(e){ stageEl.scrollIntoView(); }
+    }
+  }
+  document.getElementById('speak').onclick = function(){ ensureVisible(); ctl.speak(txt.value); };
   document.getElementById('stop').onclick = function(){ ctl.stop(); };
   txt.addEventListener('keydown', function(e){
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ctl.speak(txt.value); }
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ensureVisible(); ctl.speak(txt.value); }
   });
   rate.oninput = function(){ ratev.textContent = (+rate.value).toFixed(2); ctl.setRate(+rate.value); };
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
-    c.onclick = function(){ txt.value = c.textContent; ctl.speak(c.textContent); };
+    c.onclick = function(){ txt.value = c.textContent; ensureVisible(); ctl.speak(c.textContent); };
   });
   if (location.search.indexOf('auto=1') >= 0) {
     setTimeout(function(){ ctl.speak(txt.value); }, 400);

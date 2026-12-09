@@ -18,6 +18,29 @@ body{min-height:100dvh}
 </head>
 <body>
 <div id="root"></div>
+<script>
+/* boot watchdog: if the game has not drawn after 4s, record why and load the bundle once more.
+   This is evidence collection and a safety net for a weak connection, not the fix for the cause. */
+(function () {
+  var k = 'sw.boot';
+  function rec(n, v) { try { sessionStorage.setItem(k + '.' + n, v); } catch (e) {} }
+  window.addEventListener('error', function (e) {
+    rec('err', (e.message || 'error') + ' @ ' + (e.filename || '') + ':' + (e.lineno || 0));
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) {
+    rec('rej', String((e.reason && e.reason.message) || e.reason).slice(0, 240));
+  });
+  setTimeout(function () {
+    var r = document.getElementById('root');
+    if (!r || r.childElementCount > 0) return;
+    rec('empty', new Date().toISOString());
+    var s = document.createElement('script');
+    s.src = 'app.js?boot=' + Date.now();
+    document.body.appendChild(s);
+    rec('retry', new Date().toISOString());
+  }, 4000);
+})();
+</script>
 <script src="app.js"></script>
 </body>
 </html>

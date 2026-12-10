@@ -244,7 +244,7 @@
       voice: null, voices: [], voiceLang: opts.voiceLang || 'ar-EG', hasArabic: null,
       openS: 0, wideS: 1, emo: { brow: 0, tilt: 0, eye: 1, smile: 0.35, head: 0, gesture: 0.55, oneBrow: 0, happyEyes: 0 },
       emoName: 'calm',
-      blinkAt: 1.6, blinkT: -1, nod: 0, browHit: 0, gesture: 0, lastWord: -1,
+      blinkAt: 1.6, blinkT: -1, nod: 0, browHit: 0, gesture: 0, lastWord: -1, shake: 0,
       raf: 0, last: 0, t: 0, lookX: 0, lookY: 0
     };
 
@@ -286,6 +286,7 @@
       var s = S.queue[S.qi];
       if (!s) { finish(); return; }
       S.cur = s; S.anchorEst = 0; S.anchorReal = now(); S.sentStart = now();
+      if (/^\s*لا(\s|$)/.test(s.text)) S.shake = 1;
       S.uttDone = false; S.boundaries = 0; S.lastWord = -1;
       S.emoName = s.emo;
       if (opts.onemo) opts.onemo(s.emo);
@@ -386,13 +387,15 @@
       S.nod *= Math.pow(0.0015, dt);
       S.browHit *= Math.pow(0.02, dt);
       S.gesture *= Math.pow(0.02, dt);
+      S.shake *= Math.pow(0.06, dt);
 
       var headRot = sway * 0.5 + S.emo.head + S.nod * 2.6 + (talking ? Math.sin(t * 2.3) * 0.5 : 0);
       var headY = breath * 0.35 + S.nod * 2.4 - (talking ? 1.2 : 0);
       var browY = -S.browHit * 3.2 + S.emo.brow - (talking ? 0.8 : 0);
       var eyeScale = S.emo.eye * eyeOpen;
 
-      R.head.setAttribute('transform', 'translate(' + (sway * 0.7).toFixed(2) + ',' + headY.toFixed(2) + ') rotate(' + headRot.toFixed(2) + ',200,330)');
+      var shakeX = Math.sin(t * 16) * 4 * S.shake;
+      R.head.setAttribute('transform', 'translate(' + (sway * 0.7 + shakeX).toFixed(2) + ',' + headY.toFixed(2) + ') rotate(' + headRot.toFixed(2) + ',200,330)');
       R.body.setAttribute('transform', 'translate(0,' + (breath * 0.5).toFixed(2) + ')');
       var he = clamp(S.emo.happyEyes, 0, 1);
       R.eyeL.setAttribute('opacity', (1 - he).toFixed(2));
@@ -412,17 +415,17 @@
       /* الفم */
       var open = S.openS, wide = S.wideS;
       if (talking || open > 0.03) {
-        var ry = 1.6 + open * 12.6, rx = 10 + open * 7 * wide;
+        var ry = 1.8 + open * 13.5, rx = 11 + open * 8.5 * wide;
         R.smile.setAttribute('opacity', '0');
         R.mouthG.setAttribute('opacity', '1');
         R.mouth.setAttribute('ry', ry.toFixed(2));
         R.mouth.setAttribute('rx', rx.toFixed(2));
         R.teeth.setAttribute('opacity', open > 0.48 ? '1' : '0');
-        R.teeth.setAttribute('y', (299 - ry + 1.6).toFixed(1));
+        R.teeth.setAttribute('y', (300 - ry + 1.6).toFixed(1));
         R.teeth.setAttribute('x', (200 - rx * 0.52).toFixed(1));
         R.teeth.setAttribute('width', (rx * 1.04).toFixed(1));
         R.tongue.setAttribute('opacity', open > 0.32 ? '1' : '0');
-        R.tongue.setAttribute('cy', (299 + ry * 0.42).toFixed(1));
+        R.tongue.setAttribute('cy', (300 + ry * 0.42).toFixed(1));
         R.tongue.setAttribute('rx', (rx * 0.44).toFixed(1));
       } else {
         var sm = clamp(S.emo.smile, -1, 1);

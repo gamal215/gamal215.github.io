@@ -169,6 +169,8 @@
     if (hasAny(t, FIRM)) return 'firm';
     if (hasAny(t, PRAISE)) return 'happy';
     if (hasAny(t, ALERT)) return 'alert';
+    /* سؤال من غير علامة استفهام: «سورة الأعلى سورة:» */
+    if (/[:]\s*$/.test(s) && String(s).split(/\s+/).filter(Boolean).length <= 7) return 'curious';
     return null;
   }
 
@@ -563,15 +565,37 @@
     }
 
     /* ---------- الكلام ---------- */
+    /* النبرة مابتتقلبش عشان كلمة واحدة في نص شرح */
+    function smoothMood(reg, mood, text) {
+      if (!reg) return mood;
+      var w = String(text).split(/\s+/).filter(Boolean).length;
+      var explicitWarn = /خد بالك|خلي بالك|انتبه|احترس|ممنوع/.test(text);
+      if (mood === 'alert' && reg.mood === 'calm' && !explicitWarn && w > 6) return 'calm';
+      if (mood === 'alert' && reg.mood === 'firm') return 'firm';
+      if (mood === 'calm' && reg.left > 0) return reg.mood;
+      return mood;
+    }
+
     function speak(text) {
-      text = (text || '').replace(/\s+/g, ' ').trim();
+      text = (text || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
       if (!text) return false;
       stop();
       var fixed = S.fixedEmo && S.fixedEmo !== 'auto' ? S.fixedEmo : null;
       var sents = [];
-      splitSentences(text).forEach(function (s) {
-        var b = buildSentence(s, fixed);
-        if (b.words.length) sents.push(b);
+      text.split('\n').forEach(function (para) {
+        var reg = null;
+        splitSentences(para).forEach(function (s) {
+          var b = buildSentence(s, fixed);
+          if (!b.words.length) return;
+          if (!fixed) {
+            b.emo = smoothMood(reg, b.emo, b.text);
+            var warnOpen = /خد بالك|خلي بالك|انتبه|احترس|ممنوع/.test(b.text);
+            if (b.emo === 'happy' || b.emo === 'firm' || (b.emo === 'alert' && warnOpen)) reg = { mood: b.emo, left: 1 };
+            else if (reg && reg.left > 0) reg.left--;
+            else reg = { mood: b.emo, left: 0 };
+          }
+          sents.push(b);
+        });
       });
       if (!sents.length) return false;
       S.queue = sents; S.qi = 0; S.speaking = true; S.gen++;
@@ -772,7 +796,7 @@
       voices: function () { return S.voices; },
       setVoice: function (v) { S.voice = v || pickVoice(S.voices); S.hasArabic = !!S.voice; },
       hasArabicVoice: function () { return S.hasArabic; },
-      debug: function () { return { mode: S.mode, rms: S.lastRms || 0, ratio: S.lastRatio || 0, speaking: S.speaking, emph: S.cur ? S.cur.words.filter(function (w) { return w.emph; }).map(function (w) { return w.text; }).join(' ') : '' }; },
+      debug: function () { return { mode: S.mode, rms: S.lastRms || 0, ratio: S.lastRatio || 0, speaking: S.speaking, emph: S.cur ? S.cur.words.filter(function (w) { return w.emph; }).map(function (w) { return w.text; }).join(' ') : '', moods: (S.queue || []).map(function (q) { return q.emo; }).join(',') }; },
       destroy: function () { stop(); if (S.raf) global.cancelAnimationFrame(S.raf); S.raf = 0; }
     };
 

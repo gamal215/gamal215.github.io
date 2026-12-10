@@ -20,8 +20,8 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Naskh Arabic","Amiri",Tahoma,serif}
 main{max-width:460px;margin:0 auto;padding:14px 16px 28px}
-.brand{margin:0 0 2px;font-size:.85rem;color:var(--mut)}
-.brand a{color:var(--mut);text-decoration:none}
+.brand{margin:0 0 2px;font-size:1rem;font-weight:600;letter-spacing:.2px;color:var(--ink)}
+.brand a{color:var(--ink);text-decoration:none}
 h1{font-size:1.45rem;margin:0;color:var(--acc);line-height:1.35}
 .sub{margin:2px 0 10px;color:var(--mut);font-size:.95rem}
 #stage{display:block;width:100%;max-width:400px;margin:0 auto;height:auto}
@@ -54,10 +54,13 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   .seg button[aria-pressed="true"]{color:#0b1514}
 }
 .demo{text-align:center;margin:12px 0 2px}
-.playbtn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;border:0;border-radius:16px;padding:15px 26px;font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(15,92,85,.22)}
+.playbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;border:0;border-radius:16px;padding:15px 18px;font:inherit;font-size:.98rem;font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:0 8px 18px rgba(15,92,85,.22);max-width:100%}
 .playbtn:active{transform:translateY(1px)}
 .playbtn.on{background:#0b3d3a;box-shadow:none}
 .demo-hint{margin:8px 2px 0;font-size:.82rem;color:var(--mut);line-height:1.5}
+.picker{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 0}
+.picker button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font:inherit;font-size:.82rem;color:var(--acc);cursor:pointer}
+.picker button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .cap{min-height:3.2em;margin:8px 2px 0;text-align:center;font-size:1rem;line-height:1.6;color:var(--ink)}
 .cap em{font-style:normal;color:var(--mut)}
 </style>
@@ -74,7 +77,12 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
 
   <div class="demo">
     <button id="play" class="playbtn" type="button">▶ اسمع نجم بيشرح</button>
-    <p class="demo-hint">درس جاهز: سورة الأعلى — تربية دينية، الصف الثالث. ولو عايز كلامك انت، اكتبه تحت.</p>
+    <div class="picker" id="picker" role="group" aria-label="اختار الدرس">
+      <button type="button" data-k="a3la" aria-pressed="true">سورة الأعلى</button>
+      <button type="button" data-k="salah" aria-pressed="false">شروط الصلاة</button>
+      <button type="button" data-k="isti" aria-pressed="false">الاستعاذة والبسملة</button>
+    </div>
+    <p class="demo-hint" id="demoHint"></p>
   </div>
 
   <label class="lbl" for="txt">الكلام</label>
@@ -142,15 +150,37 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   var arVoices = [], chosen = null;
   var cap = document.getElementById('cap');
   var playBtn = document.getElementById('play');
-  var DEMO = [
-    'السلام عليكم يا جيمي. أنا نجم، وهشرحلك درس النهارده: سورة الأعلى.',
-    'السورة مكية، عدد آياتها تسعتاشر آية، والآيات من واحد لخمسة بتعلّمنا إننا نسبّح الله ونعظّمه.',
-    'خد بالك: مكية يعني نزلت قبل الهجرة مش بعدها.',
-    'إيه اللي بنتعلمه من أول خمس آيات؟',
-    'برافو عليك! لو قلت إن ربنا خلق كل شيء وأتقنه، إجابتك صح تمام.',
-    'لا يا بطل، كده غلط. راجع الآيات تاني، وبعدها نكمل.'
-  ].join('\n');
+  var DEMOS = {
+    a3la: { name: 'سورة الأعلى — تربية دينية، الصف الثالث', lines: [
+      'السلام عليكم يا جيمي. أنا نجم، وهشرحلك درس النهارده: سورة الأعلى.',
+      'السورة مكية، عدد آياتها تسعتاشر آية، والآيات من واحد لخمسة بتعلّمنا إننا نسبّح الله ونعظّمه.',
+      'خد بالك: مكية يعني نزلت قبل الهجرة مش بعدها.',
+      'إيه اللي بنتعلمه من أول خمس آيات؟',
+      'برافو عليك! لو قلت إن ربنا خلق كل شيء وأتقنه، إجابتك صح تمام.',
+      'لا يا بطل، كده غلط. راجع الآيات تاني، وبعدها نكمل.'
+    ] },
+    salah: { name: 'شروط صحة الصلاة — تربية دينية، الصف الثالث', lines: [
+      'النهارده هنشرح شروط صحة الصلاة، وهي خمس شروط ما بتصحّش الصلاة من غيرها.',
+      'أول شرط: دخول الوقت، يعني ما ينفعش نصلّي الصلاة قبل وقتها.',
+      'خد بالك: من الشروط كمان الطهارة، وستر العورة، واستقبال القبلة، والنية.',
+      'من شروط صحة الصلاة:',
+      'برافو عليك! الطهارة وستر العورة من الشروط، لكن الصلاة في المسجد مش شرط.'
+    ] },
+    isti: { name: 'الاستعاذة والبسملة — تربية دينية، الصف السادس', lines: [
+      'الاستعاذة اختصار لعبارة «أعوذ بالله من الشيطان الرجيم»، ومعناها طلب العون من الله للحماية من الشيطان.',
+      'بتُستحب في بداية التلاوة، سواء من أول السورة أو من منتصفها.',
+      'معنى الاستعاذة:',
+      'معناها طلب العون من الله، والحماية والتحصين من الشيطان.',
+      'بين الأنفال والتوبة بنقرأ بدون بسملة، وده استثناء لازم نحفظه.'
+    ] }
+  };
+  var curDemo = 'a3la';
   var DEMO_HINT = 'دوسة واحدة، ونجم بيشرح درس حقيقي من منهجك. مش محتاج تكتب حاجة.';
+  function demoText(){ return DEMOS[curDemo].lines.join('\n'); }
+  function updateHint(){
+    var h = document.getElementById('demoHint');
+    if (h) h.textContent = 'درس جاهز: ' + DEMOS[curDemo].name + '. ولو عايز كلامك انت، اكتبه تحت.';
+  }
 
   var ctl = Najm.mount(stageEl, {
     onsentence: function(s){ cap.textContent = s || DEMO_HINT; },
@@ -211,10 +241,24 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
 
   playBtn.onclick = function(){
     if (ctl.isSpeaking()) { ctl.stop(); return; }
-    txt.value = DEMO;
+    txt.value = demoText();
     ensureVisible();
-    ctl.speak(DEMO);
+    ctl.speak(demoText());
   };
+
+  var picker = document.getElementById('picker');
+  if (picker) {
+    Array.prototype.forEach.call(picker.querySelectorAll('button'), function(b){
+      b.onclick = function(){
+        if (ctl.isSpeaking()) ctl.stop();
+        curDemo = b.dataset.k;
+        Array.prototype.forEach.call(picker.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        txt.value = demoText();
+        updateHint();
+      };
+    });
+  }
+  updateHint();
 
   document.getElementById('speak').onclick = function(){ say(txt.value); };
   document.getElementById('stop').onclick = function(){ ctl.stop(); };

@@ -53,6 +53,13 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   .chip,.seg button{background:#16211f;color:var(--ink)}
   .seg button[aria-pressed="true"]{color:#0b1514}
 }
+.demo{text-align:center;margin:12px 0 2px}
+.playbtn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;border:0;border-radius:16px;padding:15px 26px;font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(15,92,85,.22)}
+.playbtn:active{transform:translateY(1px)}
+.playbtn.on{background:#0b3d3a;box-shadow:none}
+.demo-hint{margin:8px 2px 0;font-size:.82rem;color:var(--mut);line-height:1.5}
+.cap{min-height:3.2em;margin:8px 2px 0;text-align:center;font-size:1rem;line-height:1.6;color:var(--ink)}
+.cap em{font-style:normal;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -62,6 +69,13 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   <p class="sub">اكتب كلام عربي، ونجم هتقوله بصوت جهازك أو بصوت من صنعنا، بشفايف بتتحرك مع الكلام وتعبير على قد المعنى.</p>
 
   <div id="stage" aria-live="off"></div>
+
+  <p id="cap" class="cap"><em>دوسة واحدة، ونجم بيشرح درس حقيقي من منهجك. مش محتاج تكتب حاجة.</em></p>
+
+  <div class="demo">
+    <button id="play" class="playbtn" type="button">▶ اسمع نجم بيشرح</button>
+    <p class="demo-hint">درس جاهز: سورة الأعلى — تربية دينية، الصف الثالث. ولو عايز كلامك انت، اكتبه تحت.</p>
+  </div>
 
   <label class="lbl" for="txt">الكلام</label>
   <textarea id="txt" placeholder="اكتب هنا الكلام اللي عايز نجم تقوله…">السلام عليكم يا جيمي. أنا نجم، وهقولك الدرس النهارده عن الجملة الاسمية: مبتدأ وخبر. يلا نبدأ مع بعض!</textarea>
@@ -126,8 +140,20 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   var voiceSel = document.getElementById('voice');
   var voiceRow = document.getElementById('voiceRow');
   var arVoices = [], chosen = null;
+  var cap = document.getElementById('cap');
+  var playBtn = document.getElementById('play');
+  var DEMO = [
+    'السلام عليكم يا جيمي. أنا نجم، وهشرحلك درس النهارده: سورة الأعلى.',
+    'السورة مكية، عدد آياتها تسعتاشر آية، والآيات من واحد لخمسة بتعلّمنا إننا نسبّح الله ونعظّمه.',
+    'خد بالك: مكية يعني نزلت قبل الهجرة مش بعدها.',
+    'إيه اللي بنتعلمه من أول خمس آيات؟',
+    'برافو عليك! لو قلت إن ربنا خلق كل شيء وأتقنه، إجابتك صح تمام.',
+    'لا يا بطل، كده غلط. راجع الآيات تاني، وبعدها نكمل.'
+  ].join('\n');
+  var DEMO_HINT = 'دوسة واحدة، ونجم بيشرح درس حقيقي من منهجك. مش محتاج تكتب حاجة.';
 
   var ctl = Najm.mount(stageEl, {
+    onsentence: function(s){ cap.textContent = s || DEMO_HINT; },
     onvoices: function(voices, voice){
       arVoices = voices.filter(function(v){ return /^ar/i.test(v.lang); });
       chosen = voice;
@@ -153,6 +179,9 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     },
     onstate: function(on){
       document.getElementById('speak').textContent = on ? 'بتتكلم…' : 'خلّيها تتكلم';
+      playBtn.textContent = on ? '⏸ وقّف' : '▶ اسمع نجم بيشرح';
+      playBtn.className = on ? 'playbtn on' : 'playbtn';
+      if (!on) cap.innerHTML = '<em>' + DEMO_HINT + '</em>';
     }
   });
 
@@ -179,6 +208,13 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     }
   }
   function say(text){ ensureVisible(); ctl.speak(text); }
+
+  playBtn.onclick = function(){
+    if (ctl.isSpeaking()) { ctl.stop(); return; }
+    txt.value = DEMO;
+    ensureVisible();
+    ctl.speak(DEMO);
+  };
 
   document.getElementById('speak').onclick = function(){ say(txt.value); };
   document.getElementById('stop').onclick = function(){ ctl.stop(); };

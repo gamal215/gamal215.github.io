@@ -684,6 +684,7 @@
       S.uttDone = false; S.boundaries = 0; S.lastWord = -1;
       S.emoName = s.emo;
       if (opts.onemo) opts.onemo(s.emo);
+      if (opts.onsentence) opts.onsentence(s.text);
       if (S.mode === 'najm') { startNajm(s); return; }
       if (S.mode !== 'audio') return;
       var gen = S.gen, e = EMO[s.emo] || EMO.calm;

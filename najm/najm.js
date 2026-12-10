@@ -192,6 +192,7 @@
 
   /* كلمات مالهاش وزن في الجملة، مش بنشدد عليها */
   var STOP = ('من في على إلى الي عن أن ان إن اللي ما لا مع بعد قبل كل هو هي دي ده زي أو ثم لكن بس عند بين حتى قد كان كانت يكون بتبقى بقي ' +
+    'أنا انا إحنا احنا إنت انت أنت انتم أنتم إنتوا هم هما إحنا ' +
     'اللي اللي واحدة واحد شيء حاجة كده كذلك أيضا كمان ولا فيه فيها منه منها ليه علشان عشان').split(' ');
 
   function clean(w) { return String(w).replace(/[^\u0621-\u064A]/g, ''); }
@@ -710,7 +711,7 @@
       S.uttDone = false; S.boundaries = 0; S.lastWord = -1;
       S.emoName = s.emo;
       if (opts.onemo) opts.onemo(s.emo);
-      if (opts.onsentence) opts.onsentence(s.text, { emph: emphWord(s), emo: s.emo });
+      if (opts.onsentence) opts.onsentence(s.text, { emph: emphWord(s), emo: s.emo, i: S.qi, n: S.queue.length });
       if (S.mode === 'najm') { startNajm(s); return; }
       if (S.mode !== 'audio') return;
       var gen = S.gen, e = EMO[s.emo] || EMO.calm;
@@ -747,7 +748,7 @@
       }
     }
 
-    function finish() { stop(); }
+    function finish() { stop(); if (opts.onend) opts.onend(); }
 
     function stop() {
       S.speaking = false; S.cur = null; S.queue = []; S.mode = 'idle'; S.gen++;

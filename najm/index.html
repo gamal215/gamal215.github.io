@@ -63,6 +63,15 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
 .picker button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .cap{min-height:3.2em;margin:8px 2px 0;text-align:center;font-size:1rem;line-height:1.6;color:var(--ink)}
 .cap em{font-style:normal;color:var(--mut)}
+.prog{display:none;align-items:center;gap:8px;margin:9px 2px 0}
+.prog.on{display:flex}
+.progbar{flex:1;height:6px;border-radius:99px;background:#e8e2d3;overflow:hidden}
+.progbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .25s linear}
+.progtxt{font-size:.78rem;color:var(--mut);white-space:nowrap}
+.capsize{margin:6px 2px 0;text-align:left;font-size:.78rem}
+.capsize button{background:none;border:0;padding:2px 0;color:var(--mut);font-size:.78rem;text-decoration:underline;cursor:pointer}
+main.bigcap .cap{font-size:1.3rem;line-height:1.75}
+main.bigcap .capsize button{color:var(--acc)}
 .cap b{color:var(--acc);font-weight:700;border-bottom:2px solid var(--gold)}
 </style>
 </head>
@@ -74,7 +83,10 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
 
   <div id="stage" aria-live="off"></div>
 
+  <div class="prog" id="prog"><div class="progbar"><i id="progfill"></i></div><span class="progtxt" id="progtxt"></span></div>
+
   <p id="cap" class="cap"><em>دوسة واحدة، ونجم بيشرح درس حقيقي من منهجك. مش محتاج تكتب حاجة.</em></p>
+  <p class="capsize"><button id="bigcap" type="button">نص أكبر</button></p>
 
   <div class="demo">
     <button id="play" class="playbtn" type="button">▶ اسمع نجم بيشرح</button>
@@ -150,6 +162,18 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   var voiceRow = document.getElementById('voiceRow');
   var arVoices = [], chosen = null;
   var cap = document.getElementById('cap');
+  var prog = document.getElementById('prog');
+  var progFill = document.getElementById('progfill');
+  var progTxt = document.getElementById('progtxt');
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  /* شريط تقدّم: التلميذ والمستر يشوفوا هم فين في الدرس */
+  function setProg(i, n, on){
+    if (!prog) return;
+    if (!on || !n) { prog.className = 'prog'; return; }
+    prog.className = 'prog on';
+    progFill.style.width = Math.round(((i + 1) / n) * 100) + '%';
+    progTxt.textContent = 'جملة ' + ar(i + 1) + ' من ' + ar(n);
+  }
   var playBtn = document.getElementById('play');
   var DEMOS = {
     a3la: { name: 'سورة الأعلى — تربية دينية، الصف الثالث', lines: [
@@ -201,7 +225,14 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   }
 
   var ctl = Najm.mount(stageEl, {
-    onsentence: function(s, meta){ setCap(s, meta); },
+    onsentence: function(s, meta){
+      setCap(s, meta);
+      if (meta && meta.n) setProg(meta.i, meta.n, true);
+    },
+    onend: function(){
+      setProg(0, 0, false);
+      cap.innerHTML = '<em>خلصنا الدرس ✓ — تقدر تسمعه تاني من الأول.</em>';
+    },
     onvoices: function(voices, voice){
       arVoices = voices.filter(function(v){ return /^ar/i.test(v.lang); });
       chosen = voice;
@@ -235,9 +266,10 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
       if (!on) {
         if (paused) {
           var p = ctl.position();
-          cap.innerHTML = '<em>وقفنا عند الجملة ' + p.at + ' من ' + p.of + '. لما تكون جاهز، كمّل من هنا.</em>';
+          cap.innerHTML = '<em>وقفنا عند الجملة ' + ar(p.at) + ' من ' + ar(p.of) + '. لما تكون جاهز، كمّل من هنا.</em>';
         } else {
           cap.innerHTML = '<em>' + DEMO_HINT + '</em>';
+          setProg(0, 0, false);
         }
       }
     }
@@ -303,6 +335,12 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); say(txt.value); }
   });
   rate.oninput = function(){ ratev.textContent = (+rate.value).toFixed(2); ctl.setRate(+rate.value); };
+
+  var bigBtn = document.getElementById('bigcap');
+  if (bigBtn) bigBtn.onclick = function(){
+    var on = document.querySelector('main').classList.toggle('bigcap');
+    bigBtn.textContent = on ? 'نص أصغر' : 'نص أكبر';
+  };
 
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
     c.onclick = function(){ txt.value = c.textContent; say(c.textContent); };

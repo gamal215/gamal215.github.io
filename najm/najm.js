@@ -148,13 +148,13 @@
   }
 
   var PRAISE = /(برافو|أحسنت|احسنت|ممتاز|جميل|شاطر|عاش|تمام|صح|رائع|بطل)/;
-  var WARN = /(^|\s)(لا|خطأ|غلط|انتبه|خد بالك|احترس|ممنوع)(\s|$)/;
+  var CORRECT = /(غلط|خطأ|لأ|لاء|راجع|مش صح|مش مظبوط|انتبه|خد بالك|احترس|ممنوع)/;
 
   function detectEmotion(s) {
     if (/[؟]\s*$/.test(s)) return 'curious';
+    if (CORRECT.test(s)) return 'firm';
     if (PRAISE.test(s)) return 'happy';
     if (/[!]\s*$/.test(s)) return 'happy';
-    if (WARN.test(s)) return 'firm';
     return null;
   }
 
@@ -184,7 +184,13 @@
   function buildSentence(text, fixedEmo) {
     var words = text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
     var emphIdx = pickEmphasis(words);
-    var keys = [], list = [], segs = [], t = 0, wordIdx = 0;
+    var isQ = /[؟]\s*$/.test(text);
+    var breath = (words.length >= 9 || text.replace(/\s+/g, ' ').length >= 55) ? 0.3 : 0;
+    var keys = [], list = [], segs = [], t = breath, wordIdx = 0;
+    if (breath) {
+      keys.push({ t: 0.03, open: 0.12, wide: 0.95, round: 0, press: 0 });
+      keys.push({ t: breath - 0.02, open: 0.02, wide: 0.9, round: 0, press: 0 });
+    }
     for (var i = 0; i < words.length; i++) {
       var w = words[i], syl = syllabify(w);
       if (!syl.length) { t += 0.1; continue; }
@@ -193,6 +199,8 @@
       for (var k = 0; k < syl.length; k++) {
         var s = syl[k];
         var d = 0.155 * (s.w || 1) * (s.long ? 1.5 : 1) * (emph ? 1.18 : 1);
+        /* آخر كلمة في السؤال تتشد شوية */
+        if (isQ && i === words.length - 1 && k === syl.length - 1) d *= 1.32;
         segs.push({ t: t, dur: d, onset: s.onset, vowel: s.vowel || 'a', long: !!s.long, emph: emph });
         var cv = CONS[s.onset] || [0.3, 1.0, 0, 0];
         var vv = VOW[s.vowel || 'a'] || VOW.a;
@@ -208,7 +216,7 @@
       t += pauseAfter(w);
     }
     return {
-      text: text, words: list, keys: keys, segs: segs, dur: Math.max(0.4, t),
+      text: text, words: list, keys: keys, segs: segs, dur: Math.max(0.4, t), breath: breath,
       emo: fixedEmo || detectEmotion(text) || 'calm'
     };
   }
@@ -232,10 +240,10 @@
 
   /* انفعالات: حواجب، عين، ابتسامة، ميل الراس، حيوية الإيد */
   var EMO = {
-    calm:    { brow: 0,    tilt: 0,    eye: 1.00, smile: 0.35, head: 0,    gesture: 0.55, pitch: 1.00, rate: 1.00, oneBrow: 0, happyEyes: 0 },
-    happy:   { brow: -3.4, tilt: 2.2,  eye: 1.00, smile: 1.25, head: 3.0,  gesture: 1.00, pitch: 1.10, rate: 1.04, oneBrow: 0, happyEyes: 1 },
-    curious: { brow: -2.4, tilt: 4.5,  eye: 1.12, smile: 0.10, head: -5.5, gesture: 0.70, pitch: 1.05, rate: 0.98, oneBrow: 6.0, happyEyes: 0 },
-    firm:    { brow: 3.2,  tilt: -4.0, eye: 0.80, smile: -0.95, head: 0.8, gesture: 0.60, pitch: 0.93, rate: 0.96, oneBrow: 0, happyEyes: 0 }
+    calm:    { brow: 0,    tilt: 0,    eye: 1.00, smile: 0.35, head: 0,    gesture: 0.55, pitch: 1.00, rate: 1.00, oneBrow: 0, happyEyes: 0, cut: 3600, vib: 7 },
+    happy:   { brow: -3.4, tilt: 2.2,  eye: 1.00, smile: 1.25, head: 3.0,  gesture: 1.00, pitch: 1.10, rate: 1.05, oneBrow: 0, happyEyes: 1, cut: 4300, vib: 11 },
+    curious: { brow: -2.4, tilt: 4.5,  eye: 1.12, smile: 0.10, head: -5.5, gesture: 0.70, pitch: 1.05, rate: 0.98, oneBrow: 6.0, happyEyes: 0, cut: 3900, vib: 8 },
+    firm:    { brow: 3.2,  tilt: -4.0, eye: 0.80, smile: -0.95, head: 0.8, gesture: 0.60, pitch: 0.92, rate: 0.95, oneBrow: 0, happyEyes: 0, cut: 3000, vib: 3.5 }
   };
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -336,14 +344,17 @@
 
     /* مخرج واحد بفلتر خفيف: الصوت يبقى دافي مش حاد */
     var bus = ctx.createGain(); bus.gain.value = 1;
-    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3600; lp.Q.value = 0.6;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = (o && o.cut) || 3600; lp.Q.value = 0.6;
     bus.connect(lp); lp.connect(dest); nodes.push(bus, lp);
 
     /* رعشة خفيفة في النغمة (فايبراتو) عشان مايبقاش صوت ميكانيكي */
     var lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 5.3;
-    var lfoG = ctx.createGain(); lfoG.gain.value = 7;
+    var lfoG = ctx.createGain(); lfoG.gain.value = (o && o.vib != null) ? o.vib : 7;
     lfo.connect(lfoG); lfo.start(t0);
     nodes.push(lfo, lfoG);
+
+    /* نفس عميق قبل الجملة الطويلة */
+    if (sent.breath) hiss(ctx, bus, t0, sent.breath * 0.85, 950, 0.75, 0.14, nodes);
 
     var prev = null;
     for (var i = 0; i < segs.length; i++) {
@@ -413,7 +424,7 @@
     master.connect(comp); comp.connect(ctx.destination);
     var t = 0.06;
     sents.forEach(function (b) {
-      scheduleSentence(ctx, master, b, { pitch: o.pitch || 172, rate: o.rate || 1 }, t, []);
+      scheduleSentence(ctx, master, b, { pitch: o.pitch || 172, rate: o.rate || 1, cut: o.cut, vib: o.vib }, t, []);
       t += b.dur + 0.22;
     });
     return ctx.startRendering().then(function (buf) {
@@ -507,7 +518,7 @@
       S.nodes = [];
       var rate = sentRate(s), e = EMO[s.emo] || EMO.calm;
       var t0 = ac.currentTime + 0.06;
-      scheduleSentence(ac, S.master, s, { pitch: 172 * e.pitch, rate: rate }, t0, S.nodes);
+      scheduleSentence(ac, S.master, s, { pitch: 172 * e.pitch, rate: rate, cut: e.cut, vib: e.vib }, t0, S.nodes);
       S.audioStart = t0;
       var gen = S.gen;
       S.timers.push(setTimeout(function () { if (gen === S.gen) nextSentence(); }, (s.dur / rate + 0.18) * 1000));

@@ -359,6 +359,7 @@
         if (S.mode === 'audio') {
           pos = S.anchorEst + (t - S.anchorReal);
           if (pos > s.dur + 1.2 && S.uttDone) { nextSentence(); pos = 0; s = S.cur || s; }
+          else if (t - S.sentStart > s.dur + 5) { nextSentence(); }
           if (S.cur) {
             talking = true;
             target = sample(s.keys, Math.min(pos, s.dur));

@@ -63,6 +63,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
 .picker button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .cap{min-height:3.2em;margin:8px 2px 0;text-align:center;font-size:1rem;line-height:1.6;color:var(--ink)}
 .cap em{font-style:normal;color:var(--mut)}
+.cap b{color:var(--acc);font-weight:700;border-bottom:2px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -85,7 +86,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     <p class="demo-hint" id="demoHint"></p>
   </div>
 
-  <label class="lbl" for="txt">الكلام</label>
+  <label class="lbl" for="txt">الكلام — ولو عندك درس كامل، الزقه كله مرة واحدة</label>
   <textarea id="txt" placeholder="اكتب هنا الكلام اللي عايز نجم تقوله…">السلام عليكم يا جيمي. أنا نجم، وهقولك الدرس النهارده عن الجملة الاسمية: مبتدأ وخبر. يلا نبدأ مع بعض!</textarea>
 
   <div class="chips">
@@ -182,8 +183,25 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     if (h) h.textContent = 'درس جاهز: ' + DEMOS[curDemo].name + '. ولو عايز كلامك انت، اكتبه تحت.';
   }
 
+  /* التعليق بيورّي الجملة الحالية، والكلمة المهمة فيها متحدّدة */
+  function setCap(s, meta){
+    cap.textContent = '';
+    if (!s) { cap.innerHTML = '<em>' + DEMO_HINT + '</em>'; return; }
+    var key = (meta && meta.emph) ? meta.emph.replace(/[\s:،.؟!…؛\-]+$/, '') : '';
+    var i = key ? s.indexOf(key) : -1;
+    if (i < 0) { cap.textContent = s; return; }
+    /* «خد بالك» كلمة واحدة معناها، مش «بالك» لوحدها */
+    if (key === 'بالك') {
+      var pre = s.slice(0, i).match(/(خد|خلي)\s+$/);
+      if (pre) { i -= pre[0].length; key = pre[0] + key; }
+    }
+    if (i) cap.appendChild(document.createTextNode(s.slice(0, i)));
+    var kb = document.createElement('b'); kb.textContent = key; cap.appendChild(kb);
+    if (i + key.length < s.length) cap.appendChild(document.createTextNode(s.slice(i + key.length)));
+  }
+
   var ctl = Najm.mount(stageEl, {
-    onsentence: function(s){ cap.textContent = s || DEMO_HINT; },
+    onsentence: function(s, meta){ setCap(s, meta); },
     onvoices: function(voices, voice){
       arVoices = voices.filter(function(v){ return /^ar/i.test(v.lang); });
       chosen = voice;
@@ -208,10 +226,20 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
       document.getElementById('emoNow').textContent = names[name] ? '— ' + names[name] : '';
     },
     onstate: function(on){
-      document.getElementById('speak').textContent = on ? 'بتتكلم…' : 'خلّيها تتكلم';
-      playBtn.textContent = on ? '⏸ وقّف' : '▶ اسمع نجم بيشرح';
+      if (!ctl) return;
+      var paused = !on && ctl.canResume();
+      document.getElementById('speak').textContent = on ? 'بتتكلم…' : (paused ? 'كمّل من مكانه' : 'خلّيها تتكلم');
+      document.getElementById('stop').textContent = on ? 'وقّف مؤقت' : (paused ? 'من الأول' : 'وقّف');
+      playBtn.textContent = on ? '⏸ وقّف' : (paused ? '▶ كمّل الدرس' : '▶ اسمع نجم بيشرح');
       playBtn.className = on ? 'playbtn on' : 'playbtn';
-      if (!on) cap.innerHTML = '<em>' + DEMO_HINT + '</em>';
+      if (!on) {
+        if (paused) {
+          var p = ctl.position();
+          cap.innerHTML = '<em>وقفنا عند الجملة ' + p.at + ' من ' + p.of + '. لما تكون جاهز، كمّل من هنا.</em>';
+        } else {
+          cap.innerHTML = '<em>' + DEMO_HINT + '</em>';
+        }
+      }
     }
   });
 
@@ -240,7 +268,8 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   function say(text){ ensureVisible(); ctl.speak(text); }
 
   playBtn.onclick = function(){
-    if (ctl.isSpeaking()) { ctl.stop(); return; }
+    if (ctl.isSpeaking()) { ctl.pause(); return; }
+    if (ctl.canResume() && txt.value === demoText()) { ensureVisible(); ctl.resume(); return; }
     txt.value = demoText();
     ensureVisible();
     ctl.speak(demoText());
@@ -260,8 +289,16 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   }
   updateHint();
 
-  document.getElementById('speak').onclick = function(){ say(txt.value); };
-  document.getElementById('stop').onclick = function(){ ctl.stop(); };
+  document.getElementById('speak').onclick = function(){
+    if (ctl.isSpeaking()) return;
+    if (ctl.canResume()) { ensureVisible(); ctl.resume(); return; }
+    say(txt.value);
+  };
+  /* وقّف = وقفة مؤقتة بتخلّي مكاننا، ومن الأول = نبدأ من جديد */
+  document.getElementById('stop').onclick = function(){
+    if (ctl.isSpeaking()) ctl.pause(); else ctl.stop();
+  };
+  txt.addEventListener('input', function(){ if (ctl.canResume()) ctl.stop(); });
   txt.addEventListener('keydown', function(e){
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); say(txt.value); }
   });

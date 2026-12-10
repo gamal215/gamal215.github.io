@@ -147,6 +147,19 @@
     return out.length ? out : [text.trim()];
   }
 
+  /* درس كامل ملزوق في بلوك واحد من غير سطور: بنقسمه مجموعات سنتين
+     عشان النبرة تتنوّع زي ما بتتنوّع لما كل جملة في سطر لوحدها */
+  function paragraphsOf(text) {
+    var out = [];
+    String(text || '').split('\n').forEach(function (line) {
+      var s = splitSentences(line).filter(function (x) { return x.trim(); });
+      if (!s.length) return;
+      if (s.length <= 2) { out.push(s); return; }
+      for (var i = 0; i < s.length; i += 2) out.push(s.slice(i, i + 2));
+    });
+    return out;
+  }
+
   /* كلمات بتتحدد كلمة كلمة، مش جوه كلمة تانية (غلط مش جوه غلطة، ولا لأ جوه الأهم) */
   function norm(s) {
     return ' ' + String(s).replace(/[^\u0621-\u064A\s]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
@@ -481,13 +494,62 @@
     return new Blob([ab], { type: 'audio/wav' });
   }
 
+  /* ---------- الكلام ---------- */
+  /* النبرة مابتتقلبش عشان كلمة واحدة في نص شرح */
+  function smoothMood(reg, mood, text) {
+    if (!reg) return mood;
+    var w = String(text).split(/\s+/).filter(Boolean).length;
+    var explicitWarn = /خد بالك|خلي بالك|انتبه|احترس|ممنوع/.test(text);
+    if (mood === 'alert' && reg.mood === 'calm' && !explicitWarn && w > 6) return 'calm';
+    if (mood === 'alert' && reg.mood === 'firm') return 'firm';
+    if (mood === 'calm' && reg.left > 0) return reg.mood;
+    return mood;
+  }
+
+  /* لو المزاج اتغيّر بعد تنعيم الفقرة، نعيد اختيار الكلمة المشدّدة */
+  function reEmph(b) {
+    var words = b.text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    var idx = pickEmphasis(words, b.text, b.emo);
+    var i;
+    for (i = 0; i < b.words.length; i++) b.words[i].emph = (b.words[i].wi === idx);
+    for (i = 0; i < b.segs.length; i++) b.segs[i].emph = (b.segs[i].wi === idx);
+  }
+
+  /* الكلمة اللي الجملة بتشدّد عليها — بنعرضها في التعليق */
+  function emphWord(b) {
+    for (var i = 0; i < b.words.length; i++) { if (b.words[i].emph) return b.words[i].text; }
+    return null;
+  }
+
+  /* نبني كل جمل النص بنفس منطق النبرة — بيتستدعى من الكلام ومن تصدير WAV */
+  function planSentences(text, fixed) {
+    var sents = [];
+    paragraphsOf(text).forEach(function (para) {
+      var reg = null;
+      para.forEach(function (s) {
+        var b = buildSentence(s, fixed);
+        if (!b.words.length) return;
+        if (!fixed) {
+          var before = b.emo;
+          b.emo = smoothMood(reg, b.emo, b.text);
+          if (b.emo !== before) reEmph(b);
+          var warnOpen = /خد بالك|خلي بالك|انتبه|احترس|ممنوع/.test(b.text);
+          if (b.emo === 'happy' || b.emo === 'firm' || (b.emo === 'alert' && warnOpen)) reg = { mood: b.emo, left: 1 };
+          else if (reg && reg.left > 0) reg.left--;
+          else reg = { mood: b.emo, left: 0 };
+        }
+        sents.push(b);
+      });
+    });
+    return sents;
+  }
+
   function renderWav(text, o) {
     o = o || {};
     var AC = global.OfflineAudioContext || global.webkitOfflineAudioContext;
     if (!AC) return Promise.reject(new Error('no offline audio'));
     var sents = [], dur = 0;
-    splitSentences(String(text || '')).forEach(function (s) {
-      var b = buildSentence(s, null);
+    planSentences(String(text || ''), null).forEach(function (b) {
       if (b.words.length) { sents.push(b); dur += b.dur + 0.22; }
     });
     if (!sents.length) return Promise.reject(new Error('empty'));
@@ -623,51 +685,15 @@
     }
 
     /* ---------- الكلام ---------- */
-    /* النبرة مابتتقلبش عشان كلمة واحدة في نص شرح */
-    function smoothMood(reg, mood, text) {
-      if (!reg) return mood;
-      var w = String(text).split(/\s+/).filter(Boolean).length;
-      var explicitWarn = /خد بالك|خلي بالك|انتبه|احترس|ممنوع/.test(text);
-      if (mood === 'alert' && reg.mood === 'calm' && !explicitWarn && w > 6) return 'calm';
-      if (mood === 'alert' && reg.mood === 'firm') return 'firm';
-      if (mood === 'calm' && reg.left > 0) return reg.mood;
-      return mood;
-    }
-
-    /* لو المزاج اتغيّر بعد تنعيم الفقرة، نعيد اختيار الكلمة المشدّدة */
-    function reEmph(b) {
-      var words = b.text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
-      var idx = pickEmphasis(words, b.text, b.emo);
-      var i;
-      for (i = 0; i < b.words.length; i++) b.words[i].emph = (b.words[i].wi === idx);
-      for (i = 0; i < b.segs.length; i++) b.segs[i].emph = (b.segs[i].wi === idx);
-    }
-
     function speak(text) {
       text = (text || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
       if (!text) return false;
       stop();
       var fixed = S.fixedEmo && S.fixedEmo !== 'auto' ? S.fixedEmo : null;
-      var sents = [];
-      text.split('\n').forEach(function (para) {
-        var reg = null;
-        splitSentences(para).forEach(function (s) {
-          var b = buildSentence(s, fixed);
-          if (!b.words.length) return;
-          if (!fixed) {
-            var before = b.emo;
-            b.emo = smoothMood(reg, b.emo, b.text);
-            if (b.emo !== before) reEmph(b);
-            var warnOpen = /خد بالك|خلي بالك|انتبه|احترس|ممنوع/.test(b.text);
-            if (b.emo === 'happy' || b.emo === 'firm' || (b.emo === 'alert' && warnOpen)) reg = { mood: b.emo, left: 1 };
-            else if (reg && reg.left > 0) reg.left--;
-            else reg = { mood: b.emo, left: 0 };
-          }
-          sents.push(b);
-        });
-      });
+      var sents = planSentences(text, fixed);
       if (!sents.length) return false;
       S.queue = sents; S.qi = 0; S.speaking = true; S.gen++;
+      S.pausedAt = -1; S.lastText = text;
       if (!S.hasArabic) loadVoices();
       S.mode = resolveMode();
       if (S.mode === 'najm') ensureAudio();
@@ -684,7 +710,7 @@
       S.uttDone = false; S.boundaries = 0; S.lastWord = -1;
       S.emoName = s.emo;
       if (opts.onemo) opts.onemo(s.emo);
-      if (opts.onsentence) opts.onsentence(s.text);
+      if (opts.onsentence) opts.onsentence(s.text, { emph: emphWord(s), emo: s.emo });
       if (S.mode === 'najm') { startNajm(s); return; }
       if (S.mode !== 'audio') return;
       var gen = S.gen, e = EMO[s.emo] || EMO.calm;
@@ -725,9 +751,34 @@
 
     function stop() {
       S.speaking = false; S.cur = null; S.queue = []; S.mode = 'idle'; S.gen++;
+      S.pausedAt = -1; S.lastText = '';
       stopAudio();
       if ('speechSynthesis' in global) { try { global.speechSynthesis.cancel(); } catch (e) {} }
       if (opts.onstate) opts.onstate(false);
+    }
+
+    /* وقفة مؤقتة: بنحفظ مكاننا في الدرس عشان نكمّل من نفس الجملة */
+    function pause() {
+      if (!S.speaking || !S.queue.length) return false;
+      S.pausedAt = S.qi;
+      S.speaking = false; S.cur = null; S.mode = 'idle'; S.gen++;
+      stopAudio();
+      if ('speechSynthesis' in global) { try { global.speechSynthesis.cancel(); } catch (e) {} }
+      if (opts.onstate) opts.onstate(false);
+      return true;
+    }
+
+    function resume() {
+      if (S.speaking || S.pausedAt < 0 || !S.queue.length) return false;
+      S.qi = Math.min(S.pausedAt, S.queue.length - 1);
+      S.pausedAt = -1;
+      S.speaking = true; S.gen++;
+      if (!S.hasArabic) loadVoices();
+      S.mode = resolveMode();
+      if (S.mode === 'najm') ensureAudio();
+      if (opts.onstate) opts.onstate(true);
+      startSentence();
+      return true;
     }
 
     /* ---------- الرسم ---------- */
@@ -856,7 +907,9 @@
     function start() { if (!S.raf) { S.last = 0; S.raf = global.requestAnimationFrame(frame); } }
 
     var api = {
-      speak: speak, stop: stop,
+      speak: speak, stop: stop, pause: pause, resume: resume,
+      canResume: function () { return S.pausedAt >= 0 && !!S.queue.length; },
+      position: function () { return { at: (S.pausedAt >= 0 ? S.pausedAt : S.qi) + 1, of: (S.queue || []).length }; },
       isSpeaking: function () { return S.speaking; },
       setRate: function (r) { S.rate = clamp(+r || 0.95, 0.5, 1.4); },
       setEmotion: function (e) { S.fixedEmo = e || 'auto'; },
@@ -875,5 +928,5 @@
     return api;
   }
 
-  global.Najm = { mount: mount, renderWav: renderWav, syllabify: syllabify, splitSentences: splitSentences, pickEmphasis: pickEmphasis, detectEmotion: detectEmotion };
+  global.Najm = { mount: mount, renderWav: renderWav, syllabify: syllabify, splitSentences: splitSentences, paragraphsOf: paragraphsOf, planSentences: planSentences, pickEmphasis: pickEmphasis, detectEmotion: detectEmotion };
 })(window);

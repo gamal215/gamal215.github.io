@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نجم بيتكلم — جمال أيمن</title>
-<meta name="description" content="نجم: شخصية بتتكلم بصوت جهازك. اكتب كلام عربي وهي تقوله بصوت عالٍ مع حركة شفايف ووجه وتعبير. كلها في المتصفح، بدون تسجيل وبدون رفع أي حاجة.">
+<meta name="description" content="نجم: شخصية بتتكلم بصوت جهازك أو بصوت من صنعنا جوّه المتصفح. اكتب كلام عربي وهي تقوله بصوت عالٍ مع حركة شفايف وتعبير. بدون تسجيل وبدون رفع أي حاجة.">
 <meta name="author" content="جمال أيمن">
 <meta name="theme-color" content="#0f5c55">
 <meta property="og:type" content="website">
@@ -32,7 +32,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 14p
 .primary:active{background:#0b4640}
 .ghost{background:#efe7d6;color:var(--ink);border:1px solid var(--line)}
 .row{display:flex;gap:8px;margin-top:10px}
-textarea{width:100%;min-height:80px;resize:vertical;font:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:98px;resize:vertical;font:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0}
 .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:.86rem;color:var(--acc);cursor:pointer;font-weight:400}
@@ -59,7 +59,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
 <main>
   <p class="brand"><a href="/">جمال أيمن</a></p>
   <h1>نجم بيتكلم</h1>
-  <p class="sub">اكتب كلام عربي، ونجم هتقوله بصوت جهازك، بشفايف بتتحرك مع الكلام وتعبير على قد المعنى.</p>
+  <p class="sub">اكتب كلام عربي، ونجم هتقوله بصوت جهازك أو بصوت من صنعنا، بشفايف بتتحرك مع الكلام وتعبير على قد المعنى.</p>
 
   <div id="stage" aria-live="off"></div>
 
@@ -78,6 +78,18 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     <button id="stop" class="ghost" type="button">وقّف</button>
   </div>
 
+  <label class="lbl">الصوت</label>
+  <div class="seg" id="vmode">
+    <button type="button" data-v="auto" aria-pressed="true">تلقائي</button>
+    <button type="button" data-v="tts">صوت الجهاز</button>
+    <button type="button" data-v="najm">صوت نجم</button>
+  </div>
+
+  <div id="voiceRow" style="margin-top:8px;display:none">
+    <label class="lbl" for="voice">أصوات الجهاز</label>
+    <select id="voice"></select>
+  </div>
+
   <label class="lbl">التعبير <span id="emoNow" style="color:var(--acc)"></span></label>
   <div class="seg" id="emo">
     <button type="button" data-e="auto" aria-pressed="true">تلقائي من الكلام</button>
@@ -93,12 +105,9 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     <span id="ratev">0.95</span>
   </div>
 
-  <div id="voiceRow" style="margin-top:8px;display:none">
-    <label class="lbl" for="voice">الصوت</label>
-    <select id="voice"></select>
-  </div>
-
   <p id="note" class="note"></p>
+
+  <button id="wav" class="ghost" type="button" style="width:100%;margin-top:6px">حمّل الصوت (ملف WAV)</button>
 
   <footer>
     © جمال أيمن<br>
@@ -115,32 +124,27 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   var stageEl = document.getElementById('stage');
   var voiceSel = document.getElementById('voice');
   var voiceRow = document.getElementById('voiceRow');
+  var arVoices = [], chosen = null;
 
   var ctl = Najm.mount(stageEl, {
     onvoices: function(voices, voice){
-      var ar = voices.filter(function(v){ return /^ar/i.test(v.lang); });
-      if (!voice) {
-        note.className = 'note warn';
-        note.textContent = 'المتصفح ده مش لاقي صوت عربي على الجهاز. الحركة شغالة، بس الصوت نفسه ممكن ميتسمعش.';
-        voiceRow.style.display = 'none';
-        return;
-      }
-      note.className = 'note';
-      note.textContent = 'الصوت: ' + (voice.name || voice.lang) + ' — شغال على الجهاز نفسه.';
-      if (ar.length > 1) {
+      arVoices = voices.filter(function(v){ return /^ar/i.test(v.lang); });
+      chosen = voice;
+      if (arVoices.length > 1) {
         voiceRow.style.display = '';
         voiceSel.innerHTML = '';
-        ar.forEach(function(v, i){
+        arVoices.forEach(function(v, i){
           var o = document.createElement('option');
           o.value = i;
           o.textContent = (v.name || v.lang) + ' (' + v.lang + ')';
           if (v === voice) o.selected = true;
           voiceSel.appendChild(o);
         });
-        voiceSel.onchange = function(){ ctl.setVoice(ar[+voiceSel.value]); };
+        voiceSel.onchange = function(){ ctl.setVoice(arVoices[+voiceSel.value]); };
       } else {
         voiceRow.style.display = 'none';
       }
+      updateNote();
     },
     onemo: function(name){
       var names = {calm:'هدوء', happy:'فرح', curious:'تساؤل', firm:'جدّ'};
@@ -150,6 +154,22 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
       document.getElementById('speak').textContent = on ? 'بتتكلم…' : 'خلّيها تتكلم';
     }
   });
+
+  window.__najm = ctl;
+  updateNote();
+
+  function updateNote(){
+    if (!ctl) return;
+    var active = ctl.activeVoice();
+    note.className = 'note';
+    if (active === 'najm') {
+      note.textContent = 'صوت نجم: بيتولّد جوّه المتصفح، مش محتاج صوت عربي على الجهاز ولا إنترنت. صوته صناعي وواضح، مش طبيعي زي صوت الجهاز.';
+      voiceRow.style.display = 'none';
+    } else {
+      note.textContent = 'صوت الجهاز: ' + (chosen ? (chosen.name || chosen.lang) : '') + ' — بيتكلم من غير إنترنت كمان.';
+      if (arVoices.length > 1 && ctl.voiceMode() !== 'najm') voiceRow.style.display = '';
+    }
+  }
 
   function ensureVisible(){
     var r = stageEl.getBoundingClientRect();
@@ -178,10 +198,40 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     };
   });
 
+  Array.prototype.forEach.call(document.querySelectorAll('#vmode button'), function(b){
+    b.onclick = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#vmode button'), function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      ctl.setVoiceMode(b.dataset.v);
+      updateNote();
+    };
+  });
+
+  document.getElementById('wav').onclick = function(){
+    var btn = this;
+    btn.disabled = true; btn.textContent = 'بيجهّز الملف…';
+    Najm.renderWav(txt.value, { sampleRate: 24000 }).then(function(r){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(r.blob);
+      a.download = 'najm.wav';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+      btn.disabled = false; btn.textContent = 'حمّل الصوت (ملف WAV)';
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = 'حمّل الصوت (ملف WAV)';
+      note.className = 'note warn';
+      note.textContent = 'المتصفح ده مش عارف يجهّز ملف الصوت.';
+    });
+  };
+
   var qs = new URLSearchParams(location.search);
   if (qs.get('emo')) {
-    var b = document.querySelector('#emo button[data-e="' + qs.get('emo') + '"]');
-    if (b) b.click();
+    var eb = document.querySelector('#emo button[data-e="' + qs.get('emo') + '"]');
+    if (eb) eb.click();
+  }
+  if (qs.get('voice')) {
+    var vb = document.querySelector('#vmode button[data-v="' + qs.get('voice') + '"]');
+    if (vb) vb.click();
   }
   if (qs.get('auto') === '1') setTimeout(function(){ ctl.speak(qs.get('text') || txt.value); }, 400);
 })();

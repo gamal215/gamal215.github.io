@@ -160,7 +160,7 @@
 
   function buildSentence(text, fixedEmo) {
     var words = text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
-    var keys = [], list = [], t = 0, wordIdx = 0;
+    var keys = [], list = [], segs = [], t = 0, wordIdx = 0;
     for (var i = 0; i < words.length; i++) {
       var w = words[i], syl = syllabify(w);
       if (!syl.length) { t += 0.1; continue; }
@@ -168,6 +168,7 @@
       for (var k = 0; k < syl.length; k++) {
         var s = syl[k];
         var d = 0.155 * (s.w || 1) * (s.long ? 1.5 : 1);
+        segs.push({ t: t, dur: d, onset: s.onset, vowel: s.vowel || 'a', long: !!s.long });
         var cv = CONS[s.onset] || [0.3, 1.0];
         var vv = VOW[s.vowel || 'a'] || VOW.a;
         keys.push({ t: t + 0.01, open: cv[0] * 0.65, wide: cv[1] });
@@ -182,7 +183,7 @@
       t += tail;
     }
     return {
-      text: text, words: list, keys: keys, dur: Math.max(0.4, t),
+      text: text, words: list, keys: keys, segs: segs, dur: Math.max(0.4, t),
       emo: fixedEmo || detectEmotion(text) || 'calm'
     };
   }
@@ -225,6 +226,143 @@
     return pool[0];
   }
 
+
+  /* ------------------------------------------------------------------ */
+  /* صوت نجم: مركّب صوت على WebAudio — يشتغل على أي جهاز ومن غير إنترنت   */
+  /* ------------------------------------------------------------------ */
+
+  var VF = { a: [730, 1090, 2440], i: [270, 2290, 3010], u: [300, 870, 2240] };
+  var NASAL = '\u0645\u0646';
+  var LIQUID = '\u0644\u0631\u0648\u064A\u0649';
+  var PLOSIVE = '\u0628\u062A\u062F\u0637\u0636\u0643\u0642\u062C\u0621\u0623';
+  var FRIC = {
+    '\u0633': [5200, 1.6, 0.34], '\u0635': [4700, 1.8, 0.36], '\u0632': [4400, 1.8, 0.26],
+    '\u0634': [2700, 1.3, 0.32], '\u062B': [5600, 1.6, 0.24], '\u0638': [4500, 1.8, 0.28],
+    '\u0641': [1900, 1.2, 0.2], '\u062D': [1500, 1.1, 0.22], '\u062E': [1300, 1.1, 0.26],
+    '\u063A': [1000, 1.1, 0.22], '\u0647': [1000, 1.0, 0.16]
+  };
+
+  function noiseBuffer(ctx) {
+    if (ctx.__njNoise) return ctx.__njNoise;
+    var n = Math.floor(ctx.sampleRate * 0.6);
+    var buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    try { ctx.__njNoise = buf; } catch (e) {}
+    return buf;
+  }
+
+  function voiced(ctx, dest, t0, dur, f0, vowel, amp, scale, nodes) {
+    if (dur <= 0.012) return;
+    var v = VF[vowel] || VF.a;
+    var osc = ctx.createOscillator(); osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(f0, t0);
+    osc.frequency.linearRampToValueAtTime(f0 * 0.96, t0 + dur);
+    var sum = ctx.createGain(); sum.gain.value = 1;
+    var gs = [1.0, 0.55, 0.22], qs = [5, 7, 9];
+    for (var i = 0; i < 3; i++) {
+      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.value = v[i] * (scale || 1); bp.Q.value = qs[i];
+      var g = ctx.createGain(); g.gain.value = gs[i];
+      osc.connect(bp); bp.connect(g); g.connect(sum);
+    }
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.exponentialRampToValueAtTime(Math.max(0.01, amp), t0 + Math.min(0.035, dur * 0.35));
+    env.gain.setValueAtTime(Math.max(0.01, amp), t0 + dur * 0.68);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    sum.connect(env); env.connect(dest);
+    osc.start(t0); osc.stop(t0 + dur + 0.03);
+    nodes.push(osc, sum, env);
+  }
+
+  function hiss(ctx, dest, t0, dur, freq, q, amp, nodes) {
+    if (dur <= 0.005) return;
+    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx); src.loop = true;
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = q;
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.exponentialRampToValueAtTime(Math.max(0.005, amp), t0 + dur * 0.4);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(bp); bp.connect(env); env.connect(dest);
+    src.start(t0); src.stop(t0 + dur + 0.02);
+    nodes.push(src, env);
+  }
+
+  function scheduleSentence(ctx, dest, sent, o, t0, nodes) {
+    var base = (o && o.pitch) || 172;
+    var rate = (o && o.rate) || 1;
+    var question = /[؟]\s*$/.test(sent.text);
+    var segs = sent.segs || [];
+    var n = segs.length || 1;
+    for (var i = 0; i < segs.length; i++) {
+      var sg = segs[i], t = t0 + sg.t / rate;
+      var d = sg.dur / rate;
+      var prog = i / n;
+      var f0 = base * (1 - 0.16 * prog);
+      if (question && prog > 0.72) f0 *= 1.12 + 0.1 * (prog - 0.72);
+      var c = sg.onset, cd = Math.min(0.075, d * 0.36), vd = Math.max(0.045, d - cd);
+      if (NASAL.indexOf(c) >= 0) {
+        voiced(ctx, dest, t, cd + 0.02, f0, sg.vowel, 0.6, 0.55, nodes);
+      } else if (FRIC[c]) {
+        var f = FRIC[c];
+        hiss(ctx, dest, t, cd + 0.03, f[0], f[1], f[2], nodes);
+      } else if (PLOSIVE.indexOf(c) >= 0) {
+        hiss(ctx, dest, t + cd * 0.55, 0.016, 1500, 0.9, 0.3, nodes);
+      } else if (LIQUID.indexOf(c) >= 0) {
+        voiced(ctx, dest, t, cd + 0.02, f0, sg.vowel, 0.55, 0.85, nodes);
+      } else {
+        voiced(ctx, dest, t, cd, f0, sg.vowel, 0.45, 1, nodes);
+      }
+      voiced(ctx, dest, t + cd, vd, f0, sg.vowel, 1.25, 1, nodes);
+    }
+  }
+
+  function encodeWav(buffer) {
+    var ch = buffer.numberOfChannels, len = buffer.length, sr = buffer.sampleRate;
+    var bytes = 44 + len * ch * 2, ab = new ArrayBuffer(bytes), dv = new DataView(ab);
+    var ws = function (o, s) { for (var i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+    ws(0, 'RIFF'); dv.setUint32(4, bytes - 8, true); ws(8, 'WAVE');
+    ws(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true);
+    dv.setUint16(22, ch, true); dv.setUint32(24, sr, true);
+    dv.setUint32(28, sr * ch * 2, true); dv.setUint16(32, ch * 2, true); dv.setUint16(34, 16, true);
+    ws(36, 'data'); dv.setUint32(40, len * ch * 2, true);
+    var off = 44, chans = [];
+    for (var c = 0; c < ch; c++) chans.push(buffer.getChannelData(c));
+    for (var i = 0; i < len; i++) {
+      for (var c2 = 0; c2 < ch; c2++) {
+        var v = Math.max(-1, Math.min(1, chans[c2][i]));
+        dv.setInt16(off, v < 0 ? v * 0x8000 : v * 0x7fff, true); off += 2;
+      }
+    }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+
+  function renderWav(text, o) {
+    o = o || {};
+    var AC = global.OfflineAudioContext || global.webkitOfflineAudioContext;
+    if (!AC) return Promise.reject(new Error('no offline audio'));
+    var sents = [], dur = 0;
+    splitSentences(String(text || '')).forEach(function (s) {
+      var b = buildSentence(s, null);
+      if (b.words.length) { sents.push(b); dur += b.dur + 0.22; }
+    });
+    if (!sents.length) return Promise.reject(new Error('empty'));
+    var sr = o.sampleRate || 24000;
+    var ctx = new AC(1, Math.ceil((dur + 0.4) * sr), sr);
+    var master = ctx.createGain(); master.gain.value = 1.45;
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -9; comp.knee.value = 8; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.16;
+    master.connect(comp); comp.connect(ctx.destination);
+    var t = 0.06;
+    sents.forEach(function (b) {
+      scheduleSentence(ctx, master, b, { pitch: o.pitch || 172, rate: o.rate || 1 }, t, []);
+      t += b.dur + 0.22;
+    });
+    return ctx.startRendering().then(function (buf) {
+      return { blob: encodeWav(buf), duration: buf.duration, buffer: buf };
+    });
+  }
+
   function mount(root, opts) {
     opts = opts || {};
     root.innerHTML = SVG;
@@ -245,7 +383,9 @@
       openS: 0, wideS: 1, emo: { brow: 0, tilt: 0, eye: 1, smile: 0.35, head: 0, gesture: 0.55, oneBrow: 0, happyEyes: 0 },
       emoName: 'calm',
       blinkAt: 1.6, blinkT: -1, nod: 0, browHit: 0, gesture: 0, lastWord: -1, shake: 0,
-      raf: 0, last: 0, t: 0, lookX: 0, lookY: 0
+      raf: 0, last: 0, t: 0, lookX: 0, lookY: 0,
+      voiceMode: opts.voiceMode || 'auto', ac: null, master: null, analyser: null,
+      wave: null, spec: null, nodes: [], timers: [], audioStart: 0
     };
 
     function now() { return (global.performance && performance.now ? performance.now() : Date.now()) / 1000; }
@@ -262,6 +402,76 @@
       global.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
+    /* ---------- الصوت ---------- */
+    function resolveMode() {
+      if (S.voiceMode === 'najm') return 'najm';
+      if (S.voiceMode === 'tts') return S.hasArabic ? 'audio' : 'najm';
+      return S.hasArabic ? 'audio' : 'najm';
+    }
+
+    function ensureAudio() {
+      var AC = global.AudioContext || global.webkitAudioContext;
+      if (!AC) return null;
+      if (!S.ac) {
+        S.ac = new AC();
+        S.master = S.ac.createGain(); S.master.gain.value = 1.45;
+        var comp = S.ac.createDynamicsCompressor();
+        comp.threshold.value = -9; comp.knee.value = 8; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.16;
+        S.analyser = S.ac.createAnalyser();
+        S.analyser.fftSize = 512; S.analyser.smoothingTimeConstant = 0.45;
+        S.master.connect(comp); comp.connect(S.analyser); S.analyser.connect(S.ac.destination);
+        S.wave = new Uint8Array(S.analyser.fftSize);
+        S.spec = new Uint8Array(S.analyser.frequencyBinCount);
+      }
+      if (S.ac.state === 'suspended') { try { S.ac.resume(); } catch (e) {} }
+      return S.ac;
+    }
+
+    function stopAudio() {
+      for (var i = 0; i < S.timers.length; i++) clearTimeout(S.timers[i]);
+      S.timers = [];
+      for (var j = 0; j < S.nodes.length; j++) {
+        var n = S.nodes[j];
+        try { if (n.stop) n.stop(); } catch (e) {}
+        try { n.disconnect(); } catch (e) {}
+      }
+      S.nodes = [];
+    }
+
+    function sentRate(s) {
+      var e = EMO[s.emo] || EMO.calm;
+      return clamp(S.rate * e.rate, 0.5, 1.5);
+    }
+
+    function startNajm(s) {
+      var ac = ensureAudio();
+      if (!ac) { S.mode = 'visual'; return; }
+      S.nodes = [];
+      var rate = sentRate(s), e = EMO[s.emo] || EMO.calm;
+      var t0 = ac.currentTime + 0.06;
+      scheduleSentence(ac, S.master, s, { pitch: 172 * e.pitch, rate: rate }, t0, S.nodes);
+      S.audioStart = t0;
+      var gen = S.gen;
+      S.timers.push(setTimeout(function () { if (gen === S.gen) nextSentence(); }, (s.dur / rate + 0.18) * 1000));
+    }
+
+    function mouthFromAudio(s, pos) {
+      var est = sample(s.keys, Math.max(0, Math.min(pos, s.dur)));
+      if (!S.analyser || !S.ac) return est;
+      S.analyser.getByteTimeDomainData(S.wave);
+      var rms = 0, i, v;
+      for (i = 0; i < S.wave.length; i++) { v = (S.wave[i] - 128) / 128; rms += v * v; }
+      rms = Math.sqrt(rms / S.wave.length);
+      S.lastRms = rms;
+      if (rms < 0.006) return { open: 0.04, wide: 0.95 };
+      S.analyser.getByteFrequencyData(S.spec);
+      var binHz = S.ac.sampleRate / S.analyser.fftSize, b, num = 0, den = 0;
+      for (b = Math.floor(200 / binHz); b < Math.floor(1600 / binHz); b++) { num += b * S.spec[b]; den += S.spec[b]; }
+      S.lastRatio = den ? (num / den) * binHz : 0;
+      /* الفتحة مقاسة من الصوت نفسه، وشكل الفم (مدوّر/عريض) من حروف الكلام */
+      return { open: clamp((rms - 0.008) * 5.4, 0.05, 1.05), wide: est.wide };
+    }
+
     /* ---------- الكلام ---------- */
     function speak(text) {
       text = (text || '').replace(/\s+/g, ' ').trim();
@@ -276,7 +486,8 @@
       if (!sents.length) return false;
       S.queue = sents; S.qi = 0; S.speaking = true; S.gen++;
       if (!S.hasArabic) loadVoices();
-      S.mode = S.hasArabic ? 'audio' : 'visual';
+      S.mode = resolveMode();
+      if (S.mode === 'najm') ensureAudio();
       if (opts.onstate) opts.onstate(true);
       startSentence();
       return true;
@@ -290,6 +501,7 @@
       S.uttDone = false; S.boundaries = 0; S.lastWord = -1;
       S.emoName = s.emo;
       if (opts.onemo) opts.onemo(s.emo);
+      if (S.mode === 'najm') { startNajm(s); return; }
       if (S.mode !== 'audio') return;
       var gen = S.gen, e = EMO[s.emo] || EMO.calm;
       try {
@@ -329,6 +541,7 @@
 
     function stop() {
       S.speaking = false; S.cur = null; S.queue = []; S.mode = 'idle'; S.gen++;
+      stopAudio();
       if ('speechSynthesis' in global) { try { global.speechSynthesis.cancel(); } catch (e) {} }
       if (opts.onstate) opts.onstate(false);
     }
@@ -356,7 +569,11 @@
       var talking = false, target = { open: 0, wide: 1 };
       if (S.speaking && S.cur) {
         var s = S.cur, pos;
-        if (S.mode === 'audio') {
+        if (S.mode === 'najm') {
+          pos = (S.ac ? S.ac.currentTime : 0) - S.audioStart;
+          if (pos > s.dur / sentRate(s) + 0.35) { nextSentence(); }
+          if (S.speaking && S.cur) { talking = true; target = mouthFromAudio(s, pos); }
+        } else if (S.mode === 'audio') {
           pos = S.anchorEst + (t - S.anchorReal);
           if (pos > s.dur + 1.2 && S.uttDone) { nextSentence(); pos = 0; s = S.cur || s; }
           else if (t - S.sentStart > s.dur + 5) { nextSentence(); }
@@ -449,10 +666,14 @@
       isSpeaking: function () { return S.speaking; },
       setRate: function (r) { S.rate = clamp(+r || 0.95, 0.5, 1.4); },
       setEmotion: function (e) { S.fixedEmo = e || 'auto'; },
+      setVoiceMode: function (m) { S.voiceMode = (m === 'tts' || m === 'najm') ? m : 'auto'; },
+      voiceMode: function () { return S.voiceMode; },
+      activeVoice: function () { return resolveMode(); },
       emotion: function () { return S.emoName; },
       voices: function () { return S.voices; },
       setVoice: function (v) { S.voice = v || pickVoice(S.voices); S.hasArabic = !!S.voice; },
       hasArabicVoice: function () { return S.hasArabic; },
+      debug: function () { return { mode: S.mode, rms: S.lastRms || 0, ratio: S.lastRatio || 0, speaking: S.speaking }; },
       destroy: function () { stop(); if (S.raf) global.cancelAnimationFrame(S.raf); S.raf = 0; }
     };
 
@@ -460,5 +681,5 @@
     return api;
   }
 
-  global.Najm = { mount: mount, syllabify: syllabify, splitSentences: splitSentences };
+  global.Najm = { mount: mount, renderWav: renderWav, syllabify: syllabify, splitSentences: splitSentences };
 })(window);

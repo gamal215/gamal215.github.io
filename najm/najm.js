@@ -8,7 +8,7 @@
   var SVG = ''
   + '<svg id="nj-svg" viewBox="0 0 400 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="نجم">'
   + '<defs><clipPath id="nj-card"><rect x="10" y="10" width="372" height="486" rx="24"/></clipPath></defs>'
-  /* ------- poster backdrop (flat fills, hard shadow) ------- */
+  /* ------- لوحة الخلفية: تلوين مسطّح وظل حاد ------- */
   + '<rect x="20" y="26" width="372" height="486" rx="24" fill="#0b3d39" opacity=".14"/>'
   + '<rect x="10" y="10" width="372" height="486" rx="24" fill="#f3ead6"/>'
   + '<g clip-path="url(#nj-card)">'
@@ -20,7 +20,7 @@
   +   '<rect x="10" y="404" width="372" height="92" fill="#0f5c55"/>'
   +   '<rect x="10" y="404" width="372" height="9" fill="#0a4a45"/>'
   + '</g>'
-  /* ------- character ------- */
+  /* ------- الشخصية ------- */
   + '<g clip-path="url(#nj-card)"><g id="nj-char">'
   +   '<g id="nj-body">'
   +     '<rect x="183" y="298" width="34" height="52" rx="10" fill="#d99a6c"/>'
@@ -55,23 +55,25 @@
   +     '<path d="M148 216 q8 -34 52 -34 q44 0 52 34 q-12 -16 -52 -16 q-40 0 -52 16z" fill="#22302f"/>'
   +     '<path d="M143 222 q-5 22 1 40 q7 -12 7 -36z" fill="#22302f"/>'
   +     '<path d="M257 222 q5 22 -1 40 q-7 -12 -7 -36z" fill="#22302f"/>'
-  /* eyes */
   +     '<g id="nj-eyeL"><ellipse cx="176" cy="260" rx="13.5" ry="11.5" fill="#fdf6e6"/>'
   +       '<g id="nj-pupilL"><circle cx="176" cy="261" r="7" fill="#22302f"/><circle cx="178.5" cy="258" r="2.6" fill="#ffffff"/></g></g>'
   +     '<g id="nj-eyeR"><ellipse cx="224" cy="260" rx="13.5" ry="11.5" fill="#fdf6e6"/>'
   +       '<g id="nj-pupilR"><circle cx="224" cy="261" r="7" fill="#22302f"/><circle cx="226.5" cy="258" r="2.6" fill="#ffffff"/></g></g>'
+  +     '<g id="nj-eyeSmile" opacity="0">'
+  +       '<path d="M162 262 q14 -13 28 0" stroke="#22302f" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
+  +       '<path d="M210 262 q14 -13 28 0" stroke="#22302f" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
+  +     '</g>'
   +     '<g id="nj-browL"><rect x="160" y="238" width="32" height="7.5" rx="3.7" fill="#22302f"/></g>'
   +     '<g id="nj-browR"><rect x="208" y="238" width="32" height="7.5" rx="3.7" fill="#22302f"/></g>'
   +     '<path d="M196 272 l8 0 -4 8 z" fill="#c98a5f"/>'
-  +     '<ellipse cx="158" cy="286" rx="11" ry="6.5" fill="#e8836b" opacity=".3"/>'
-  +     '<ellipse cx="242" cy="286" rx="11" ry="6.5" fill="#e8836b" opacity=".3"/>'
-  /* mouth: smile when idle, open shape while talking */
+  +     '<ellipse id="nj-blushL" cx="158" cy="286" rx="11" ry="6.5" fill="#e8836b" opacity=".3"/>'
+  +     '<ellipse id="nj-blushR" cx="242" cy="286" rx="11" ry="6.5" fill="#e8836b" opacity=".3"/>'
   +     '<path id="nj-smile" d="M186 298 q14 9 28 0" stroke="#7a2b26" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
   +     '<g id="nj-mouthG" opacity="0">'
   +       '<ellipse id="nj-mouth" cx="200" cy="299" rx="16" ry="3" fill="#7a2b26"/>'
-  +       '<ellipse id="nj-tongue" cx="200" cy="305" rx="7" ry="3.4" fill="#c9635a"/>'
+  +       '<rect id="nj-teeth" x="192" y="295" width="16" height="3.4" rx="1.4" fill="#fffaf0" opacity="0"/>'
+  +       '<ellipse id="nj-tongue" cx="200" cy="303" rx="7" ry="3.2" fill="#c9635a" opacity="0"/>'
   +     '</g>'
-  /* graduation cap */
   +     '<rect x="166" y="192" width="68" height="22" rx="7" fill="#0e3230"/>'
   +     '<path d="M200 146 L288 176 L200 206 L112 176 Z" fill="#17494a"/>'
   +     '<path d="M112 176 L200 206 L200 216 L112 186 Z" fill="#0e3230"/>'
@@ -82,44 +84,129 @@
   + '</g></g>'
   + '</svg>';
 
-  var DIAC = /[\u064B-\u0652\u0670\u06D6-\u06ED]/g;
-  var AR_LETTER = /[\u0621-\u064A]/g;
+  /* ------------------------------------------------------------------ */
+  /* نطق عربي تقريبي: مقاطع من الحركات، ولو مفيش تشكيل بنقدّر الحركة      */
+  /* ------------------------------------------------------------------ */
 
-  /* تقدير عدد المقاطع في الكلمة: الحركات إن وُجدت، وإلا حرفان لكل مقطع تقريبًا */
-  function syllables(word) {
-    var w = word.replace(/\u0640/g, '');
-    var marks = (w.match(/[\u064B-\u0652]/g) || []).length;
-    var letters = (w.match(AR_LETTER) || []).length;
-    if (!letters) return 0;
-    if (marks) return Math.max(1, Math.min(letters, Math.round(marks + letters * 0.15)));
-    return Math.max(1, Math.round(letters * 0.45));
-  }
+  var MARK = { '\u064E': 'a', '\u064F': 'u', '\u0650': 'i', '\u064B': 'a', '\u064C': 'u', '\u064D': 'i' };
+  var LONGV = { '\u0627': 'a', '\u0649': 'a', '\u0623': 'a', '\u0622': 'a', '\u0625': 'i', '\u0626': 'i', '\u064A': 'i', '\u0624': 'u', '\u0648': 'u' };
+  var SUKUN = '\u0652', SHADDA = '\u0651';
+  var AR = /[\u0621-\u064A]/;
 
-  /* شكل الفم تقريبًا من حروف المقطع: مدوّر للواو، عريض للألف والياء */
-  function mouthShape(word, k) {
-    var w = word.replace(DIAC, '');
-    var i = Math.min(w.length - 1, Math.floor((k + 0.5) * w.length / Math.max(1, syllables(word))));
-    var ch = w.charAt(i);
-    if ('ومب'.indexOf(ch) >= 0) return { w: 0.78, o: 0.55 };
-    if ('اويى'.indexOf(ch) >= 0) return { w: 1.18, o: 0.85 };
-    if ('سصزثش'.indexOf(ch) >= 0) return { w: 1.05, o: 0.5 };
-    if ('عحهخغ'.indexOf(ch) >= 0) return { w: 1.0, o: 0.95 };
-    if ('فت'.indexOf(ch) >= 0) return { w: 0.95, o: 0.45 };
-    return { w: 0.92, o: 0.8 };
-  }
+  var VOW = {
+    a: { open: 1.0, wide: 1.12 },
+    i: { open: 0.52, wide: 1.2 },
+    u: { open: 0.6, wide: 0.62 }
+  };
 
-  function analyze(text) {
-    var parts = text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
-    var t = 0, words = [], totalSyl = 0;
-    for (var i = 0; i < parts.length; i++) {
-      var s = syllables(parts[i]);
-      var d = Math.max(0.18, s * 0.205);
-      words.push({ text: parts[i], syl: s, start: t, dur: d, end: t + d });
-      t += d + 0.055;
-      totalSyl += s;
+  /* شكل الفم لحرف ساكن: مقفول للشفايف، ضيّق للصفير، واسع للحلق */
+  var CONS = {
+    '\u0645': [0.04, 0.9], '\u0628': [0.04, 0.9], '\u0641': [0.2, 1.0],
+    '\u0633': [0.26, 1.1], '\u0635': [0.26, 1.05], '\u0632': [0.26, 1.05], '\u062B': [0.24, 1.05],
+    '\u062A': [0.3, 1.02], '\u062F': [0.3, 1.02], '\u0637': [0.34, 1.0], '\u0636': [0.34, 1.0],
+    '\u0638': [0.34, 1.0], '\u0646': [0.3, 1.0], '\u0644': [0.32, 1.05], '\u0631': [0.3, 0.95],
+    '\u0634': [0.3, 0.78], '\u062C': [0.3, 0.8], '\u0643': [0.42, 0.95], '\u0642': [0.42, 0.95],
+    '\u063A': [0.4, 0.9], '\u062E': [0.4, 0.9], '\u0639': [0.6, 1.0], '\u062D': [0.55, 1.0],
+    '\u0647': [0.5, 1.05], '\u0621': [0.5, 1.0], '\u0648': [0.45, 0.7], '\u064A': [0.35, 1.12]
+  };
+
+  function syllabify(word) {
+    var chars = Array.from(word), out = [], hasMark = false;
+    for (var m = 0; m < chars.length; m++) { if (MARK[chars[m]] || chars[m] === SUKUN) { hasMark = true; break; } }
+    var i = 0;
+    while (i < chars.length) {
+      var c = chars[i];
+      if (!AR.test(c)) { i++; continue; }
+      if ('\u0627\u0648\u064A\u0649'.indexOf(c) >= 0 && out.length && !out[out.length - 1].long) {
+        out[out.length - 1].vowel = LONGV[c] || 'a';
+        out[out.length - 1].long = true;
+        i++; continue;
+      }
+      var s = { onset: c, vowel: 'a', long: false, w: 1 };
+      var nxt = chars[i + 1];
+      if (nxt && MARK[nxt]) { s.vowel = MARK[nxt]; i++; }
+      else if (nxt === SUKUN) { s.vowel = null; i++; }
+      else if (nxt === SHADDA) { s.w = 1.3; i++; }
+      if (!hasMark) {
+        /* نص من غير تشكيل: نوّع الحركة بشكل ثابت من الحرف والموقع */
+        var code = c.charCodeAt(0) + out.length * 7;
+        s.vowel = code % 3 === 0 ? 'i' : (code % 3 === 1 ? 'a' : 'u');
+      }
+      out.push(s); i++;
     }
-    return { words: words, total: t, syl: totalSyl };
+    return out;
   }
+
+  function splitSentences(text) {
+    var out = [], buf = '', chars = Array.from(text);
+    for (var i = 0; i < chars.length; i++) {
+      buf += chars[i];
+      if (/[.؟!…]/.test(chars[i])) { if (buf.trim()) out.push(buf.trim()); buf = ''; }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out.length ? out : [text.trim()];
+  }
+
+  var PRAISE = /(برافو|أحسنت|احسنت|ممتاز|جميل|شاطر|عاش|تمام|صح|رائع|بطل)/;
+  var WARN = /(^|\s)(لا|خطأ|غلط|انتبه|خد بالك|احترس|ممنوع)(\s|$)/;
+
+  function detectEmotion(s) {
+    if (/[؟]\s*$/.test(s)) return 'curious';
+    if (PRAISE.test(s)) return 'happy';
+    if (/[!]\s*$/.test(s)) return 'happy';
+    if (WARN.test(s)) return 'firm';
+    return null;
+  }
+
+  function buildSentence(text, fixedEmo) {
+    var words = text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    var keys = [], list = [], t = 0, wordIdx = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i], syl = syllabify(w);
+      if (!syl.length) { t += 0.1; continue; }
+      var start = t;
+      for (var k = 0; k < syl.length; k++) {
+        var s = syl[k];
+        var d = 0.155 * (s.w || 1) * (s.long ? 1.5 : 1);
+        var cv = CONS[s.onset] || [0.3, 1.0];
+        var vv = VOW[s.vowel || 'a'] || VOW.a;
+        keys.push({ t: t + 0.01, open: cv[0] * 0.65, wide: cv[1] });
+        keys.push({ t: t + d * 0.28, open: cv[0] * 0.3 + vv.open * 0.8, wide: cv[1] * 0.45 + vv.wide * 0.55 });
+        keys.push({ t: t + d * 0.58, open: vv.open, wide: vv.wide });
+        keys.push({ t: t + d * 0.88, open: vv.open * 0.66, wide: vv.wide * 0.95 });
+        t += d;
+      }
+      keys.push({ t: t + 0.02, open: 0.06, wide: 0.9 });
+      list.push({ text: w, start: start, end: t, i: wordIdx++ });
+      var tail = /[،,;؛:]\s*$/.test(w) ? 0.17 : (/[.؟!…]\s*$/.test(w) ? 0.3 : 0.05);
+      t += tail;
+    }
+    return {
+      text: text, words: list, keys: keys, dur: Math.max(0.4, t),
+      emo: fixedEmo || detectEmotion(text) || 'calm'
+    };
+  }
+
+  function sample(keys, pos) {
+    if (!keys.length) return { open: 0, wide: 1 };
+    if (pos <= keys[0].t) return { open: keys[0].open, wide: keys[0].wide };
+    var i = 0;
+    while (i < keys.length - 1 && keys[i + 1].t <= pos) i++;
+    var a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
+    var f = b.t > a.t ? Math.min(1, Math.max(0, (pos - a.t) / (b.t - a.t))) : 0;
+    f = f * f * (3 - 2 * f);
+    return { open: a.open + (b.open - a.open) * f, wide: a.wide + (b.wide - a.wide) * f };
+  }
+
+  /* انفعالات: حواجب، عين، ابتسامة، ميل الراس، حيوية الإيد */
+  var EMO = {
+    calm:    { brow: 0,    tilt: 0,    eye: 1.00, smile: 0.35, head: 0,    gesture: 0.55, pitch: 1.00, rate: 1.00, oneBrow: 0, happyEyes: 0 },
+    happy:   { brow: -3.4, tilt: 2.2,  eye: 1.00, smile: 1.25, head: 3.0,  gesture: 1.00, pitch: 1.10, rate: 1.04, oneBrow: 0, happyEyes: 1 },
+    curious: { brow: -2.4, tilt: 4.5,  eye: 1.12, smile: 0.10, head: -5.5, gesture: 0.70, pitch: 1.05, rate: 0.98, oneBrow: 6.0, happyEyes: 0 },
+    firm:    { brow: 3.2,  tilt: -4.0, eye: 0.80, smile: -0.95, head: 0.8, gesture: 0.60, pitch: 0.93, rate: 0.96, oneBrow: 0, happyEyes: 0 }
+  };
+
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
   function pickVoice(voices) {
     var ar = [];
@@ -145,23 +232,24 @@
     var R = {
       head: $('nj-head'), body: $('nj-body'), hands: $('nj-hands'), glow: $('nj-glow'),
       eyeL: $('nj-eyeL'), eyeR: $('nj-eyeR'), pupilL: $('nj-pupilL'), pupilR: $('nj-pupilR'),
-      browL: $('nj-browL'), browR: $('nj-browR'),
-      smile: $('nj-smile'), mouthG: $('nj-mouthG'), mouth: $('nj-mouth'), tongue: $('nj-tongue'),
-      tassel: $('nj-tassel')
+      browL: $('nj-browL'), browR: $('nj-browR'), blushL: $('nj-blushL'), blushR: $('nj-blushR'),
+      eyeSmile: $('nj-eyeSmile'), smile: $('nj-smile'), mouthG: $('nj-mouthG'), mouth: $('nj-mouth'), teeth: $('nj-teeth'),
+      tongue: $('nj-tongue'), tassel: $('nj-tassel')
     };
 
     var S = {
-      speaking: false, words: [], total: 0, anchorEst: 0, anchorReal: 0,
-      utt: null, uttDone: false, boundaries: 0, hold: false, holdStart: 0,
-      rate: opts.rate || 0.95, pitch: opts.pitch || 1.02,
-      voice: null, voices: [], voiceLang: opts.voiceLang || 'ar-EG',
-      blinkAt: 1.6, blinkT: -1, nod: 0, brow: 0, glance: 0, gesture: 0,
-      talkingSince: 0, raf: 0, last: 0, t: 0, hasArabic: null
+      speaking: false, mode: 'idle', queue: [], qi: 0, cur: null,
+      anchorEst: 0, anchorReal: 0, sentStart: 0, uttDone: false, boundaries: 0, gen: 0,
+      rate: opts.rate || 0.95, pitch: opts.pitch || 1.02, fixedEmo: opts.emotion || 'auto',
+      voice: null, voices: [], voiceLang: opts.voiceLang || 'ar-EG', hasArabic: null,
+      openS: 0, wideS: 1, emo: { brow: 0, tilt: 0, eye: 1, smile: 0.35, head: 0, gesture: 0.55, oneBrow: 0, happyEyes: 0 },
+      emoName: 'calm',
+      blinkAt: 1.6, blinkT: -1, nod: 0, browHit: 0, gesture: 0, lastWord: -1,
+      raf: 0, last: 0, t: 0, lookX: 0, lookY: 0
     };
 
     function now() { return (global.performance && performance.now ? performance.now() : Date.now()) / 1000; }
 
-    /* ---------- voices ---------- */
     function loadVoices() {
       if (!('speechSynthesis' in global)) { S.hasArabic = false; return; }
       S.voices = global.speechSynthesis.getVoices() || [];
@@ -174,67 +262,87 @@
       global.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    /* ---------- speech ---------- */
+    /* ---------- الكلام ---------- */
     function speak(text) {
       text = (text || '').replace(/\s+/g, ' ').trim();
       if (!text) return false;
       stop();
-      var A = analyze(text);
-      S.words = A.words; S.total = A.total;
-      S.speaking = true; S.uttDone = false; S.boundaries = 0; S.hold = false;
-      S.anchorEst = 0; S.anchorReal = now(); S.talkingSince = now();
-      S.gesture = 1;
-      if ('speechSynthesis' in global) {
-        try {
-          var u = new SpeechSynthesisUtterance(text);
-          if (!S.voice) loadVoices();
-          if (S.voice) { u.voice = S.voice; u.lang = S.voice.lang; } else { u.lang = S.voiceLang; }
-          u.rate = S.rate; u.pitch = S.pitch;
-          u.onboundary = function (e) { if (typeof e.charIndex === 'number') onBoundary(e.charIndex); };
-          u.onend = function () { S.uttDone = true; };
-          u.onerror = function () { S.uttDone = true; };
-          S.utt = u;
-          global.speechSynthesis.speak(u);
-        } catch (err) { S.uttDone = true; }
-      } else { S.uttDone = true; }
+      var fixed = S.fixedEmo && S.fixedEmo !== 'auto' ? S.fixedEmo : null;
+      var sents = [];
+      splitSentences(text).forEach(function (s) {
+        var b = buildSentence(s, fixed);
+        if (b.words.length) sents.push(b);
+      });
+      if (!sents.length) return false;
+      S.queue = sents; S.qi = 0; S.speaking = true; S.gen++;
+      if (!S.hasArabic) loadVoices();
+      S.mode = S.hasArabic ? 'audio' : 'visual';
       if (opts.onstate) opts.onstate(true);
+      startSentence();
       return true;
     }
 
+    function startSentence() {
+      var s = S.queue[S.qi];
+      if (!s) { finish(); return; }
+      S.cur = s; S.anchorEst = 0; S.anchorReal = now(); S.sentStart = now();
+      S.uttDone = false; S.boundaries = 0; S.lastWord = -1;
+      if (s.emo !== S.emoName) { S.emoName = s.emo; if (opts.onemo) opts.onemo(s.emo); }
+      if (S.mode !== 'audio') return;
+      var gen = S.gen, e = EMO[s.emo] || EMO.calm;
+      try {
+        var u = new SpeechSynthesisUtterance(s.text);
+        if (S.voice) { u.voice = S.voice; u.lang = S.voice.lang; } else { u.lang = S.voiceLang; }
+        u.rate = clamp(S.rate * e.rate, 0.5, 1.6);
+        u.pitch = clamp(S.pitch * e.pitch, 0.6, 1.6);
+        u.onboundary = function (ev) { if (gen === S.gen && typeof ev.charIndex === 'number') onBoundary(ev.charIndex); };
+        u.onend = function () { if (gen === S.gen) nextSentence(); };
+        u.onerror = function () { if (gen === S.gen) S.uttDone = true; };
+        global.speechSynthesis.speak(u);
+      } catch (err) { S.uttDone = true; }
+    }
+
+    function nextSentence() {
+      S.qi++;
+      if (S.qi >= S.queue.length) finish(); else startSentence();
+    }
+
     function onBoundary(charIndex) {
-      var seen = 0;
-      for (var i = 0; i < S.words.length; i++) {
-        var len = S.words[i].text.length + 1;
+      var seen = 0, list = S.cur ? S.cur.words : [];
+      for (var i = 0; i < list.length; i++) {
+        var len = list[i].text.length + 1;
         if (charIndex < seen + len) {
           S.boundaries++;
-          S.anchorEst = S.words[i].start;
+          S.anchorEst = list[i].start;
           S.anchorReal = now();
-          S.nod = 1;
-          if (/[.؟!،:]$/.test(S.words[i].text)) { S.brow = 1; S.gesture = 1; }
+          S.nod = Math.max(S.nod, 0.7);
+          if (/[.؟!،:]$/.test(list[i].text)) { S.browHit = 1; S.gesture = 1; }
           return;
         }
         seen += len;
       }
     }
 
+    function finish() { stop(); }
+
     function stop() {
-      S.speaking = false; S.hold = false; S.words = [];
+      S.speaking = false; S.cur = null; S.queue = []; S.mode = 'idle'; S.gen++;
       if ('speechSynthesis' in global) { try { global.speechSynthesis.cancel(); } catch (e) {} }
-      S.utt = null;
       if (opts.onstate) opts.onstate(false);
     }
 
-    /* ---------- animation ---------- */
+    /* ---------- الرسم ---------- */
     function frame() {
       var t = now();
       var dt = Math.min(0.05, S.last ? t - S.last : 0.016);
       S.last = t; S.t += dt;
 
-      /* idle rhythms */
       var breath = Math.sin(S.t * 1.45) * 1.9;
       var sway = Math.sin(S.t * 0.62) * 1.5;
+      var smooth = 1 - Math.exp(-dt * 24);
+      var esmooth = 1 - Math.exp(-dt * 9);
 
-      /* blink */
+      /* رمشة */
       var eyeOpen = 1;
       if (S.blinkT >= 0) {
         var bp = (t - S.blinkT) / 0.16;
@@ -242,67 +350,83 @@
         else eyeOpen = Math.abs(Math.cos(bp * Math.PI));
       } else if (t >= S.blinkAt) { S.blinkT = t; }
 
-      /* speech position */
-      var open = 0, wide = 1, talking = false;
-      if (S.speaking) {
-        var pos = S.anchorEst + (t - S.anchorReal);
-        if (pos >= S.total) {
-          if (S.uttDone || S.boundaries > 0) {
-            stop();
-          } else {
-            if (!S.hold) { S.hold = true; S.holdStart = t; }
-            if (t - S.holdStart > Math.max(6, S.total * 1.6)) stop();
+      /* وضع الكلام */
+      var talking = false, target = { open: 0, wide: 1 };
+      if (S.speaking && S.cur) {
+        var s = S.cur, pos;
+        if (S.mode === 'audio') {
+          pos = S.anchorEst + (t - S.anchorReal);
+          if (pos > s.dur + 1.2 && S.uttDone) { nextSentence(); pos = 0; s = S.cur || s; }
+          if (S.cur) {
             talking = true;
-            var hp = (t - S.holdStart) * 3.1;
-            open = 0.34 + 0.3 * Math.abs(Math.sin(hp));
-            wide = 0.9 + 0.2 * Math.sin(hp * 0.5);
+            target = sample(s.keys, Math.min(pos, s.dur));
+            if (pos > s.dur) target = { open: 0.28 + 0.22 * Math.abs(Math.sin(t * 3.2)), wide: 0.95 };
           }
         } else {
-          talking = true;
-          for (var i = 0; i < S.words.length; i++) {
-            var w = S.words[i];
-            if (pos >= w.start && pos < w.end) {
-              var frac = (pos - w.start) / w.dur;
-              var k = Math.min(w.syl - 1, Math.floor(frac * w.syl));
-              var u = frac * w.syl - k;
-              var shape = mouthShape(w.text, k);
-              open = Math.sin(Math.PI * u) * (0.62 + 0.38 * Math.abs(Math.sin((i + 1) * 1.7 + k)));
-              open *= shape.o;
-              wide = shape.w;
-              if (u < 0.06 && k === 0) S.nod = Math.max(S.nod, 0.55);
-              break;
-            }
-          }
+          pos = t - S.sentStart;
+          if (pos > s.dur) { nextSentence(); if (!S.speaking) { talking = false; } }
+          if (S.speaking && S.cur) { talking = true; target = sample(S.cur.keys, Math.max(0, pos)); }
+        }
+        /* إيماءة عند بداية كل كلمة */
+        if (talking && S.cur) {
+          var wi = -1;
+          for (var q = 0; q < S.cur.words.length; q++) { if (pos >= S.cur.words[q].start && pos < S.cur.words[q].end) { wi = S.cur.words[q].i; break; } }
+          if (wi >= 0 && wi !== S.lastWord) { S.lastWord = wi; S.nod = Math.max(S.nod, 0.5); }
         }
       }
 
-      /* decay the little impulses */
-      S.nod *= Math.pow(0.002, dt);
-      S.brow *= Math.pow(0.02, dt);
+      /* نعومة الفم والانفعال */
+      S.openS += (target.open - S.openS) * smooth;
+      S.wideS += (target.wide - S.wideS) * smooth;
+      var emo = EMO[S.emoName] || EMO.calm;
+      for (var k in emo) { if (typeof emo[k] === 'number') S.emo[k] += (emo[k] - S.emo[k]) * esmooth; }
+      if (!talking) { S.emo.smile += (0.35 - S.emo.smile) * esmooth; }
+
+      S.nod *= Math.pow(0.0015, dt);
+      S.browHit *= Math.pow(0.02, dt);
       S.gesture *= Math.pow(0.02, dt);
 
-      var headRot = sway * 0.5 + (S.nod * 2.6) + (talking ? Math.sin(t * 2.3) * 0.5 : 0);
-      var headY = breath * 0.35 + (S.nod * 2.4) - (talking ? 1.2 : 0);
-      var browY = -S.brow * 3.4 - (talking ? 0.8 : 0);
+      var headRot = sway * 0.5 + S.emo.head + S.nod * 2.6 + (talking ? Math.sin(t * 2.3) * 0.5 : 0);
+      var headY = breath * 0.35 + S.nod * 2.4 - (talking ? 1.2 : 0);
+      var browY = -S.browHit * 3.2 + S.emo.brow - (talking ? 0.8 : 0);
+      var eyeScale = S.emo.eye * eyeOpen;
 
       R.head.setAttribute('transform', 'translate(' + (sway * 0.7).toFixed(2) + ',' + headY.toFixed(2) + ') rotate(' + headRot.toFixed(2) + ',200,330)');
       R.body.setAttribute('transform', 'translate(0,' + (breath * 0.5).toFixed(2) + ')');
-      R.eyeL.setAttribute('transform', 'translate(176,260) scale(1,' + eyeOpen.toFixed(3) + ') translate(-176,-260)');
-      R.eyeR.setAttribute('transform', 'translate(224,260) scale(1,' + eyeOpen.toFixed(3) + ') translate(-224,-260)');
-      R.pupilL.setAttribute('transform', 'translate(' + (Math.sin(S.t * 0.37) * 1.3).toFixed(2) + ',' + (Math.cos(S.t * 0.29) * 0.8).toFixed(2) + ')');
-      R.pupilR.setAttribute('transform', 'translate(' + (Math.sin(S.t * 0.37) * 1.3).toFixed(2) + ',' + (Math.cos(S.t * 0.29) * 0.8).toFixed(2) + ')');
-      R.browL.setAttribute('transform', 'translate(0,' + browY.toFixed(2) + ')');
-      R.browR.setAttribute('transform', 'translate(0,' + browY.toFixed(2) + ')');
+      var he = clamp(S.emo.happyEyes, 0, 1);
+      R.eyeL.setAttribute('opacity', (1 - he).toFixed(2));
+      R.eyeR.setAttribute('opacity', (1 - he).toFixed(2));
+      R.eyeSmile.setAttribute('opacity', he.toFixed(2));
+      R.eyeL.setAttribute('transform', 'translate(176,260) scale(1,' + eyeScale.toFixed(3) + ') translate(-176,-260)');
+      R.eyeR.setAttribute('transform', 'translate(224,260) scale(1,' + eyeScale.toFixed(3) + ') translate(-224,-260)');
+      var lx = Math.sin(S.t * 0.37) * 1.3, ly = Math.cos(S.t * 0.29) * 0.8;
+      R.pupilL.setAttribute('transform', 'translate(' + lx.toFixed(2) + ',' + ly.toFixed(2) + ')');
+      R.pupilR.setAttribute('transform', 'translate(' + lx.toFixed(2) + ',' + ly.toFixed(2) + ')');
+      R.browL.setAttribute('transform', 'translate(0,' + (browY - S.emo.oneBrow).toFixed(2) + ') rotate(' + (-S.emo.tilt).toFixed(2) + ',160,241)');
+      R.browR.setAttribute('transform', 'translate(0,' + browY.toFixed(2) + ') rotate(' + (S.emo.tilt).toFixed(2) + ',240,241)');
+      var blush = clamp(0.14 + S.emo.smile * 0.22, 0.05, 0.45);
+      R.blushL.setAttribute('opacity', blush.toFixed(2));
+      R.blushR.setAttribute('opacity', blush.toFixed(2));
 
-      if (talking || open > 0.02) {
+      /* الفم */
+      var open = S.openS, wide = S.wideS;
+      if (talking || open > 0.03) {
+        var ry = 1.6 + open * 12.6, rx = 10 + open * 7 * wide;
         R.smile.setAttribute('opacity', '0');
         R.mouthG.setAttribute('opacity', '1');
-        R.mouth.setAttribute('ry', (2 + open * 12).toFixed(2));
-        R.mouth.setAttribute('rx', (10 + open * 7 * wide).toFixed(2));
-        R.tongue.setAttribute('opacity', open > 0.35 ? '1' : '0');
-        R.tongue.setAttribute('cy', (297 + open * 9).toFixed(2));
+        R.mouth.setAttribute('ry', ry.toFixed(2));
+        R.mouth.setAttribute('rx', rx.toFixed(2));
+        R.teeth.setAttribute('opacity', open > 0.48 ? '1' : '0');
+        R.teeth.setAttribute('y', (299 - ry + 1.6).toFixed(1));
+        R.teeth.setAttribute('x', (200 - rx * 0.52).toFixed(1));
+        R.teeth.setAttribute('width', (rx * 1.04).toFixed(1));
+        R.tongue.setAttribute('opacity', open > 0.32 ? '1' : '0');
+        R.tongue.setAttribute('cy', (299 + ry * 0.42).toFixed(1));
+        R.tongue.setAttribute('rx', (rx * 0.44).toFixed(1));
       } else {
+        var sm = clamp(S.emo.smile, -1, 1);
         R.smile.setAttribute('opacity', '1');
+        R.smile.setAttribute('d', 'M186 297 q14 ' + (9 * sm).toFixed(1) + ' 28 0');
         R.mouthG.setAttribute('opacity', '0');
       }
 
@@ -316,11 +440,13 @@
     function start() { if (!S.raf) { S.last = 0; S.raf = global.requestAnimationFrame(frame); } }
 
     var api = {
-      speak: speak,
-      stop: stop,
+      speak: speak, stop: stop,
       isSpeaking: function () { return S.speaking; },
-      setRate: function (r) { S.rate = Math.min(1.4, Math.max(0.5, +r || 0.95)); },
+      setRate: function (r) { S.rate = clamp(+r || 0.95, 0.5, 1.4); },
+      setEmotion: function (e) { S.fixedEmo = e || 'auto'; },
+      emotion: function () { return S.emoName; },
       voices: function () { return S.voices; },
+      setVoice: function (v) { S.voice = v || pickVoice(S.voices); S.hasArabic = !!S.voice; },
       hasArabicVoice: function () { return S.hasArabic; },
       destroy: function () { stop(); if (S.raf) global.cancelAnimationFrame(S.raf); S.raf = 0; }
     };
@@ -329,5 +455,5 @@
     return api;
   }
 
-  global.Najm = { mount: mount, syllables: syllables };
+  global.Najm = { mount: mount, syllabify: syllabify, splitSentences: splitSentences };
 })(window);

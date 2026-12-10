@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نجم بيتكلم — جمال أيمن</title>
-<meta name="description" content="نجم: شخصية بتتكلم بصوت جهازك. اكتب كلام عربي وهي تقوله بصوت عالٍ مع حركة شفايف ووجه. كلها في المتصفح، بدون تسجيل وبدون رفع أي حاجة.">
+<meta name="description" content="نجم: شخصية بتتكلم بصوت جهازك. اكتب كلام عربي وهي تقوله بصوت عالٍ مع حركة شفايف ووجه وتعبير. كلها في المتصفح، بدون تسجيل وبدون رفع أي حاجة.">
 <meta name="author" content="جمال أيمن">
 <meta name="theme-color" content="#0f5c55">
 <meta property="og:type" content="website">
 <meta property="og:title" content="نجم بيتكلم — جمال أيمن">
-<meta property="og:description" content="اكتب كلام عربي ونجم تقوله بصوت جهازك، مع حركة شفايف ووجه.">
+<meta property="og:description" content="اكتب كلام عربي ونجم تقوله بصوت جهازك، مع حركة شفايف وتعبير.">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://gamal215.github.io/najm/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#faf7f0;--ink:#1d2a2a;--mut:#5c6b6b;--acc:#0f5c55;--line:#e2dccb;--gold:#f2ce56}
 *{box-sizing:border-box}
@@ -23,45 +25,51 @@ h1{font-size:1.45rem;margin:0;color:var(--acc);line-height:1.35}
 .sub{margin:2px 0 10px;color:var(--mut);font-size:.95rem}
 #stage{display:block;width:100%;max-width:400px;margin:0 auto;height:auto}
 #stage svg{display:block;width:100%;height:auto}
-.row{display:flex;gap:8px;margin-top:10px}
+.lbl{display:block;margin:10px 0 4px;font-size:.85rem;color:var(--mut)}
 button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .primary{flex:1;background:var(--acc);color:#fff}
 .primary:active{background:#0b4640}
 .ghost{background:#efe7d6;color:var(--ink);border:1px solid var(--line)}
-textarea{width:100%;min-height:86px;resize:vertical;font:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:10px}
+textarea{width:100%;min-height:80px;resize:vertical;font:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0}
-.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:.86rem;color:var(--acc);cursor:pointer}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:.86rem;color:var(--acc);cursor:pointer;font-weight:400}
 .chip:active{background:#f2ece0}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.seg button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:400;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
 .speed{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:.88rem;color:var(--mut)}
 .speed input{flex:1;accent-color:var(--acc)}
+select{font:inherit;font-size:.88rem;padding:7px 9px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);max-width:100%}
 .note{margin:9px 0 0;font-size:.83rem;color:var(--mut);min-height:1.2em}
 .note.warn{color:#8a4b1f}
 footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:.82rem;line-height:1.7}
 @media(prefers-color-scheme:dark){
   :root{--bg:#121a1a;--ink:#e8efee;--mut:#9fb0ae;--acc:#5fd0c4;--line:#2a3838}
-  textarea{background:#16211f;color:var(--ink)}
+  textarea,select{background:#16211f;color:var(--ink)}
   .ghost{background:#1a2624;color:var(--ink)}
-  .chip{background:#16211f}
+  .chip,.seg button{background:#16211f;color:var(--ink)}
+  .seg button[aria-pressed="true"]{color:#0b1514}
 }
-@media(prefers-reduced-motion:reduce){#stage{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <main>
   <p class="brand"><a href="/">جمال أيمن</a></p>
   <h1>نجم بيتكلم</h1>
-  <p class="sub">اكتب كلام عربي تحت، ونجم هتقوله بصوت جهازك وهي بتحرّك شفايفها ووجهها.</p>
+  <p class="sub">اكتب كلام عربي، ونجم هتقوله بصوت جهازك، بشفايف بتتحرك مع الكلام وتعبير على قد المعنى.</p>
 
   <div id="stage" aria-live="off"></div>
 
-  <label for="txt" class="brand" style="display:block;margin-top:8px">الكلام</label>
-  <textarea id="txt" placeholder="اكتب هنا الكلام اللي عايز نجم تقوله…">أهلاً بيك يا جمال. أنا نجم، وأنا هتكلم معاك بصوت جهازك.</textarea>
+  <label class="lbl" for="txt">الكلام</label>
+  <textarea id="txt" placeholder="اكتب هنا الكلام اللي عايز نجم تقوله…">السلام عليكم يا مستر جمال. أنا نجم، وهقولك الدرس النهارده عن الجملة الاسمية: مبتدأ وخبر. يلا نبدأ مع بعض!</textarea>
 
   <div class="chips">
-    <button class="chip" type="button">إزيك يا مستر جمال</button>
-    <button class="chip" type="button">الدرس النهارده عن الجملة الاسمية</button>
-    <button class="chip" type="button">برافو عليك! كده الإجابة صح</button>
+    <button class="chip" type="button">السلام عليكم يا مستر جمال. إزيك النهارده؟</button>
+    <button class="chip" type="button">برافو عليك! الإجابة صح تمام.</button>
+    <button class="chip" type="button">الدرس النهارده عن الجملة الاسمية: مبتدأ وخبر، زي: العلمُ نورٌ.</button>
+    <button class="chip" type="button">لا يا بطل، راجع الآية تاني قبل ما نكمل.</button>
   </div>
 
   <div class="row">
@@ -69,10 +77,24 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     <button id="stop" class="ghost" type="button">وقّف</button>
   </div>
 
+  <label class="lbl">التعبير</label>
+  <div class="seg" id="emo">
+    <button type="button" data-e="auto" aria-pressed="true">تلقائي من الكلام</button>
+    <button type="button" data-e="calm">هدوء</button>
+    <button type="button" data-e="happy">فرح</button>
+    <button type="button" data-e="curious">تساؤل</button>
+    <button type="button" data-e="firm">جدّ</button>
+  </div>
+
   <div class="speed">
     <span>السرعة</span>
     <input id="rate" type="range" min="0.7" max="1.25" step="0.05" value="0.95" aria-label="سرعة الكلام">
     <span id="ratev">0.95</span>
+  </div>
+
+  <div id="voiceRow" style="margin-top:8px;display:none">
+    <label class="lbl" for="voice">الصوت</label>
+    <select id="voice"></select>
   </div>
 
   <p id="note" class="note"></p>
@@ -89,37 +111,74 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
   var txt = document.getElementById('txt');
   var rate = document.getElementById('rate');
   var ratev = document.getElementById('ratev');
-  var ctl = Najm.mount(document.getElementById('stage'), {
+  var stageEl = document.getElementById('stage');
+  var voiceSel = document.getElementById('voice');
+  var voiceRow = document.getElementById('voiceRow');
+
+  var ctl = Najm.mount(stageEl, {
     onvoices: function(voices, voice){
+      var ar = voices.filter(function(v){ return /^ar/i.test(v.lang); });
       if (!voice) {
         note.className = 'note warn';
         note.textContent = 'المتصفح ده مش لاقي صوت عربي على الجهاز. الحركة شغالة، بس الصوت نفسه ممكن ميتسمعش.';
+        voiceRow.style.display = 'none';
+        return;
+      }
+      note.className = 'note';
+      note.textContent = 'الصوت: ' + (voice.name || voice.lang) + ' — شغال على الجهاز نفسه.';
+      if (ar.length > 1) {
+        voiceRow.style.display = '';
+        voiceSel.innerHTML = '';
+        ar.forEach(function(v, i){
+          var o = document.createElement('option');
+          o.value = i;
+          o.textContent = (v.name || v.lang) + ' (' + v.lang + ')';
+          if (v === voice) o.selected = true;
+          voiceSel.appendChild(o);
+        });
+        voiceSel.onchange = function(){ ctl.setVoice(ar[+voiceSel.value]); };
       } else {
-        note.className = 'note';
-        note.textContent = 'الصوت: ' + (voice.name || voice.lang) + ' — شغال على الجهاز نفسه.';
+        voiceRow.style.display = 'none';
       }
     },
-    onstate: function(on){ document.getElementById('speak').textContent = on ? 'بتتكلم…' : 'خلّيها تتكلم'; }
+    onstate: function(on){
+      document.getElementById('speak').textContent = on ? 'بتتكلم…' : 'خلّيها تتكلم';
+    }
   });
-  var stageEl = document.getElementById('stage');
+
   function ensureVisible(){
     var r = stageEl.getBoundingClientRect();
     if (r.top < -40 || r.bottom < 140) {
       try { stageEl.scrollIntoView({behavior:'smooth', block:'center'}); } catch(e){ stageEl.scrollIntoView(); }
     }
   }
-  document.getElementById('speak').onclick = function(){ ensureVisible(); ctl.speak(txt.value); };
+  function say(text){ ensureVisible(); ctl.speak(text); }
+
+  document.getElementById('speak').onclick = function(){ say(txt.value); };
   document.getElementById('stop').onclick = function(){ ctl.stop(); };
   txt.addEventListener('keydown', function(e){
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ensureVisible(); ctl.speak(txt.value); }
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); say(txt.value); }
   });
   rate.oninput = function(){ ratev.textContent = (+rate.value).toFixed(2); ctl.setRate(+rate.value); };
+
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
-    c.onclick = function(){ txt.value = c.textContent; ensureVisible(); ctl.speak(c.textContent); };
+    c.onclick = function(){ txt.value = c.textContent; say(c.textContent); };
   });
-  if (location.search.indexOf('auto=1') >= 0) {
-    setTimeout(function(){ ctl.speak(txt.value); }, 400);
+
+  Array.prototype.forEach.call(document.querySelectorAll('#emo button'), function(b){
+    b.onclick = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#emo button'), function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      ctl.setEmotion(b.dataset.e);
+    };
+  });
+
+  var qs = new URLSearchParams(location.search);
+  if (qs.get('emo')) {
+    var b = document.querySelector('#emo button[data-e="' + qs.get('emo') + '"]');
+    if (b) b.click();
   }
+  if (qs.get('auto') === '1') setTimeout(function(){ ctl.speak(qs.get('text') || txt.value); }, 400);
 })();
 </script>
 </body>

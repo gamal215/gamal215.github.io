@@ -287,7 +287,8 @@
       if (!s) { finish(); return; }
       S.cur = s; S.anchorEst = 0; S.anchorReal = now(); S.sentStart = now();
       S.uttDone = false; S.boundaries = 0; S.lastWord = -1;
-      if (s.emo !== S.emoName) { S.emoName = s.emo; if (opts.onemo) opts.onemo(s.emo); }
+      S.emoName = s.emo;
+      if (opts.onemo) opts.onemo(s.emo);
       if (S.mode !== 'audio') return;
       var gen = S.gen, e = EMO[s.emo] || EMO.calm;
       try {

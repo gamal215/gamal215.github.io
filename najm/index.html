@@ -77,7 +77,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
     <button id="stop" class="ghost" type="button">وقّف</button>
   </div>
 
-  <label class="lbl">التعبير</label>
+  <label class="lbl">التعبير <span id="emoNow" style="color:var(--acc)"></span></label>
   <div class="seg" id="emo">
     <button type="button" data-e="auto" aria-pressed="true">تلقائي من الكلام</button>
     <button type="button" data-e="calm">هدوء</button>
@@ -140,6 +140,10 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
       } else {
         voiceRow.style.display = 'none';
       }
+    },
+    onemo: function(name){
+      var names = {calm:'هدوء', happy:'فرح', curious:'تساؤل', firm:'جدّ'};
+      document.getElementById('emoNow').textContent = names[name] ? '— ' + names[name] : '';
     },
     onstate: function(on){
       document.getElementById('speak').textContent = on ? 'بتتكلم…' : 'خلّيها تتكلم';

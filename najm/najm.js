@@ -174,17 +174,74 @@
     return null;
   }
 
-  var EMPH = /(أهم|اهم|لكن|لازم|ممنوع|خطأ|غلط|انتبه|بالك|احترس|ركز|برافو|ممتاز|أوي|اوي|بجد|دايماً|دائماً|أبداً|ابدا|مش|بس|بطل|صح|كل)/;
+  /* كلمات بتاخد التشديد لما الجملة تكون مدح أو تصحيح أو تنبيه */
+  var EMPH_WORD = /^(أهم|اهم|لكن|لازم|ممنوع|خطأ|غلط|انتبه|بالك|احترس|ركز|برافو|ممتاز|أوي|اوي|بجد|دايماً|دائماً|أبداً|ابدا|مش|بطل|صح)$/;
 
-  function pickEmphasis(words) {
-    var i, best = -1, bestLen = 0, longest = -1;
-    for (i = 0; i < words.length; i++) {
-      var w = words[i].replace(/[^\u0621-\u064A]/g, '');
-      if (best < 0 && EMPH.test(w)) best = i;
-      if (w.length > bestLen) { bestLen = w.length; longest = i; }
+  /* كلمات مالهاش وزن في الجملة، مش بنشدد عليها */
+  var STOP = ('من في على إلى الي عن أن ان إن اللي ما لا مع بعد قبل كل هو هي دي ده زي أو ثم لكن بس عند بين حتى قد كان كانت يكون بتبقى بقي ' +
+    'اللي اللي واحدة واحد شيء حاجة كده كذلك أيضا كمان ولا فيه فيها منه منها ليه علشان عشان').split(' ');
+
+  function clean(w) { return String(w).replace(/[^\u0621-\u064A]/g, ''); }
+  /* «وفي» و«وبين» مش كلمات معنى، بنشيل و/ف من الأول قبل ما نحكم */
+  function core(w) {
+    var c = clean(w);
+    if (c.length > 2 && (c.charAt(0) === '\u0648' || c.charAt(0) === '\u0641')) return c.slice(1);
+    return c;
+  }
+
+  var COP = ['هو', 'هي', 'يعني', 'بتعني', 'معناه', 'معناها', 'اختصار', 'تعريف', 'اسمها'];
+
+  /* ماينفعش نشدد على كلمة وظيفة زي «وهي» أو «في» */
+  function validIdx(words, idx) {
+    if (idx < 0 || idx >= words.length) return -1;
+    var c = core(words[idx]);
+    if (!c || c.length < 3 || STOP.indexOf(c) >= 0 || COP.indexOf(c) >= 0) return -1;
+    return idx;
+  }
+
+  /* الكلمة اللي الجملة بتتكلم عنها: كلمة مقتبسة، أو موضوع التعريف، وإلا أول كلمة معنى */
+  function pickEmphasis(words, text, emo) {
+    var i, w, best = -1;
+
+    /* ١) كلمة تحذير/مدح/تصحيح — بس لما الجملة نفسها بنبرة مش هدوء */
+    if (emo && emo !== 'calm') {
+      for (i = 0; i < words.length; i++) {
+        w = clean(words[i]);
+        if (w && EMPH_WORD.test(w) && validIdx(words, i) >= 0) return i;
+      }
     }
-    if (best >= 0) return best;
-    return bestLen >= 4 ? longest : -1;
+
+    /* ٢) موضوع التعريف: الكلمة اللي قبل هو/هي/يعني/معناه/اختصار */
+    for (i = 1; i <= 3 && i < words.length; i++) {
+      if (COP.indexOf(core(words[i])) >= 0) {
+        for (var j = i - 1; j >= 0; j--) {
+          var cj = core(words[j]);
+          if (cj.length >= 3 && STOP.indexOf(cj) < 0 && validIdx(words, j) >= 0) return j;
+        }
+        break;
+      }
+    }
+
+    /* ٣) كلمة بين علامات تنصيص: «فسوّى» */
+    var q = String(text || '').match(/[«"]([^»"]{2,40})[»"]/);
+    if (q) {
+      var qt = q[1].replace(/\s+/g, ' ').trim();
+      for (i = 0; i < words.length; i++) { if (clean(words[i]) && qt.indexOf(clean(words[i])) >= 0 && validIdx(words, i) >= 0) return i; }
+    }
+
+    /* ٤) أول كلمة ليها معنى في الجملة */
+    for (i = 0; i < words.length; i++) {
+      var cw2 = core(words[i]);
+      if (cw2.length >= 3 && STOP.indexOf(cw2) < 0 && validIdx(words, i) >= 0) return i;
+    }
+
+    /* ٥) أطول كلمة */
+    var bestLen = 0;
+    for (i = 0; i < words.length; i++) {
+      w = clean(words[i]);
+      if (w.length > bestLen) { bestLen = w.length; best = i; }
+    }
+    return bestLen >= 3 ? validIdx(words, best) : -1;
   }
 
   function pauseAfter(w) {
@@ -199,7 +256,8 @@
 
   function buildSentence(text, fixedEmo) {
     var words = text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
-    var emphIdx = pickEmphasis(words);
+    var emoName = fixedEmo || detectEmotion(text) || 'calm';
+    var emphIdx = pickEmphasis(words, text, emoName);
     var isQ = /[؟]\s*$/.test(text);
     var breath = (words.length >= 9 || text.replace(/\s+/g, ' ').length >= 55) ? 0.3 : 0;
     var keys = [], list = [], segs = [], t = breath, wordIdx = 0;
@@ -217,7 +275,7 @@
         var d = 0.155 * (s.w || 1) * (s.long ? 1.5 : 1) * (emph ? 1.18 : 1);
         /* آخر كلمة في السؤال تتشد شوية */
         if (isQ && i === words.length - 1 && k === syl.length - 1) d *= 1.32;
-        segs.push({ t: t, dur: d, onset: s.onset, vowel: s.vowel || 'a', long: !!s.long, emph: emph });
+        segs.push({ t: t, dur: d, onset: s.onset, vowel: s.vowel || 'a', long: !!s.long, emph: emph, wi: i });
         var cv = CONS[s.onset] || [0.3, 1.0, 0, 0];
         var vv = VOW[s.vowel || 'a'] || VOW.a;
         keys.push({ t: t + 0.01, open: cv[0] * 0.65, wide: cv[1], round: cv[2] || 0, press: cv[3] || 0 });
@@ -228,12 +286,12 @@
         t += d;
       }
       keys.push({ t: t + 0.02, open: 0.06, wide: 0.9, round: 0, press: 0.2 });
-      list.push({ text: w, start: start, end: t, i: wordIdx++, emph: emph });
+      list.push({ text: w, start: start, end: t, i: wordIdx++, emph: emph, wi: i });
       t += pauseAfter(w);
     }
     return {
       text: text, words: list, keys: keys, segs: segs, dur: Math.max(0.4, t), breath: breath,
-      emo: fixedEmo || detectEmotion(text) || 'calm'
+      emo: emoName
     };
   }
 
@@ -466,7 +524,7 @@
       anchorEst: 0, anchorReal: 0, sentStart: 0, uttDone: false, boundaries: 0, gen: 0,
       rate: opts.rate || 0.95, pitch: opts.pitch || 1.02, fixedEmo: opts.emotion || 'auto',
       voice: null, voices: [], voiceLang: opts.voiceLang || 'ar-EG', hasArabic: null,
-      openS: 0, wideS: 1, roundS: 0, pressS: 0, emphT: -9, emo: { brow: 0, tilt: 0, eye: 1, smile: 0.35, head: 0, gesture: 0.55, oneBrow: 0, happyEyes: 0 },
+      openS: 0, wideS: 1, roundS: 0, pressS: 0, emphT: -9, emphK: 1, emo: { brow: 0, tilt: 0, eye: 1, smile: 0.35, head: 0, gesture: 0.55, oneBrow: 0, happyEyes: 0 },
       emoName: 'calm',
       blinkAt: 1.6, blinkT: -1, nod: 0, browHit: 0, gesture: 0, lastWord: -1, shake: 0,
       raf: 0, last: 0, t: 0, lookX: 0, lookY: 0,
@@ -576,6 +634,15 @@
       return mood;
     }
 
+    /* لو المزاج اتغيّر بعد تنعيم الفقرة، نعيد اختيار الكلمة المشدّدة */
+    function reEmph(b) {
+      var words = b.text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+      var idx = pickEmphasis(words, b.text, b.emo);
+      var i;
+      for (i = 0; i < b.words.length; i++) b.words[i].emph = (b.words[i].wi === idx);
+      for (i = 0; i < b.segs.length; i++) b.segs[i].emph = (b.segs[i].wi === idx);
+    }
+
     function speak(text) {
       text = (text || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
       if (!text) return false;
@@ -588,7 +655,9 @@
           var b = buildSentence(s, fixed);
           if (!b.words.length) return;
           if (!fixed) {
+            var before = b.emo;
             b.emo = smoothMood(reg, b.emo, b.text);
+            if (b.emo !== before) reEmph(b);
             var warnOpen = /خد بالك|خلي بالك|انتبه|احترس|ممنوع/.test(b.text);
             if (b.emo === 'happy' || b.emo === 'firm' || (b.emo === 'alert' && warnOpen)) reg = { mood: b.emo, left: 1 };
             else if (reg && reg.left > 0) reg.left--;
@@ -708,8 +777,9 @@
           if (wi >= 0 && wi !== S.lastWord) {
             S.lastWord = wi;
             var wEmph = !!(S.cur.words[wi] && S.cur.words[wi].emph);
-            S.nod = Math.max(S.nod, wEmph ? 1.15 : 0.5);
-            if (wEmph) S.emphT = t;
+            var calmNow = S.cur.emo === 'calm';
+            S.nod = Math.max(S.nod, wEmph ? (calmNow ? 0.75 : 1.15) : 0.5);
+            if (wEmph) { S.emphT = t; S.emphK = calmNow ? 0.5 : 1; }
           }
         }
       }
@@ -730,7 +800,7 @@
 
       var headRot = sway * 0.5 + S.emo.head + S.nod * 2.6 + (talking ? Math.sin(t * 2.3) * 0.5 : 0);
       var headY = breath * 0.35 + S.nod * 2.4 - (talking ? 1.2 : 0);
-      var emphLift = clamp(1 - (t - S.emphT) / 0.55, 0, 1) * 2.6;
+      var emphLift = clamp(1 - (t - S.emphT) / 0.55, 0, 1) * 2.6 * (S.emphK || 1);
       var browY = -S.browHit * 3.2 + S.emo.brow - (talking ? 0.8 : 0) - emphLift;
       var eyeScale = S.emo.eye * eyeOpen;
 
@@ -796,7 +866,7 @@
       voices: function () { return S.voices; },
       setVoice: function (v) { S.voice = v || pickVoice(S.voices); S.hasArabic = !!S.voice; },
       hasArabicVoice: function () { return S.hasArabic; },
-      debug: function () { return { mode: S.mode, rms: S.lastRms || 0, ratio: S.lastRatio || 0, speaking: S.speaking, emph: S.cur ? S.cur.words.filter(function (w) { return w.emph; }).map(function (w) { return w.text; }).join(' ') : '', moods: (S.queue || []).map(function (q) { return q.emo; }).join(',') }; },
+      debug: function () { return { mode: S.mode, rms: S.lastRms || 0, ratio: S.lastRatio || 0, speaking: S.speaking, emph: S.cur ? S.cur.words.filter(function (w) { return w.emph; }).map(function (w) { return w.text; }).join(' ') : '', moods: (S.queue || []).map(function (q) { return q.emo; }).join(','), emphList: (S.queue || []).map(function (q) { return q.words.filter(function (w) { return w.emph; }).map(function (w) { return w.text; }).join(' '); }).join('|') }; },
       destroy: function () { stop(); if (S.raf) global.cancelAnimationFrame(S.raf); S.raf = 0; }
     };
 
@@ -804,5 +874,5 @@
     return api;
   }
 
-  global.Najm = { mount: mount, renderWav: renderWav, syllabify: syllabify, splitSentences: splitSentences };
+  global.Najm = { mount: mount, renderWav: renderWav, syllabify: syllabify, splitSentences: splitSentences, pickEmphasis: pickEmphasis, detectEmotion: detectEmotion };
 })(window);

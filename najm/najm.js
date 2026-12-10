@@ -147,14 +147,28 @@
     return out.length ? out : [text.trim()];
   }
 
-  var PRAISE = /(برافو|أحسنت|احسنت|ممتاز|جميل|شاطر|عاش|تمام|صح|رائع|بطل)/;
-  var CORRECT = /(غلط|خطأ|لأ|لاء|راجع|مش صح|مش مظبوط|انتبه|خد بالك|احترس|ممنوع)/;
+  /* كلمات بتتحدد كلمة كلمة، مش جوه كلمة تانية (غلط مش جوه غلطة، ولا لأ جوه الأهم) */
+  function norm(s) {
+    return ' ' + String(s).replace(/[^\u0621-\u064A\s]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  }
+  function hasAny(t, list) {
+    for (var i = 0; i < list.length; i++) { if (t.indexOf(' ' + list[i] + ' ') >= 0) return true; }
+    return false;
+  }
+
+  var PRAISE = ['برافو', 'أحسنت', 'احسنت', 'أحسنتم', 'احسنتم', 'ممتاز', 'ممتازة', 'شاطر', 'شاطرة', 'عاش', 'رائع', 'رائعة', 'بطل', 'أبطال', 'تمام', 'صح', 'مظبوط'];
+  var FIRM = ['غلط', 'خطأ', 'لأ', 'لاء', 'مش صح', 'مش مظبوط'];
+  var ALERT = ['خد بالك', 'خلي بالك', 'انتبه', 'انتبهوا', 'احترس', 'ممنوع', 'لازم', 'واجب', 'فرض', 'لا يجوز', 'يجوز', 'حرام', 'حلال', 'ركز', 'مهم', 'الصح إنك', 'الصح إن'];
+  var ASK = ['مين', 'إيه', 'ايه', 'ليه', 'ليش', 'ازاي', 'إزاي', 'امتى', 'إمتى', 'فين', 'كام', 'هل', 'ماذا', 'لماذا', 'كيف', 'متى', 'أين', 'أذكر', 'اذكر', 'علل'];
 
   function detectEmotion(s) {
-    if (/[؟]\s*$/.test(s)) return 'curious';
-    if (CORRECT.test(s)) return 'firm';
-    if (PRAISE.test(s)) return 'happy';
-    if (/[!]\s*$/.test(s)) return 'happy';
+    var t = norm(s);
+    if (/[؟]/.test(s) || hasAny(t, ASK)) return 'curious';
+    /* «لو زميلك غلط...» دي نصيحة مش تصحيح ليه */
+    if (/^\s*لو\s/.test(s) && hasAny(t, FIRM)) return 'alert';
+    if (hasAny(t, FIRM)) return 'firm';
+    if (hasAny(t, PRAISE)) return 'happy';
+    if (hasAny(t, ALERT)) return 'alert';
     return null;
   }
 
@@ -243,7 +257,8 @@
     calm:    { brow: 0,    tilt: 0,    eye: 1.00, smile: 0.35, head: 0,    gesture: 0.55, pitch: 1.00, rate: 1.00, oneBrow: 0, happyEyes: 0, cut: 3600, vib: 7 },
     happy:   { brow: -3.4, tilt: 2.2,  eye: 1.00, smile: 1.25, head: 3.0,  gesture: 1.00, pitch: 1.10, rate: 1.05, oneBrow: 0, happyEyes: 1, cut: 4300, vib: 11 },
     curious: { brow: -2.4, tilt: 4.5,  eye: 1.12, smile: 0.10, head: -5.5, gesture: 0.70, pitch: 1.05, rate: 0.98, oneBrow: 6.0, happyEyes: 0, cut: 3900, vib: 8 },
-    firm:    { brow: 3.2,  tilt: -4.0, eye: 0.80, smile: -0.95, head: 0.8, gesture: 0.60, pitch: 0.92, rate: 0.95, oneBrow: 0, happyEyes: 0, cut: 3000, vib: 3.5 }
+    firm:    { brow: 3.2,  tilt: -4.0, eye: 0.80, smile: -0.95, head: 0.8, gesture: 0.60, pitch: 0.92, rate: 0.95, oneBrow: 0, happyEyes: 0, cut: 3000, vib: 3.5 },
+    alert:   { brow: 1.4,  tilt: 0.8,  eye: 1.05, smile: 0.10, head: -1.6, gesture: 0.62, pitch: 0.98, rate: 0.99, oneBrow: 3.2, happyEyes: 0, cut: 3400, vib: 5.5 }
   };
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }

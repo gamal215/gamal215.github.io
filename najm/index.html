@@ -92,11 +92,12 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
 
   <label class="lbl">التعبير <span id="emoNow" style="color:var(--acc)"></span></label>
   <div class="seg" id="emo">
-    <button type="button" data-e="auto" aria-pressed="true">تلقائي من الكلام</button>
+    <button type="button" data-e="auto" aria-pressed="true">تلقائي</button>
     <button type="button" data-e="calm">هدوء</button>
     <button type="button" data-e="happy">فرح</button>
     <button type="button" data-e="curious">تساؤل</button>
     <button type="button" data-e="firm">جدّ</button>
+    <button type="button" data-e="alert">تنبيه</button>
   </div>
 
   <div class="speed">
@@ -147,7 +148,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);text-al
       updateNote();
     },
     onemo: function(name){
-      var names = {calm:'هدوء', happy:'فرح', curious:'تساؤل', firm:'جدّ'};
+      var names = {calm:'هدوء', happy:'فرح', curious:'تساؤل', firm:'جدّ', alert:'تنبيه'};
       document.getElementById('emoNow').textContent = names[name] ? '— ' + names[name] : '';
     },
     onstate: function(on){

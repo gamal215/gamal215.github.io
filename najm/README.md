@@ -14,7 +14,7 @@
 <div id="najm" style="max-width:400px"></div>
 <script>
   var ctl = Najm.mount(document.getElementById('najm'), { emotion: 'auto' });
-  ctl.speak('أهلاً بيك يا مستر جمال');
+  ctl.speak('أهلاً بيك يا جيمي');
   // ctl.stop();  ctl.setRate(0.9);  ctl.setEmotion('happy');
 </script>
 ```

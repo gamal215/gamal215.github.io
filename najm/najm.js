@@ -251,17 +251,25 @@
     return buf;
   }
 
-  function voiced(ctx, dest, t0, dur, f0, vowel, amp, scale, nodes) {
+  function voiced(ctx, dest, t0, dur, f0, vowel, amp, scale, nodes, opt) {
     if (dur <= 0.012) return;
     var v = VF[vowel] || VF.a;
+    var pv = (opt && opt.prev && VF[opt.prev]) || null;
+    var glide = Math.min(0.05, dur * 0.55);
     var osc = ctx.createOscillator(); osc.type = 'sawtooth';
     osc.frequency.setValueAtTime(f0, t0);
-    osc.frequency.linearRampToValueAtTime(f0 * 0.96, t0 + dur);
+    osc.frequency.linearRampToValueAtTime(f0 * 0.975, t0 + dur);
+    if (opt && opt.vib) { try { opt.vib.connect(osc.detune); } catch (e) {} }
     var sum = ctx.createGain(); sum.gain.value = 1;
-    var gs = [1.0, 0.55, 0.22], qs = [5, 7, 9];
+    var gs = [1.0, 0.58, 0.24], qs = [5, 7, 9];
     for (var i = 0; i < 3; i++) {
       var bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
-      bp.frequency.value = v[i] * (scale || 1); bp.Q.value = qs[i];
+      var tgt = v[i] * (scale || 1);
+      if (pv) {
+        bp.frequency.setValueAtTime(pv[i] * (scale || 1), t0);
+        bp.frequency.linearRampToValueAtTime(tgt, t0 + glide);
+      } else { bp.frequency.value = tgt; }
+      bp.Q.value = qs[i];
       var g = ctx.createGain(); g.gain.value = gs[i];
       osc.connect(bp); bp.connect(g); g.connect(sum);
     }
@@ -294,27 +302,44 @@
     var question = /[؟]\s*$/.test(sent.text);
     var segs = sent.segs || [];
     var n = segs.length || 1;
+
+    /* مخرج واحد بفلتر خفيف: الصوت يبقى دافي مش حاد */
+    var bus = ctx.createGain(); bus.gain.value = 1;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3600; lp.Q.value = 0.6;
+    bus.connect(lp); lp.connect(dest); nodes.push(bus, lp);
+
+    /* رعشة خفيفة في النغمة (فايبراتو) عشان مايبقاش صوت ميكانيكي */
+    var lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 5.3;
+    var lfoG = ctx.createGain(); lfoG.gain.value = 7;
+    lfo.connect(lfoG); lfo.start(t0);
+    nodes.push(lfo, lfoG);
+
+    var prev = null;
     for (var i = 0; i < segs.length; i++) {
       var sg = segs[i], t = t0 + sg.t / rate;
       var d = sg.dur / rate;
       var prog = i / n;
-      var f0 = base * (1 - 0.16 * prog);
-      if (question && prog > 0.72) f0 *= 1.12 + 0.1 * (prog - 0.72);
+      var f0 = base * (1 - 0.17 * prog);
+      if (question && prog > 0.7) f0 *= 1.1 + 0.12 * (prog - 0.7);
+      f0 *= 1 + (Math.random() - 0.5) * 0.022;
       var c = sg.onset, cd = Math.min(0.075, d * 0.36), vd = Math.max(0.045, d - cd);
+      var opt = { prev: prev, vib: lfoG };
       if (NASAL.indexOf(c) >= 0) {
-        voiced(ctx, dest, t, cd + 0.02, f0, sg.vowel, 0.6, 0.55, nodes);
+        voiced(ctx, bus, t, cd + 0.02, f0, sg.vowel, 0.6, 0.55, nodes, opt);
       } else if (FRIC[c]) {
         var f = FRIC[c];
-        hiss(ctx, dest, t, cd + 0.03, f[0], f[1], f[2], nodes);
+        hiss(ctx, bus, t, cd + 0.03, f[0], f[1], f[2], nodes);
       } else if (PLOSIVE.indexOf(c) >= 0) {
-        hiss(ctx, dest, t + cd * 0.55, 0.016, 1500, 0.9, 0.3, nodes);
+        hiss(ctx, bus, t + cd * 0.5, 0.014, 1500, 0.9, 0.32, nodes);
       } else if (LIQUID.indexOf(c) >= 0) {
-        voiced(ctx, dest, t, cd + 0.02, f0, sg.vowel, 0.55, 0.85, nodes);
+        voiced(ctx, bus, t, cd + 0.02, f0, sg.vowel, 0.55, 0.85, nodes, opt);
       } else {
-        voiced(ctx, dest, t, cd, f0, sg.vowel, 0.45, 1, nodes);
+        voiced(ctx, bus, t, cd, f0, sg.vowel, 0.45, 1, nodes, opt);
       }
-      voiced(ctx, dest, t + cd, vd, f0, sg.vowel, 1.25, 1, nodes);
+      voiced(ctx, bus, t + cd, vd, f0, sg.vowel, 1.25, 1, nodes, opt);
+      prev = sg.vowel;
     }
+    try { lfo.stop(t0 + Math.max(0.2, sent.dur / rate) + 0.2); } catch (e) {}
   }
 
   function encodeWav(buffer) {
@@ -467,9 +492,11 @@
       S.analyser.getByteFrequencyData(S.spec);
       var binHz = S.ac.sampleRate / S.analyser.fftSize, b, num = 0, den = 0;
       for (b = Math.floor(200 / binHz); b < Math.floor(1600 / binHz); b++) { num += b * S.spec[b]; den += S.spec[b]; }
-      S.lastRatio = den ? (num / den) * binHz : 0;
-      /* الفتحة مقاسة من الصوت نفسه، وشكل الفم (مدوّر/عريض) من حروف الكلام */
-      return { open: clamp((rms - 0.008) * 5.4, 0.05, 1.05), wide: est.wide };
+      var cog = den ? (num / den) * binHz : 0;
+      S.lastRatio = cog;
+      /* الفتحة مقاسة من الصوت نفسه، وشكل الفم (مدوّر/عريض) من الصوت + الحروف */
+      var audioWide = clamp(0.64 + (cog - 690) / 340, 0.62, 1.28);
+      return { open: clamp((rms - 0.008) * 5.4, 0.05, 1.05), wide: clamp(0.55 * audioWide + 0.45 * est.wide, 0.6, 1.3) };
     }
 
     /* ---------- الكلام ---------- */

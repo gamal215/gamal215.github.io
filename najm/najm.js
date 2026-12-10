@@ -94,20 +94,20 @@
   var AR = /[\u0621-\u064A]/;
 
   var VOW = {
-    a: { open: 1.0, wide: 1.12 },
-    i: { open: 0.52, wide: 1.2 },
-    u: { open: 0.6, wide: 0.62 }
+    a: { open: 1.0, wide: 1.12, round: 0, press: 0 },
+    i: { open: 0.52, wide: 1.2, round: 0, press: 0 },
+    u: { open: 0.6, wide: 0.62, round: 0.9, press: 0 }
   };
 
   /* شكل الفم لحرف ساكن: مقفول للشفايف، ضيّق للصفير، واسع للحلق */
   var CONS = {
-    '\u0645': [0.04, 0.9], '\u0628': [0.04, 0.9], '\u0641': [0.2, 1.0],
-    '\u0633': [0.26, 1.1], '\u0635': [0.26, 1.05], '\u0632': [0.26, 1.05], '\u062B': [0.24, 1.05],
-    '\u062A': [0.3, 1.02], '\u062F': [0.3, 1.02], '\u0637': [0.34, 1.0], '\u0636': [0.34, 1.0],
-    '\u0638': [0.34, 1.0], '\u0646': [0.3, 1.0], '\u0644': [0.32, 1.05], '\u0631': [0.3, 0.95],
-    '\u0634': [0.3, 0.78], '\u062C': [0.3, 0.8], '\u0643': [0.42, 0.95], '\u0642': [0.42, 0.95],
-    '\u063A': [0.4, 0.9], '\u062E': [0.4, 0.9], '\u0639': [0.6, 1.0], '\u062D': [0.55, 1.0],
-    '\u0647': [0.5, 1.05], '\u0621': [0.5, 1.0], '\u0648': [0.45, 0.7], '\u064A': [0.35, 1.12]
+    '\u0645': [0.04, 0.9, 0.15, 1], '\u0628': [0.04, 0.9, 0.1, 1], '\u0641': [0.18, 1.0, 0.1, 0.45],
+    '\u0633': [0.26, 1.15, 0, 0], '\u0635': [0.26, 1.05, 0, 0], '\u0632': [0.26, 1.05, 0, 0], '\u062B': [0.24, 1.05, 0, 0],
+    '\u062A': [0.28, 1.08, 0, 0.25], '\u062F': [0.3, 1.02, 0, 0.1], '\u0637': [0.34, 1.0, 0.05, 0.2], '\u0636': [0.34, 1.0, 0.05, 0.1],
+    '\u0638': [0.34, 1.0, 0, 0], '\u0646': [0.3, 1.0, 0, 0], '\u0644': [0.32, 1.08, 0, 0], '\u0631': [0.28, 0.92, 0.25, 0],
+    '\u0634': [0.3, 0.72, 0.35, 0], '\u062C': [0.3, 0.78, 0.25, 0], '\u0643': [0.42, 0.95, 0, 0], '\u0642': [0.4, 0.9, 0.1, 0],
+    '\u063A': [0.38, 0.88, 0.2, 0], '\u062E': [0.38, 0.88, 0.2, 0], '\u0639': [0.6, 1.0, 0, 0], '\u062D': [0.55, 1.0, 0, 0],
+    '\u0647': [0.5, 1.05, 0, 0], '\u0621': [0.5, 1.0, 0, 0], '\u0648': [0.4, 0.66, 0.9, 0], '\u064A': [0.35, 1.15, 0, 0]
   };
 
   function syllabify(word) {
@@ -158,29 +158,54 @@
     return null;
   }
 
+  var EMPH = /(أهم|اهم|لكن|لازم|ممنوع|خطأ|غلط|انتبه|بالك|احترس|ركز|برافو|ممتاز|أوي|اوي|بجد|دايماً|دائماً|أبداً|ابدا|مش|بس|بطل|صح|كل)/;
+
+  function pickEmphasis(words) {
+    var i, best = -1, bestLen = 0, longest = -1;
+    for (i = 0; i < words.length; i++) {
+      var w = words[i].replace(/[^\u0621-\u064A]/g, '');
+      if (best < 0 && EMPH.test(w)) best = i;
+      if (w.length > bestLen) { bestLen = w.length; longest = i; }
+    }
+    if (best >= 0) return best;
+    return bestLen >= 4 ? longest : -1;
+  }
+
+  function pauseAfter(w) {
+    if (/[…]+\s*$/.test(w)) return 0.45;
+    if (/[،,]\s*$/.test(w)) return 0.2;
+    if (/[;؛]\s*$/.test(w)) return 0.26;
+    if (/[:]\s*$/.test(w)) return 0.18;
+    if (/[-–—]\s*$/.test(w)) return 0.16;
+    if (/[.؟!]\s*$/.test(w)) return 0.34;
+    return 0.05;
+  }
+
   function buildSentence(text, fixedEmo) {
     var words = text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    var emphIdx = pickEmphasis(words);
     var keys = [], list = [], segs = [], t = 0, wordIdx = 0;
     for (var i = 0; i < words.length; i++) {
       var w = words[i], syl = syllabify(w);
       if (!syl.length) { t += 0.1; continue; }
+      var emph = i === emphIdx;
       var start = t;
       for (var k = 0; k < syl.length; k++) {
         var s = syl[k];
-        var d = 0.155 * (s.w || 1) * (s.long ? 1.5 : 1);
-        segs.push({ t: t, dur: d, onset: s.onset, vowel: s.vowel || 'a', long: !!s.long });
-        var cv = CONS[s.onset] || [0.3, 1.0];
+        var d = 0.155 * (s.w || 1) * (s.long ? 1.5 : 1) * (emph ? 1.18 : 1);
+        segs.push({ t: t, dur: d, onset: s.onset, vowel: s.vowel || 'a', long: !!s.long, emph: emph });
+        var cv = CONS[s.onset] || [0.3, 1.0, 0, 0];
         var vv = VOW[s.vowel || 'a'] || VOW.a;
-        keys.push({ t: t + 0.01, open: cv[0] * 0.65, wide: cv[1] });
-        keys.push({ t: t + d * 0.28, open: cv[0] * 0.3 + vv.open * 0.8, wide: cv[1] * 0.45 + vv.wide * 0.55 });
-        keys.push({ t: t + d * 0.58, open: vv.open, wide: vv.wide });
-        keys.push({ t: t + d * 0.88, open: vv.open * 0.66, wide: vv.wide * 0.95 });
+        keys.push({ t: t + 0.01, open: cv[0] * 0.65, wide: cv[1], round: cv[2] || 0, press: cv[3] || 0 });
+        keys.push({ t: t + d * 0.28, open: cv[0] * 0.3 + vv.open * 0.8, wide: cv[1] * 0.45 + vv.wide * 0.55,
+                    round: (cv[2] || 0) * 0.5 + vv.round * 0.5, press: (cv[3] || 0) * 0.4 });
+        keys.push({ t: t + d * 0.58, open: vv.open, wide: vv.wide, round: vv.round, press: 0 });
+        keys.push({ t: t + d * 0.88, open: vv.open * 0.66, wide: vv.wide * 0.95, round: vv.round * 0.8, press: 0 });
         t += d;
       }
-      keys.push({ t: t + 0.02, open: 0.06, wide: 0.9 });
-      list.push({ text: w, start: start, end: t, i: wordIdx++ });
-      var tail = /[،,;؛:]\s*$/.test(w) ? 0.17 : (/[.؟!…]\s*$/.test(w) ? 0.3 : 0.05);
-      t += tail;
+      keys.push({ t: t + 0.02, open: 0.06, wide: 0.9, round: 0, press: 0.2 });
+      list.push({ text: w, start: start, end: t, i: wordIdx++, emph: emph });
+      t += pauseAfter(w);
     }
     return {
       text: text, words: list, keys: keys, segs: segs, dur: Math.max(0.4, t),
@@ -189,14 +214,20 @@
   }
 
   function sample(keys, pos) {
-    if (!keys.length) return { open: 0, wide: 1 };
-    if (pos <= keys[0].t) return { open: keys[0].open, wide: keys[0].wide };
+    if (!keys.length) return { open: 0, wide: 1, round: 0, press: 0 };
+    if (pos <= keys[0].t) return { open: keys[0].open, wide: keys[0].wide, round: keys[0].round || 0, press: keys[0].press || 0 };
     var i = 0;
     while (i < keys.length - 1 && keys[i + 1].t <= pos) i++;
     var a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
     var f = b.t > a.t ? Math.min(1, Math.max(0, (pos - a.t) / (b.t - a.t))) : 0;
     f = f * f * (3 - 2 * f);
-    return { open: a.open + (b.open - a.open) * f, wide: a.wide + (b.wide - a.wide) * f };
+    var ar = a.round || 0, br = b.round || 0, ap = a.press || 0, bp = b.press || 0;
+    return {
+      open: a.open + (b.open - a.open) * f,
+      wide: a.wide + (b.wide - a.wide) * f,
+      round: ar + (br - ar) * f,
+      press: ap + (bp - ap) * f
+    };
   }
 
   /* انفعالات: حواجب، عين، ابتسامة، ميل الراس، حيوية الإيد */
@@ -323,20 +354,22 @@
       if (question && prog > 0.7) f0 *= 1.1 + 0.12 * (prog - 0.7);
       f0 *= 1 + (Math.random() - 0.5) * 0.022;
       var c = sg.onset, cd = Math.min(0.075, d * 0.36), vd = Math.max(0.045, d - cd);
+      var amp = sg.emph ? 1.15 : 1;
+      if (sg.emph) f0 *= 1.09;
       var opt = { prev: prev, vib: lfoG };
       if (NASAL.indexOf(c) >= 0) {
-        voiced(ctx, bus, t, cd + 0.02, f0, sg.vowel, 0.6, 0.55, nodes, opt);
+        voiced(ctx, bus, t, cd + 0.02, f0, sg.vowel, 0.6 * amp, 0.55, nodes, opt);
       } else if (FRIC[c]) {
         var f = FRIC[c];
         hiss(ctx, bus, t, cd + 0.03, f[0], f[1], f[2], nodes);
       } else if (PLOSIVE.indexOf(c) >= 0) {
         hiss(ctx, bus, t + cd * 0.5, 0.014, 1500, 0.9, 0.32, nodes);
       } else if (LIQUID.indexOf(c) >= 0) {
-        voiced(ctx, bus, t, cd + 0.02, f0, sg.vowel, 0.55, 0.85, nodes, opt);
+        voiced(ctx, bus, t, cd + 0.02, f0, sg.vowel, 0.55 * amp, 0.85, nodes, opt);
       } else {
-        voiced(ctx, bus, t, cd, f0, sg.vowel, 0.45, 1, nodes, opt);
+        voiced(ctx, bus, t, cd, f0, sg.vowel, 0.45 * amp, 1, nodes, opt);
       }
-      voiced(ctx, bus, t + cd, vd, f0, sg.vowel, 1.25, 1, nodes, opt);
+      voiced(ctx, bus, t + cd, vd, f0, sg.vowel, 1.25 * amp, 1, nodes, opt);
       prev = sg.vowel;
     }
     try { lfo.stop(t0 + Math.max(0.2, sent.dur / rate) + 0.2); } catch (e) {}
@@ -405,7 +438,7 @@
       anchorEst: 0, anchorReal: 0, sentStart: 0, uttDone: false, boundaries: 0, gen: 0,
       rate: opts.rate || 0.95, pitch: opts.pitch || 1.02, fixedEmo: opts.emotion || 'auto',
       voice: null, voices: [], voiceLang: opts.voiceLang || 'ar-EG', hasArabic: null,
-      openS: 0, wideS: 1, emo: { brow: 0, tilt: 0, eye: 1, smile: 0.35, head: 0, gesture: 0.55, oneBrow: 0, happyEyes: 0 },
+      openS: 0, wideS: 1, roundS: 0, pressS: 0, emphT: -9, emo: { brow: 0, tilt: 0, eye: 1, smile: 0.35, head: 0, gesture: 0.55, oneBrow: 0, happyEyes: 0 },
       emoName: 'calm',
       blinkAt: 1.6, blinkT: -1, nod: 0, browHit: 0, gesture: 0, lastWord: -1, shake: 0,
       raf: 0, last: 0, t: 0, lookX: 0, lookY: 0,
@@ -488,7 +521,7 @@
       for (i = 0; i < S.wave.length; i++) { v = (S.wave[i] - 128) / 128; rms += v * v; }
       rms = Math.sqrt(rms / S.wave.length);
       S.lastRms = rms;
-      if (rms < 0.006) return { open: 0.04, wide: 0.95 };
+      if (rms < 0.006) return { open: 0.04, wide: est.wide, round: est.round, press: est.press };
       S.analyser.getByteFrequencyData(S.spec);
       var binHz = S.ac.sampleRate / S.analyser.fftSize, b, num = 0, den = 0;
       for (b = Math.floor(200 / binHz); b < Math.floor(1600 / binHz); b++) { num += b * S.spec[b]; den += S.spec[b]; }
@@ -496,7 +529,11 @@
       S.lastRatio = cog;
       /* الفتحة مقاسة من الصوت نفسه، وشكل الفم (مدوّر/عريض) من الصوت + الحروف */
       var audioWide = clamp(0.64 + (cog - 690) / 340, 0.62, 1.28);
-      return { open: clamp((rms - 0.008) * 5.4, 0.05, 1.05), wide: clamp(0.55 * audioWide + 0.45 * est.wide, 0.6, 1.3) };
+      return {
+        open: clamp((rms - 0.008) * 5.4, 0.05, 1.05),
+        wide: clamp(0.55 * audioWide + 0.45 * est.wide, 0.6, 1.3),
+        round: est.round, press: est.press
+      };
     }
 
     /* ---------- الكلام ---------- */
@@ -618,13 +655,20 @@
         if (talking && S.cur) {
           var wi = -1;
           for (var q = 0; q < S.cur.words.length; q++) { if (pos >= S.cur.words[q].start && pos < S.cur.words[q].end) { wi = S.cur.words[q].i; break; } }
-          if (wi >= 0 && wi !== S.lastWord) { S.lastWord = wi; S.nod = Math.max(S.nod, 0.5); }
+          if (wi >= 0 && wi !== S.lastWord) {
+            S.lastWord = wi;
+            var wEmph = !!(S.cur.words[wi] && S.cur.words[wi].emph);
+            S.nod = Math.max(S.nod, wEmph ? 1.15 : 0.5);
+            if (wEmph) S.emphT = t;
+          }
         }
       }
 
       /* نعومة الفم والانفعال */
       S.openS += (target.open - S.openS) * smooth;
       S.wideS += (target.wide - S.wideS) * smooth;
+      S.roundS += ((target.round || 0) - S.roundS) * smooth;
+      S.pressS += ((target.press || 0) - S.pressS) * smooth;
       var emo = EMO[S.emoName] || EMO.calm;
       for (var k in emo) { if (typeof emo[k] === 'number') S.emo[k] += (emo[k] - S.emo[k]) * esmooth; }
       if (!talking) { S.emo.smile += (0.35 - S.emo.smile) * esmooth; }
@@ -636,7 +680,8 @@
 
       var headRot = sway * 0.5 + S.emo.head + S.nod * 2.6 + (talking ? Math.sin(t * 2.3) * 0.5 : 0);
       var headY = breath * 0.35 + S.nod * 2.4 - (talking ? 1.2 : 0);
-      var browY = -S.browHit * 3.2 + S.emo.brow - (talking ? 0.8 : 0);
+      var emphLift = clamp(1 - (t - S.emphT) / 0.55, 0, 1) * 2.6;
+      var browY = -S.browHit * 3.2 + S.emo.brow - (talking ? 0.8 : 0) - emphLift;
       var eyeScale = S.emo.eye * eyeOpen;
 
       var shakeX = Math.sin(t * 16) * 4 * S.shake;
@@ -660,7 +705,8 @@
       /* الفم */
       var open = S.openS, wide = S.wideS;
       if (talking || open > 0.03) {
-        var ry = 1.8 + open * 13.5, rx = 11 + open * 8.5 * wide;
+        var ry = 1.8 + open * 13.5 * (1 + 0.14 * S.roundS);
+        var rx = (11 + open * 8.5 * wide) * (1 - 0.3 * S.roundS) + S.pressS * 3.4;
         R.smile.setAttribute('opacity', '0');
         R.mouthG.setAttribute('opacity', '1');
         R.mouth.setAttribute('ry', ry.toFixed(2));
@@ -700,7 +746,7 @@
       voices: function () { return S.voices; },
       setVoice: function (v) { S.voice = v || pickVoice(S.voices); S.hasArabic = !!S.voice; },
       hasArabicVoice: function () { return S.hasArabic; },
-      debug: function () { return { mode: S.mode, rms: S.lastRms || 0, ratio: S.lastRatio || 0, speaking: S.speaking }; },
+      debug: function () { return { mode: S.mode, rms: S.lastRms || 0, ratio: S.lastRatio || 0, speaking: S.speaking, emph: S.cur ? S.cur.words.filter(function (w) { return w.emph; }).map(function (w) { return w.text; }).join(' ') : '' }; },
       destroy: function () { stop(); if (S.raf) global.cancelAnimationFrame(S.raf); S.raf = 0; }
     };
 

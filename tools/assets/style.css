@@ -58,6 +58,7 @@ h1{font-size:2.15rem;line-height:1.35;margin:0 0 .35em;color:var(--acc);text-wra
 .linkcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
 .linkcard b{display:block;font-size:1.05rem}
 .linkcard span{color:var(--mut);font-size:.9rem}
+.linkcard .lim{display:block;margin-top:7px;color:var(--warn);font-size:.85rem}
 
 /* tool page */
 .toolhead{padding:26px 0 4px}

@@ -11,11 +11,34 @@ html,body{height:100%;overflow:hidden;background:#8fc3e0;touch-action:none;
   font-family:"Segoe UI","Tahoma","Noto Naskh Arabic",system-ui,sans-serif;color:#fff;user-select:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 .ui{position:fixed;z-index:5;pointer-events:none}
-#hud{top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;display:flex;gap:8px;align-items:center;
-  background:rgba(20,32,44,.42);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);
-  border-radius:999px;padding:7px 13px;font-size:15px;letter-spacing:.2px}
-#hud b{font-weight:700;font-size:16px}
-.dot{width:10px;height:10px;border-radius:50%;background:#ffd97a;box-shadow:0 0 10px #ffcf5c}
+#top{top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;left:10px;display:flex;align-items:center;gap:8px}
+.pname{font-size:12px;opacity:.92;background:rgba(18,28,38,.5);padding:4px 9px;border-radius:9px}
+.hpbar{position:relative;flex:1;height:17px;border-radius:9px;background:rgba(10,16,24,.55);
+  border:1px solid rgba(255,255,255,.25);overflow:hidden}
+#hpfill{position:absolute;inset:0;width:100%;background:linear-gradient(90deg,#ff5a5a,#ff8a6a);
+  transition:width .18s}
+#hptxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.coins{display:flex;align-items:center;gap:4px;font-size:13px;background:rgba(18,28,38,.5);
+  padding:4px 9px;border-radius:9px;font-variant-numeric:tabular-nums}
+.coins i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e8b73c);
+  display:inline-block}
+#quest{top:calc(env(safe-area-inset-top,0px) + 44px);right:10px;width:196px;
+  background:linear-gradient(180deg,rgba(20,30,42,.72),rgba(16,24,34,.58));backdrop-filter:blur(7px);
+  border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:8px 10px;font-size:12px}
+#quest .qh{font-size:13px;font-weight:700;color:#ffe6a6;margin-bottom:3px}
+#quest .qs{opacity:.95;line-height:1.7}
+#quest.done{border-color:#9be08a;box-shadow:0 0 14px rgba(120,220,120,.35)}
+#skills{right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:186px;height:186px}
+.sk{position:absolute;width:52px;height:52px;border-radius:50%;pointer-events:auto;
+  background:radial-gradient(circle at 40% 32%,rgba(255,255,255,.34),rgba(28,44,62,.72));
+  border:1px solid rgba(255,255,255,.4);color:#fff;font-size:19px;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.28)}
+.sk.cd{opacity:.45}
+.sk .cdt{position:absolute;bottom:-1px;font-size:10px;opacity:.9}
+#atk{position:absolute;right:2px;bottom:2px;width:70px;height:70px;border-radius:50%;pointer-events:auto;
+  background:radial-gradient(circle at 38% 30%,#ffd9a0,#c9613c);border:2px solid rgba(255,255,255,.55);
+  color:#3a1c10;font-weight:700;font-size:14px;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #hint{bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:50%;transform:translateX(-50%);
   font-size:13px;background:rgba(20,32,44,.38);padding:6px 14px;border-radius:999px;
   transition:opacity .6s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
@@ -49,7 +72,22 @@ html,body{height:100%;overflow:hidden;background:#8fc3e0;touch-action:none;
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div id="hud" class="ui"><span class="dot"></span><b id="cnt">0</b><span>/ 12</span></div>
+<div id="top" class="ui">
+  <span class="pname">جمال</span>
+  <div class="hpbar"><i id="hpfill"></i><span id="hptxt">100 / 100</span></div>
+  <div class="coins"><i></i><span id="coin">0</span></div>
+</div>
+<div id="quest" class="ui">
+  <div class="qh">الزجاج المطفي</div>
+  <div class="qs">اجمع الزجاج المطفي <b id="qcnt">0</b> / 4<br><span id="qsub">ورجّعه للجرس</span></div>
+</div>
+<div id="skills" class="ui">
+  <button class="sk" id="s1" style="left:66px;top:8px">✦</button>
+  <button class="sk" id="s2" style="left:8px;top:66px">❄</button>
+  <button class="sk" id="s3" style="left:124px;top:66px">➤</button>
+  <button class="sk" id="s4" style="left:66px;top:124px">✚</button>
+  <button id="atk">ضربة</button>
+</div>
 <div id="toast" class="ui"></div>
 <div id="hint" class="ui">اسحب بإصبعك تلف الكاميرا · حرّك من تحت الشمال تمشي</div>
 <div id="joy" class="ui"><div id="knob"></div></div>
@@ -150,7 +188,9 @@ out vec4 o;
 void main(){
   vec3 n=normalize(vN);
   float d=max(dot(n,uSun),0.0);
-  vec3 c=vC*(uSky*0.62+uSun*d*0.85);
+  float hemi=0.5+0.5*n.y;
+  vec3 amb=mix(vec3(0.30,0.36,0.47),vec3(0.58,0.66,0.75),hemi);
+  vec3 c=vC*(amb+vec3(1.02,0.95,0.80)*d*1.0);
   float dist=length(vW-uCam);
   float f=1.0-exp(-dist*0.0075);
   c=mix(c,uFog,f);
@@ -189,16 +229,21 @@ void main(){
     float gy=fract(vL.y*9.0+0.5);
     if(gy>0.42&&gy<0.72&&gx>0.34&&gx<0.66) base=mix(base,vec3(1.0,0.88,0.62),0.8);
   }
-  if(vK>1.5&&vK<2.5){ // water
-    float w=sin(vW.x*1.6+uCam.x*0.2)*0.5+0.5;
-    base=mix(base,vec3(0.85,0.96,1.0),w*0.35);
+  if(vK>1.5&&vK<2.5){
+    vec3 V=normalize(uCam-vW);
+    float fr=pow(1.0-clamp(dot(n,V),0.0,1.0),2.0);
+    float w=sin(vW.x*1.1+vW.z*0.9)*0.5+0.5;
+    base=mix(vec3(0.16,0.34,0.44),vec3(0.72,0.87,0.95),fr*0.85+0.1);
+    base+=vec3(0.10,0.12,0.12)*w;
   }
   if(vK>2.5){ // emissive (seeds, flags)
     float pulse=0.75+0.25*sin(uCam.x*0.0+uSun.x*3.0);
     o=vec4(base*1.35,1.0);return;
   }
   float d=max(dot(n,uSun),0.0);
-  vec3 c=base;
+  float hemi=0.5+0.5*n.y;
+  vec3 amb=mix(vec3(0.26,0.32,0.44),vec3(0.56,0.64,0.74),hemi);
+  vec3 c=base*(amb+vec3(1.02,0.94,0.79)*d*1.05);
   float dist=length(vW-uCam);
   float f=1.0-exp(-dist*0.0075);
   c=mix(c,uFog,f);
@@ -311,7 +356,9 @@ function buildGround(){
     const road=Math.max(0,1-Math.abs(x-44)/13);
     const petal=Math.min(1,Math.max(0,(x-18)/40));
     const nz2=h2(Math.floor(x*0.7),Math.floor(z*0.7));
-    let g=[0.44+0.09*nz2,0.60+0.10*nz2,0.29+0.06*nz2];
+    const hh=Math.min(1,Math.max(0,y/10));
+    const n3=h2(Math.floor(x*0.17),Math.floor(z*0.17));
+    let g=[0.40+0.10*nz2+0.05*n3+0.06*hh,0.56+0.12*nz2+0.06*n3+0.05*hh,0.24+0.07*nz2+0.03*n3];
     let s=[0.30+0.04*nz2,0.31+0.04*nz2,0.34+0.04*nz2];
     let col=[g[0]*(1-st)+s[0]*st, g[1]*(1-st)+s[1]*st, g[2]*(1-st)+s[2]*st];
     if(road>0.05){col=[col[0]*(1-road)+0.26*road, col[1]*(1-road)+0.27*road, col[2]*(1-road)+0.30*road];}
@@ -409,6 +456,11 @@ ball(-26,terrainH(-26,26)-1.4,26,26,3.2,26,C.water,0,2);
       // sign
       const sx=x+(side===0?w/2+0.4:-w/2-0.4);
       box(sx,cy+4.5,z,0.4,3.4,1.9,[0.85,0.30,0.28],0,3);
+      const bx=x+(side===0?w/2-0.6:-w/2+0.6);
+      for(let f=1;f<=Math.min(3,Math.floor(h/4));f++){
+        box(bx,cy+f*3.6,z,1.5,0.28,d*0.55,[0.78,0.74,0.68],0,0);
+        box(bx+(side===0?0.6:-0.6),cy+f*3.6+0.55,z,0.10,1.0,d*0.55,[0.62,0.58,0.54],0,0);
+      }
       obst(x,z,Math.max(w,d)*0.55);
     }
   }
@@ -633,7 +685,7 @@ function toast(msg,ms){toastEl.textContent=msg;toastEl.classList.add('on');toast
 function tickToast(now){if(toastT&&now>toastT){toastEl.classList.remove('on');toastT=0;}}
 
 // ---------------- resize / quality ----------------
-let dpr=Math.min(window.devicePixelRatio||1,2);
+let dpr=Math.min(window.devicePixelRatio||1,1.5);
 function resize(){
   const w=Math.floor(window.innerWidth*dpr),h=Math.floor(window.innerHeight*dpr);
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
@@ -849,13 +901,7 @@ function drawSeeds(){
 // drawn as extra instances appended to the cube/sphere meshes is complex;
 // instead we draw it with its own small VAO updated per frame.
 (function buildAvatar(){
-  const body=[
-    {x:0,y:1.05,z:0,sx:0.62,sy:0.9,sz:0.42,col:[0.20,0.26,0.34],rot:0,kind:0},
-    {x:0,y:1.72,z:0,sx:0.46,sy:0.46,sz:0.46,col:[0.86,0.68,0.55],rot:0,kind:0},
-    {x:0,y:1.35,z:0.26,sx:0.60,sy:0.62,sz:0.10,col:[0.72,0.18,0.16],rot:0,kind:0},
-    {x:-0.16,y:0.62,z:0,sx:0.20,sy:0.62,sz:0.22,col:[0.24,0.20,0.24],rot:0,kind:0},
-    {x:0.16,y:0.62,z:0,sx:0.20,sy:0.62,sz:0.22,col:[0.24,0.20,0.24],rot:0,kind:0}
-  ];
+  const body=[{x:0,y:1.1,z:0,sx:1,sy:1,sz:1,col:[1,1,1],rot:0,kind:0}];
   const arr=packInst(body);
   const b=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);
@@ -871,7 +917,9 @@ function drawSeeds(){
   gl.enableVertexAttribArray(5);gl.vertexAttribPointer(5,3,gl.FLOAT,false,st,28);gl.vertexAttribDivisor(5,1);
   gl.enableVertexAttribArray(6);gl.vertexAttribPointer(6,1,gl.FLOAT,false,st,40);gl.vertexAttribDivisor(6,1);
   gl.bindVertexArray(null);
-  window.__avatar={vao,b,count:body.length,body,arr};
+  window.__avatar={vao,b,count:16,body,arr};
+  gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(16*INST_STRIDE),gl.DYNAMIC_DRAW);
 })();
 // draw avatar in draw(): hook by wrapping
 const _draw=draw;
@@ -879,8 +927,26 @@ draw=function(){
   _draw();
   // overlay avatar (simple second pass, depth test on)
   const av=window.__avatar;if(!av||!state.started)return;
-  const list=av.body.map(o=>({...o}));
-  const bob=Math.sin(tSec*8)*0.05*(player.speed>0.2?1:0);
+  const moving=player.speed>0.2?1:0;
+  const ph=tSec*(running?11:7.5);
+  const sw=Math.sin(ph)*0.17*moving;
+  const SKIN=[0.90,0.74,0.58],HAIR=[0.13,0.10,0.14],CLOTH=[0.85,0.82,0.76],
+        PANT=[0.20,0.23,0.31],CAPE=[0.72,0.16,0.14],BOOT=[0.24,0.18,0.16];
+  const list=[
+    {x:0,y:1.06,z:0,sx:0.46,sy:0.56,sz:0.30,col:CLOTH,rot:0,kind:0},
+    {x:0,y:1.40,z:0.02,sx:0.44,sy:0.26,sz:0.30,col:CLOTH,rot:0,kind:0},
+    {x:0,y:1.68,z:0,sx:0.26,sy:0.30,sz:0.26,col:SKIN,rot:0,kind:0},
+    {x:0,y:1.85,z:-0.02,sx:0.30,sy:0.14,sz:0.30,col:HAIR,rot:0,kind:0},
+    {x:0,y:1.74,z:-0.16,sx:0.22,sy:0.26,sz:0.10,col:HAIR,rot:0,kind:0},
+    {x:-0.30,y:1.32,z:sw,sx:0.12,sy:0.46,sz:0.13,col:CLOTH,rot:0,kind:0},
+    {x:0.30,y:1.32,z:-sw,sx:0.12,sy:0.46,sz:0.13,col:CLOTH,rot:0,kind:0},
+    {x:-0.13,y:0.52,z:sw*0.9,sx:0.16,sy:0.66,sz:0.17,col:PANT,rot:0,kind:0},
+    {x:0.13,y:0.52,z:-sw*0.9,sx:0.16,sy:0.66,sz:0.17,col:PANT,rot:0,kind:0},
+    {x:-0.13,y:0.14,z:sw*0.9,sx:0.18,sy:0.12,sz:0.24,col:BOOT,rot:0,kind:0},
+    {x:0.13,y:0.14,z:-sw*0.9,sx:0.18,sy:0.12,sz:0.24,col:BOOT,rot:0,kind:0},
+    {x:0,y:1.22,z:-0.20,sx:0.40,sy:0.62,sz:0.06,col:CAPE,rot:0,kind:0}
+  ];
+  const bob=Math.abs(Math.sin(ph))*0.035*moving;
   const a=packInst(list.map(o=>({...o,y:o.y+bob})));
   // rotate positions around player
   const ca=Math.cos(player.yaw),sa=Math.sin(player.yaw);
@@ -916,7 +982,11 @@ document.getElementById('go').addEventListener('click',()=>{
 // keep canvas pointer events
 cv.style.touchAction='none';
 requestAnimationFrame(frame);
-window.__mada={player,state,seeds,ZONES,terrainH,get fps(){return fpsShown;},setDpr(v){dpr=v;resize();}};
+window.__mada={player,state,seeds,ZONES,terrainH,
+  get fps(){return fpsShown;},
+  get stats(){return {dpr,tris:gData.i.length/3+cubeMesh.count*12+sphMesh.count*(sphG.i.length/3),
+    draws:7,cubes:cubeMesh.count,spheres:sphMesh.count,billboards:bbMesh.count};},
+  setDpr(v){dpr=v;resize();}};
 })();
 </script>
 </body>

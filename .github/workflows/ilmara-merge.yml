@@ -1,0 +1,56 @@
+name: ilmara merge camps into main
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ilmara-merge.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Merge camps into main
+        run: |
+          set -e
+          git config user.name "Instinct Agent"
+          git config user.email "agent@users.noreply.github.com"
+          git fetch origin camps
+          if ! git merge --no-ff origin/camps --no-edit -m "Merge camps: the campfire is a real rest stop"; then
+            echo "::error::MERGE CONFLICT - stopping without resolving"
+            git diff --name-only --diff-filter=U
+            exit 1
+          fi
+          git log --oneline -3
+          git push origin main
+
+      - name: Verify app.js bytes on main
+        run: |
+          set -e
+          want=c97b00e36d670b17fe285118543ce559a93e41c1464e3c96224b653c14f59287
+          got=$(sha256sum ilmara-7q4k/app.js | cut -d' ' -f1)
+          echo "app.js sha256 on main: $got"
+          echo "expected:               $want"
+          if [ "$got" != "$want" ]; then
+            echo "::error::app.js on main does not match the reviewed build"
+            exit 1
+          fi
+
+      - name: Remove the temporary CI files
+        run: |
+          set -e
+          git rm -q -f .github/workflows/ilmara-camps.yml || true
+          git rm -q -f .github/scripts/ilmara-camps-patch.py || true
+          git rm -q -f .github/workflows/ilmara-merge.yml || true
+          rm -rf .github/scripts/.github
+          git add -A .github
+          git commit -m "Ilmara: drop the temporary CI patch files" || echo "nothing to commit"
+          git push origin main

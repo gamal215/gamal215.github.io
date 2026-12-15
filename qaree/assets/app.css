@@ -493,3 +493,18 @@ body[data-theme="lesson"] .prose p { font-size: 18px; line-height: 1.9; color: v
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+.loading {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 18px;
+  margin: 0 auto;
+  width: max-content;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  color: var(--ink2);
+  font-size: 13px;
+  z-index: 30;
+}

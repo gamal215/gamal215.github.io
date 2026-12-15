@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مُفتّش الإملاء — أدوات جمال</title>
+<style>
+:root{--ink:#14213d;--muted:#5b6478;--line:#dfe3ea;--bg:#f6f7fb;--ok:#0f766e;--warn:#a35100;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.92rem;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:.95rem}
+textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fbfcfe;resize:vertical}
+button{font:inherit;font-weight:700;background:var(--ok);color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}
+button.ghost{background:none;border:1px solid var(--line);color:var(--muted);font-weight:500;padding:6px 10px;border-radius:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.hint{color:var(--muted);font-size:.85rem}
+ul{margin:6px 0;padding-inline-start:20px}
+li{margin:2px 0}
+.fix{color:var(--ok);font-weight:700}
+.bad{color:var(--bad);text-decoration:line-through}
+.tag{font-size:.75rem;background:#eef2f7;color:var(--muted);border-radius:6px;padding:1px 6px;margin-inline-start:6px}
+pre{white-space:pre-wrap;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0">
+<h1>مُفتّش الإملاء</h1>
+<p class="sub">الصق تعبير التلميذ، واحصل على الأخطاء الشائعة ومواضعها والنص المصحّح — يعمل بدون إنترنت.</p>
+</div></header>
+
+<main class="wrap">
+<div class="card">
+<label for="txt">نص التلميذ</label>
+<textarea id="txt" placeholder="الصق النص هنا…"></textarea>
+<div class="row">
+<button id="go">افحص</button>
+<button class="ghost" id="clr">تفريغ</button>
+<button class="ghost" id="aibtn">مراجعة بالذكاء الاصطناعي</button>
+<span class="hint" id="state"></span>
+</div>
+</div>
+
+<div class="card" id="res" hidden>
+<div class="row" style="justify-content:space-between;margin:0 0 8px">
+<strong id="sum"></strong>
+<button class="ghost" id="cp">نسخ النص المصحّح</button>
+</div>
+<ul id="list"></ul>
+</div>
+
+<div class="card" id="fixcard" hidden>
+<strong>النص المصحّح</strong>
+<pre id="fixed"></pre>
+</div>
+<div class="card" id="aicard" hidden>
+<div class="row" style="justify-content:space-between;margin:0 0 8px">
+<strong>المراجعة الذكية</strong>
+<span class="hint" id="aistate"></span>
+</div>
+<div id="aiout"></div>
+</div>
+</main>
+
+<footer>© جمال أيمن 2026 — أدوات جمال</footer>
+
+<script>
+/* أخطاء شائعة في كتابة تلاميذ المرحلة الابتدائية: (الخطأ) ← (الصواب) + نوعه */
+const PAIRS = [
+ ["احب","أحب","إملاء"],["اريد","أريد","إملاء"],["اذهب","أذهب","إملاء"],["هاذا","هذا","إملاء"],["هاذه","هذه","إملاء"],["هذة","هذه","إملاء"],["هاؤلاء","هؤلاء","إملاء"],
+ ["لاكن","لكن","إملاء"],["الذى","الذي","إملاء"],["التى","التي","إملاء"],["فى","في","إملاء"],
+ ["على ان","على أن","إملاء"],["انا","أنا","إملاء"],["انت","أنت","إملاء"],
+ ["انتي","أنتِ","إملاء"],["الان","الآن","إملاء"],["قران","قرآن","إملاء"],
+ ["ذهبة","ذهبت","إملاء"],["كتبة","كتبت","إملاء"],["لعبة","لعبت","إملاء"],
+ ["الي ","إلى ","إملاء"],["الى ","إلى ","إملاء"],["احمد","أحمد","إملاء"],["اكبر","أكبر","إملاء"],
+ ["اصغر","أصغر","إملاء"],["افضل","أفضل","إملاء"],["اول","أول","إملاء"],["اخر","آخر","إملاء"],
+ ["مساءا","مساءً","إملاء"],["دعاءا","دعاءً","إملاء"],["شكرا","شكرًا","إملاء"],
+ ["انشاء الله","إن شاء الله","إملاء"],["بسم الله","بسم الله","إملاء"],
+ ["هيئة","هيئة","إملاء"],["مدرسه","مدرسة","إملاء"],["معلمه","معلمة","إملاء"],["تلميذه","تلميذة","إملاء"],
+ ["فاطمه","فاطمة","إملاء"],["عائشه","عائشة","إملاء"],["جميله","جميلة","إملاء"],["كبيره","كبيرة","إملاء"],
+ ["صغيره","صغيرة","إملاء"],["سعيده","سعيدة","إملاء"],["كتابه","كتابة","إملاء"],["قراءه","قراءة","إملاء"],
+ ["مدرستنا الجميله","مدرستنا الجميلة","إملاء"],["هذة المدرسة","هذه المدرسة","إملاء"]
+];
+
+
+/* كلمات صحيحة تنتهي بتاء مربوطة: تُستخدم لرصد من كتبها هاءً */
+const TAA = new Set(["مدرسة","معلمة","تلميذة","جميلة","كبيرة","صغيرة","سعيدة","كتابة","قراءة","حياة","حديقة","لعبة","أسرة","قصة","ورقة","سبورة","مقصفة","شجرة","زهرة","فاكهة","نافذة","سيارة","دراجة","حقيبة","ملعقة","ساعة","دقيقة","سنة","جملة","كلمة","فقرة","أسئلة","نتيجة","درجة","رحلة","غرفة","مزرعة","مدينة","قرية","شارع","مكتبة","مقبرة","نظافة","صحة","سعادة","محبة","رحمة","نعمة","أمانة","طهارة","صلاة","زكاة","تلاوة","دعوة","خطبة","قصة","بطولة","شجاعة","كرم","قوة","مروءة"]);
+
+function taaFix(text){
+  const out = [];
+  const words = text.split(/(\s+)/);
+  for (let i=0;i<words.length;i++){
+    const w = words[i];
+    if (!w || /^\s+$/.test(w)) continue;
+    const bare = w.replace(/[،.:؛!؟"']/g,"");
+    if (!bare.endsWith("ه")) continue;
+    const mPre = bare.match(/^([وفبلك]?)(.*)$/);
+    const pre = mPre ? mPre[1] : "";
+    const core = mPre ? mPre[2] : bare;
+    if (core.length < 2) continue;
+    const candCore = core.slice(0,-1) + "ة";
+    const noAl = candCore.replace(/^ال/,"");
+    const cand = pre + candCore;
+    if (TAA.has(candCore) || TAA.has(noAl)){
+      out.push({wrong: bare, right: cand, kind:"إملاء"});
+      words[i] = w.replace(bare, cand);
+    }
+  }
+  return {found: out, text: words.join("")};
+}
+
+const AR_DIAC = /[\u064B-\u0652\u0670]/g;
+
+function check(text){
+  const found = [];
+  let work = text;
+  const LETTER = "[\\u0621-\\u064A]";
+  for (const [wrongRaw, rightRaw, kind] of PAIRS){
+    const wrong = wrongRaw.trim(), right = rightRaw.trim();
+    if (!wrong || wrong === right) continue;
+    const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp("(^|[^" + LETTER.slice(1,-1) + "])([وفبلك]?)" + esc(wrong) + "(?!" + LETTER + ")", "g");
+    let m;
+    while ((m = re.exec(work)) !== null){
+      found.push({wrong: (m[2]||"") + wrong, right: (m[2]||"") + right, kind});
+      if (found.length > 200) break;
+    }
+    work = work.replace(re, (mm, p1, p2) => p1 + (p2 || "") + right);
+  }
+  // مسافات مكررة
+  if (/ {2,}/.test(work)){ found.push({wrong:"مسافتان أو أكثر", right:"مسافة واحدة", kind:"ترقيم"}); work = work.replace(/ {2,}/g," "); }
+  // مسافة قبل علامة ترقيم
+  const beforePunct = / +([،.:؛!؟])/g;
+  if (beforePunct.test(work)){ found.push({wrong:"مسافة قبل علامة الترقيم", right:"بدون مسافة", kind:"ترقيم"}); work = work.replace(/ +([،.:؛!؟])/g,"$1"); }
+  // جملة طويلة بدون نقطة
+  const sentences = work.split(/[.؟!،؛]/).filter(s=>s.trim().length>0);
+  const longOnes = sentences.filter(s=>s.trim().split(/\s+/).length > 18).length;
+  if (longOnes) found.push({wrong: longOnes + " جملة طويلة بدون علامة ترقيم", right:"أضف نقطة أو فاصلة", kind:"ترقيم"});
+  const t = taaFix(work);
+  found.push(...t.found); work = t.text;
+  return {found, work};
+}
+
+const $ = id => document.getElementById(id);
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+
+/* ===== النسخة الذكية: إضافة اختيارية، والتفتيش المحلي يفضل شغال بدونها ===== */
+const AI_ENDPOINT = "https://gamal-ai.<حسابك>.workers.dev"; // يُستبدل بعد نشر الـWorker
+const aicard = document.getElementById("aicard");
+const aiout  = document.getElementById("aiout");
+const aistate= document.getElementById("aistate");
+
+function aiAvailable(){ return AI_ENDPOINT.indexOf("workers.dev") > 0 && AI_ENDPOINT.indexOf("<") < 0; }
+
+async function aiReview(){
+  const text = $("txt").value.trim();
+  if (text.length < 5){ $("state").textContent = "اكتب نصًا أولًا."; return; }
+  if (!aiAvailable()){ aicard.hidden=false; aistate.textContent=""; aiout.className="hint"; aiout.textContent="المراجعة الذكية لسه مش متفعّلة. التفتيش المحلي شغال عادي."; return; }
+  if (!navigator.onLine){ aicard.hidden=false; aistate.textContent=""; aiout.className="err"; aiout.textContent="مفيش إنترنت دلوقتي. التفتيش المحلي شغال."; return; }
+  aicard.hidden = false; aiout.className="hint"; aiout.textContent = "جارٍ المراجعة…"; aistate.textContent="";
+  const ctl = new AbortController();
+  const timer = setTimeout(()=>ctl.abort(), 45000);
+  try{
+    const r = await fetch(AI_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({text: text.slice(0,4000), grade: $("grade") ? "الثالث الابتدائي" : ""}), signal: ctl.signal});
+    const d = await r.json();
+    if (!r.ok || !d.result) throw new Error((d && d.error) || "خطأ");
+    aiout.className = ""; aiout.innerHTML = renderAI(d.result);
+  }catch(e){
+    aiout.className="err";
+    aiout.textContent = "المراجعة الذكية مش متاحة دلوقتي (الشبكة أو الخدمة). التفتيش المحلي تحت شغال زي ما هو.";
+  }finally{ clearTimeout(timer); }
+}
+
+function renderAI(md){
+  const lines = esc(md).split("\n"); let html="", inList=false;
+  for (const raw of lines){
+    const line = raw.trim();
+    if (/^##\s+/.test(line)){ if(inList){html+="</ul>";inList=false;} html += "<h2>"+line.replace(/^##\s+/,"")+"</h2>"; }
+    else if (/^[-•]\s+/.test(line)){ if(!inList){html+="<ul>";inList=true;} html += "<li>"+line.replace(/^[-•]\s+/,"")+"</li>"; }
+    else { if(inList){html+="</ul>";inList=false;} if(line) html += "<p>"+line+"</p>"; }
+  }
+  if(inList) html += "</ul>";
+  return html || "<p>"+esc(md)+"</p>";
+}
+
+$("aibtn").onclick = aiReview;
+
+$("go").onclick = () => {
+  const text = $("txt").value.trim();
+  if (text.length < 3){ $("state").textContent = "اكتب نصًا أولًا."; return; }
+  const {found, work} = check(text);
+  $("state").textContent = "";
+  $("res").hidden = false; $("fixcard").hidden = false;
+  $("sum").textContent = found.length ? found.length + " ملاحظة" : "لا أخطاء في القائمة";
+  $("list").innerHTML = found.length
+    ? found.map(f => "<li><span class='bad'>" + esc(f.wrong) + "</span> ← <span class='fix'>" + esc(f.right) + "</span><span class='tag'>" + f.kind + "</span></li>").join("")
+    : "<li class='hint'>لم تُرصد أخطاء من القائمة الشائعة. راجع النص بعينك؛ القائمة لا تغطي كل شيء.</li>";
+  $("fixed").textContent = work;
+};
+
+$("clr").onclick = () => { $("aicard").hidden = true; $("txt").value = ""; $("res").hidden = true; $("fixcard").hidden = true; $("state").textContent=""; };
+
+$("cp").onclick = async () => {
+  try{ await navigator.clipboard.writeText($("fixed").textContent); $("cp").textContent="تم النسخ"; setTimeout(()=>$("cp").textContent="نسخ النص المصحّح",1500);}catch(e){}
+};
+</script>
+</body>
+</html>

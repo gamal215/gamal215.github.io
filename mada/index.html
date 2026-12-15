@@ -331,11 +331,12 @@ function bb(x,y,z,sx,sy,col,rot){bbs.push({x,y,z,sx,sy,col,rot:rot||0});}
 function obst(x,z,r){obstacles.push({x,z,r});}
 
 const C={
-  stone:[0.80,0.77,0.70], roof:[0.66,0.30,0.24], wood:[0.42,0.30,0.22],
-  wall1:[0.86,0.82,0.74], wall2:[0.72,0.75,0.78], wall3:[0.62,0.44,0.36],
-  trunk:[0.35,0.26,0.20], leaf:[0.36,0.55,0.28], leaf2:[0.30,0.48,0.24],
-  pink:[0.96,0.72,0.82], pink2:[0.92,0.60,0.74], white:[0.94,0.94,0.96],
-  red:[0.75,0.24,0.20], asphalt:[0.28,0.30,0.34], water:[0.42,0.68,0.78],
+  stone:[0.80,0.78,0.72], roof:[0.55,0.26,0.22], wood:[0.23,0.17,0.18],
+  wall1:[0.463,0.498,0.612], wall2:[0.380,0.420,0.520], wall3:[0.227,0.251,0.329],
+  trunk:[0.23,0.17,0.18], leaf:[0.35,0.38,0.29], leaf2:[0.28,0.31,0.24],
+  pink:[0.949,0.839,0.902], pink2:[0.874,0.682,0.796], pink3:[0.788,0.549,0.682], pink4:[0.690,0.439,0.561],
+  white:[0.94,0.94,0.96],
+  red:[0.608,0.180,0.192], asphalt:[0.227,0.251,0.329], water:[0.298,0.529,0.573],
   gold:[1.0,0.85,0.45], glass:[0.55,0.70,0.82]
 };
 
@@ -356,14 +357,18 @@ function buildGround(){
     const road=Math.max(0,1-Math.abs(x-44)/13);
     const petal=Math.min(1,Math.max(0,(x-18)/40));
     const nz2=h2(Math.floor(x*0.7),Math.floor(z*0.7));
-    const hh=Math.min(1,Math.max(0,y/10));
-    const n3=h2(Math.floor(x*0.17),Math.floor(z*0.17));
-    let g=[0.40+0.10*nz2+0.05*n3+0.06*hh,0.56+0.12*nz2+0.06*n3+0.05*hh,0.24+0.07*nz2+0.03*n3];
-    let s=[0.30+0.04*nz2,0.31+0.04*nz2,0.34+0.04*nz2];
-    let col=[g[0]*(1-st)+s[0]*st, g[1]*(1-st)+s[1]*st, g[2]*(1-st)+s[2]*st];
-    if(road>0.05){col=[col[0]*(1-road)+0.26*road, col[1]*(1-road)+0.27*road, col[2]*(1-road)+0.30*road];}
-    if(petal>0.02){col=[col[0]+0.10*petal*(0.5+nz2*0.5), col[1]+0.04*petal, col[2]+0.08*petal*(0.5+nz2*0.5)];}
-    if(y<0.3&&Math.hypot(x+26,z-26)<15){col=[0.30,0.44,0.50];}
+    const patch=Math.sin(x*0.075+z*0.03)*0.5+Math.cos(z*0.09-x*0.02)*0.5;
+    const pt=Math.min(1,Math.max(0,0.5+patch*0.85));
+    const SUNLIT=[0.608,0.639,0.373], SHADE=[0.431,0.478,0.314];
+    const jit=0.94+nz2*0.12;
+    let g=[(SUNLIT[0]*pt+SHADE[0]*(1-pt))*jit,(SUNLIT[1]*pt+SHADE[1]*(1-pt))*jit,(SUNLIT[2]*pt+SHADE[2]*(1-pt))*jit];
+    const ASP=[0.227,0.251,0.329];
+    let col=[g[0]*(1-st)+ASP[0]*st, g[1]*(1-st)+ASP[1]*st, g[2]*(1-st)+ASP[2]*st];
+    if(petal>0.02){
+      const dp=0.5+0.5*Math.sin(x*0.9+z*1.3);
+      col=[col[0]+0.10*petal*dp, col[1]+0.05*petal*dp, col[2]+0.08*petal*dp];
+    }
+    if(y<0.35&&Math.hypot(x+26,z-26)<15){col=[0.298,0.529,0.573];}
     c.push(col[0],col[1],col[2]);
   }
   for(let j=0;j<GS;j++)for(let i=0;i<GS;i++){
@@ -470,10 +475,12 @@ ball(-26,terrainH(-26,26)-1.4,26,26,3.2,26,C.water,0,2);
       const z=-104+i*19;
       const y=terrainH(x,z);
       box(x,y+2.4,z,0.85,4.8,0.85,C.trunk,0);
-      for(let k=0;k<16;k++){
-        const a=rnd()*6.28, r=rnd()*4.2;
-        bb(x+Math.cos(a)*r, y+5.6+rnd()*3.2, z+Math.sin(a)*r,
-           1.7+rnd()*2.1, 1.5+rnd()*1.9, rnd()>0.5?C.pink:C.pink2, rnd()*3);
+      for(let k=0;k<20;k++){
+        const a=rnd()*6.28, r=rnd()*4.6;
+        const up=rnd();
+        const tone=up>0.72?C.pink:(up>0.45?C.pink2:(up>0.2?C.pink3:C.pink4));
+        bb(x+Math.cos(a)*r, y+5.2+up*4.6, z+Math.sin(a)*r,
+           2.4+rnd()*2.6, 2.2+rnd()*2.4, tone, rnd()*3);
       }
       obst(x,z,0.9);
     }
@@ -612,7 +619,10 @@ const uB=U(pBB,['uVP','uR','uU','uFog','uSky','uSun']);
 
 // palette
 const SUN=(function(){const v=[-0.42,0.52,-0.74];const l=Math.hypot(...v);return v.map(x=>x/l);})();
-const SKYC=[0.62,0.78,0.92], FOGC=[0.76,0.87,0.94], HOR=[0.80,0.90,0.96], ZEN=[0.35,0.60,0.88];
+const SKYC=[0.62,0.70,0.76];
+const M_HOR=[0.835,0.859,0.843], M_ZEN=[0.702,0.733,0.753], M_FOG=[0.70,0.75,0.76];
+const S_HOR=[0.31,0.66,0.96], S_ZEN=[0.28,0.58,0.90], S_FOG=[0.62,0.73,0.86];
+let HOR=M_HOR.slice(), ZEN=M_ZEN.slice(), FOGC=M_FOG.slice();
 const SUNCOL=[1.0,0.93,0.78];
 
 // ---------------- player & camera ----------------
@@ -802,6 +812,12 @@ function draw(){
   // normalize up
   const ul=Math.hypot(up[0],up[1],up[2])||1;up[0]/=ul;up[1]/=ul;up[2]/=ul;
 
+  const zt=Math.min(1,Math.max(0,(player.x-8)/34));
+  for(let i=0;i<3;i++){
+    HOR[i]=M_HOR[i]*(1-zt)+S_HOR[i]*zt;
+    ZEN[i]=M_ZEN[i]*(1-zt)+S_ZEN[i]*zt;
+    FOGC[i]=M_FOG[i]*(1-zt)+S_FOG[i]*zt;
+  }
   gl.viewport(0,0,W,H);
   gl.clearColor(FOGC[0],FOGC[1],FOGC[2],1);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -931,7 +947,7 @@ draw=function(){
   const ph=tSec*(running?11:7.5);
   const sw=Math.sin(ph)*0.17*moving;
   const SKIN=[0.90,0.74,0.58],HAIR=[0.13,0.10,0.14],CLOTH=[0.85,0.82,0.76],
-        PANT=[0.20,0.23,0.31],CAPE=[0.72,0.16,0.14],BOOT=[0.24,0.18,0.16];
+        PANT=[0.20,0.23,0.31],CAPE=[0.608,0.180,0.192],BOOT=[0.24,0.18,0.16];
   const list=[
     {x:0,y:1.06,z:0,sx:0.46,sy:0.56,sz:0.30,col:CLOTH,rot:0,kind:0},
     {x:0,y:1.40,z:0.02,sx:0.44,sy:0.26,sz:0.30,col:CLOTH,rot:0,kind:0},

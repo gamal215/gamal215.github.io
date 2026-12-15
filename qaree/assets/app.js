@@ -213,8 +213,8 @@
         var truth = b.boxes.filter(function (x) { return x.id === w.box; })[0];
         var chosen = b.boxes.filter(function (x) { return x.id === boxId; })[0];
         fb.className = "fb no";
-        fb.textContent = "«" + w.w + "» مش في «" + (chosen ? chosen.label : boxId) + "». آخرها " +
-          (truth ? truth.label : "") + ": " + (truth ? truth.rule : "");
+        fb.textContent = "«" + w.w + "» مش «" + (chosen ? chosen.label : boxId) + "»: آخرها " +
+          (truth ? truth.label : "") + " — " + (truth ? truth.rule : "");
         paint();
       }
     }

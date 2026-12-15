@@ -26,6 +26,29 @@ body{min-height:100dvh}
 @keyframes sw-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#sw-splash .sw-ring{animation:none}}
 </style>
+<style>
+/* إصلاح تداخل واجهة اللعب مع بطاقة البداية: الـHUD كان بيبان من ورا الخلفية الشفافة */
+.sw-modal{background:rgba(10,7,3,.96)}
+.sw-root:has(.sw-modal) .sw-hint,
+.sw-root:has(.sw-modal) .sw-dest{opacity:0}
+</style>
+
+<style id="sw-pull-css">
+/* العلامة البعيدة: عمود ضوء فوق الجرس، مربوط بموضعه في العالم لا بالشاشة */
+#sw-pull{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .6s ease;will-change:transform,opacity}
+#sw-pull .sw-shaft{position:absolute;left:-56px;bottom:-6px;width:112px;height:330px;background:linear-gradient(to top,rgba(255,236,182,.62),rgba(255,226,158,.26) 45%,rgba(255,220,150,0) 92%);clip-path:polygon(44% 100%,56% 100%,98% 0,2% 0);filter:blur(9px)}
+#sw-pull .sw-halo{position:absolute;left:-46px;top:-40px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,205,.72),rgba(255,222,140,.22) 55%,rgba(255,214,120,0) 72%);filter:blur(6px)}
+#sw-pull .sw-halo{animation:sw-breathe 4.6s ease-in-out infinite}
+#sw-pull .sw-shaft{animation:sw-shimmer 6.4s ease-in-out infinite}
+@keyframes sw-breathe{0%,100%{transform:scale(1);opacity:.82}50%{transform:scale(1.14);opacity:1}}
+@keyframes sw-shimmer{0%,100%{opacity:.78}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#sw-pull{transition:none}#sw-pull .sw-halo,#sw-pull .sw-shaft{animation:none}}
+/* البطاقة كانت تُرسم تحت الـHUD: النص كان يتكرر فوق الأزرار */
+.sw-modal{z-index:70!important;position:fixed!important;inset:0!important}
+/* لا اسم للوجهة: يبقى السهم والمسافة (وهما ما يعلّمه اللعب نفسه)، ويقود العالم */
+.sw-dest span{display:none}
+.sw-dest{padding-inline:8px;gap:6px}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -150,5 +173,62 @@ body{min-height:100dvh}
 })();
 </script>
 <div id="copyright" style="position:fixed;inset-inline-start:8px;bottom:6px;z-index:9;font:11px/1.4 system-ui,-apple-system,sans-serif;color:#fff;background:rgba(0,0,0,.38);border-radius:6px;padding:2px 7px;pointer-events:none;letter-spacing:.2px">© جمال أيمن 2026</div>
+
+<script id="sw-pull-js">
+(function(){
+  var BELL={x:64.5,y:86.4};        /* مربّع الجرس في العالم */
+  var el=null,ac=null,master=null;
+  function ensure(){
+    if(el&&el.isConnected)return true;
+    var root=document.querySelector('.sw-root'); if(!root)return false;
+    el=document.createElement('div'); el.id='sw-pull';
+    el.innerHTML='<div class="sw-shaft"></div><div class="sw-halo"></div>';
+    root.appendChild(el);
+    return true;
+  }
+  function isMuted(){
+    var b=document.querySelector('button[aria-label="\u0627\u0644\u0635\u0648\u062a"]');
+    return !!(b&&/\uD83D\uDD07/.test(b.textContent));
+  }
+  function audio(){
+    if(ac)return;
+    var C=window.AudioContext||window.webkitAudioContext; if(!C)return;
+    try{ac=new C();}catch(e){return;}
+    master=ac.createGain(); master.gain.value=0; master.connect(ac.destination);
+    var P=[[196,.55],[294.7,.30],[392.6,.18]];
+    for(var i=0;i<P.length;i++){
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type='sine'; o.frequency.value=P[i][0]; g.gain.value=P[i][1];
+      var l=ac.createOscillator(),lg=ac.createGain();
+      l.frequency.value=0.06+i*0.017; lg.gain.value=P[i][1]*0.45;
+      l.connect(lg); lg.connect(g.gain); l.start();
+      o.connect(g); g.connect(master); o.start();
+    }
+  }
+  function loop(){
+    var s=window.__sw;
+    if(!s||!s.cam||!s.ppt||!ensure()){requestAnimationFrame(loop);return;}
+    var cx=innerWidth/2+(BELL.x-s.cam.x)*s.ppt;
+    var cy=innerHeight/2+(BELL.y-s.cam.y)*s.ppt;
+    var d=Math.sqrt((s.px-BELL.x)*(s.px-BELL.x)+(s.py-BELL.y)*(s.py-BELL.y));
+    var on=cx>-140&&cx<innerWidth+140&&cy>-40&&cy<innerHeight+240;
+    var o=on?Math.min(.95,.30+d/24):0;
+    if(d<3.5)o*=.22;
+    el.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';
+    el.style.opacity=o.toFixed(2);
+    if(ac&&master){
+      var m=isMuted()?0:Math.max(0,Math.min(.14,(24-d)/24*.14));
+      master.gain.setTargetAtTime(m,ac.currentTime,.3);
+    }
+    window.__swpull={d:d,gain:master?master.gain.value:null,ac:ac?ac.state:null,muted:isMuted()};
+    requestAnimationFrame(loop);
+  }
+  function kick(){ if(ac&&ac.state==='suspended')ac.resume(); audio(); }
+  document.addEventListener('pointerdown',kick,{passive:true});
+  document.addEventListener('click',kick,{passive:true});
+  document.addEventListener('keydown',kick,{passive:true});
+  requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>

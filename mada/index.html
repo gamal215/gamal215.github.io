@@ -23,10 +23,10 @@ html,body{height:100%;overflow:hidden;background:#8fc3e0;touch-action:none;
   padding:4px 9px;border-radius:9px;font-variant-numeric:tabular-nums}
 .coins i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e8b73c);
   display:inline-block}
-#quest{top:calc(env(safe-area-inset-top,0px) + 44px);right:10px;width:196px;
+#quest{top:calc(env(safe-area-inset-top,0px) + 36px);left:10px;width:158px;
   background:linear-gradient(180deg,rgba(20,30,42,.72),rgba(16,24,34,.58));backdrop-filter:blur(7px);
-  border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:8px 10px;font-size:12px}
-#quest .qh{font-size:13px;font-weight:700;color:#ffe6a6;margin-bottom:3px}
+  border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:7px 10px;font-size:12.5px;line-height:1.6}
+#quest .qs b{color:#ffe6a6}
 #quest .qs{opacity:.95;line-height:1.7}
 #quest.done{border-color:#9be08a;box-shadow:0 0 14px rgba(120,220,120,.35)}
 #skills{right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:186px;height:186px}
@@ -39,10 +39,10 @@ html,body{height:100%;overflow:hidden;background:#8fc3e0;touch-action:none;
 #atk{position:absolute;right:2px;bottom:2px;width:70px;height:70px;border-radius:50%;pointer-events:auto;
   background:radial-gradient(circle at 38% 30%,#ffd9a0,#c9613c);border:2px solid rgba(255,255,255,.55);
   color:#3a1c10;font-weight:700;font-size:14px;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-#hint{bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:50%;transform:translateX(-50%);
+#hint{display:none;bottom:calc(env(safe-area-inset-bottom,0px) + 152px);left:50%;transform:translateX(-50%);
   font-size:13px;background:rgba(20,32,44,.38);padding:6px 14px;border-radius:999px;
   transition:opacity .6s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
-#toast{top:calc(env(safe-area-inset-top,0px) + 58px);left:50%;transform:translateX(-50%) translateY(-8px);
+#toast{top:calc(env(safe-area-inset-top,0px) + 100px);left:50%;transform:translateX(-50%) translateY(-8px);
   background:rgba(24,38,52,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);
   padding:9px 16px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .35s,transform .35s;
   text-align:center;max-width:88vw}
@@ -67,6 +67,7 @@ html,body{height:100%;overflow:hidden;background:#8fc3e0;touch-action:none;
   padding:14px 42px;border-radius:999px;font-size:17px;font-weight:700;font-family:inherit;
   box-shadow:0 10px 26px rgba(20,50,70,.28)}
 #go:active{transform:scale(.97)}
+body.playing #foot{opacity:0;transition:opacity .4s}
 #foot{position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:11px;opacity:.5;z-index:6;pointer-events:none}
 </style>
 </head>
@@ -78,8 +79,7 @@ html,body{height:100%;overflow:hidden;background:#8fc3e0;touch-action:none;
   <div class="coins"><i></i><span id="coin">0</span></div>
 </div>
 <div id="quest" class="ui">
-  <div class="qh">الزجاج المطفي</div>
-  <div class="qs">اجمع الزجاج المطفي <b id="qcnt">0</b> / 4<br><span id="qsub">ورجّعه للجرس</span></div>
+  <div class="qs"><b>الشظايا</b> <span dir="ltr" style="display:inline-block"><b id="qcnt">0</b>/4</span><br><span id="qsub">ورجّعها للجرس</span></div>
 </div>
 <div id="skills" class="ui">
   <button class="sk" id="s1" style="left:66px;top:8px">✦</button>
@@ -96,7 +96,7 @@ html,body{height:100%;overflow:hidden;background:#8fc3e0;touch-action:none;
 <div id="foot">© جمال أيمن 2026</div>
 <div id="start">
   <h1>مدى</h1>
-  <p>عالم صغير تمشي فيه وتستكشفه.<br>اجمع ٤ قطع زجاج مطفي من المرج وشارع الكريز، ورجّعها للجرس.</p>
+  <p>عالم صغير تمشي فيه وتستكشفه.<br>اجمع ٤ شظايا من المرج وشارع الكريز، ورجّعها للجرس.</p>
   <button id="go">ابدأ المشي</button>
 </div>
 <script>
@@ -168,7 +168,7 @@ void main(){
   float t=clamp(d.y*1.5,0.0,1.0);
   vec3 c=mix(uHor,uZen,pow(t,0.75));
   float s=max(dot(d,uSun),0.0);
-  c+=uSunCol*(pow(s,80.0)*1.1+pow(s,7.0)*0.22);
+  c+=uSunCol*(pow(s,90.0)*1.2+pow(s,8.0)*0.30+pow(s,2.0)*0.10);
   c=mix(c,uHor*1.02,smoothstep(0.02,-0.12,d.y));
   o=vec4(c,1.0);
 }`;
@@ -189,10 +189,10 @@ void main(){
   vec3 n=normalize(vN);
   float d=max(dot(n,uSun),0.0);
   float hemi=0.5+0.5*n.y;
-  vec3 amb=mix(vec3(0.24,0.29,0.39),vec3(0.46,0.52,0.60),hemi);
-  vec3 c=vC*(amb+vec3(1.02,0.95,0.80)*d*1.0);
+  vec3 amb=mix(vec3(0.28,0.30,0.36),vec3(0.50,0.52,0.56),hemi);
+  vec3 c=vC*(amb+vec3(1.10,0.97,0.76)*d*1.0);
   float dist=length(vW-uCam);
-  float f=1.0-exp(-dist*0.0075);
+  float f=1.0-exp(-dist*0.0090);
   c=mix(c,uFog,f);
   o=vec4(c,1.0);
 }`;
@@ -242,10 +242,10 @@ void main(){
   }
   float d=max(dot(n,uSun),0.0);
   float hemi=0.5+0.5*n.y;
-  vec3 amb=mix(vec3(0.22,0.27,0.38),vec3(0.44,0.50,0.58),hemi);
-  vec3 c=base*(amb+vec3(1.02,0.94,0.79)*d*1.05);
+  vec3 amb=mix(vec3(0.26,0.28,0.34),vec3(0.48,0.50,0.54),hemi);
+  vec3 c=base*(amb+vec3(1.10,0.96,0.74)*d*1.05);
   float dist=length(vW-uCam);
-  float f=1.0-exp(-dist*0.0075);
+  float f=1.0-exp(-dist*0.0090);
   c=mix(c,uFog,f);
   o=vec4(c,1.0);
 }`;
@@ -274,9 +274,9 @@ void main(){
   float r=length(vUV);
   if(r>1.0) discard;
   float a=smoothstep(1.0,0.25,r);
-  vec3 c=vC*(uSky*0.72+uSun*0.55);
-  c+=vec3(0.06);
-  float f=1.0-exp(-vD*0.0075);
+  vec3 c=vC*(vec3(0.58,0.62,0.70)+vec3(0.62,0.55,0.44));
+  c+=vec3(0.05);
+  float f=1.0-exp(-vD*0.0090);
   c=mix(c,uFog,f*0.9);
   o=vec4(c,a*0.92*(1.0-f*0.35));
 }`;
@@ -333,7 +333,7 @@ function obst(x,z,r){obstacles.push({x,z,r});}
 const C={
   stone:[0.80,0.78,0.72], roof:[0.55,0.26,0.22], wood:[0.23,0.17,0.18],
   wall1:[0.463,0.498,0.612], wall2:[0.380,0.420,0.520], wall3:[0.227,0.251,0.329],
-  trunk:[0.23,0.17,0.18], leaf:[0.35,0.38,0.29], leaf2:[0.28,0.31,0.24],
+  trunk:[0.28,0.21,0.20], leaf:[0.42,0.46,0.33], leaf2:[0.34,0.38,0.27],
   pink:[0.949,0.839,0.902], pink2:[0.874,0.682,0.796], pink3:[0.788,0.549,0.682], pink4:[0.690,0.439,0.561],
   white:[0.94,0.94,0.96],
   red:[0.608,0.180,0.192], asphalt:[0.227,0.251,0.329], water:[0.298,0.529,0.573],
@@ -368,7 +368,9 @@ function buildGround(){
       const dp=0.5+0.5*Math.sin(x*0.9+z*1.3);
       col=[col[0]+0.10*petal*dp, col[1]+0.05*petal*dp, col[2]+0.08*petal*dp];
     }
-    if(y<0.35&&Math.hypot(x+26,z-26)<15){col=[0.298,0.529,0.573];}
+    {const lr=Math.hypot(x+26,z-26);
+     if(lr<13.6)col=[0.298,0.529,0.573];
+     else if(lr<16.6){const t2=(lr-13.6)/3.0;col=[col[0]*(1-t2)+0.74*t2,col[1]*(1-t2)+0.70*t2,col[2]*(1-t2)+0.55*t2];}}
     c.push(col[0],col[1],col[2]);
   }
   for(let j=0;j<GS;j++)for(let i=0;i<GS;i++){
@@ -380,35 +382,55 @@ function buildGround(){
 
 // castle
 (function(){
-  const cx=-62,cz=-52,cy=terrainH(cx,cz);
-  box(cx,cy+0.6,cz,30,1.2,30,C.stone,0);
-  for(const [ox,oz,r] of [[-11,-11,4],[11,-11,4],[-11,11,4],[11,11,4]]){
-    const h=13+ (Math.abs(ox)+Math.abs(oz))*0.15;
-    box(cx+ox,cy+h/2+1,cz+oz,r,h,r,C.stone,0);
-    box(cx+ox,cy+h+1.6,cz+oz,r*1.35,2.6,r*1.35,C.roof,Math.PI/4);
-    obst(cx+ox,cz+oz,r*0.75);
+  const cx=-64,cz=-64,cy=terrainH(cx,cz);
+  const ST=[0.722,0.663,0.549], ROOF=[0.663,0.314,0.235], WALL=[0.665,0.612,0.510];
+  box(cx,cy+0.5,cz,26,1.0,26,ST,0);
+  // curtain walls + merlons
+  for(const [ox,oz,w,d] of [[0,-11,24,2.2],[0,11,24,2.2],[-11,0,2.2,24],[11,0,2.2,24]]){
+    box(cx+ox,cy+3.4,cz+oz,w,5.2,d,WALL,0);
+    const n=Math.floor((w>d?w:d)/2.2);
+    for(let k=0;k<n;k++){
+      const t=(k+0.5)/n-0.5;
+      const mx=cx+ox+(w>d?t*w:0), mz=cz+oz+(w>d?0:t*d);
+      box(mx,cy+6.5,mz,w>d?1.1:2.2,1.2,w>d?2.2:1.1,ST,0);
+    }
   }
-  box(cx,cy+5,cz,15,10,15,C.stone,0);
-  box(cx,cy+11,cz,17,1.6,17,C.roof,0);
-  box(cx,cy+16.5,cz,1.2,7,1.2,C.wood,0);
-  ball(cx,cy+20.4,cz,3.2,2.2,0.4,C.red,0,3);
-  obst(cx,cz,8);
+  // four round towers with spires
+  for(const [ox,oz] of [[-11,-11],[11,-11],[-11,11],[11,11]]){
+    const h=13;
+    box(cx+ox,cy+h/2+1,cz+oz,4.2,h,4.2,ST,0);
+    box(cx+ox,cy+h+1.4,cz+oz,4.6,1.4,4.6,ROOF,0);
+    box(cx+ox,cy+h+3.4,cz+oz,3.2,2.6,3.2,ROOF,0);
+    box(cx+ox,cy+h+5.6,cz+oz,1.8,1.8,1.8,ROOF,0);
+    ball(cx+ox,cy+h+6.9,cz+oz,1.0,1.4,1.0,ROOF,0,0);
+    obst(cx+ox,cz+oz,2.6);
+  }
+  // keep
+  box(cx,cy+5.4,cz,11,9,11,ST,0);
+  box(cx,cy+10.2,cz,12,1.2,12,ROOF,0);
+  box(cx,cy+13.4,cz,3.4,5.6,3.4,ST,0);
+  box(cx,cy+17.2,cz,4.4,1.4,4.4,ROOF,0);
+  box(cx,cy+19.0,cz,2.4,2.2,2.4,ROOF,0);
+  box(cx,cy+22.6,cz,0.35,6,0.35,[0.35,0.30,0.28],0);
+  ball(cx+0.9,cy+24.4,cz,2.2,1.5,0.3,C.red,0,3);
+  obst(cx,cz,7);
 })();
 
 // pylons + wires
 (function(){
   for(let i=0;i<4;i++){
-    const x=-100+i*24,z=-96+Math.sin(i)*6,cy=terrainH(x,z);
-    box(x,cy+9,z,1.2,18,1.2,C.stone,0);
-    box(x,cy+16,z,11,0.8,1.0,C.stone,0);
-    box(x,cy+12.5,z,7,0.7,0.9,C.stone,0);
+    const x=-112+i*26,z=-96+Math.sin(i)*4,cy=terrainH(x,z);
+    box(x,cy+13,z,0.7,26,0.7,C.stone,0);
+    box(x,cy+23,z,9,0.55,0.7,C.stone,0);
+    box(x,cy+18,z,6,0.5,0.6,C.stone,0);
     obst(x,z,1.6);
     if(i>0){
-      const px=-100+(i-1)*24,pz=-96+Math.sin(i-1)*6;
+      const px=-112+(i-1)*26,pz=-96+Math.sin(i-1)*4;
       const mx=(x+px)/2,mz=(z+pz)/2;
       const len=Math.hypot(x-px,z-pz);
       const ang=Math.atan2(x-px,z-pz);
-      box(mx,terrainH(mx,mz)+16.2,mz,0.16,0.16,len,C.stone,ang);
+      const gy=terrainH(mx,mz);
+      for(const wy of [23.4,18.4,15.0]) box(mx,gy+wy,mz,0.26,0.26,len,C.stone,ang);
     }
   }
 })();
@@ -422,24 +444,27 @@ function buildGround(){
     if(Math.hypot(x+62,z+52)<22)continue;
     if(Math.hypot(x+26,z-26)<18)continue;
     if(x>4)continue;
-    if(Math.hypot(x+14,z-52)<17)continue;
+    if(Math.hypot(x+16,z-58)<22)continue;
+    {const ax=-16,az=58,bx=-64,bz=-64;const vx=bx-ax,vz=bz-az;const t=Math.max(0,Math.min(1,((x-ax)*vx+(z-az)*vz)/(vx*vx+vz*vz)));
+     const dx=x-(ax+vx*t),dz=z-(az+vz*t);if(Math.hypot(dx,dz)<15)continue;}
     const y=terrainH(x,z), s=1.6+rnd()*1.4;
-    box(x,y+s*1.1,z,s*0.5,s*2.4,s*0.5,C.trunk,0);
-    ball(x,y+s*3.0,z,s*3.6,s*2.6,s*3.6,rnd()>0.5?C.leaf:C.leaf2,rnd()*3,0);
-    ball(x+s*0.9,y+s*2.2,z+s*0.6,s*2.2,s*1.7,s*2.2,C.leaf2,rnd()*3,0);
+    box(x,y+s*1.3,z,s*0.34,s*3.0,s*0.34,C.trunk,0);
+    ball(x,y+s*3.4,z,s*3.9,s*1.9,s*3.9,C.leaf,rnd()*3,0);
+    ball(x+s*1.1,y+s*3.0,z+s*0.7,s*2.4,s*1.4,s*2.4,C.leaf2,rnd()*3,0);
     obst(x,z,s*0.7);
   }
   for(let i=0;i<900;i++){
     const x=-118+rnd()*132, z=-118+rnd()*236;
     if(x>10)continue;
     const y=terrainH(x,z);
-    const g=[0.42+rnd()*0.16,0.60+rnd()*0.16,0.26+rnd()*0.10];
-    bb(x,y+0.42,z,0.9+rnd()*0.7,0.9+rnd()*0.6,g,rnd()*3);
+    const gm=rnd()>0.45;
+    const g=gm?[0.608,0.639,0.373]:[0.431,0.478,0.314];
+    bb(x,y+0.40,z,1.1+rnd()*0.9,0.8+rnd()*0.6,g,rnd()*3);
   }
 })();
 
 // lake surface
-ball(-26,terrainH(-26,26)-1.4,26,26,3.2,26,C.water,0,2);
+ball(-26,terrainH(-26,26)-1.1,26,25,1.6,25,C.water,0,2);
 
 // sakura street
 (function(){
@@ -620,14 +645,14 @@ const uB=U(pBB,['uVP','uR','uU','uFog','uSky','uSun']);
 // palette
 const SUN=(function(){const v=[-0.42,0.52,-0.74];const l=Math.hypot(...v);return v.map(x=>x/l);})();
 const SKYC=[0.62,0.70,0.76];
-const M_HOR=[0.835,0.859,0.843], M_ZEN=[0.702,0.733,0.753], M_FOG=[0.70,0.75,0.76];
+const M_HOR=[0.910,0.878,0.831], M_ZEN=[0.835,0.859,0.843], M_FOG=[0.855,0.838,0.808];
 const S_HOR=[0.31,0.66,0.96], S_ZEN=[0.28,0.58,0.90], S_FOG=[0.62,0.73,0.86];
 let HOR=M_HOR.slice(), ZEN=M_ZEN.slice(), FOGC=M_FOG.slice();
 const SUNCOL=[1.0,0.93,0.78];
 
 // ---------------- player & camera ----------------
-const player={x:-14,z:52,y:0,vy:0,yaw:0,speed:0};
-let camYaw=Math.PI, camPitch=-0.12, camDist=8.5;
+const player={x:-16,z:58,y:0,vy:0,yaw:0,speed:0};
+let camYaw=0.22, camPitch=0.05, camDist=13;
 let running=false;
 const keys={};
 const state={seeds:new Set(),found:new Set(),started:false,t:0};
@@ -639,7 +664,7 @@ function load(){try{const s=JSON.parse(localStorage.getItem(SAVE)||'{}');
 }catch(e){}}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify({seeds:[...state.seeds],found:[...state.found],pos:[player.x,player.z]}));}catch(e){}}
 load();
-seeds.forEach(s=>{if(state.seeds.has(s.i))s.done=true;});
+seeds.forEach(s=>{if(state.seeds.has(s.i))s.done=true;});player.yaw=camYaw+Math.PI;
 
 // ---------------- input ----------------
 const joy=document.getElementById('joy'),knob=document.getElementById('knob'),runBtn=document.getElementById('run');
@@ -769,19 +794,19 @@ function update(dt){
       blip(760+state.seeds.size*38,0.22,'triangle',0.10);
       save();
       if(state.seeds.size===SEED_POS.length){
-        toast('معاك كل الزجاج. رجّعه للجرس في الساحة.',5000);
-        document.getElementById('qsub').textContent='رجّع الزجاج للجرس';
+        toast('معاك كل الشظايا. رجّعها للجرس في الساحة.',5000);
+        document.getElementById('qsub').textContent='رجّعها للجرس';
         document.getElementById('quest').classList.add('done');
         setTimeout(()=>blip(520,0.5,'sine',0.09),120);
         setTimeout(()=>blip(780,0.6,'sine',0.08),300);
       }else{
-        toast('زجاج مطفي: '+state.seeds.size+' من ٤');
+        toast('شظايا: '+state.seeds.size+' من ٤');
       }
     }
   }
   if(state.seeds.size>=SEED_POS.length&&!state.turnedIn&&Math.hypot(player.x-64.5,player.z-91.5)<5){
     state.turnedIn=true;
-    toast('رجّعت الزجاج للجرس. خلصت المهمة.',5000);
+    toast('رجّعت الشظايا للجرس. خلصت المهمة.',5000);
     document.getElementById('qsub').textContent='تم';
     blip(660,0.5,'sine',0.09);
   }
@@ -796,7 +821,7 @@ function update(dt){
   }
   // hint fade
   const hint=document.getElementById('hint');
-  if(tSec>9&&hint.style.opacity!=='0'){hint.style.opacity='0';}
+  if(tSec>4&&hint.style.opacity!=='0'){hint.style.opacity='0';}
 }
 
 function draw(){
@@ -810,7 +835,7 @@ function draw(){
   const cy=Math.cos(camYaw),sy=Math.sin(camYaw);
   const cp=Math.cos(camPitch),sp=Math.sin(camPitch);
   const fwd=[-sy*cp,sp,-cy*cp];
-  const eye=[player.x-fwd[0]*camDist, py+3.1-fwd[1]*camDist, player.z-fwd[2]*camDist];
+  const eye=[player.x-fwd[0]*camDist, py+4.4-fwd[1]*camDist, player.z-fwd[2]*camDist];
   const groundY=terrainH(eye[0],eye[2])+1.6;
   if(eye[1]<groundY)eye[1]=groundY;
   lookAt(V,eye,[player.x+fwd[0]*4,py+0.5+fwd[1]*4,player.z+fwd[2]*4],[0,1,0]);
@@ -996,11 +1021,12 @@ draw=function(){
 document.getElementById('go').addEventListener('click',()=>{
   initAudio();
   document.getElementById('start').classList.add('hide');
+  document.body.classList.add('playing');
   state.started=true;
   document.getElementById('qcnt').textContent=state.seeds.size;
   const hint=document.getElementById('hint');
-  hint.textContent='دور على الزجاج المطفي في المرج وشارع الكريز';
-  toast('امشي ناحية الغرب.. فيه قلعة على تلة',3000);
+  hint.textContent='دور على الشظايا في المرج وشارع الكريز';
+  toast('حرّك من العصا اللي تحت الشمال · اسحب بإصبعك تلف الكاميرا',4200);
   requestAnimationFrame(()=>{last=performance.now();});
 });
 // keep canvas pointer events

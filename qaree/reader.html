@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قارئ — جمال أيمن</title>
+<meta name="theme-color" content="#0c0b0a">
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body data-theme="novel">
+
+<header class="bar">
+  <a class="tbtn" id="backLink" href="./index.html">المكتبة</a>
+  <div class="bar-t">
+    <span class="bar-k" id="barKind">رواية</span>
+    <span class="bar-title" id="barTitle"></span>
+  </div>
+  <button class="tbtn" id="tocBtn" type="button">الفهرس</button>
+</header>
+
+<div id="prog"></div>
+
+<main id="main" class="wrap"></main>
+
+<div class="sheet" id="sheet" hidden>
+  <button class="sheet-bd" type="button" data-close aria-label="سكّر"></button>
+  <div class="sheet-p" role="dialog" aria-modal="true" aria-label="كارت الاسم">
+    <button class="sheet-x" type="button" data-close aria-label="سكّر">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="sheet" id="toc" hidden>
+  <button class="sheet-bd" type="button" data-close aria-label="سكّر"></button>
+  <div class="toc-p" role="dialog" aria-modal="true" aria-label="الفهرس">
+    <div class="toc-h">الفهرس</div>
+    <ul class="toc-list" id="tocList"></ul>
+  </div>
+</div>
+
+<script src="./assets/app.js"></script>
+</body>
+</html>

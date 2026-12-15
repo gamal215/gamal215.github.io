@@ -1,98 +1,198 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>جمال أيمن | Gamal Ayman</title>
-<meta name="description" content="معلم لغة عربية ومطوّر أدوات صغيرة مفتوحة المصدر للغة العربية. Arabic teacher and builder of small open-source Arabic tools.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e6">
+<title>جمال أيمن — أدوات وألعاب عربية</title>
+<meta name="description" content="جمال أيمن: معلّم لغة عربية وتربية إسلامية في مدرسة ابتدائية حكومية بمصر، وباني أدوات وألعاب صغيرة للعربية تعمل في المتصفح بلا تسجيل ولا تحميل.">
 <link rel="canonical" href="https://gamal215.github.io/">
-<meta name="author" content="جمال أيمن / Gamal Ayman">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="جمال أيمن | Gamal Ayman">
-<meta property="og:description" content="معلم لغة عربية ومطوّر أدوات صغيرة مفتوحة المصدر للغة العربية. Arabic teacher and builder of small open-source Arabic tools.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="جمال أيمن — أدوات وألعاب عربية">
+<meta property="og:description" content="معلّم لغة عربية وتربية إسلامية، وباني أدوات وألعاب صغيرة للعربية تعمل في المتصفح بلا تسجيل ولا تحميل.">
 <meta property="og:url" content="https://gamal215.github.io/">
+<meta property="og:image" content="https://gamal215.github.io/img/og.jpg">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:locale:alternate" content="en_US">
-<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23241a11'/%3E%3Crect x='22' y='22' width='20' height='20' rx='4' transform='rotate(45 32 32)' fill='none' stroke='%23e8c778' stroke-width='5'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Gamal Ayman","alternateName":"جمال أيمن","url":"https://gamal215.github.io/","jobTitle":"Arabic language teacher and open-source developer","knowsLanguage":["ar","en"],"sameAs":["https://github.com/gamal215","https://orcid.org/0009-0009-6853-7174"]}}
+{"@context":"https://schema.org","@type":"Person","name":"جمال أيمن","alternateName":"Gamal Ayman","url":"https://gamal215.github.io/","jobTitle":"معلّم لغة عربية وتربية إسلامية","description":"معلّم لغة عربية وتربية إسلامية في مدرسة ابتدائية حكومية بمصر، يبني أدوات وألعاباً صغيرة للعربية تعمل في المتصفح.","knowsLanguage":["ar","en"],"sameAs":["https://github.com/gamal215"]}
 </script>
 <style>
-:root{--bg:#faf7f0;--ink:#1d2a2a;--mut:#5c6b6b;--acc:#0f5c55;--line:#e2dccb}
+:root{
+  --bg:#f7f1e6;--card:#fffdf8;--ink:#241a11;--ink2:#6f5d48;--line:#e7dbc6;--gold:#e8c778;
+  --shadow:0 1px 2px rgba(60,40,20,.06),0 6px 18px rgba(60,40,20,.06);
+  --font:"Noto Kufi Arabic","Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.9 "Noto Naskh Arabic","Amiri",Tahoma,serif}
-main{max-width:720px;margin:0 auto;padding:32px 20px 56px}
-h1{font-size:2.1rem;margin:.2em 0 0;color:var(--acc)}
-.sub{color:var(--mut);margin:0 0 1.4em}
-h2{font-size:1.25rem;border-bottom:1px solid var(--line);padding-bottom:.2em;margin-top:1.8em}
-ul{list-style:none;padding:0}
-li{padding:.7em 0;border-bottom:1px solid var(--line)}
-a{color:var(--acc);font-weight:700;text-decoration:none}
-a:hover{text-decoration:underline}
-.en{direction:ltr;text-align:left;font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:16.5px;line-height:1.7;margin-top:3em;padding-top:1em;border-top:2px solid var(--line)}
-.en h2{font-size:1.1rem}
-.tag{display:block;font-weight:400;color:var(--mut);font-size:.92em}
-@media(prefers-color-scheme:dark){:root{--bg:#121a1a;--ink:#e8efee;--mut:#9fb0ae;--acc:#5fd0c4;--line:#2a3838}}
-.callout{border:1px solid var(--acc);border-radius:12px;padding:14px 16px;margin:1.4em 0;font-size:1.05rem}
-.callout .tag{margin-top:.25em}
-footer{margin-top:2.5em;color:var(--mut);font-size:.9rem;text-align:center}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;
+  background-image:radial-gradient(120% 55% at 50% -8%,#fff8ea 0,rgba(255,248,234,0) 62%)}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px;max-width:760px;margin:0 auto}
+.mark{width:26px;height:26px;border-radius:8px;background:var(--ink);position:relative;flex:none}
+.mark::after{content:"";position:absolute;inset:7px;border:2.5px solid var(--gold);transform:rotate(45deg);border-radius:2px}
+.top b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .gh{margin-inline-start:auto;font-size:12.5px;color:var(--ink2);border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px;flex:none}
+.hero{padding:10px 0 6px}
+.hero h1{font-size:clamp(30px,9vw,46px);line-height:1.15;margin:0 0 12px;font-weight:800;letter-spacing:-.4px}
+.hero p{margin:0 0 7px;font-size:15px;color:var(--ink2);max-width:34em}
+h2{font-size:17px;margin:28px 0 12px;font-weight:700}
+h2 .n{color:var(--ink2);font-weight:400;font-size:12.5px;margin-inline-start:7px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0;transition:transform .18s,box-shadow .18s}
+.card img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#e8dcc6}
+.card .t{padding:9px 10px 11px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.card b{font-size:13.5px;font-weight:700;line-height:1.4}
+.card small{font-size:11.5px;color:var(--ink2);line-height:1.6}
+.grp{margin:0 0 16px}
+.grp h3{font-size:12.5px;font-weight:700;margin:0 0 8px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips a{font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+footer{margin:34px 0 0;padding:20px 16px 34px;border-top:1px solid var(--line);text-align:center;color:var(--ink2);font-size:12.5px}
+footer .cc{font-size:13.5px;color:var(--ink);margin:0 0 3px;font-weight:700}
+footer .cc2{margin:0 0 10px}
+footer a{color:var(--ink2);border-bottom:1px solid var(--line)}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(60,40,20,.13)}}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}.hero p{font-size:16px}}
 </style>
 </head>
 <body>
-<main>
-<h1>جمال أيمن</h1>
-<p class="sub" style="margin:0"><a href="#en">English</a></p>
-<p class="sub">معلّم لغة عربية ودين، ومطوّر أدوات صغيرة للّغة العربية.</p>
 
-<p class="callout"><a href="tools/">أدوات جمال · موقع أدوات مجانية للمدرسين والطلبة</a><span class="tag">دمج وتقسيم PDF، ضغط الصور، تقسيم كشوف الدرجات، عدّ الكلمات والحروف، تشكيل أواخر الكلمات، وتحويل النص لصورة. كلها في المتصفح، بدون تسجيل، وبدون رفع أي ملف.</span></p>
+<header class="top">
+  <span class="mark" aria-hidden="true"></span>
+  <b>جمال أيمن</b>
+  <a class="gh" href="https://github.com/gamal215" target="_blank" rel="noopener">GitHub</a>
+</header>
 
-<h2>من أنا</h2>
-<p>أُدرِّس اللغة العربية والتربية الدينية في مدرسة ابتدائية حكومية في مصر، وأبني برامج تعليمية للعربية. أكتب أدواتٍ صغيرة مفتوحة المصدر تحلّ مشكلةً واحدة في العربية وتحلّها جيدًا.</p>
+<main class="wrap">
 
-<h2>أدواتي</h2>
-<ul>
-<li><a href="https://github.com/gamal215/tafqeet">tafqeet · تفقيط</a><span class="tag">تحويل الأعداد إلى كلمات بقواعد العدد والمعدود الصحيحة، مع دعم العملات. بلا اعتماديات، نحو ٢ كيلوبايت.</span></li>
-<li><a href="https://github.com/gamal215/bayt">bayt · بيت</a><span class="tag">عرض الشعر العربي: الصدر والعجز على محور واحد، وقصيدة كاملة مرقّمة، وتبقى مقروءة على الهاتف. بلا اعتماديات.</span></li>
-<li><a href="https://github.com/gamal215/tajreed">tajreed · تجريد</a><span class="tag">تطبيع النص العربي والبحث فيه: إزالة التشكيل، وتوحيد الهمزات، والبحث مع التظليل. بلا اعتماديات، نحو ٢ كيلوبايت.</span></li>
-<li><a href="https://github.com/gamal215/arud">arud · عروض</a><span class="tag">تقطيع بيت الشعر ومعرفة بحره وتفعيلاته. نسخة تجريبية لا تزال قيد التحسين، فاعتبر نتيجتها اقتراحًا للمراجعة. بلا اعتماديات.</span></li>
-<li><a href="https://github.com/gamal215/sahhih">sahhih · صحّح</a><span class="tag">مصحّح إملائي عربي بقواعد صريحة يعمل في المتصفح، ويذكر القاعدة وسبب كل تصحيح. بلا خادم وبلا نموذج ذكاء اصطناعي.</span></li>
-<li><a href="https://github.com/gamal215/musarrif">musarrif · مصرّف</a><span class="tag">تصريف الأفعال العربية بقواعد صريحة: الأوزان العشرة والمبني للمجهول والأفعال الرباعية والمشتقات، مع القاعدة النحوية بجانب كل صيغة. يعمل بلا خادم، ودقّته المقيسة مذكورة في المستودع.</span></li>
-<li><a href="https://github.com/gamal215/judhur">judhur · جذور</a><span class="tag">منظّم شجرة عائلة بالنسب العربي: مستوى دليل لكل جيل، تقرير سلسلة الإثبات، تواريخ هجرية، جهة الأم، استيراد وتصدير GEDCOM، وواجهة بالعربي والإنجليزي. بيشتغل أوفلاين. تنظيم بيانات مش دليل قانوني.</span></li>
-</ul>
-<p>كل الأدوات بترخيص Apache-2.0: تستعملها وتعدّل عليها بحرية، مع الإبقاء على ملف NOTICE وإشعار حقوق المؤلف.</p>
+  <section class="hero">
+    <h1>جمال أيمن</h1>
+    <p>معلّم لغة عربية وتربية إسلامية في مدرسة ابتدائية حكومية في مصر.</p>
+    <p>وبصنع أدوات وألعاب صغيرة للعربية، بتفتح في المتصفح من غير تسجيل ولا تحميل.</p>
+  </section>
 
-<h2>روابط</h2>
-<ul>
-<li><a rel="me" href="https://github.com/gamal215">GitHub · gamal215</a></li>
-<li><a rel="me" href="https://orcid.org/0009-0009-6853-7174">ORCID · 0009-0009-6853-7174</a></li>
-<li><a href="https://doi.org/10.5281/zenodo.24693233">ورقتي البحثية على Zenodo (DOI)</a></li>
-</ul>
+  <h2 id="projects">مشاريع <span class="n">١٢</span></h2>
+  <div class="grid">
 
-<section class="en" id="en" lang="en" dir="ltr">
-<p class="callout"><a href="tools/">Gamal's Tools · free tools for teachers and students</a><span class="tag">Merge and split PDFs, compress images, split grade sheets, count words, add the case-ending vowels to words, and turn text into an image. All in the browser, no signup and no uploads.</span></p>
+    <a class="card" href="https://gamal215.github.io/tools/" target="_blank" rel="noopener">
+      <img src="img/tools.jpg" alt="لقطة من صفحة أدوات جمال" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>أدوات جمال</b><small>أدوات مجانية للمدرس والطالب: أوراق عمل، أسئلة، شهادات، ودمج PDF، كلها في المتصفح.</small></span>
+    </a>
 
+    <a class="card" href="https://preview.noor-platform-19f.pages.dev/" target="_blank" rel="noopener">
+      <img src="img/noor.jpg" alt="لقطة من منصة نور" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>نور</b><small>منصة للابتدائي المصري: دروس وألعاب وأناشيد على منهج الوزارة، مع متابعة لولي الأمر.</small></span>
+    </a>
 
-<h2>About</h2>
-<p><strong>Gamal Ayman</strong> teaches Arabic and religion at a state primary school in Egypt and builds small open-source tools for the Arabic language.</p>
-<h2>Tools</h2>
-<ul>
-<li><a href="https://github.com/gamal215/tafqeet">tafqeet</a><span class="tag">Arabic number-to-words with correct grammar and currency support. Dependency-free, about 2 KB gzipped.</span></li>
-<li><a href="https://github.com/gamal215/bayt">bayt</a><span class="tag">Arabic poetry layout: hemistichs on one axis, numbered qasida, readable on a phone. Dependency-free.</span></li>
-<li><a href="https://github.com/gamal215/tajreed">tajreed</a><span class="tag">Arabic text normalization and search: strip tashkeel, unify hamza, search and highlight. Dependency-free, about 2 KB.</span></li>
-<li><a href="https://github.com/gamal215/arud">arud</a><span class="tag">Arabic prosody (arud) scanner: finds the bahr and feet of a verse. Experimental and still being improved, so treat its answer as a suggestion to check. Dependency-free.</span></li>
-<li><a href="https://github.com/gamal215/sahhih">sahhih</a><span class="tag">Rule-based Arabic spelling corrector that runs in the browser and explains every correction. No server, no AI model.</span></li>
-<li><a href="https://github.com/gamal215/musarrif">musarrif</a><span class="tag">Rule-based Arabic verb conjugator: the ten forms, the passive, four-letter-root verbs and derived nouns, with the grammar rule beside every form. Runs offline with no server; its measured accuracy is stated in the repo.</span></li>
-<li><a href="https://github.com/gamal215/judhur">judhur</a><span class="tag">Offline family-lineage organiser for Arabic names: evidence level per generation, proof-chain report, Hijri dates, mother's side, GEDCOM import and export, Arabic and English interface. It organises data and is not legal proof of descent.</span></li>
-</ul>
-<p>All tools are Apache-2.0 licensed. Keep the NOTICE file and the author's copyright notice when you reuse them.</p>
-<h2>Links</h2>
-<ul>
-<li><a rel="me" href="https://github.com/gamal215">GitHub</a></li>
-<li><a rel="me" href="https://orcid.org/0009-0009-6853-7174">ORCID</a></li>
-<li><a href="https://doi.org/10.5281/zenodo.24693233">Research paper on Zenodo (DOI)</a></li>
-</ul>
-</section>
-<footer>© جمال أيمن · Gamal Ayman</footer>
+    <a class="card" href="https://gamal215.github.io/studio/" target="_blank" rel="noopener">
+      <img src="img/studio.jpg" alt="لقطة من استوديو جمال" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>استوديو جمال</b><small>تختار نوع اللعبة والطابع والاسم، وتطلع لعبة كاملة بلينك تتلعب باللمس.</small></span>
+    </a>
+
+    <a class="card" href="https://gamal215.github.io/studio/arcade.html" target="_blank" rel="noopener">
+      <img src="img/arcade.jpg" alt="لقطة من صفحة الأركيد" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>الأركيد</b><small>سبع ألعاب صغيرة جاهزة، كل واحدة بفكرة مختلفة، وبتفتح على طول.</small></span>
+    </a>
+
+    <a class="card" href="https://gamal215.github.io/lawn/stores/" target="_blank" rel="noopener">
+      <img src="img/lawn.jpg" alt="لقطة من صفحة كنز الملابس" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>كنز الملابس</b><small>دليل شراء للملابس: متاجر تجزئة وجملة ومصانع، ونسبة الموقع على كل صفقة.</small></span>
+    </a>
+
+    <a class="card" href="https://gamal215.github.io/hikayat/studio10.html" target="_blank" rel="noopener">
+      <img src="img/hikayat.jpg" alt="لقطة من استوديو حكّاوي" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>حكايات</b><small>تعمل حكاية كرتونية بمكان وبطل وكلام، وتنزّل الفيلم على جهازك.</small></span>
+    </a>
+
+    <a class="card" href="https://gamal215.github.io/ilmara-7q4k/" target="_blank" rel="noopener">
+      <img src="img/ilmara.jpg" alt="لقطة من لعبة إيلمارا" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>إيلمارا</b><small>مغامرة بلاطات: تقرا الخريطة، تحارب الوحوش، وتستريح عند النار.</small></span>
+    </a>
+
+    <a class="card" href="https://gamal215.github.io/bla-leil/" target="_blank" rel="noopener">
+      <img src="img/blaleil.jpg" alt="لقطة من لعبة بلا ليل" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>بلا ليل</b><small>مغامرة في عالم ليلي، بتفتح طرقه واحدة واحدة وتكسب أدوات جديدة.</small></span>
+    </a>
+
+    <a class="card" href="https://gamal215.github.io/mistara/myth/" target="_blank" rel="noopener">
+      <img src="img/mashael.jpg" alt="لقطة من لعبة ليلة المشاعل" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>ليلة المشاعل</b><small>حارس معبد ينوّر خمس مشاعل قبل الفجر، وظل بيلاحقه في الضلمة.</small></span>
+    </a>
+
+    <a class="card" href="https://gamal215.github.io/myth/" target="_blank" rel="noopener">
+      <img src="img/mizan.jpg" alt="لقطة من لعبة معبد الرمل" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>معبد الرمل</b><small>توصل ٣ حزم حطب للمعبد قبل ما الشمس تغيب، والرسم كله بالكود.</small></span>
+    </a>
+
+    <a class="card" href="https://gamal215.github.io/science-3d/" target="_blank" rel="noopener">
+      <img src="img/science3d.jpg" alt="لقطة من مجسمات علمية" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>مجسمات علمية</b><small>الذرة والمجموعة الشمسية وعالم الكم، بتلف المجسم بإيدك وتقرا الشرح.</small></span>
+    </a>
+
+    <a class="card" href="https://gamal215.github.io/arabic-tools/" target="_blank" rel="noopener">
+      <img src="img/arabictools.jpg" alt="لقطة من صفحة أدوات عربية" width="280" height="373" loading="lazy" decoding="async">
+      <span class="t"><b>أدوات عربية</b><small>تسع مكتبات صغيرة للنص العربي: تطبيع، تفقيط، عروض، ترتيب، بلا اعتماديات.</small></span>
+    </a>
+
+  </div>
+
+  <h2 id="more">وحاجات تانية بتفتح على طول</h2>
+
+  <div class="grp">
+    <h3>ألعاب</h3>
+    <div class="chips">
+      <a href="https://gamal215.github.io/masarat/" target="_blank" rel="noopener">مسارات</a>
+      <a href="https://gamal215.github.io/hitta/" target="_blank" rel="noopener">حِتّة</a>
+      <a href="https://gamal215.github.io/zill/" target="_blank" rel="noopener">ظِلّ التِّنِّين</a>
+      <a href="https://gamal215.github.io/nizal/" target="_blank" rel="noopener">نزال</a>
+      <a href="https://gamal215.github.io/sakura-sky/" target="_blank" rel="noopener">سماء الساكورا</a>
+      <a href="https://gamal215.github.io/thonis/" target="_blank" rel="noopener">ثونيس الغارقة</a>
+      <a href="https://gamal215.github.io/hisn-al-raml/" target="_blank" rel="noopener">حصن الرمل</a>
+      <a href="https://gamal215.github.io/tarab/" target="_blank" rel="noopener">طرب</a>
+      <a href="https://gamal215.github.io/ink-range/" target="_blank" rel="noopener">ميدان الحبر</a>
+      <a href="https://gamal215.github.io/myth-ar/" target="_blank" rel="noopener">أساطير</a>
+    </div>
+  </div>
+
+  <div class="grp">
+    <h3>أدوات للنص العربي</h3>
+    <div class="chips">
+      <a href="https://gamal215.github.io/sawti/" target="_blank" rel="noopener">صوتي</a>
+      <a href="https://gamal215.github.io/musarrif/" target="_blank" rel="noopener">مصرّف</a>
+      <a href="https://gamal215.github.io/tashkeel/" target="_blank" rel="noopener">تشكيل</a>
+      <a href="https://gamal215.github.io/arud/" target="_blank" rel="noopener">عروض</a>
+      <a href="https://gamal215.github.io/tafqeet/" target="_blank" rel="noopener">تفقيط</a>
+      <a href="https://gamal215.github.io/tajreed/" target="_blank" rel="noopener">تجريد</a>
+      <a href="https://gamal215.github.io/sahhih/" target="_blank" rel="noopener">صحّح</a>
+      <a href="https://gamal215.github.io/maqati3/" target="_blank" rel="noopener">مقاطع</a>
+      <a href="https://gamal215.github.io/tarqim/" target="_blank" rel="noopener">ترقيم</a>
+      <a href="https://gamal215.github.io/judhur/" target="_blank" rel="noopener">جذور</a>
+    </div>
+  </div>
+
+  <div class="grp">
+    <h3>للتدريس</h3>
+    <div class="chips">
+      <a href="https://gamal215.github.io/awraq/" target="_blank" rel="noopener">أوراق عمل</a>
+      <a href="https://gamal215.github.io/noor-packs/" target="_blank" rel="noopener">مذكرات جاهزة للطبع</a>
+      <a href="https://gamal215.github.io/gcse/" target="_blank" rel="noopener">تدريب GCSE</a>
+      <a href="https://gamal215.github.io/najm/" target="_blank" rel="noopener">نجم بيتكلم</a>
+      <a href="https://gamal215.github.io/manga-ar/" target="_blank" rel="noopener">مانجا بالعربي</a>
+      <a href="https://gamal215.github.io/daftar/" target="_blank" rel="noopener">دَفْتَر</a>
+    </div>
+  </div>
+
 </main>
+
+<footer>
+  <p class="cc">© جمال أيمن ٢٠٢٦</p>
+  <p class="cc2">كل الحقوق محفوظة</p>
+  <a href="https://github.com/gamal215" target="_blank" rel="noopener">الكود على GitHub</a>
+</footer>
+
 </body>
 </html>

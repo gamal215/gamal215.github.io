@@ -1,4 +1,5 @@
-/* قارئ — محرك واحد بيقرا نوعين: رواية (blocks نص) ودرس (blocks تمرين). */
+/* قارئ — محرك واحد بيقرا نوعين: رواية (blocks نص) ودرس (blocks تمرين).
+   الأجزاء بتتحمّل واحد واحد (lazy) عشان الرواية الكبيرة تفضل خفيفة على الموبايل. */
 (function () {
   "use strict";
 
@@ -7,10 +8,11 @@
     id: "",
     data: null,
     p: 0,
+    part: null,
     st: null,
     sel: null,
     saveT: 0,
-    restored: {}
+    cache: {}
   };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -41,6 +43,30 @@
     try { localStorage.setItem(LS + S.id, JSON.stringify(S.st)); } catch (e) { /* متخزّنش: نكمّل */ }
   }
 
+  /* ---------- تحميل الأجزاء ---------- */
+
+  function ensurePart(i) {
+    if (S.cache[i]) return Promise.resolve(S.cache[i]);
+    var meta = S.data.parts[i];
+    if (!meta) return Promise.reject(new Error("no part"));
+    if (!meta.file) { S.cache[i] = meta; return Promise.resolve(meta); }
+    return fetch("./content/" + encodeURIComponent(S.id) + "/" + meta.file, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        if (!d.title && meta.title) d.title = meta.title;
+        if (!d.label && meta.label) d.label = meta.label;
+        S.cache[i] = d;
+        return d;
+      });
+  }
+
+  function prefetch(i) {
+    if (i >= S.data.parts.length || S.cache[i]) return;
+    var run = function () { ensurePart(i).catch(function () { /* بعدين */ }); };
+    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
+    else window.setTimeout(run, 1200);
+  }
+
   /* ---------- النص ---------- */
 
   function markButton(def, find) {
@@ -56,11 +82,17 @@
     return b;
   }
 
+  function defs() {
+    var out = {};
+    (S.data.marks || []).forEach(function (m) { out[m.id] = m; });
+    (S.part.marks || []).forEach(function (m) { out[m.id] = m; });
+    return out;
+  }
+
   function textBlock(b) {
     var wrap = el("div", "prose");
     var marks = b.marks || [];
-    var defs = {};
-    (S.data.marks || []).forEach(function (m) { defs[m.id] = m; });
+    var map = defs();
 
     b.paras.forEach(function (txt, i) {
       var p = el("p");
@@ -83,7 +115,7 @@
       hits.forEach(function (h) {
         if (h.at < pos) return;
         if (h.at > pos) p.appendChild(document.createTextNode(t.slice(pos, h.at)));
-        var def = defs[h.m.id] || { id: h.m.id, name: h.find, role: "", line: "" };
+        var def = map[h.m.id] || { id: h.m.id, name: h.find, role: "", line: "" };
         p.appendChild(markButton(def, h.m.find));
         pos = h.at + h.m.find.length;
       });
@@ -96,7 +128,7 @@
   /* ---------- كارت الاسم ---------- */
 
   function openSheet(markId) {
-    var def = (S.data.marks || []).filter(function (m) { return m.id === markId; })[0];
+    var def = defs()[markId];
     if (!def) return;
     var first = S.st.marks.indexOf(markId) < 0;
     if (first) { S.st.marks.push(markId); save(); }
@@ -244,7 +276,7 @@
   }
 
   function refreshLocks() {
-    var part = S.data.parts[S.p];
+    var part = S.part;
     document.querySelectorAll(".lockedwrap").forEach(function (w) {
       var gateId = w.getAttribute("data-gate");
       var blockId = w.getAttribute("data-block");
@@ -306,9 +338,8 @@
 
   function paintCounter() {
     var c = $("#counter");
-    if (!c || !S.data) return;
-    var part = S.data.parts[S.p];
-    var marks = (part.blocks || []).reduce(function (acc, b) {
+    if (!c || !S.part) return;
+    var marks = (S.part.blocks || []).reduce(function (acc, b) {
       if (b.marks) acc = acc.concat(b.marks.map(function (m) { return m.id; }));
       return acc;
     }, []);
@@ -321,18 +352,32 @@
     l.appendChild(el("b", null, String(got)));
     l.appendChild(document.createTextNode(" من " + String(marks.length)));
     c.appendChild(l);
-    c.appendChild(el("div", "c-note", got === marks.length ? "السِّجِلّ شاف الفصل كله" : "دوس على الاسم الذهبي"));
+    c.appendChild(el("div", "c-note", got === marks.length ? "السِّجِلّ شاف الجزء كله" : "دوس على الاسم الذهبي"));
   }
 
   /* ---------- التنقل ---------- */
 
   function go(i, restore) {
     if (i < 0 || i >= S.data.parts.length) return;
-    S.p = i;
-    S.sel = null;
-    S.st.ratio = restore ? S.st.ratio : 0;
-    save();
-    render(!!restore);
+    var ratio = restore ? S.st.ratio : 0;
+    loading(true);
+    ensurePart(i).then(function (part) {
+      S.p = i;
+      S.part = part;
+      S.sel = null;
+      S.st.ratio = ratio;
+      save();
+      render(!!restore);
+      prefetch(i + 1);
+    }).catch(function () {
+      loading(false);
+      fail("الجزء ده مش راضي يفتح. جرّب تاني.");
+    });
+  }
+
+  function loading(on) {
+    var l = $("#loading");
+    if (l) l.hidden = !on;
   }
 
   function nav() {
@@ -341,14 +386,14 @@
     var next = el("button", "btn " + (last ? "is-off" : "primary"));
     next.type = "button";
     next.textContent = last
-      ? (S.data.kind === "lesson" ? "آخر حاجة متاحة دلوقتي" : "آخر فصل متاح دلوقتي")
-      : (S.data.kind === "lesson" ? "اللي بعده" : "الفصل اللي بعده");
+      ? (S.data.kind === "lesson" ? "آخر حاجة متاحة دلوقتي" : "آخر جزء متاح دلوقتي")
+      : (S.data.kind === "lesson" ? "اللي بعده" : (S.p === 0 ? "ابدأ الفصل الأول" : "الفصل اللي بعده"));
     if (!last) next.addEventListener("click", function () { go(S.p + 1); });
     else next.disabled = true;
     n.appendChild(next);
 
     if (S.p > 0) {
-      var prev = el("button", "btn ghost", S.data.kind === "lesson" ? "اللي قبله" : "الفصل اللي قبله");
+      var prev = el("button", "btn ghost", S.data.kind === "lesson" ? "اللي قبله" : "الجزء اللي قبله");
       prev.type = "button";
       prev.addEventListener("click", function () { go(S.p - 1); });
       n.appendChild(prev);
@@ -398,7 +443,7 @@
   /* ---------- الرسم ---------- */
 
   function render(restoreScroll) {
-    var part = S.data.parts[S.p];
+    var part = S.part;
     var main = $("#main");
     main.innerHTML = "";
     document.title = part.title + " — " + S.data.title;
@@ -418,13 +463,12 @@
       main.appendChild(c);
     }
 
-    (part.blocks || []).forEach(function (b) {
-      main.appendChild(gated(b));
-    });
+    (part.blocks || []).forEach(function (b) { main.appendChild(gated(b)); });
 
     main.appendChild(nav());
     main.appendChild(footer());
     paintCounter();
+    loading(false);
 
     if (restoreScroll && S.st.ratio > 0.02) {
       var d = document.documentElement;
@@ -447,7 +491,7 @@
   }
 
   function gated(b) {
-    var part = S.data.parts[S.p];
+    var part = S.part;
     if (b.lockedUntil) {
       var gate = (part.blocks || []).filter(function (x) { return x.id === b.lockedUntil; })[0];
       if (gate && !allSorted(gate)) {
@@ -489,12 +533,27 @@
     S.saveT = window.setTimeout(function () { S.saveT = 0; save(); }, 500);
   }
 
+  /* ---------- الأخطاء ---------- */
+
+  function fail(msg) {
+    var main = $("#main");
+    main.innerHTML = "";
+    var d = el("div", "wrap");
+    d.appendChild(el("h1", "ptitle", "الصفحة مش راضية تفتح"));
+    d.appendChild(el("p", "bp", msg || "الملف مش موجود أو النت قطع. جرّب ترجع للمكتبة وتفتح تاني."));
+    var a = el("a", "btn primary", "رجوع للمكتبة");
+    a.href = "./index.html";
+    d.appendChild(a);
+    main.appendChild(d);
+  }
+
   /* ---------- البدء ---------- */
 
   function boot() {
     var q = new URLSearchParams(location.search);
     S.id = q.get("item") || "";
     if (!S.id) { location.replace("./index.html"); return; }
+    loading(true);
     fetch("./content/" + encodeURIComponent(S.id) + ".json", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (data) {
@@ -504,25 +563,17 @@
         if (meta) meta.setAttribute("content", data.theme === "lesson" ? "#fdfcf9" : "#0c0b0a");
         S.st = loadState();
         var want = parseInt(q.get("p"), 10);
+        var idx;
         if (!isNaN(want) && want >= 0 && want < data.parts.length) {
-          S.p = want;
+          idx = want;
           S.st.ratio = 0;
         } else {
-          S.p = Math.min(S.st.part, data.parts.length - 1);
+          idx = Math.min(S.st.part, data.parts.length - 1);
         }
-        render(S.st.ratio > 0.02);
         bindChrome();
+        go(idx, S.st.ratio > 0.02);
       })
-      .catch(function (err) {
-        $("#main").innerHTML = "";
-        var d = el("div", "wrap");
-        d.appendChild(el("h1", "ptitle", "الصفحة مش راضية تفتح"));
-        d.appendChild(el("p", "bp", "الملف مش موجود أو النت قطع. جرّب ترجع للمكتبة وتفتح تاني."));
-        var a = el("a", "btn primary", "رجوع للمكتبة");
-        a.href = "./index.html";
-        d.appendChild(a);
-        $("#main").appendChild(d);
-      });
+      .catch(function () { loading(false); fail(); });
   }
 
   function bindChrome() {

@@ -77,8 +77,6 @@
     b.setAttribute("data-mark", def.id);
     b.setAttribute("aria-label", (on ? "مسجّل في السِّجِلّ: " : "افتح كارت: ") + def.name);
     b.appendChild(document.createTextNode(find));
-    var dot = el("span", "mkd", on ? "◆" : "◇");
-    b.appendChild(dot);
     return b;
   }
 
@@ -149,8 +147,6 @@
     if (first) {
       document.querySelectorAll('.mk[data-mark="' + markId + '"]').forEach(function (b) {
         b.classList.add("on");
-        var d = b.querySelector(".mkd");
-        if (d) d.textContent = "◆";
       });
       paintCounter();
     }

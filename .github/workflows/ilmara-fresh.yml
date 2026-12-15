@@ -1,0 +1,61 @@
+name: ilmara fresh start
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ilmara-fresh.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Stop handing every advanced spell to a brand-new game, then verify the bytes
+        run: |
+          set -e
+          python3 - <<'PY'
+          import hashlib, sys
+          p = 'ilmara-7q4k/app.js'
+          s = open(p, encoding='utf-8').read()
+          subs = [(',z=!T.lore.includes("adv");', ',z=!1;'),
+                  ('let O=!T.lore.includes("adv2");', 'let O=!1;'),
+                  ('let J=!T.lore.includes("adv3");', 'let J=!1;'),
+                  (',!T.lore.includes("adv4")&&', ',!1&&')]
+          for a, b in subs:
+              if s.count(a) != 1:
+                  print('::error::anchor missing or ambiguous:', a)
+                  sys.exit(1)
+              s = s.replace(a, b)
+          got = hashlib.sha256(s.encode()).hexdigest()
+          want = '655a5ee52843ede144ddc78b27f3ce33ed351ed3c90a8563b476476a57e52abb'
+          print('patched app.js sha256:', got)
+          print('reviewed build sha256:', want)
+          if got != want:
+              print('::error::patched app.js does not match the reviewed build - not touching main')
+              sys.exit(1)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "Instinct Agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add ilmara-7q4k/app.js
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "Ilmara: a new game starts with the five letters only, not the advanced forms"
+            git push origin main
+          fi
+
+      - name: Remove this workflow
+        run: |
+          set -e
+          git rm -q -f .github/workflows/ilmara-fresh.yml
+          git commit -m "Ilmara: drop the temporary fresh-start workflow"
+          git push origin main

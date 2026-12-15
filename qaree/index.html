@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة جمال أيمن — روايات ودروس</title>
+<meta name="theme-color" content="#0c0b0a">
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body data-theme="novel">
+
+<main class="lib">
+  <h1 class="lib-h">مكتبة جمال أيمن</h1>
+  <p class="lib-s">كل الكتب والدروس من صفحة واحدة. القارئ واحد، والستايل والتفاعل بيتغيّروا حسب النوع.</p>
+  <div id="sections"></div>
+  <p class="note" id="note" hidden></p>
+</main>
+
+<footer class="foot" style="max-width:780px;margin:0 auto;padding:0 18px 40px;border-top:0;">
+  <span style="display:block;padding-top:14px;">© جمال أيمن 2026</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var LS = "qaree:v1:";
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  function saved(id) {
+    var raw = null;
+    try { raw = localStorage.getItem(LS + id); } catch (e) { raw = null; }
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+
+  function card(item, kind) {
+    var st = saved(item.id);
+    var a = el("a", "card " + kind);
+    a.href = "./reader.html?item=" + encodeURIComponent(item.id) + (st ? "" : "&p=0");
+    a.appendChild(el("div", "card-k", kind === "lesson" ? "درس" : "رواية"));
+    a.appendChild(el("div", "card-t", item.title));
+    a.appendChild(el("div", "card-m", item.meta));
+    a.appendChild(el("p", "card-l", item.line));
+    var go = el("div", "card-go", st ? (kind === "lesson" ? "كمّل الدرس" : "كمّل من حيث وقفت") : (kind === "lesson" ? "ابدأ الدرس" : "ابدأ القراءة"));
+    go.appendChild(el("span", null, "←"));
+    a.appendChild(go);
+    if (st) {
+      var pct = Math.round((st.ratio || 0) * 100);
+      a.appendChild(el("span", "card-st", "واقف عند " + String(pct) + "%"));
+    }
+    return a;
+  }
+
+  fetch("./content/library.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var host = document.getElementById("sections");
+      (data.sections || []).forEach(function (sec) {
+        host.appendChild(el("div", "sec-h", sec.label));
+        var grid = el("div", "cards");
+        (sec.items || []).forEach(function (item) { grid.appendChild(card(item, sec.kind)); });
+        host.appendChild(grid);
+      });
+      if (data.note) {
+        var n = document.getElementById("note");
+        n.textContent = data.note;
+        n.hidden = false;
+      }
+    })
+    .catch(function () {
+      var host = document.getElementById("sections");
+      host.appendChild(el("p", "lib-s", "المكتبة مش راضية تفتح. جرّب تحديث الصفحة."));
+    });
+})();
+</script>
+</body>
+</html>

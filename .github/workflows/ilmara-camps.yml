@@ -1,0 +1,25 @@
+name: ilmara camps patch
+on:
+  push:
+    branches: [camps]
+    paths:
+      - '.github/workflows/ilmara-camps.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: camps
+      - name: Apply the campfire patch to app.js
+        run: python3 .github/scripts/ilmara-camps-patch.py
+      - name: Commit to the camps branch
+        run: |
+          git config user.name "Instinct Agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add ilmara-7q4k/app.js
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "Ilmara: the campfire is a real rest stop"
+          git push origin camps

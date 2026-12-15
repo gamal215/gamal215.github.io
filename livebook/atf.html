@@ -350,6 +350,38 @@ body { background: var(--ds-page); }
 .lb-letters .lb-names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .lb-letters .lb-name { width: 100%; }
 .lb-note button { display: block; margin-top: 10px; margin-inline-start: 0; }
+
+.lb-nav-more { position: relative; }
+.lb-nav-more > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ds-ink-2);
+}
+.lb-nav-more > summary::-webkit-details-marker { display: none; }
+.lb-nav-more > summary::after { content: "▾"; font-size: 12px; color: var(--ds-ink-4); }
+.lb-nav-more[open] > summary { color: var(--ds-ink); }
+.lb-nav-list {
+    position: absolute;
+    z-index: 30;
+    inset-inline-start: 0;
+    top: 100%;
+    min-width: 230px;
+    max-height: 62vh;
+    overflow: auto;
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .10);
+}
+.lb-nav-list a { padding: 8px 10px; border-radius: 10px; min-height: 40px; display: flex; align-items: center; color: var(--ds-ink-2); text-decoration: none; }
+.lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
 </style><style>
 :root{
   --ds-page:#fdfcfb; --ds-ink:#4d3533; --ds-ink-2:rgba(77,53,51,.7); --ds-ink-3:rgba(77,53,51,.5); --ds-ink-4:rgba(77,53,51,.2);
@@ -732,9 +764,41 @@ body { background: var(--ds-page); }
 .lb-letters .lb-name { width: 100%; }
 .lb-note button { display: block; margin-top: 10px; margin-inline-start: 0; }
 
+.lb-nav-more { position: relative; }
+.lb-nav-more > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ds-ink-2);
+}
+.lb-nav-more > summary::-webkit-details-marker { display: none; }
+.lb-nav-more > summary::after { content: "▾"; font-size: 12px; color: var(--ds-ink-4); }
+.lb-nav-more[open] > summary { color: var(--ds-ink); }
+.lb-nav-list {
+    position: absolute;
+    z-index: 30;
+    inset-inline-start: 0;
+    top: 100%;
+    min-width: 230px;
+    max-height: 62vh;
+    overflow: auto;
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .10);
+}
+.lb-nav-list a { padding: 8px 10px; border-radius: 10px; min-height: 40px; display: flex; align-items: center; color: var(--ds-ink-2); text-decoration: none; }
+.lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
+
 </style>
 <title>حروف العطف · كتاب حيّ</title>
-</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="lb-page"><nav class="file-nav lb-nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><a href="maqati.html">المقاطع</a><a href="tanween.html">التنوين</a><a href="taa.html">التاء</a><a href="ishara.html">الإشارة</a><a href="istifham.html">الاستفهام</a><a href="jam3.html">الجمع</a><a href="tarqeem.html">الترقيم</a><a href="kalima.html">الكلمة</a><a href="hamza.html">الهمزة</a><a href="madi.html">الفعل</a><a href="jarr.html">الجر</a><a href="atf.html" aria-current="page">العطف</a><a href="nafy.html">النفي</a><a href="adad.html">العدد</a><a href="review.html">مراجعة</a><a href="rewaya.html">الرواية</a><a href="khizana.html">الخزانة</a><a href="beit-gadda.html">بيت جدة</a><a href="gazzar.html">الجزار</a></nav><header class="file-header"><h1 class="file-title">حروف العطف: ثم وفـ</h1><p class="file-fact">عربي · الصف الثالث الابتدائي · الترم الأول</p><p class="file-intro">«ثُمَّ» ترتّب حدثين بينهما وقت، و«فـ» ترتّب حدثين متتاليين بلا مهلة. والفرق بينهما في الوقت الذي بين الحدثين.</p></header><section class="file-group" aria-labelledby=":Ra:"><h2 id=":Ra:" class="file-group-heading">اختار حرف العطف</h2><p class="file-p">انظر إلى الحدثين: بينهما وقت، أم وقعا متتاليين؟</p><div class="lb-sort"><div class="lb-sort-head"><span>جملة 1 من 8</span><span>صح: 0</span></div><p class="lb-sentence">انْتَهَتِ الامْتِحَانَاتُ ___ ظَهَرَتِ النَّتِيجَةُ.</p><div class="lb-opts is-two"><button type="button" class="lb-opt">ثُمَّ</button><button type="button" class="lb-opt">فَـ</button></div><p class="lb-hint">اختر الإجابة.</p></div></section><section class="file-group" aria-labelledby=":Re:"><h2 id=":Re:" class="file-group-heading">القواعد</h2><ul class="lb-rules"><li><span class="lb-rule-num">1</span><span class="lb-rule-text"><b>ثُمَّ</b> — ترتيب مع مُرور وقت — زَرَعْتُ الْبُذُورَ، ثُمَّ نَبَتَتِ الزُّهُورُ</span></li><li><span class="lb-rule-num">2</span><span class="lb-rule-text"><b>فَـ</b> — ترتيب مع السرعة — وَقَعَ الْكُوبُ، فَانْكَسَرَ</span></li><li><span class="lb-rule-num">3</span><span class="lb-rule-text"><b>من الكتاب</b> — من حروف العطف كمان: الواو، أو</span></li></ul></section><footer class="file-closing">القاعدة والأمثلة من كتاب اللغة العربية للصف الثالث الابتدائي، الفصل الدراسي الأول، صفحة 105 (نسخة الوزارة 2026/2027). هذه الصفحة تدريب، وليست بديلًا عن الكتاب.</footer><footer class="lb-foot">© جمال أيمن 2026</footer></div></main><script type="application/json" id="lb-data">{"type":"quiz","label":"جملة","unit":"جمل","hint":"اختار حرف العطف.","wrongHint":"مش ده. بصّ: بينهم وقت ولا حصلوا ورا بعض؟","items":[{"q":"انْتَهَتِ الامْتِحَانَاتُ ___ ظَهَرَتِ النَّتِيجَةُ.","options":["ثُمَّ","فَـ"],"answer":"ثُمَّ","why":"بينهما وقت، فنستخدم «ثُمَّ» التي تفيد الترتيب مع مُرور وقت."},{"q":"رَأَيْتُ صَدِيقِي ___ سَلَّمْتُ عَلَيْهِ.","options":["ثُمَّ","فَـ"],"answer":"فَـ","why":"السلام جاء على الفور بعد الرؤية، فيكون «فـ» (ترتيب مع السرعة)."},{"q":"ضَاعَ الْكِتَابُ ___ وَجَدْتُهُ بَعْدَ سَاعَةٍ.","options":["ثُمَّ","فَـ"],"answer":"ثُمَّ","why":"بعد ساعة، فبينهما وقت: «ثُمَّ»."},{"q":"رَأَيْتُ جَدَّتِي تَحْمِلُ أَكْيَاسًا ثَقِيلَةً ___ سَاعَدْتُهَا.","options":["ثُمَّ","فَـ"],"answer":"فَـ","why":"المساعدة جاءت فورًا، فالحرف «فـ»."},{"q":"زَرَعَ خَالِدٌ بَذْرَةً ___ كَبُرَتْ.","options":["ثُمَّ","فَـ"],"answer":"ثُمَّ","why":"النمو يستغرق وقتًا، فالحرف «ثُمَّ»."},{"q":"سَمِعْتُ صَوْتَ أُمِّي ___ نَظَرْتُ إِلَيْهَا.","options":["ثُمَّ","فَـ"],"answer":"فَـ","why":"النظر جاء على الفور بعد الصوت، فيكون «فـ»."},{"q":"زَرَعْتُ الْبُذُورَ ___ نَبَتَتِ الزُّهُورُ.","options":["ثُمَّ","فَـ"],"answer":"ثُمَّ","why":"الزرع والنبات بينهما وقت، فالحرف «ثُمَّ»."},{"q":"وَقَعَ الْكُوبُ ___ انْكَسَرَ.","options":["ثُمَّ","فَـ"],"answer":"فَـ","why":"الكسر وقع في اللحظة نفسها، فالحرف «فـ»."}]}</script>
+</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="lb-page"><nav class="file-nav lb-nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><details class="lb-nav-more"><summary>الصفحات (21)</summary><div class="lb-nav-list"><a href="maqati.html">المقاطع</a><a href="tanween.html">التنوين</a><a href="taa.html">التاء</a><a href="ishara.html">الإشارة</a><a href="istifham.html">الاستفهام</a><a href="jam3.html">الجمع</a><a href="tarqeem.html">الترقيم</a><a href="kalima.html">الكلمة</a><a href="hamza.html">الهمزة</a><a href="madi.html">الفعل</a><a href="jarr.html">الجر</a><a href="atf.html" aria-current="page">العطف</a><a href="nafy.html">النفي</a><a href="adad.html">العدد</a><a href="review.html">مراجعة</a><a href="rewaya.html">الرواية</a><a href="khizana.html">الخزانة</a><a href="beit-gadda.html">بيت جدة</a><a href="gazzar.html">الجزار</a><a href="jumla.html">الجملة</a></div></details></nav><header class="file-header"><h1 class="file-title">حروف العطف: ثم وفـ</h1><p class="file-fact">عربي · الصف الثالث الابتدائي · الترم الأول</p><p class="file-intro">«ثُمَّ» ترتّب حدثين بينهما وقت، و«فـ» ترتّب حدثين متتاليين بلا مهلة. والفرق بينهما في الوقت الذي بين الحدثين.</p></header><section class="file-group" aria-labelledby=":Ra:"><h2 id=":Ra:" class="file-group-heading">اختار حرف العطف</h2><p class="file-p">انظر إلى الحدثين: بينهما وقت، أم وقعا متتاليين؟</p><div class="lb-sort"><div class="lb-sort-head"><span>جملة 1 من 8</span><span>صح: 0</span></div><p class="lb-sentence">انْتَهَتِ الامْتِحَانَاتُ ___ ظَهَرَتِ النَّتِيجَةُ.</p><div class="lb-opts is-two"><button type="button" class="lb-opt">ثُمَّ</button><button type="button" class="lb-opt">فَـ</button></div><p class="lb-hint">اختر الإجابة.</p></div></section><section class="file-group" aria-labelledby=":Re:"><h2 id=":Re:" class="file-group-heading">القواعد</h2><ul class="lb-rules"><li><span class="lb-rule-num">1</span><span class="lb-rule-text"><b>ثُمَّ</b> — ترتيب مع مُرور وقت — زَرَعْتُ الْبُذُورَ، ثُمَّ نَبَتَتِ الزُّهُورُ</span></li><li><span class="lb-rule-num">2</span><span class="lb-rule-text"><b>فَـ</b> — ترتيب مع السرعة — وَقَعَ الْكُوبُ، فَانْكَسَرَ</span></li><li><span class="lb-rule-num">3</span><span class="lb-rule-text"><b>من الكتاب</b> — من حروف العطف كمان: الواو، أو</span></li></ul></section><footer class="file-closing">القاعدة والأمثلة من كتاب اللغة العربية للصف الثالث الابتدائي، الفصل الدراسي الأول، صفحة 105 (نسخة الوزارة 2026/2027). هذه الصفحة تدريب، وليست بديلًا عن الكتاب.</footer><footer class="lb-foot">© جمال أيمن 2026</footer></div></main><script type="application/json" id="lb-data">{"type":"quiz","label":"جملة","unit":"جمل","hint":"اختار حرف العطف.","wrongHint":"مش ده. بصّ: بينهم وقت ولا حصلوا ورا بعض؟","items":[{"q":"انْتَهَتِ الامْتِحَانَاتُ ___ ظَهَرَتِ النَّتِيجَةُ.","options":["ثُمَّ","فَـ"],"answer":"ثُمَّ","why":"بينهما وقت، فنستخدم «ثُمَّ» التي تفيد الترتيب مع مُرور وقت."},{"q":"رَأَيْتُ صَدِيقِي ___ سَلَّمْتُ عَلَيْهِ.","options":["ثُمَّ","فَـ"],"answer":"فَـ","why":"السلام جاء على الفور بعد الرؤية، فيكون «فـ» (ترتيب مع السرعة)."},{"q":"ضَاعَ الْكِتَابُ ___ وَجَدْتُهُ بَعْدَ سَاعَةٍ.","options":["ثُمَّ","فَـ"],"answer":"ثُمَّ","why":"بعد ساعة، فبينهما وقت: «ثُمَّ»."},{"q":"رَأَيْتُ جَدَّتِي تَحْمِلُ أَكْيَاسًا ثَقِيلَةً ___ سَاعَدْتُهَا.","options":["ثُمَّ","فَـ"],"answer":"فَـ","why":"المساعدة جاءت فورًا، فالحرف «فـ»."},{"q":"زَرَعَ خَالِدٌ بَذْرَةً ___ كَبُرَتْ.","options":["ثُمَّ","فَـ"],"answer":"ثُمَّ","why":"النمو يستغرق وقتًا، فالحرف «ثُمَّ»."},{"q":"سَمِعْتُ صَوْتَ أُمِّي ___ نَظَرْتُ إِلَيْهَا.","options":["ثُمَّ","فَـ"],"answer":"فَـ","why":"النظر جاء على الفور بعد الصوت، فيكون «فـ»."},{"q":"زَرَعْتُ الْبُذُورَ ___ نَبَتَتِ الزُّهُورُ.","options":["ثُمَّ","فَـ"],"answer":"ثُمَّ","why":"الزرع والنبات بينهما وقت، فالحرف «ثُمَّ»."},{"q":"وَقَعَ الْكُوبُ ___ انْكَسَرَ.","options":["ثُمَّ","فَـ"],"answer":"فَـ","why":"الكسر وقع في اللحظة نفسها، فالحرف «فـ»."}]}</script>
 <script>
 (function () {
   var dataEl = document.getElementById('lb-data');

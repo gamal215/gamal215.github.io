@@ -350,6 +350,38 @@ body { background: var(--ds-page); }
 .lb-letters .lb-names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .lb-letters .lb-name { width: 100%; }
 .lb-note button { display: block; margin-top: 10px; margin-inline-start: 0; }
+
+.lb-nav-more { position: relative; }
+.lb-nav-more > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ds-ink-2);
+}
+.lb-nav-more > summary::-webkit-details-marker { display: none; }
+.lb-nav-more > summary::after { content: "▾"; font-size: 12px; color: var(--ds-ink-4); }
+.lb-nav-more[open] > summary { color: var(--ds-ink); }
+.lb-nav-list {
+    position: absolute;
+    z-index: 30;
+    inset-inline-start: 0;
+    top: 100%;
+    min-width: 230px;
+    max-height: 62vh;
+    overflow: auto;
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .10);
+}
+.lb-nav-list a { padding: 8px 10px; border-radius: 10px; min-height: 40px; display: flex; align-items: center; color: var(--ds-ink-2); text-decoration: none; }
+.lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
 </style><style>
 :root{
   --ds-page:#fdfcfb; --ds-ink:#4d3533; --ds-ink-2:rgba(77,53,51,.7); --ds-ink-3:rgba(77,53,51,.5); --ds-ink-4:rgba(77,53,51,.2);
@@ -732,9 +764,41 @@ body { background: var(--ds-page); }
 .lb-letters .lb-name { width: 100%; }
 .lb-note button { display: block; margin-top: 10px; margin-inline-start: 0; }
 
+.lb-nav-more { position: relative; }
+.lb-nav-more > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ds-ink-2);
+}
+.lb-nav-more > summary::-webkit-details-marker { display: none; }
+.lb-nav-more > summary::after { content: "▾"; font-size: 12px; color: var(--ds-ink-4); }
+.lb-nav-more[open] > summary { color: var(--ds-ink); }
+.lb-nav-list {
+    position: absolute;
+    z-index: 30;
+    inset-inline-start: 0;
+    top: 100%;
+    min-width: 230px;
+    max-height: 62vh;
+    overflow: auto;
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .10);
+}
+.lb-nav-list a { padding: 8px 10px; border-radius: 10px; min-height: 40px; display: flex; align-items: center; color: var(--ds-ink-2); text-decoration: none; }
+.lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
+
 </style>
 <title>أنواع الكلمة · كتاب حيّ</title>
-</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="lb-page"><nav class="file-nav lb-nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><a href="maqati.html">المقاطع</a><a href="tanween.html">التنوين</a><a href="taa.html">التاء</a><a href="ishara.html">الإشارة</a><a href="istifham.html">الاستفهام</a><a href="jam3.html">الجمع</a><a href="tarqeem.html">الترقيم</a><a href="kalima.html" aria-current="page">الكلمة</a><a href="hamza.html">الهمزة</a><a href="madi.html">الفعل</a><a href="jarr.html">الجر</a><a href="atf.html">العطف</a><a href="nafy.html">النفي</a><a href="adad.html">العدد</a><a href="review.html">مراجعة</a><a href="rewaya.html">الرواية</a><a href="khizana.html">الخزانة</a><a href="beit-gadda.html">بيت جدة</a><a href="gazzar.html">الجزار</a></nav><header class="file-header"><h1 class="file-title">أنواع الكلمة</h1><p class="file-fact">عربي · الصف الثالث الابتدائي · الترم الثاني</p><p class="file-intro">كل كلمة في العربية واحدة من ثلاثة: اسم، أو فعل، أو حرف. الاسم يدل على إنسان أو حيوان أو نبات أو جماد أو مكان أو صفة، والفعل يدل على حدث في زمن معين، والحرف يربط بين أجزاء الكلام.</p></header><section class="file-group" aria-labelledby=":Ra:"><h2 id=":Ra:" class="file-group-heading">قبل أن نبدأ</h2><p class="file-p">كلمة «الْبَحْر» اسم أم فعل أم حرف؟ خمّن أولًا، ثم صنّف كلمات التمرين بنفسك.</p><div class="lb-guess"><button type="button" class="lb-guess-btn">اسم</button><button type="button" class="lb-guess-btn">فعل</button><button type="button" class="lb-guess-btn">حرف</button></div></section><section class="file-group" aria-labelledby=":Re:"><h2 id=":Re:" class="file-group-heading">ضع كل كلمة في مكانها</h2><div class="lb-sort"><div class="lb-sort-head"><span>بقي 15 من 15</span><span class="lb-sort-tries">لا أخطاء حتى الآن</span></div><div class="lb-pool"><button type="button" class="lb-tok" aria-pressed="false">نُور</button><button type="button" class="lb-tok" aria-pressed="false">يَقْرَأُ</button><button type="button" class="lb-tok" aria-pressed="false">فِي</button><button type="button" class="lb-tok" aria-pressed="false">بُرْتُقَال</button><button type="button" class="lb-tok" aria-pressed="false">عَلَى</button><button type="button" class="lb-tok" aria-pressed="false">الْبَحْر</button><button type="button" class="lb-tok" aria-pressed="false">جُنْدِيّ</button><button type="button" class="lb-tok" aria-pressed="false">سَافَرَ</button><button type="button" class="lb-tok" aria-pressed="false">يُسَاعِدُ</button><button type="button" class="lb-tok" aria-pressed="false">مِنْ</button><button type="button" class="lb-tok" aria-pressed="false">خَالِد</button><button type="button" class="lb-tok" aria-pressed="false">يَجْرِي</button><button type="button" class="lb-tok" aria-pressed="false">سَعِيد</button><button type="button" class="lb-tok" aria-pressed="false">إِلَى</button><button type="button" class="lb-tok" aria-pressed="false">يَرْسُمُ</button></div><div class="lb-boxes is-three"><div class="lb-box"><button type="button" class="lb-box-head"><span class="lb-box-mark">ا</span><span class="lb-box-label">اسم</span></button><div class="lb-box-body"></div></div><div class="lb-box"><button type="button" class="lb-box-head"><span class="lb-box-mark">ف</span><span class="lb-box-label">فعل</span></button><div class="lb-box-body"></div></div><div class="lb-box"><button type="button" class="lb-box-head"><span class="lb-box-mark">ح</span><span class="lb-box-label">حرف</span></button><div class="lb-box-body"></div></div></div><p class="lb-hint">اضغط على كلمة، ثم اضغط على الصندوق الذي تنتمي إليه.</p></div></section><section class="file-group" aria-labelledby=":Ri:"><h2 id=":Ri:" class="file-group-heading">القواعد</h2><ul class="lb-rules"><li><span class="lb-rule-num">1</span><span class="lb-rule-text"><b>الاسم</b> — يدل على إنسان أو حيوان أو نبات أو جماد أو مكان أو صفة — نُور، الْبَحْر، خَالِد.</span></li><li><span class="lb-rule-num">2</span><span class="lb-rule-text"><b>الفعل</b> — يدل على حدث في زمن معين — سَافَرَ، يَقْرَأُ، يَجْرِي.</span></li><li><span class="lb-rule-num">3</span><span class="lb-rule-text"><b>الحرف</b> — لا يعطي معنى وحده، لكنه يربط بين أجزاء الكلام في الجملة — مِنْ، إِلَى، فِي، عَلَى.</span></li><li><span class="lb-rule-num">4</span><span class="lb-rule-text"><b>مثال كامل</b> — «جَلَسَ الطِّفْلُ فِي الْفَصْلِ»: جَلَسَ فعل، والطِّفْل اسم، وفي حرف.</span></li></ul></section><footer class="file-closing">القاعدة والكلمات من كتاب اللغة العربية للصف الثالث الابتدائي، الفصل الدراسي الثاني، صفحة 29 (نسخة الوزارة 2026/2027). هذه الصفحة تدريب، وليست بديلًا عن الكتاب.</footer><footer class="lb-foot">© جمال أيمن 2026</footer></div></main><script type="application/json" id="lb-data">{"type":"sort","words":[{"text":"نُور","kind":"ism"},{"text":"يَقْرَأُ","kind":"fi3l"},{"text":"فِي","kind":"harf"},{"text":"بُرْتُقَال","kind":"ism"},{"text":"عَلَى","kind":"harf"},{"text":"الْبَحْر","kind":"ism"},{"text":"جُنْدِيّ","kind":"ism"},{"text":"سَافَرَ","kind":"fi3l"},{"text":"يُسَاعِدُ","kind":"fi3l"},{"text":"مِنْ","kind":"harf"},{"text":"خَالِد","kind":"ism"},{"text":"يَجْرِي","kind":"fi3l"},{"text":"سَعِيد","kind":"ism"},{"text":"إِلَى","kind":"harf"},{"text":"يَرْسُمُ","kind":"fi3l"}],"boxes":[{"kind":"ism","label":"اسم","mark":"ا"},{"kind":"fi3l","label":"فعل","mark":"ف"},{"kind":"harf","label":"حرف","mark":"ح"}],"hints":{"ism":"الاسم يدل على إنسان أو حيوان أو نبات أو جماد أو مكان أو صفة.","fi3l":"الفعل يدل على حدث في زمن معين.","harf":"الحرف لا يعطي معنى وحده، لكنه يربط بين أجزاء الكلام في الجملة."},"doneRule":"القاعدة: الكلمة ثلاثة أنواع: اسم، وفعل، وحرف."}</script>
+</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="lb-page"><nav class="file-nav lb-nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><details class="lb-nav-more"><summary>الصفحات (21)</summary><div class="lb-nav-list"><a href="maqati.html">المقاطع</a><a href="tanween.html">التنوين</a><a href="taa.html">التاء</a><a href="ishara.html">الإشارة</a><a href="istifham.html">الاستفهام</a><a href="jam3.html">الجمع</a><a href="tarqeem.html">الترقيم</a><a href="kalima.html" aria-current="page">الكلمة</a><a href="hamza.html">الهمزة</a><a href="madi.html">الفعل</a><a href="jarr.html">الجر</a><a href="atf.html">العطف</a><a href="nafy.html">النفي</a><a href="adad.html">العدد</a><a href="review.html">مراجعة</a><a href="rewaya.html">الرواية</a><a href="khizana.html">الخزانة</a><a href="beit-gadda.html">بيت جدة</a><a href="gazzar.html">الجزار</a><a href="jumla.html">الجملة</a></div></details></nav><header class="file-header"><h1 class="file-title">أنواع الكلمة</h1><p class="file-fact">عربي · الصف الثالث الابتدائي · الترم الثاني</p><p class="file-intro">كل كلمة في العربية واحدة من ثلاثة: اسم، أو فعل، أو حرف. الاسم يدل على إنسان أو حيوان أو نبات أو جماد أو مكان أو صفة، والفعل يدل على حدث في زمن معين، والحرف يربط بين أجزاء الكلام.</p></header><section class="file-group" aria-labelledby=":Ra:"><h2 id=":Ra:" class="file-group-heading">قبل أن نبدأ</h2><p class="file-p">كلمة «الْبَحْر» اسم أم فعل أم حرف؟ خمّن أولًا، ثم صنّف كلمات التمرين بنفسك.</p><div class="lb-guess"><button type="button" class="lb-guess-btn">اسم</button><button type="button" class="lb-guess-btn">فعل</button><button type="button" class="lb-guess-btn">حرف</button></div></section><section class="file-group" aria-labelledby=":Re:"><h2 id=":Re:" class="file-group-heading">ضع كل كلمة في مكانها</h2><div class="lb-sort"><div class="lb-sort-head"><span>بقي 15 من 15</span><span class="lb-sort-tries">لا أخطاء حتى الآن</span></div><div class="lb-pool"><button type="button" class="lb-tok" aria-pressed="false">نُور</button><button type="button" class="lb-tok" aria-pressed="false">يَقْرَأُ</button><button type="button" class="lb-tok" aria-pressed="false">فِي</button><button type="button" class="lb-tok" aria-pressed="false">بُرْتُقَال</button><button type="button" class="lb-tok" aria-pressed="false">عَلَى</button><button type="button" class="lb-tok" aria-pressed="false">الْبَحْر</button><button type="button" class="lb-tok" aria-pressed="false">جُنْدِيّ</button><button type="button" class="lb-tok" aria-pressed="false">سَافَرَ</button><button type="button" class="lb-tok" aria-pressed="false">يُسَاعِدُ</button><button type="button" class="lb-tok" aria-pressed="false">مِنْ</button><button type="button" class="lb-tok" aria-pressed="false">خَالِد</button><button type="button" class="lb-tok" aria-pressed="false">يَجْرِي</button><button type="button" class="lb-tok" aria-pressed="false">سَعِيد</button><button type="button" class="lb-tok" aria-pressed="false">إِلَى</button><button type="button" class="lb-tok" aria-pressed="false">يَرْسُمُ</button></div><div class="lb-boxes is-three"><div class="lb-box"><button type="button" class="lb-box-head"><span class="lb-box-mark">ا</span><span class="lb-box-label">اسم</span></button><div class="lb-box-body"></div></div><div class="lb-box"><button type="button" class="lb-box-head"><span class="lb-box-mark">ف</span><span class="lb-box-label">فعل</span></button><div class="lb-box-body"></div></div><div class="lb-box"><button type="button" class="lb-box-head"><span class="lb-box-mark">ح</span><span class="lb-box-label">حرف</span></button><div class="lb-box-body"></div></div></div><p class="lb-hint">اضغط على كلمة، ثم اضغط على الصندوق الذي تنتمي إليه.</p></div></section><section class="file-group" aria-labelledby=":Ri:"><h2 id=":Ri:" class="file-group-heading">القواعد</h2><ul class="lb-rules"><li><span class="lb-rule-num">1</span><span class="lb-rule-text"><b>الاسم</b> — يدل على إنسان أو حيوان أو نبات أو جماد أو مكان أو صفة — نُور، الْبَحْر، خَالِد.</span></li><li><span class="lb-rule-num">2</span><span class="lb-rule-text"><b>الفعل</b> — يدل على حدث في زمن معين — سَافَرَ، يَقْرَأُ، يَجْرِي.</span></li><li><span class="lb-rule-num">3</span><span class="lb-rule-text"><b>الحرف</b> — لا يعطي معنى وحده، لكنه يربط بين أجزاء الكلام في الجملة — مِنْ، إِلَى، فِي، عَلَى.</span></li><li><span class="lb-rule-num">4</span><span class="lb-rule-text"><b>مثال كامل</b> — «جَلَسَ الطِّفْلُ فِي الْفَصْلِ»: جَلَسَ فعل، والطِّفْل اسم، وفي حرف.</span></li></ul></section><footer class="file-closing">القاعدة والكلمات من كتاب اللغة العربية للصف الثالث الابتدائي، الفصل الدراسي الثاني، صفحة 29 (نسخة الوزارة 2026/2027). هذه الصفحة تدريب، وليست بديلًا عن الكتاب.</footer><footer class="lb-foot">© جمال أيمن 2026</footer></div></main><script type="application/json" id="lb-data">{"type":"sort","words":[{"text":"نُور","kind":"ism"},{"text":"يَقْرَأُ","kind":"fi3l"},{"text":"فِي","kind":"harf"},{"text":"بُرْتُقَال","kind":"ism"},{"text":"عَلَى","kind":"harf"},{"text":"الْبَحْر","kind":"ism"},{"text":"جُنْدِيّ","kind":"ism"},{"text":"سَافَرَ","kind":"fi3l"},{"text":"يُسَاعِدُ","kind":"fi3l"},{"text":"مِنْ","kind":"harf"},{"text":"خَالِد","kind":"ism"},{"text":"يَجْرِي","kind":"fi3l"},{"text":"سَعِيد","kind":"ism"},{"text":"إِلَى","kind":"harf"},{"text":"يَرْسُمُ","kind":"fi3l"}],"boxes":[{"kind":"ism","label":"اسم","mark":"ا"},{"kind":"fi3l","label":"فعل","mark":"ف"},{"kind":"harf","label":"حرف","mark":"ح"}],"hints":{"ism":"الاسم يدل على إنسان أو حيوان أو نبات أو جماد أو مكان أو صفة.","fi3l":"الفعل يدل على حدث في زمن معين.","harf":"الحرف لا يعطي معنى وحده، لكنه يربط بين أجزاء الكلام في الجملة."},"doneRule":"القاعدة: الكلمة ثلاثة أنواع: اسم، وفعل، وحرف."}</script>
 <script>
 (function () {
   var dataEl = document.getElementById('lb-data');

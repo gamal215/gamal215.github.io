@@ -350,6 +350,38 @@ body { background: var(--ds-page); }
 .lb-letters .lb-names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .lb-letters .lb-name { width: 100%; }
 .lb-note button { display: block; margin-top: 10px; margin-inline-start: 0; }
+
+.lb-nav-more { position: relative; }
+.lb-nav-more > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ds-ink-2);
+}
+.lb-nav-more > summary::-webkit-details-marker { display: none; }
+.lb-nav-more > summary::after { content: "▾"; font-size: 12px; color: var(--ds-ink-4); }
+.lb-nav-more[open] > summary { color: var(--ds-ink); }
+.lb-nav-list {
+    position: absolute;
+    z-index: 30;
+    inset-inline-start: 0;
+    top: 100%;
+    min-width: 230px;
+    max-height: 62vh;
+    overflow: auto;
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .10);
+}
+.lb-nav-list a { padding: 8px 10px; border-radius: 10px; min-height: 40px; display: flex; align-items: center; color: var(--ds-ink-2); text-decoration: none; }
+.lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
 </style><style>
 :root{
   --ds-page:#fdfcfb; --ds-ink:#4d3533; --ds-ink-2:rgba(77,53,51,.7); --ds-ink-3:rgba(77,53,51,.5); --ds-ink-4:rgba(77,53,51,.2);
@@ -732,9 +764,41 @@ body { background: var(--ds-page); }
 .lb-letters .lb-name { width: 100%; }
 .lb-note button { display: block; margin-top: 10px; margin-inline-start: 0; }
 
+.lb-nav-more { position: relative; }
+.lb-nav-more > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ds-ink-2);
+}
+.lb-nav-more > summary::-webkit-details-marker { display: none; }
+.lb-nav-more > summary::after { content: "▾"; font-size: 12px; color: var(--ds-ink-4); }
+.lb-nav-more[open] > summary { color: var(--ds-ink); }
+.lb-nav-list {
+    position: absolute;
+    z-index: 30;
+    inset-inline-start: 0;
+    top: 100%;
+    min-width: 230px;
+    max-height: 62vh;
+    overflow: auto;
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .10);
+}
+.lb-nav-list a { padding: 8px 10px; border-radius: 10px; min-height: 40px; display: flex; align-items: center; color: var(--ds-ink-2); text-decoration: none; }
+.lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
+
 </style>
 <title>الماضي والمضارع والأمر · كتاب حيّ</title>
-</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="lb-page"><nav class="file-nav lb-nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><a href="maqati.html">المقاطع</a><a href="tanween.html">التنوين</a><a href="taa.html">التاء</a><a href="ishara.html">الإشارة</a><a href="istifham.html">الاستفهام</a><a href="jam3.html">الجمع</a><a href="tarqeem.html">الترقيم</a><a href="kalima.html">الكلمة</a><a href="hamza.html">الهمزة</a><a href="madi.html" aria-current="page">الفعل</a><a href="jarr.html">الجر</a><a href="atf.html">العطف</a><a href="nafy.html">النفي</a><a href="adad.html">العدد</a><a href="review.html">مراجعة</a><a href="rewaya.html">الرواية</a><a href="khizana.html">الخزانة</a><a href="beit-gadda.html">بيت جدة</a><a href="gazzar.html">الجزار</a></nav><header class="file-header"><h1 class="file-title">الماضي والمضارع والأمر</h1><p class="file-fact">عربي · الصف الثالث الابتدائي · الترم الثاني</p><p class="file-intro">الفعل الماضي يدل على حدث وقع وانتهى، والمضارع على حدث يقع الآن أو في المستقبل، والأمر طلب فعل من المخاطب. والماضي مع المفرد المؤنث ينتهي بتاء ساكنة.</p></header><section class="file-group" aria-labelledby=":Ra:"><h2 id=":Ra:" class="file-group-heading">اختر الصحيح</h2><p class="file-p">أمامك جملة ناقصة أو سؤال عن نوع الفعل. انظر إلى الفاعل: مذكر أم مؤنث؟ وإلى زمن الحدث، ثم اختر الصحيح.</p><div class="lb-sort"><div class="lb-sort-head"><span>جملة 1 من 10</span><span>صح: 0</span></div><p class="lb-sentence">___ هِنْدُ الدَّرْسَ.</p><div class="lb-opts is-two"><button type="button" class="lb-opt">كَتَبَتْ</button><button type="button" class="lb-opt">كَتَبَ</button></div><p class="lb-hint">اختر الإجابة.</p></div></section><section class="file-group" aria-labelledby=":Re:"><h2 id=":Re:" class="file-group-heading">القواعد</h2><ul class="lb-rules"><li><span class="lb-rule-num">1</span><span class="lb-rule-text"><b>الفعل الماضي</b> — يدل على حدث وقع وانتهى — كَتَبَ أَحْمَدُ الدَّرْسَ.</span></li><li><span class="lb-rule-num">2</span><span class="lb-rule-text"><b>الماضي مع المفرد المؤنث</b> — ينتهي بتاء ساكنة — كَتَبَتْ سَلْمَى الدَّرْسَ.</span></li><li><span class="lb-rule-num">3</span><span class="lb-rule-text"><b>الفعل المضارع</b> — يدل على حدث يقع الآن أو في المستقبل — يَقْرَأُ الْوَلَدُ الْقِصَّةَ.</span></li><li><span class="lb-rule-num">4</span><span class="lb-rule-text"><b>المضارع: يـ وتـ</b> — مع المفرد المذكر يبدأ بـ«يـ»: يَقْرَأُ الْوَلَدُ. ومع المفرد المؤنث يبدأ بـ«تـ»: تَقْرَأُ الْبِنْتُ.</span></li><li><span class="lb-rule-num">5</span><span class="lb-rule-text"><b>فعل الأمر</b> — طلب فعل من المخاطب — اكْتُبْ دَرْسَكَ، وَاقْرَأْ قِصَّتَكَ.</span></li></ul></section><footer class="file-closing">القاعدة والأمثلة من كتاب اللغة العربية للصف الثالث الابتدائي، الفصل الدراسي الثاني، صفحة 65 (نسخة الوزارة 2026/2027). هذه الصفحة تدريب، وليست بديلًا عن الكتاب.</footer><footer class="lb-foot">© جمال أيمن 2026</footer></div></main><script type="application/json" id="lb-data">{"type":"quiz","label":"جملة","unit":"جمل","hint":"انظر إلى الفاعل: مذكر أم مؤنث؟ وإلى زمن الحدث.","wrongHint":"ليست هذه. انظر: الفاعل مفرد مذكر أم مفرد مؤنث؟ وهل الحدث انتهى أم ما زال؟","items":[{"q":"___ هِنْدُ الدَّرْسَ.","options":["كَتَبَتْ","كَتَبَ"],"answer":"كَتَبَتْ","why":"هند مفرد مؤنث، والفعل الماضي مع المفرد المؤنث ينتهي بتاء ساكنة."},{"q":"___ الْوَلَدُ عَلَى الْكُرْسِيِّ.","options":["يَجْلِسُ","تَجْلِسُ"],"answer":"يَجْلِسُ","why":"الولد مفرد مذكر، والفعل المضارع مع المفرد المذكر يبدأ بـ«يـ»."},{"q":"___ أُخْتِي النَّشِيدَ الْوَطَنِيَّ.","options":["تُنْشِدُ","يُنْشِدُ"],"answer":"تُنْشِدُ","why":"أختي مفرد مؤنث، والفعل المضارع مع المفرد المؤنث يبدأ بـ«تـ»."},{"q":"قَرَأَتْ أُخْتِي الْقِصَّةَ — مَا نَوْعُ الْفِعْلِ؟","options":["فِعْلٌ مَاضٍ","فِعْلٌ مُضَارِعٌ","فِعْلُ أَمْرٍ"],"answer":"فِعْلٌ مَاضٍ","why":"الحدث وقع وانتهى، فهو فعل ماضٍ."},{"q":"يَقْرَأُ الْوَلَدُ الْقِصَّةَ — مَا نَوْعُ الْفِعْلِ؟","options":["فِعْلٌ مُضَارِعٌ","فِعْلٌ مَاضٍ","فِعْلُ أَمْرٍ"],"answer":"فِعْلٌ مُضَارِعٌ","why":"الفعل يبدأ بـ«يـ» ويدل على حدث يقع الآن، فهو مضارع."},{"q":"___ سَلْمَى الدَّرْسَ.","options":["كَتَبَتْ","كَتَبَ"],"answer":"كَتَبَتْ","why":"سلمى مفرد مؤنث، فالفعل الماضي ينتهي بتاء ساكنة."},{"q":"___ الْبِنْتُ الْقِصَّةَ.","options":["تَقْرَأُ","يَقْرَأُ"],"answer":"تَقْرَأُ","why":"البنت مفرد مؤنث، فالفعل المضارع يبدأ بـ«تـ»."},{"q":"اسْتَمَعَ التِّلْمِيذُ إِلَى شَرْحِ الْمُعَلِّمِ — مَا نَوْعُ الْفِعْلِ؟","options":["فِعْلٌ مَاضٍ","فِعْلٌ مُضَارِعٌ","فِعْلُ أَمْرٍ"],"answer":"فِعْلٌ مَاضٍ","why":"الحدث وقع وانتهى، فهو فعل ماضٍ."},{"q":"___ فَاطِمَةُ الْمَوْزَ.","options":["تَأْكُلُ","يَأْكُلُ"],"answer":"تَأْكُلُ","why":"فاطمة مفرد مؤنث، فالفعل المضارع يبدأ بـ«تـ»."},{"q":"اكْتُبْ دَرْسَكَ — مَا نَوْعُ الْفِعْلِ؟","options":["فِعْلُ أَمْرٍ","فِعْلٌ مُضَارِعٌ","فِعْلٌ مَاضٍ"],"answer":"فِعْلُ أَمْرٍ","why":"«اكتبْ» طلب فعل من المخاطب، فهو فعل أمر."}]}</script>
+</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="lb-page"><nav class="file-nav lb-nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><details class="lb-nav-more"><summary>الصفحات (21)</summary><div class="lb-nav-list"><a href="maqati.html">المقاطع</a><a href="tanween.html">التنوين</a><a href="taa.html">التاء</a><a href="ishara.html">الإشارة</a><a href="istifham.html">الاستفهام</a><a href="jam3.html">الجمع</a><a href="tarqeem.html">الترقيم</a><a href="kalima.html">الكلمة</a><a href="hamza.html">الهمزة</a><a href="madi.html" aria-current="page">الفعل</a><a href="jarr.html">الجر</a><a href="atf.html">العطف</a><a href="nafy.html">النفي</a><a href="adad.html">العدد</a><a href="review.html">مراجعة</a><a href="rewaya.html">الرواية</a><a href="khizana.html">الخزانة</a><a href="beit-gadda.html">بيت جدة</a><a href="gazzar.html">الجزار</a><a href="jumla.html">الجملة</a></div></details></nav><header class="file-header"><h1 class="file-title">الماضي والمضارع والأمر</h1><p class="file-fact">عربي · الصف الثالث الابتدائي · الترم الثاني</p><p class="file-intro">الفعل الماضي يدل على حدث وقع وانتهى، والمضارع على حدث يقع الآن أو في المستقبل، والأمر طلب فعل من المخاطب. والماضي مع المفرد المؤنث ينتهي بتاء ساكنة.</p></header><section class="file-group" aria-labelledby=":Ra:"><h2 id=":Ra:" class="file-group-heading">اختر الصحيح</h2><p class="file-p">أمامك جملة ناقصة أو سؤال عن نوع الفعل. انظر إلى الفاعل: مذكر أم مؤنث؟ وإلى زمن الحدث، ثم اختر الصحيح.</p><div class="lb-sort"><div class="lb-sort-head"><span>جملة 1 من 10</span><span>صح: 0</span></div><p class="lb-sentence">___ هِنْدُ الدَّرْسَ.</p><div class="lb-opts is-two"><button type="button" class="lb-opt">كَتَبَتْ</button><button type="button" class="lb-opt">كَتَبَ</button></div><p class="lb-hint">اختر الإجابة.</p></div></section><section class="file-group" aria-labelledby=":Re:"><h2 id=":Re:" class="file-group-heading">القواعد</h2><ul class="lb-rules"><li><span class="lb-rule-num">1</span><span class="lb-rule-text"><b>الفعل الماضي</b> — يدل على حدث وقع وانتهى — كَتَبَ أَحْمَدُ الدَّرْسَ.</span></li><li><span class="lb-rule-num">2</span><span class="lb-rule-text"><b>الماضي مع المفرد المؤنث</b> — ينتهي بتاء ساكنة — كَتَبَتْ سَلْمَى الدَّرْسَ.</span></li><li><span class="lb-rule-num">3</span><span class="lb-rule-text"><b>الفعل المضارع</b> — يدل على حدث يقع الآن أو في المستقبل — يَقْرَأُ الْوَلَدُ الْقِصَّةَ.</span></li><li><span class="lb-rule-num">4</span><span class="lb-rule-text"><b>المضارع: يـ وتـ</b> — مع المفرد المذكر يبدأ بـ«يـ»: يَقْرَأُ الْوَلَدُ. ومع المفرد المؤنث يبدأ بـ«تـ»: تَقْرَأُ الْبِنْتُ.</span></li><li><span class="lb-rule-num">5</span><span class="lb-rule-text"><b>فعل الأمر</b> — طلب فعل من المخاطب — اكْتُبْ دَرْسَكَ، وَاقْرَأْ قِصَّتَكَ.</span></li></ul></section><footer class="file-closing">القاعدة والأمثلة من كتاب اللغة العربية للصف الثالث الابتدائي، الفصل الدراسي الثاني، صفحة 65 (نسخة الوزارة 2026/2027). هذه الصفحة تدريب، وليست بديلًا عن الكتاب.</footer><footer class="lb-foot">© جمال أيمن 2026</footer></div></main><script type="application/json" id="lb-data">{"type":"quiz","label":"جملة","unit":"جمل","hint":"انظر إلى الفاعل: مذكر أم مؤنث؟ وإلى زمن الحدث.","wrongHint":"ليست هذه. انظر: الفاعل مفرد مذكر أم مفرد مؤنث؟ وهل الحدث انتهى أم ما زال؟","items":[{"q":"___ هِنْدُ الدَّرْسَ.","options":["كَتَبَتْ","كَتَبَ"],"answer":"كَتَبَتْ","why":"هند مفرد مؤنث، والفعل الماضي مع المفرد المؤنث ينتهي بتاء ساكنة."},{"q":"___ الْوَلَدُ عَلَى الْكُرْسِيِّ.","options":["يَجْلِسُ","تَجْلِسُ"],"answer":"يَجْلِسُ","why":"الولد مفرد مذكر، والفعل المضارع مع المفرد المذكر يبدأ بـ«يـ»."},{"q":"___ أُخْتِي النَّشِيدَ الْوَطَنِيَّ.","options":["تُنْشِدُ","يُنْشِدُ"],"answer":"تُنْشِدُ","why":"أختي مفرد مؤنث، والفعل المضارع مع المفرد المؤنث يبدأ بـ«تـ»."},{"q":"قَرَأَتْ أُخْتِي الْقِصَّةَ — مَا نَوْعُ الْفِعْلِ؟","options":["فِعْلٌ مَاضٍ","فِعْلٌ مُضَارِعٌ","فِعْلُ أَمْرٍ"],"answer":"فِعْلٌ مَاضٍ","why":"الحدث وقع وانتهى، فهو فعل ماضٍ."},{"q":"يَقْرَأُ الْوَلَدُ الْقِصَّةَ — مَا نَوْعُ الْفِعْلِ؟","options":["فِعْلٌ مُضَارِعٌ","فِعْلٌ مَاضٍ","فِعْلُ أَمْرٍ"],"answer":"فِعْلٌ مُضَارِعٌ","why":"الفعل يبدأ بـ«يـ» ويدل على حدث يقع الآن، فهو مضارع."},{"q":"___ سَلْمَى الدَّرْسَ.","options":["كَتَبَتْ","كَتَبَ"],"answer":"كَتَبَتْ","why":"سلمى مفرد مؤنث، فالفعل الماضي ينتهي بتاء ساكنة."},{"q":"___ الْبِنْتُ الْقِصَّةَ.","options":["تَقْرَأُ","يَقْرَأُ"],"answer":"تَقْرَأُ","why":"البنت مفرد مؤنث، فالفعل المضارع يبدأ بـ«تـ»."},{"q":"اسْتَمَعَ التِّلْمِيذُ إِلَى شَرْحِ الْمُعَلِّمِ — مَا نَوْعُ الْفِعْلِ؟","options":["فِعْلٌ مَاضٍ","فِعْلٌ مُضَارِعٌ","فِعْلُ أَمْرٍ"],"answer":"فِعْلٌ مَاضٍ","why":"الحدث وقع وانتهى، فهو فعل ماضٍ."},{"q":"___ فَاطِمَةُ الْمَوْزَ.","options":["تَأْكُلُ","يَأْكُلُ"],"answer":"تَأْكُلُ","why":"فاطمة مفرد مؤنث، فالفعل المضارع يبدأ بـ«تـ»."},{"q":"اكْتُبْ دَرْسَكَ — مَا نَوْعُ الْفِعْلِ؟","options":["فِعْلُ أَمْرٍ","فِعْلٌ مُضَارِعٌ","فِعْلٌ مَاضٍ"],"answer":"فِعْلُ أَمْرٍ","why":"«اكتبْ» طلب فعل من المخاطب، فهو فعل أمر."}]}</script>
 <script>
 (function () {
   var dataEl = document.getElementById('lb-data');

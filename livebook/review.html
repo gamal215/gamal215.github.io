@@ -350,6 +350,38 @@ body { background: var(--ds-page); }
 .lb-letters .lb-names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .lb-letters .lb-name { width: 100%; }
 .lb-note button { display: block; margin-top: 10px; margin-inline-start: 0; }
+
+.lb-nav-more { position: relative; }
+.lb-nav-more > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ds-ink-2);
+}
+.lb-nav-more > summary::-webkit-details-marker { display: none; }
+.lb-nav-more > summary::after { content: "▾"; font-size: 12px; color: var(--ds-ink-4); }
+.lb-nav-more[open] > summary { color: var(--ds-ink); }
+.lb-nav-list {
+    position: absolute;
+    z-index: 30;
+    inset-inline-start: 0;
+    top: 100%;
+    min-width: 230px;
+    max-height: 62vh;
+    overflow: auto;
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .10);
+}
+.lb-nav-list a { padding: 8px 10px; border-radius: 10px; min-height: 40px; display: flex; align-items: center; color: var(--ds-ink-2); text-decoration: none; }
+.lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
 </style><style>
 :root{
   --ds-page:#fdfcfb; --ds-ink:#4d3533; --ds-ink-2:rgba(77,53,51,.7); --ds-ink-3:rgba(77,53,51,.5); --ds-ink-4:rgba(77,53,51,.2);
@@ -732,9 +764,41 @@ body { background: var(--ds-page); }
 .lb-letters .lb-name { width: 100%; }
 .lb-note button { display: block; margin-top: 10px; margin-inline-start: 0; }
 
+.lb-nav-more { position: relative; }
+.lb-nav-more > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ds-ink-2);
+}
+.lb-nav-more > summary::-webkit-details-marker { display: none; }
+.lb-nav-more > summary::after { content: "▾"; font-size: 12px; color: var(--ds-ink-4); }
+.lb-nav-more[open] > summary { color: var(--ds-ink); }
+.lb-nav-list {
+    position: absolute;
+    z-index: 30;
+    inset-inline-start: 0;
+    top: 100%;
+    min-width: 230px;
+    max-height: 62vh;
+    overflow: auto;
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .10);
+}
+.lb-nav-list a { padding: 8px 10px; border-radius: 10px; min-height: 40px; display: flex; align-items: center; color: var(--ds-ink-2); text-decoration: none; }
+.lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
+
 </style>
 <title>مراجعة المقاطع والتنوين · كتاب حيّ</title>
-</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="lb-page"><nav class="file-nav lb-nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><a href="maqati.html">المقاطع</a><a href="tanween.html">التنوين</a><a href="taa.html">التاء</a><a href="ishara.html">الإشارة</a><a href="istifham.html">الاستفهام</a><a href="jam3.html">الجمع</a><a href="tarqeem.html">الترقيم</a><a href="kalima.html">الكلمة</a><a href="hamza.html">الهمزة</a><a href="madi.html">الفعل</a><a href="jarr.html">الجر</a><a href="atf.html">العطف</a><a href="nafy.html">النفي</a><a href="adad.html">العدد</a><a href="review.html" aria-current="page">مراجعة</a><a href="rewaya.html">الرواية</a><a href="khizana.html">الخزانة</a><a href="beit-gadda.html">بيت جدة</a><a href="gazzar.html">الجزار</a></nav><header class="file-header"><h1 class="file-title">مراجعة: المقاطع والتنوين</h1><p class="file-fact">عربي · الصف الثالث الابتدائي · الترم الأول</p><p class="file-intro">ثمانية أسئلة سريعة على ما تعلمته في الدرسين: تقسيم الكلمة إلى مقاطع، ونوع التنوين الذي على آخرها.</p></header><section class="file-group" aria-labelledby=":Ra:"><h2 id=":Ra:" class="file-group-heading">أسئلة المراجعة</h2><p class="file-p">كل سؤال إجابته واحدة. لو غلطت، السؤال بيقولك ليه.</p><div class="lb-sort"><div class="lb-sort-head"><span>سؤال 1 من 8</span><span>صح: 0</span></div><p class="lb-sentence">كِتَابٌ — كم مقطعًا؟</p><div class="lb-opts"><button type="button" class="lb-opt">2</button><button type="button" class="lb-opt">3</button><button type="button" class="lb-opt">4</button></div><p class="lb-hint">اختر الإجابة.</p></div></section><footer class="file-closing">الأسئلة من كلمات كتاب اللغة العربية للصف الثالث الابتدائي، الفصل الدراسي الأول، صفحات 29 و68 و107 (نسخة الوزارة 2026/2027).</footer><footer class="lb-foot">© جمال أيمن 2026</footer></div></main><script type="application/json" id="lb-data">{"type":"quiz","label":"سؤال","unit":"أسئلة","hint":"اختار الإجابة.","wrongHint":"مش دي. جرّب تاني.","items":[{"q":"كِتَابٌ — كم مقطعًا؟","options":["2","3","4"],"answer":"3","why":"كِ / تَا / بٌ: متحرك لوحده، متحرك + مد، وممدود في الآخر."},{"q":"مِلْحٌ — كم مقطعًا؟","options":["2","3"],"answer":"2","why":"مِلْ / حٌ: متحرك + ساكن، وممدود في الآخر."},{"q":"قِطَّةٌ — كم مقطعًا؟","options":["2","3","4"],"answer":"3","why":"قِطْ / طَ / ةٌ: الحرف المشدد يتفكك إلى حرفين."},{"q":"كَلِمَاتٌ — كم مقطعًا؟","options":["3","4"],"answer":"4","why":"كَ / لِ / مَا / تٌ."},{"q":"الْقَلَمِ — فيها تنوين؟","options":["نعم","لا"],"answer":"لا","why":"عليها كسرة واحدة لا كسرتان، فلا تنوين فيها."},{"q":"بَحْرٌ — نوع التنوين؟","options":["ضم","فتح","كسر"],"answer":"ضم","why":"آخرها ضمتين (ـٌ)."},{"q":"كِتَابًا — نوع التنوين؟","options":["ضم","فتح","كسر"],"answer":"فتح","why":"آخرها فتحتين (ـً)."},{"q":"غُصْنٍ — نوع التنوين؟","options":["ضم","فتح","كسر"],"answer":"كسر","why":"آخرها كسرتين (ـٍ)."}]}</script>
+</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="lb-page"><nav class="file-nav lb-nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><details class="lb-nav-more"><summary>الصفحات (21)</summary><div class="lb-nav-list"><a href="maqati.html">المقاطع</a><a href="tanween.html">التنوين</a><a href="taa.html">التاء</a><a href="ishara.html">الإشارة</a><a href="istifham.html">الاستفهام</a><a href="jam3.html">الجمع</a><a href="tarqeem.html">الترقيم</a><a href="kalima.html">الكلمة</a><a href="hamza.html">الهمزة</a><a href="madi.html">الفعل</a><a href="jarr.html">الجر</a><a href="atf.html">العطف</a><a href="nafy.html">النفي</a><a href="adad.html">العدد</a><a href="review.html" aria-current="page">مراجعة</a><a href="rewaya.html">الرواية</a><a href="khizana.html">الخزانة</a><a href="beit-gadda.html">بيت جدة</a><a href="gazzar.html">الجزار</a><a href="jumla.html">الجملة</a></div></details></nav><header class="file-header"><h1 class="file-title">مراجعة: المقاطع والتنوين</h1><p class="file-fact">عربي · الصف الثالث الابتدائي · الترم الأول</p><p class="file-intro">ثمانية أسئلة سريعة على ما تعلمته في الدرسين: تقسيم الكلمة إلى مقاطع، ونوع التنوين الذي على آخرها.</p></header><section class="file-group" aria-labelledby=":Ra:"><h2 id=":Ra:" class="file-group-heading">أسئلة المراجعة</h2><p class="file-p">كل سؤال إجابته واحدة. لو غلطت، السؤال بيقولك ليه.</p><div class="lb-sort"><div class="lb-sort-head"><span>سؤال 1 من 8</span><span>صح: 0</span></div><p class="lb-sentence">كِتَابٌ — كم مقطعًا؟</p><div class="lb-opts"><button type="button" class="lb-opt">2</button><button type="button" class="lb-opt">3</button><button type="button" class="lb-opt">4</button></div><p class="lb-hint">اختر الإجابة.</p></div></section><footer class="file-closing">الأسئلة من كلمات كتاب اللغة العربية للصف الثالث الابتدائي، الفصل الدراسي الأول، صفحات 29 و68 و107 (نسخة الوزارة 2026/2027).</footer><footer class="lb-foot">© جمال أيمن 2026</footer></div></main><script type="application/json" id="lb-data">{"type":"quiz","label":"سؤال","unit":"أسئلة","hint":"اختار الإجابة.","wrongHint":"مش دي. جرّب تاني.","items":[{"q":"كِتَابٌ — كم مقطعًا؟","options":["2","3","4"],"answer":"3","why":"كِ / تَا / بٌ: متحرك لوحده، متحرك + مد، وممدود في الآخر."},{"q":"مِلْحٌ — كم مقطعًا؟","options":["2","3"],"answer":"2","why":"مِلْ / حٌ: متحرك + ساكن، وممدود في الآخر."},{"q":"قِطَّةٌ — كم مقطعًا؟","options":["2","3","4"],"answer":"3","why":"قِطْ / طَ / ةٌ: الحرف المشدد يتفكك إلى حرفين."},{"q":"كَلِمَاتٌ — كم مقطعًا؟","options":["3","4"],"answer":"4","why":"كَ / لِ / مَا / تٌ."},{"q":"الْقَلَمِ — فيها تنوين؟","options":["نعم","لا"],"answer":"لا","why":"عليها كسرة واحدة لا كسرتان، فلا تنوين فيها."},{"q":"بَحْرٌ — نوع التنوين؟","options":["ضم","فتح","كسر"],"answer":"ضم","why":"آخرها ضمتين (ـٌ)."},{"q":"كِتَابًا — نوع التنوين؟","options":["ضم","فتح","كسر"],"answer":"فتح","why":"آخرها فتحتين (ـً)."},{"q":"غُصْنٍ — نوع التنوين؟","options":["ضم","فتح","كسر"],"answer":"كسر","why":"آخرها كسرتين (ـٍ)."}]}</script>
 <script>
 (function () {
   var dataEl = document.getElementById('lb-data');

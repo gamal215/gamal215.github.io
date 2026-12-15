@@ -82,7 +82,7 @@ body{min-height:100dvh}
   function slowHint() {
     if (done || failed) return;
     sub.textContent = 'الاتصال بطيء… اللعبة لسه بتتحمّل';
-    note.textContent = 'أول مرة بتنزّل اللعبة كلها (حوالي ٦٥٠ كيلو). استنى ثانية، مش واقفة.';
+    note.textContent = 'أول مرة بتنزّل اللعبة كلها (حوالي 650 كيلو). استنى ثانية، مش واقفة.';
     rec('slow', String(Date.now() - t0));
   }
 
@@ -149,5 +149,6 @@ body{min-height:100dvh}
   }
 })();
 </script>
+<div id="copyright" style="position:fixed;inset-inline-start:8px;bottom:6px;z-index:9;font:11px/1.4 system-ui,-apple-system,sans-serif;color:#fff;background:rgba(0,0,0,.38);border-radius:6px;padding:2px 7px;pointer-events:none;letter-spacing:.2px">© جمال أيمن 2026</div>
 </body>
 </html>

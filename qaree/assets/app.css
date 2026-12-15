@@ -215,9 +215,15 @@ body[data-theme="lesson"] .prose p { font-size: 18px; line-height: 1.9; color: v
   cursor: pointer;
 }
 .mk::after { content: ""; position: absolute; inset: -10px -7px; }
-.mk .mkd { font-size: .6em; vertical-align: .6em; margin-inline-start: .12em; opacity: .75; }
+.mk::before {
+  content: "◇";
+  font-size: .58em;
+  vertical-align: .62em;
+  margin-inline-end: .1em;
+  opacity: .7;
+}
 .mk.on { color: #f3d79b; border-bottom-style: solid; border-bottom-color: var(--accent); }
-.mk.on .mkd { opacity: 1; }
+.mk.on::before { content: "◆"; opacity: 1; }
 
 /* ---------- بلوكات الدرس ---------- */
 

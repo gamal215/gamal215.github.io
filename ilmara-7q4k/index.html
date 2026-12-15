@@ -7,6 +7,7 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>إيلمارا</title>
+<link rel="preload" href="app.js" as="script">
 <link rel="stylesheet" href="app.css">
 <style>
 html,body{margin:0;background:#0b1020}
@@ -14,33 +15,137 @@ html{background:#0b1020}
 body{min-height:100dvh}
 #root{width:100%}
 .sw-root{--sw-chrome:0px}
+#sw-splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#0b1020;color:#e8dcc0;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;transition:opacity .35s ease}
+#sw-splash.sw-gone{opacity:0;pointer-events:none}
+#sw-splash h1{margin:0 0 4px;font-size:27px;font-weight:600;letter-spacing:.12em}
+#sw-splash .sw-ring{width:32px;height:32px;border-radius:50%;border:3px solid rgba(232,220,192,.16);border-top-color:#ffd479;animation:sw-spin 1s linear infinite}
+#sw-splash .sw-sub{margin:0;font-size:14px;opacity:.7}
+#sw-splash .sw-note{margin:0;font-size:12px;line-height:1.85;opacity:.5;max-width:19em;min-height:2.6em}
+#sw-splash button{margin-top:6px;padding:10px 24px;border-radius:10px;border:1px solid rgba(255,212,121,.4);background:rgba(255,212,121,.12);color:#ffe6a8;font-size:15px;font-family:inherit}
+#sw-fps{position:fixed;left:8px;bottom:8px;z-index:30;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.62);color:#9fe8a0;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none;direction:ltr}
+@keyframes sw-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#sw-splash .sw-ring{animation:none}}
 </style>
 </head>
 <body>
 <div id="root"></div>
+<div id="sw-splash">
+  <h1>إيلمارا</h1>
+  <div class="sw-ring"></div>
+  <p class="sw-sub" id="sw-sub">اللعبة بتتحمّل…</p>
+  <p class="sw-note" id="sw-note"></p>
+  <button type="button" id="sw-retry" hidden>أعد المحاولة</button>
+</div>
 <script>
-/* boot watchdog: if the game has not drawn after 4s, record why and load the bundle once more.
-   This is evidence collection and a safety net for a weak connection, not the fix for the cause. */
+/* Boot: one request for the bundle, a loading screen from the first paint, and a real retry.
+   Before this, two watchdogs both fired at 4s: one appended a second full copy of app.js while
+   the first was still downloading, the other reloaded the whole document. The bundle is 654 KB
+   gzipped, which on a weak mobile link takes 8-15s, so both fired before it had arrived and a
+   phone could land on a blank page with no way back but a manual reload. */
 (function () {
-  var k = 'sw.boot';
-  function rec(n, v) { try { sessionStorage.setItem(k + '.' + n, v); } catch (e) {} }
+  var K = 'sw.boot.', splash = document.getElementById('sw-splash'),
+      root = document.getElementById('root'), sub = document.getElementById('sw-sub'),
+      note = document.getElementById('sw-note'), retryBtn = document.getElementById('sw-retry'),
+      attempt = 0, done = false, t0 = Date.now();
+
+  function rec(n, v) { try { sessionStorage.setItem(K + n, v); } catch (e) {} }
+
+  try {
+    sessionStorage.setItem(K + 'retried', '1');   /* the bundle's own reload watchdog stands down */
+    sessionStorage.removeItem(K + 'err');
+    sessionStorage.removeItem(K + 'rej');
+    sessionStorage.removeItem(K + 'empty');
+    sessionStorage.removeItem(K + 'retry');
+  } catch (e) {}
+
   window.addEventListener('error', function (e) {
-    rec('err', (e.message || 'error') + ' @ ' + (e.filename || '') + ':' + (e.lineno || 0));
+    rec('err', (e.message || 'error') + ' @ ' + (e.filename || '') + ':' + (e.lineno || 0) + ' t=' + (Date.now() - t0));
   }, true);
   window.addEventListener('unhandledrejection', function (e) {
     rec('rej', String((e.reason && e.reason.message) || e.reason).slice(0, 240));
   });
-  setTimeout(function () {
-    var r = document.getElementById('root');
-    if (!r || r.childElementCount > 0) return;
-    rec('empty', new Date().toISOString());
+
+  var mo = new MutationObserver(function () {
+    if (root.childElementCount > 0) reveal();
+  });
+  mo.observe(root, { childList: true });
+
+  function reveal() {
+    if (done) return;
+    done = true;
+    mo.disconnect();
+    rec('paint', String(Date.now() - t0));
+    splash.className += ' sw-gone';
+    setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 500);
+  }
+
+  function slowHint() {
+    if (done) return;
+    sub.textContent = 'الاتصال بطيء… اللعبة لسه بتتحمّل';
+    note.textContent = 'أول مرة بتنزّل اللعبة كلها (حوالي ٦٥٠ كيلو). استنى ثانية، مش واقفة.';
+    rec('slow', String(Date.now() - t0));
+  }
+
+  function fail(why) {
+    if (done) return;
+    rec('fail', why + ' t=' + (Date.now() - t0));
+    sub.textContent = 'اللعبة ما وصلتش';
+    note.textContent = 'النت قطع في نص التحميل. اضغط أعد المحاولة، أو جرّب تاني بعد شوية.';
+    retryBtn.hidden = false;
+  }
+
+  retryBtn.addEventListener('click', function () {
+    retryBtn.hidden = true;
+    sub.textContent = 'اللعبة بتتحمّل…';
+    note.textContent = '';
+    attempt = 0;
+    t0 = Date.now();
+    load();
+  });
+
+  function load() {
+    attempt++;
     var s = document.createElement('script');
-    s.src = 'app.js?boot=' + Date.now();
+    s.src = 'app.js' + (attempt > 1 ? '?r=' + attempt + '-' + Date.now() : '');
+    s.async = false;
+    s.onload = function () {
+      rec('loaded', 'attempt ' + attempt + ' t=' + (Date.now() - t0));
+      /* loaded, but nothing on screen: the bundle threw while starting up */
+      setTimeout(function () {
+        if (root.childElementCount > 0) return;
+        rec('empty', 'after load, attempt ' + attempt + ' t=' + (Date.now() - t0));
+        if (attempt < 2) load(); else fail('loaded but blank');
+      }, 1800);
+    };
+    s.onerror = function () {
+      rec('neterr', 'attempt ' + attempt + ' t=' + (Date.now() - t0));
+      if (attempt < 2) load(); else fail('network error');
+    };
     document.body.appendChild(s);
-    rec('retry', new Date().toISOString());
-  }, 4000);
+  }
+
+  setTimeout(slowHint, 6000);
+  load();
+
+  /* ?fps=1 puts a live frame counter on screen, for reading the real number on a real phone. */
+  if (/(^|[?&])fps=1/.test(location.search)) {
+    var hud = document.createElement('div');
+    hud.id = 'sw-fps';
+    hud.textContent = '-- fps';
+    document.body.appendChild(hud);
+    var frames = 0, mark = performance.now(), prev = mark, worst = 0;
+    var tick = function (now) {
+      var d = now - prev; prev = now; frames++;
+      if (d > worst) worst = d;
+      if (now - mark >= 1000) {
+        hud.textContent = Math.round(frames * 1000 / (now - mark)) + ' fps · ' + Math.round(worst) + 'ms';
+        frames = 0; mark = now; worst = 0;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 })();
 </script>
-<script src="app.js"></script>
 </body>
 </html>

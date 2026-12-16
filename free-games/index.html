@@ -63,6 +63,12 @@ border:1px solid var(--line);white-space:nowrap;cursor:pointer}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .tags span{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
 .go{margin-top:6px;font-size:11.5px;color:var(--gold);font-weight:700}
+.card .cover{display:block}
+.links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.dl{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink2);background:#1c1813}
+.badge-new{background:var(--gold);color:#14110d;font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px}
+.note{margin:16px 0 4px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;color:var(--ink2);font-size:12.5px}
+.note b{color:var(--ink);display:block;margin-bottom:3px}
 .empty{display:none;text-align:center;color:var(--ink2);font-size:14px;padding:24px 0}
 .empty.on{display:block}
 footer{margin:24px 0 0;padding:18px 16px 34px;border-top:1px solid var(--line);text-align:center;color:var(--ink2);font-size:12.5px}
@@ -82,7 +88,7 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line)}
 <span><b>18</b> كتاب</span><span><b>13</b> رواية</span>
 <span><b>11</b> برنامج</span><span><b>6</b> كورس</span>
 </div>
-<div class="legal"><b>مفيش كراك ولا ملفات مش من حقنا.</b> كل لعبة من صفحة الشركة أو المتجر الرسمي، وكل كتاب ورواية من مكتبة بتوزّعه مجاناً (ويكي مصدر، مشروع جوتنبرج)، وكل برنامج وكورس من موقع صاحبه. الأغلفة والأيقونات كلها مرسومة بأيدينا.</div>
+<div class="legal"><b>مفيش كراك ولا ملفات مش من حقنا.</b> كل لعبة من صفحة الشركة أو المتجر الرسمي، وكل كتاب ورواية من مكتبة بتوزّعه مجاناً (ويكي مصدر، مشروع جوتنبرج)، وكل برنامج وكورس من موقع صاحبه. الأغلفة والأيقونات كلها مرسومة بأيدينا. و<b>١١ نسخة محفوظة عندنا</b> على الموقع (٥ ألعاب مفتوحة المصدر + ٦ كتب ملك عام) بتشتغل حتى لو المصدر الأصلي قفل — <a href="archive/MANIFEST.md" style="border-bottom:1px solid var(--line)">بيانات النسخ ورخصها</a>.</div>
 <nav class="tabs" role="tablist"><button class="tab" role="tab" data-tab="g" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><span>ألعاب</span></button><button class="tab" role="tab" data-tab="t" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><span>كنوز</span></button><button class="tab" role="tab" data-tab="b" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>كتب</span></button><button class="tab" role="tab" data-tab="n" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><span>روايات</span></button><button class="tab" role="tab" data-tab="s" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><span>برامج</span></button><button class="tab" role="tab" data-tab="c" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-course"/></svg><span>كورسات</span></button></nav>
 </div>
 <div class="bar" id="bar">
@@ -91,741 +97,741 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line)}
 <div class="row" id="r-l" style="margin-top:6px" hidden><button class="chip" data-t="lang" data-v="all" aria-pressed="true">الكل</button><button class="chip" data-t="lang" data-v="ar" aria-pressed="false">عربي</button><button class="chip" data-t="lang" data-v="en" aria-pressed="false">إنجليزي</button></div>
 <div class="count"><span class="n">0</span> نتيجة</div>
 </div>
-<section class="panel" id="p-g"><div class="wrap"><main class="grid"><a class="card" href="https://play0ad.com/" target="_blank" rel="noopener" data-g="rts" data-s="big">
-      <img src="covers/0ad.svg" alt="غلاف صفر ميلادي" width="300" height="400" loading="lazy" decoding="async">
+<section class="panel" id="p-g"><div class="wrap"><main class="grid"><article class="card" data-g="rts" data-s="big">
+      <a class="cover" href="https://play0ad.com/" target="_blank" rel="noopener"><img src="covers/0ad.svg" alt="غلاف صفر ميلادي" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>صفر ميلادي <span class="la">0 A.D.</span></h3>
+        <h3><a href="https://play0ad.com/" target="_blank" rel="noopener">صفر ميلادي</a> <span class="la">0 A.D.</span></h3>
         <p>حرب قديمة في العصر الهلنستي: تبني مدينة، تجمع خشب وحجر، وتقود جيش قرطاج أو روما أو أثينا. عشرات الحضارات وخرائط ضخمة.</p>
         <div class="tags"><span>استراتيجية</span><span>كبير · 1540 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://play0ad.com/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.openra.net/" target="_blank" rel="noopener" data-g="rts" data-s="small">
-      <img src="covers/openra.svg" alt="غلاف أوبن آر إيه" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="rts" data-s="small">
+      <a class="cover" href="https://www.openra.net/" target="_blank" rel="noopener"><img src="covers/openra.svg" alt="غلاف أوبن آر إيه" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>أوبن آر إيه <span class="la">OpenRA</span></h3>
+        <h3><a href="https://www.openra.net/" target="_blank" rel="noopener">أوبن آر إيه</a> <span class="la">OpenRA</span></h3>
         <p>إعادة بناء حديثة لألعاب Command &amp; Conquer و Red Alert و Dune 2000، بشاشة عريضة ودعم شبكة، ومحتوى مجاني جاهز معاها.</p>
         <div class="tags"><span>استراتيجية</span><span>صغير · 58 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://www.openra.net/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.wz2100.net/" target="_blank" rel="noopener" data-g="rts" data-s="mid">
-      <img src="covers/warzone.svg" alt="غلاف وارزون ٢١٠٠" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="rts" data-s="mid">
+      <a class="cover" href="https://www.wz2100.net/" target="_blank" rel="noopener"><img src="covers/warzone.svg" alt="غلاف وارزون ٢١٠٠" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>وارزون ٢١٠٠ <span class="la">Warzone 2100</span></h3>
+        <h3><a href="https://www.wz2100.net/" target="_blank" rel="noopener">وارزون ٢١٠٠</a> <span class="la">Warzone 2100</span></h3>
         <p>استراتيجية حربية في المستقبل: تجمع وحداتك من بقايا الحرب، تبني قواعد متحركة، وتصمم أسلحتك بنفسك.</p>
         <div class="tags"><span>استراتيجية</span><span>متوسط · 371 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://www.wz2100.net/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.widelands.org/" target="_blank" rel="noopener" data-g="build" data-s="mid">
-      <img src="covers/widelands.svg" alt="غلاف وايدلاندز" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="build" data-s="mid">
+      <a class="cover" href="https://www.widelands.org/" target="_blank" rel="noopener"><img src="covers/widelands.svg" alt="غلاف وايدلاندز" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>وايدلاندز <span class="la">Widelands</span></h3>
+        <h3><a href="https://www.widelands.org/" target="_blank" rel="noopener">وايدلاندز</a> <span class="la">Widelands</span></h3>
         <p>بناء وإدارة مستعمرة: تقطع الأخشاب، تزرع، تشق طرق ومناجم، وتوسّع مملكتك خطوة خطوة.</p>
         <div class="tags"><span>بناء وإدارة</span><span>متوسط · 437 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://www.widelands.org/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.openttd.org/" target="_blank" rel="noopener" data-g="build" data-s="small">
-      <img src="covers/openttd.svg" alt="غلاف أوبن تي تي دي" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="build" data-s="small">
+      <a class="cover" href="https://www.openttd.org/" target="_blank" rel="noopener"><img src="covers/openttd.svg" alt="غلاف أوبن تي تي دي" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>أوبن تي تي دي <span class="la">OpenTTD</span></h3>
+        <h3><a href="https://www.openttd.org/" target="_blank" rel="noopener">أوبن تي تي دي</a> <span class="la">OpenTTD</span></h3>
         <p>لعبة نقل وإدارة: تبني سكك وطرق ومطارات، وتنقل بضائع ومسافرين، وتوصل مدن كاملة ببعض.</p>
         <div class="tags"><span>بناء وإدارة</span><span>صغير · 22 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://www.openttd.org/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a><a class="dl" href="archive/openttd-15.3-win64.zip" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a><a class="card" href="https://mindustrygame.github.io/" target="_blank" rel="noopener" data-g="build" data-s="small">
-      <img src="covers/mindustry.svg" alt="غلاف مايندستري" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="build" data-s="small">
+      <a class="cover" href="https://mindustrygame.github.io/" target="_blank" rel="noopener"><img src="covers/mindustry.svg" alt="غلاف مايندستري" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>مايندستري <span class="la">Mindustry</span></h3>
+        <h3><a href="https://mindustrygame.github.io/" target="_blank" rel="noopener">مايندستري</a> <span class="la">Mindustry</span></h3>
         <p>تبني مصانع وسيور نقل وتدافع عن قلبك ضد موجات أعداء آليين، بمئات البلوكات والأسلحة.</p>
         <div class="tags"><span>بناء وإدارة</span><span>صغير · 84 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://mindustrygame.github.io/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://luanti.org/" target="_blank" rel="noopener" data-g="build" data-s="small">
-      <img src="covers/luanti.svg" alt="غلاف لوانتي" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="build" data-s="small">
+      <a class="cover" href="https://luanti.org/" target="_blank" rel="noopener"><img src="covers/luanti.svg" alt="غلاف لوانتي" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>لوانتي <span class="la">Luanti</span></h3>
+        <h3><a href="https://luanti.org/" target="_blank" rel="noopener">لوانتي</a> <span class="la">Luanti</span></h3>
         <p>محرك بناء كالمكعب: تزرع، تبني، تعدّن، وتنزّل عوالم وألعاب جاهزة من المجتمع بضغطة.</p>
         <div class="tags"><span>بناء وإدارة</span><span>صغير · 11 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://luanti.org/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a><a class="dl" href="archive/luanti-5.18.1-win64.zip" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a><a class="card" href="https://supertuxkart.net/" target="_blank" rel="noopener" data-g="race" data-s="big">
-      <img src="covers/supertuxkart.svg" alt="غلاف سوبر تكس كارت" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="race" data-s="big">
+      <a class="cover" href="https://supertuxkart.net/" target="_blank" rel="noopener"><img src="covers/supertuxkart.svg" alt="غلاف سوبر تكس كارت" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>سوبر تكس كارت <span class="la">SuperTuxKart</span></h3>
+        <h3><a href="https://supertuxkart.net/" target="_blank" rel="noopener">سوبر تكس كارت</a> <span class="la">SuperTuxKart</span></h3>
         <p>سباق كارتوني بسيارات وشخصيات مضحكة، حلبات كتير وأسلحة وموسيقى حماسية، وبيلعب أونلاين.</p>
         <div class="tags"><span>سباق</span><span>كبير · 689 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://supertuxkart.net/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://supertux.lethargik.org/" target="_blank" rel="noopener" data-g="platform" data-s="mid">
-      <img src="covers/supertux.svg" alt="غلاف سوبر تكس" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="platform" data-s="mid">
+      <a class="cover" href="https://supertux.lethargik.org/" target="_blank" rel="noopener"><img src="covers/supertux.svg" alt="غلاف سوبر تكس" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>سوبر تكس <span class="la">SuperTux</span></h3>
+        <h3><a href="https://supertux.lethargik.org/" target="_blank" rel="noopener">سوبر تكس</a> <span class="la">SuperTux</span></h3>
         <p>منصات كلاسيكية: تقفز على الأعداء وتجمع العملات وتنقذ صديقتك بيني في عوالم ثلجية.</p>
         <div class="tags"><span>منصات</span><span>متوسط · 299 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://supertux.lethargik.org/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.srb2.org/" target="_blank" rel="noopener" data-g="platform" data-s="mid">
-      <img src="covers/srb2.svg" alt="غلاف سونيك روبو بلاست ٢" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="platform" data-s="mid">
+      <a class="cover" href="https://www.srb2.org/" target="_blank" rel="noopener"><img src="covers/srb2.svg" alt="غلاف سونيك روبو بلاست ٢" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>سونيك روبو بلاست ٢ <span class="la">Sonic Robo Blast 2</span></h3>
+        <h3><a href="https://www.srb2.org/" target="_blank" rel="noopener">سونيك روبو بلاست ٢</a> <span class="la">Sonic Robo Blast 2</span></h3>
         <p>سونيك ثلاثي الأبعاد مجاني بالكامل: جري سريع ودورانات ومراحل كتير بتصميم قريب من الألعاب الأصلية.</p>
         <div class="tags"><span>منصات</span><span>متوسط · 172 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://www.srb2.org/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.hedgewars.org/" target="_blank" rel="noopener" data-g="rts" data-s="mid">
-      <img src="covers/hedgewars.svg" alt="غلاف هيدج وورز" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="rts" data-s="mid">
+      <a class="cover" href="https://www.hedgewars.org/" target="_blank" rel="noopener"><img src="covers/hedgewars.svg" alt="غلاف هيدج وورز" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>هيدج وورز <span class="la">Hedgewars</span></h3>
+        <h3><a href="https://www.hedgewars.org/" target="_blank" rel="noopener">هيدج وورز</a> <span class="la">Hedgewars</span></h3>
         <p>مدفعية بالأدوار: كل فريق عنده قنافذ مسلحة، والرياح والمظلات والانفجارات هي اللي تحسم المباراة.</p>
         <div class="tags"><span>استراتيجية</span><span>متوسط · 169 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://www.hedgewars.org/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://endless-sky.github.io/" target="_blank" rel="noopener" data-g="adv" data-s="mid">
-      <img src="covers/endless-sky.svg" alt="غلاف إندلس سكاي" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="adv" data-s="mid">
+      <a class="cover" href="https://endless-sky.github.io/" target="_blank" rel="noopener"><img src="covers/endless-sky.svg" alt="غلاف إندلس سكاي" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>إندلس سكاي <span class="la">Endless Sky</span></h3>
+        <h3><a href="https://endless-sky.github.io/" target="_blank" rel="noopener">إندلس سكاي</a> <span class="la">Endless Sky</span></h3>
         <p>تجارة وقتال في الفضاء المفتوح: تشتري سفينة، تنقل بضائع، تخدم أسطول، وتستكشف نجوم بعيدة.</p>
         <div class="tags"><span>مغامرات</span><span>متوسط · 346 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://endless-sky.github.io/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://veloren.net/" target="_blank" rel="noopener" data-g="adv" data-s="mid">
-      <img src="covers/veloren.svg" alt="غلاف فيلورن" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="adv" data-s="mid">
+      <a class="cover" href="https://veloren.net/" target="_blank" rel="noopener"><img src="covers/veloren.svg" alt="غلاف فيلورن" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>فيلورن <span class="la">Veloren</span></h3>
+        <h3><a href="https://veloren.net/" target="_blank" rel="noopener">فيلورن</a> <span class="la">Veloren</span></h3>
         <p>عالم مفتوح ثلاثي الأبعاد بالكوبات: تستكشف جبال وغابات، تقاتل وحوش، وتلعب مع أصحابك أونلاين.</p>
         <div class="tags"><span>مغامرات</span><span>متوسط · 399 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://veloren.net/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://pioneerspacesim.net/" target="_blank" rel="noopener" data-g="adv" data-s="big">
-      <img src="covers/pioneer.svg" alt="غلاف باينير" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="adv" data-s="big">
+      <a class="cover" href="https://pioneerspacesim.net/" target="_blank" rel="noopener"><img src="covers/pioneer.svg" alt="غلاف باينير" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>باينير <span class="la">Pioneer</span></h3>
+        <h3><a href="https://pioneerspacesim.net/" target="_blank" rel="noopener">باينير</a> <span class="la">Pioneer</span></h3>
         <p>مغامرة فضاء واقعية: تشتري مركبة، تحط على كواكب، تنقل شحنات، وتحارب قراصنة في مجرة واسعة.</p>
         <div class="tags"><span>مغامرات</span><span>كبير · 542 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://pioneerspacesim.net/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://shatteredpixel.com/" target="_blank" rel="noopener" data-g="rpg" data-s="mid">
-      <img src="covers/shattered-pd.svg" alt="غلاف شاترد بكسل دنجن" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="rpg" data-s="mid">
+      <a class="cover" href="https://shatteredpixel.com/" target="_blank" rel="noopener"><img src="covers/shattered-pd.svg" alt="غلاف شاترد بكسل دنجن" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>شاترد بكسل دنجن <span class="la">Shattered Pixel Dungeon</span></h3>
+        <h3><a href="https://shatteredpixel.com/" target="_blank" rel="noopener">شاترد بكسل دنجن</a> <span class="la">Shattered Pixel Dungeon</span></h3>
         <p>دنجن ببكسل آرت: ٢٦ عمق، أعداء وأدوات كتير، وكل محاولة مختلفة عن اللي قبلها.</p>
         <div class="tags"><span>RPG</span><span>متوسط · 103 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://shatteredpixel.com/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://crawl.develz.org/" target="_blank" rel="noopener" data-g="rpg" data-s="small">
-      <img src="covers/crawl.svg" alt="غلاف دنچن كرول" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="rpg" data-s="small">
+      <a class="cover" href="https://crawl.develz.org/" target="_blank" rel="noopener"><img src="covers/crawl.svg" alt="غلاف دنچن كرول" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>دنچن كرول <span class="la">Dungeon Crawl Stone Soup</span></h3>
+        <h3><a href="https://crawl.develz.org/" target="_blank" rel="noopener">دنچن كرول</a> <span class="la">Dungeon Crawl Stone Soup</span></h3>
         <p>روغلايك عميق في متاهات لا تنتهي: تختار شخصيتك وإلهك، وتنزل ١٥ مستوى، والموت نهائي.</p>
         <div class="tags"><span>RPG</span><span>صغير · 26 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://crawl.develz.org/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://cataclysmdda.org/" target="_blank" rel="noopener" data-g="rpg" data-s="mid">
-      <img src="covers/cataclysm.svg" alt="غلاف كاتاكليزم" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="rpg" data-s="mid">
+      <a class="cover" href="https://cataclysmdda.org/" target="_blank" rel="noopener"><img src="covers/cataclysm.svg" alt="غلاف كاتاكليزم" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>كاتاكليزم <span class="la">Cataclysm: Dark Days Ahead</span></h3>
+        <h3><a href="https://cataclysmdda.org/" target="_blank" rel="noopener">كاتاكليزم</a> <span class="la">Cataclysm: Dark Days Ahead</span></h3>
         <p>بقاء بعد نهاية العالم: تجمع مؤن، تصنع أدوات، تعالج جروحك، وتنجو من زومبي وبرد وجوع في عالم مفتوح.</p>
         <div class="tags"><span>RPG</span><span>متوسط · 320 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://cataclysmdda.org/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://xonotic.org/" target="_blank" rel="noopener" data-g="fps" data-s="big">
-      <img src="covers/xonotic.svg" alt="غلاف كسونوتيك" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="fps" data-s="big">
+      <a class="cover" href="https://xonotic.org/" target="_blank" rel="noopener"><img src="covers/xonotic.svg" alt="غلاف كسونوتيك" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>كسونوتيك <span class="la">Xonotic</span></h3>
+        <h3><a href="https://xonotic.org/" target="_blank" rel="noopener">كسونوتيك</a> <span class="la">Xonotic</span></h3>
         <p>تصويب سريع في الساحات: قفز صاروخي، أسلحة غريبة، وسيرفرات فيها لاعبين كتير.</p>
         <div class="tags"><span>تصويب</span><span>كبير · 1200 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://xonotic.org/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.unvanquished.net/" target="_blank" rel="noopener" data-g="fps" data-s="big">
-      <img src="covers/unvanquished.svg" alt="غلاف أنفانكويشد" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="fps" data-s="big">
+      <a class="cover" href="https://www.unvanquished.net/" target="_blank" rel="noopener"><img src="covers/unvanquished.svg" alt="غلاف أنفانكويشد" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>أنفانكويشد <span class="la">Unvanquished</span></h3>
+        <h3><a href="https://www.unvanquished.net/" target="_blank" rel="noopener">أنفانكويشد</a> <span class="la">Unvanquished</span></h3>
         <p>تصويب مستقبلي: بشر ضد فضائيين زاحفين، وبناء قواعد وموارد في وسط المعركة.</p>
         <div class="tags"><span>تصويب</span><span>كبير · 597 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://www.unvanquished.net/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://freedoom.github.io/" target="_blank" rel="noopener" data-g="fps" data-s="small">
-      <img src="covers/freedoom.svg" alt="غلاف فريدوم" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="fps" data-s="small">
+      <a class="cover" href="https://freedoom.github.io/" target="_blank" rel="noopener"><img src="covers/freedoom.svg" alt="غلاف فريدوم" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>فريدوم <span class="la">Freedoom</span></h3>
+        <h3><a href="https://freedoom.github.io/" target="_blank" rel="noopener">فريدوم</a> <span class="la">Freedoom</span></h3>
         <p>محتوى Doom حر بالكامل: مراحل وأسلحة وصور بديلة مجانية، تشتغل مع أي محرك مفتوح.</p>
         <div class="tags"><span>تصويب</span><span>صغير · 23 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://freedoom.github.io/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a><a class="dl" href="archive/freedoom-0.13.0.zip" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a><a class="card" href="https://www.teeworlds.com/" target="_blank" rel="noopener" data-g="action" data-s="small">
-      <img src="covers/teeworlds.svg" alt="غلاف تي وورلدز" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="action" data-s="small">
+      <a class="cover" href="https://www.teeworlds.com/" target="_blank" rel="noopener"><img src="covers/teeworlds.svg" alt="غلاف تي وورلدز" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>تي وورلدز <span class="la">Teeworlds</span></h3>
+        <h3><a href="https://www.teeworlds.com/" target="_blank" rel="noopener">تي وورلدز</a> <span class="la">Teeworlds</span></h3>
         <p>أكشن ثنائي الأبعاد سريع: تتعلق بالحبال وتضرب بالمسدس والسيف، وتحميله ٩ ميجا بس.</p>
         <div class="tags"><span>أكشن</span><span>صغير · 9 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://www.teeworlds.com/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a><a class="dl" href="archive/teeworlds-0.7.5-win64.zip" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a><a class="card" href="https://www.viewizard.com/" target="_blank" rel="noopener" data-g="action" data-s="small">
-      <img src="covers/astromenace.svg" alt="غلاف أسترو مينس" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="action" data-s="small">
+      <a class="cover" href="https://www.viewizard.com/" target="_blank" rel="noopener"><img src="covers/astromenace.svg" alt="غلاف أسترو مينس" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>أسترو مينس <span class="la">AstroMenace</span></h3>
+        <h3><a href="https://www.viewizard.com/" target="_blank" rel="noopener">أسترو مينس</a> <span class="la">AstroMenace</span></h3>
         <p>تصويب فضائي ثلاثي الأبعاد: مركبتك بتتطور، أسلحة كتير، وانفجارات حلوة على الشاشة.</p>
         <div class="tags"><span>أكشن</span><span>صغير · 55 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://www.viewizard.com/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a></div>
       </div>
-    </a><a class="card" href="https://powdertoy.co.uk/" target="_blank" rel="noopener" data-g="sim" data-s="small">
-      <img src="covers/powdertoy.svg" alt="غلاف بودر توي" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-g="sim" data-s="small">
+      <a class="cover" href="https://powdertoy.co.uk/" target="_blank" rel="noopener"><img src="covers/powdertoy.svg" alt="غلاف بودر توي" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-game"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><b>لعبة</b></div>
-        <h3>بودر توي <span class="la">The Powder Toy</span></h3>
+        <h3><a href="https://powdertoy.co.uk/" target="_blank" rel="noopener">بودر توي</a> <span class="la">The Powder Toy</span></h3>
         <p>صندوق رمل فيزيائي: تسقط رمل وماء ونار وتشوف التفاعلات، وتبني آلات ومفاعلات وتفجرها.</p>
         <div class="tags"><span>محاكاة</span><span>صغير · 4 ميجا</span><span>مفتوحة المصدر</span></div>
-        <div class="go">الصفحة الرسمية ↗</div>
+        <div class="links"><a class="go" href="https://powdertoy.co.uk/" target="_blank" rel="noopener">الصفحة الرسمية ↗</a><a class="dl" href="archive/powdertoy-win64.zip" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a></main><p class="empty">مفيش نتيجة بالفلتر ده.</p></div></section>
-<section class="panel" id="p-t" hidden><div class="wrap"><main class="grid"><a class="card" href="https://www.gog.com/en/game/the_elder_scrolls_arena" target="_blank" rel="noopener">
-      <img src="covers/tes-arena.svg" alt="غلاف The Elder Scrolls: Arena" width="300" height="400" loading="lazy" decoding="async">
+    </article></main><p class="empty">مفيش نتيجة بالفلتر ده.</p></div></section>
+<section class="panel" id="p-t" hidden><div class="wrap"><main class="grid"><article class="card">
+      <a class="cover" href="https://www.gog.com/en/game/the_elder_scrolls_arena" target="_blank" rel="noopener"><img src="covers/tes-arena.svg" alt="غلاف The Elder Scrolls: Arena" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
-        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b></div>
-        <h3>The Elder Scrolls: Arena <span class="la">1994 · Bethesda</span></h3>
+        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b><span class="badge-new">جديد</span></div>
+        <h3><a href="https://www.gog.com/en/game/the_elder_scrolls_arena" target="_blank" rel="noopener">The Elder Scrolls: Arena</a> <span class="la">1994 · Bethesda</span></h3>
         <p class="au">GOG</p><p>أول لعبة في سلسلة The Elder Scrolls (١٩٩٤): عالم مفتوح ضخم ومهمات حرة. بيثيسدا نزّلتها مجاناً رسمياً على GOG.</p>
         <div class="tags"><span>GOG</span><span>مجانية رسمياً</span></div>
-        <div class="go">من المتجر الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://www.gog.com/en/game/the_elder_scrolls_arena" target="_blank" rel="noopener">من المتجر الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gog.com/en/game/the_elder_scrolls_chapter_ii_daggerfall" target="_blank" rel="noopener">
-      <img src="covers/tes-daggerfall.svg" alt="غلاف The Elder Scrolls II: Daggerfall" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://www.gog.com/en/game/the_elder_scrolls_chapter_ii_daggerfall" target="_blank" rel="noopener"><img src="covers/tes-daggerfall.svg" alt="غلاف The Elder Scrolls II: Daggerfall" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
-        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b></div>
-        <h3>The Elder Scrolls II: Daggerfall <span class="la">1996 · Bethesda</span></h3>
+        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b><span class="badge-new">جديد</span></div>
+        <h3><a href="https://www.gog.com/en/game/the_elder_scrolls_chapter_ii_daggerfall" target="_blank" rel="noopener">The Elder Scrolls II: Daggerfall</a> <span class="la">1996 · Bethesda</span></h3>
         <p class="au">GOG</p><p>الجزء التاني (١٩٩٦): خريطة بحجم بريطانيا، مدن وقبور وممالك. مجانية رسمياً على GOG.</p>
         <div class="tags"><span>GOG</span><span>مجانية رسمياً</span></div>
-        <div class="go">من المتجر الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://www.gog.com/en/game/the_elder_scrolls_chapter_ii_daggerfall" target="_blank" rel="noopener">من المتجر الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gog.com/en/game/beneath_a_steel_sky" target="_blank" rel="noopener">
-      <img src="covers/steel-sky.svg" alt="غلاف Beneath a Steel Sky" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://www.gog.com/en/game/beneath_a_steel_sky" target="_blank" rel="noopener"><img src="covers/steel-sky.svg" alt="غلاف Beneath a Steel Sky" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
-        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b></div>
-        <h3>Beneath a Steel Sky <span class="la">1994 · Revolution</span></h3>
+        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b><span class="badge-new">جديد</span></div>
+        <h3><a href="https://www.gog.com/en/game/beneath_a_steel_sky" target="_blank" rel="noopener">Beneath a Steel Sky</a> <span class="la">1994 · Revolution</span></h3>
         <p class="au">GOG</p><p>مغامرة نقطية كلاسيكية برسم ديف جيبونز: مدينة صناعية وأسرار وروبوت صديق. مجانية على GOG.</p>
         <div class="tags"><span>GOG</span><span>مجانية رسمياً</span></div>
-        <div class="go">من المتجر الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://www.gog.com/en/game/beneath_a_steel_sky" target="_blank" rel="noopener">من المتجر الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gog.com/en/game/teenagent" target="_blank" rel="noopener">
-      <img src="covers/teenagent.svg" alt="غلاف Teenagent" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://www.gog.com/en/game/teenagent" target="_blank" rel="noopener"><img src="covers/teenagent.svg" alt="غلاف Teenagent" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
-        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b></div>
-        <h3>Teenagent <span class="la">1995 · Metropolis</span></h3>
+        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b><span class="badge-new">جديد</span></div>
+        <h3><a href="https://www.gog.com/en/game/teenagent" target="_blank" rel="noopener">Teenagent</a> <span class="la">1995 · Metropolis</span></h3>
         <p class="au">GOG</p><p>مغامرة بولندية كلاسيكية: موظف بسيط بيتحول لعميل سري. مجانية على GOG.</p>
         <div class="tags"><span>GOG</span><span>مجانية رسمياً</span></div>
-        <div class="go">من المتجر الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://www.gog.com/en/game/teenagent" target="_blank" rel="noopener">من المتجر الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gog.com/en/game/knytt_classic" target="_blank" rel="noopener">
-      <img src="covers/knytt-classic.svg" alt="غلاف Knytt Classic" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://www.gog.com/en/game/knytt_classic" target="_blank" rel="noopener"><img src="covers/knytt-classic.svg" alt="غلاف Knytt Classic" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
-        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b></div>
-        <h3>Knytt Classic <span class="la">2006 · Nifflas</span></h3>
+        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b><span class="badge-new">جديد</span></div>
+        <h3><a href="https://www.gog.com/en/game/knytt_classic" target="_blank" rel="noopener">Knytt Classic</a> <span class="la">2006 · Nifflas</span></h3>
         <p class="au">GOG</p><p>لعبة منصات هادئة: تقفز وتستكشف عالم غريب من غير أعداء تقريباً. مجانية على GOG.</p>
         <div class="tags"><span>GOG</span><span>مجانية رسمياً</span></div>
-        <div class="go">من المتجر الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://www.gog.com/en/game/knytt_classic" target="_blank" rel="noopener">من المتجر الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://store.steampowered.com/app/440/Team_Fortress_2/" target="_blank" rel="noopener">
-      <img src="covers/tf2.svg" alt="غلاف Team Fortress 2" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://store.steampowered.com/app/440/Team_Fortress_2/" target="_blank" rel="noopener"><img src="covers/tf2.svg" alt="غلاف Team Fortress 2" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
-        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b></div>
-        <h3>Team Fortress 2 <span class="la">Valve · 2007</span></h3>
+        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b><span class="badge-new">جديد</span></div>
+        <h3><a href="https://store.steampowered.com/app/440/Team_Fortress_2/" target="_blank" rel="noopener">Team Fortress 2</a> <span class="la">Valve · 2007</span></h3>
         <p class="au">Steam</p><p>تصويب فرق مجاني من Valve: ٩ شخصيات لكل واحدة أسلوب لعب، ومليون لاعب أونلاين.</p>
         <div class="tags"><span>Steam</span><span>مجانية رسمياً</span></div>
-        <div class="go">من المتجر الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://store.steampowered.com/app/440/Team_Fortress_2/" target="_blank" rel="noopener">من المتجر الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://store.steampowered.com/app/630/Alien_Swarm/" target="_blank" rel="noopener">
-      <img src="covers/alien-swarm.svg" alt="غلاف Alien Swarm" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://store.steampowered.com/app/630/Alien_Swarm/" target="_blank" rel="noopener"><img src="covers/alien-swarm.svg" alt="غلاف Alien Swarm" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
-        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b></div>
-        <h3>Alien Swarm <span class="la">Valve · 2010</span></h3>
+        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b><span class="badge-new">جديد</span></div>
+        <h3><a href="https://store.steampowered.com/app/630/Alien_Swarm/" target="_blank" rel="noopener">Alien Swarm</a> <span class="la">Valve · 2010</span></h3>
         <p class="au">Steam</p><p>تصويب تعاوني من فوق: ٤ لاعبين ضد موجات فضائيين، والكود المصدري كله مفتوح.</p>
         <div class="tags"><span>Steam</span><span>مجانية رسمياً</span></div>
-        <div class="go">من المتجر الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://store.steampowered.com/app/630/Alien_Swarm/" target="_blank" rel="noopener">من المتجر الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://store.steampowered.com/app/1085660/Destiny_2/" target="_blank" rel="noopener">
-      <img src="covers/destiny2.svg" alt="غلاف Destiny 2" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://store.steampowered.com/app/1085660/Destiny_2/" target="_blank" rel="noopener"><img src="covers/destiny2.svg" alt="غلاف Destiny 2" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
-        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b></div>
-        <h3>Destiny 2 <span class="la">Bungie</span></h3>
+        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b><span class="badge-new">جديد</span></div>
+        <h3><a href="https://store.steampowered.com/app/1085660/Destiny_2/" target="_blank" rel="noopener">Destiny 2</a> <span class="la">Bungie</span></h3>
         <p class="au">Steam</p><p>تصويب فضائي: حملات وكواكب وأسلحة كتير، والبداية مجانية بالكامل على Steam.</p>
         <div class="tags"><span>Steam</span><span>مجانية رسمياً</span></div>
-        <div class="go">من المتجر الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://store.steampowered.com/app/1085660/Destiny_2/" target="_blank" rel="noopener">من المتجر الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://store.steampowered.com/app/230410/Warframe/" target="_blank" rel="noopener">
-      <img src="covers/warframe.svg" alt="غلاف Warframe" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://store.steampowered.com/app/230410/Warframe/" target="_blank" rel="noopener"><img src="covers/warframe.svg" alt="غلاف Warframe" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
-        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b></div>
-        <h3>Warframe <span class="la">Digital Extremes</span></h3>
+        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b><span class="badge-new">جديد</span></div>
+        <h3><a href="https://store.steampowered.com/app/230410/Warframe/" target="_blank" rel="noopener">Warframe</a> <span class="la">Digital Extremes</span></h3>
         <p class="au">Steam</p><p>نينجا فضائي مجاني: مهمات سريعة، تطوير أسلحة وبدلات، ولعب مع فريق.</p>
         <div class="tags"><span>Steam</span><span>مجانية رسمياً</span></div>
-        <div class="go">من المتجر الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://store.steampowered.com/app/230410/Warframe/" target="_blank" rel="noopener">من المتجر الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://store.steampowered.com/app/238960/Path_of_Exile/" target="_blank" rel="noopener">
-      <img src="covers/poe.svg" alt="غلاف Path of Exile" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://store.steampowered.com/app/238960/Path_of_Exile/" target="_blank" rel="noopener"><img src="covers/poe.svg" alt="غلاف Path of Exile" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
-        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b></div>
-        <h3>Path of Exile <span class="la">Grinding Gear Games</span></h3>
+        <div class="kind k-treasure"><svg class="ic" aria-hidden="true"><use href="#i-treasure"/></svg><b>كنز</b><span class="badge-new">جديد</span></div>
+        <h3><a href="https://store.steampowered.com/app/238960/Path_of_Exile/" target="_blank" rel="noopener">Path of Exile</a> <span class="la">Grinding Gear Games</span></h3>
         <p class="au">Steam</p><p>أكشن RPG مجاني بشجرة مهارات ضخمة وأشهر بديل لـ Diablo، ومفيش أي مقابل للعب.</p>
         <div class="tags"><span>Steam</span><span>مجانية رسمياً</span></div>
-        <div class="go">من المتجر الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://store.steampowered.com/app/238960/Path_of_Exile/" target="_blank" rel="noopener">من المتجر الرسمي ↗</a></div>
       </div>
-    </a></main><p class="empty">مفيش نتيجة.</p></div></section>
-<section class="panel" id="p-b" hidden><div class="wrap"><main class="grid"><a class="card" href="https://ar.wikisource.org/wiki/البخلاء" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/bukhalaa.svg" alt="غلاف البخلاء" width="300" height="400" loading="lazy" decoding="async">
+    </article></main><p class="empty">مفيش نتيجة.</p><div class="note"><b>أرشيف العروض اللي خلصت</b>كل عرض أو هدية تخلص، بنسيب كارت باسمها وتاريخها مكتوب عليه «انتهى» ولينك الصفحة الأصلية — الذاكرة تفضل. الأرشيف فاضي دلوقتي، وهيتعبّى من أول عرض نتابعه.</div></div></section>
+<section class="panel" id="p-b" hidden><div class="wrap"><main class="grid"><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/البخلاء" target="_blank" rel="noopener"><img src="covers/bukhalaa.svg" alt="غلاف البخلاء" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>البخلاء <span class="la">Al-Bukhala</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/البخلاء" target="_blank" rel="noopener">البخلاء</a> <span class="la">Al-Bukhala</span></h3>
         <p class="au">الجاحظ</p><p>كتاب ساخر عن البخل والبخلاء: حكايات ونوادر من واقع الناس، بأسلوب الجاحظ اللي بيضحّك وبيوجع في نفس الوقت.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/البخلاء" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.wikisource.org/wiki/كليلة_ودمنة" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/kalila.svg" alt="غلاف كليلة ودمنة" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/كليلة_ودمنة" target="_blank" rel="noopener"><img src="covers/kalila.svg" alt="غلاف كليلة ودمنة" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>كليلة ودمنة <span class="la">Kalila wa-Dimna</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/كليلة_ودمنة" target="_blank" rel="noopener">كليلة ودمنة</a> <span class="la">Kalila wa-Dimna</span></h3>
         <p class="au">ابن المقفع</p><p>حكايات على ألسنة الحيوانات، فيها سياسة وحكمة وإدارة للناس، تُقرأ للأطفال وتنفع الكبار.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/كليلة_ودمنة" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.wikisource.org/wiki/طوق_الحمامة" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/tawq.svg" alt="غلاف طوق الحمامة" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/طوق_الحمامة" target="_blank" rel="noopener"><img src="covers/tawq.svg" alt="غلاف طوق الحمامة" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>طوق الحمامة <span class="la">Tawq al-Hamama</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/طوق_الحمامة" target="_blank" rel="noopener">طوق الحمامة</a> <span class="la">Tawq al-Hamama</span></h3>
         <p class="au">ابن حزم الأندلسي</p><p>رسالة في الحب وأحواله: أسبابه وعلاماته وحكاياته، من القرن الخامس الهجري، بلغة صافية.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/طوق_الحمامة" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.wikisource.org/wiki/رسالة_الغفران" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/ghufran.svg" alt="غلاف رسالة الغفران" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/رسالة_الغفران" target="_blank" rel="noopener"><img src="covers/ghufran.svg" alt="غلاف رسالة الغفران" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>رسالة الغفران <span class="la">Risalat al-Ghufran</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/رسالة_الغفران" target="_blank" rel="noopener">رسالة الغفران</a> <span class="la">Risalat al-Ghufran</span></h3>
         <p class="au">أبو العلاء المعري</p><p>رحلة خيالية في الجنة والنار، يسأل فيها المعري الشعراء عن أشعارهم، بأسلوب لاذع وساخر.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/رسالة_الغفران" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.wikisource.org/wiki/حي_بن_يقظان" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/hayy.svg" alt="غلاف حي بن يقظان" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/حي_بن_يقظان" target="_blank" rel="noopener"><img src="covers/hayy.svg" alt="غلاف حي بن يقظان" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>حي بن يقظان <span class="la">Hayy ibn Yaqzan</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/حي_بن_يقظان" target="_blank" rel="noopener">حي بن يقظان</a> <span class="la">Hayy ibn Yaqzan</span></h3>
         <p class="au">ابن طفيل</p><p>قصة فلسفية: طفل ينشأ وحده في جزيرة، ويكتشف العالم والحيوان والإنسان وخالقه بعقله.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/حي_بن_يقظان" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.wikisource.org/wiki/مقدمة_ابن_خلدون" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/muqaddima.svg" alt="غلاف مقدمة ابن خلدون" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/مقدمة_ابن_خلدون" target="_blank" rel="noopener"><img src="covers/muqaddima.svg" alt="غلاف مقدمة ابن خلدون" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>مقدمة ابن خلدون <span class="la">Al-Muqaddima</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/مقدمة_ابن_خلدون" target="_blank" rel="noopener">مقدمة ابن خلدون</a> <span class="la">Al-Muqaddima</span></h3>
         <p class="au">ابن خلدون</p><p>أساس علم الاجتماع: العصبية والعمران وأطوار الدول والبداوة والحضارة، من القرن الثامن الهجري.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/مقدمة_ابن_خلدون" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.wikisource.org/wiki/أدب_الدنيا_والدين" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/adab-dunya.svg" alt="غلاف أدب الدنيا والدين" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/أدب_الدنيا_والدين" target="_blank" rel="noopener"><img src="covers/adab-dunya.svg" alt="غلاف أدب الدنيا والدين" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>أدب الدنيا والدين <span class="la">Adab al-Dunya wa al-Din</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/أدب_الدنيا_والدين" target="_blank" rel="noopener">أدب الدنيا والدين</a> <span class="la">Adab al-Dunya wa al-Din</span></h3>
         <p class="au">الماوردي</p><p>أخلاق وسياسة: كيف يوازن الإنسان بين دنياه ودينه في نفسه ومع أهله ومع الناس.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/أدب_الدنيا_والدين" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.wikisource.org/wiki/رحلة_ابن_بطوطة" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/ibn-battuta.svg" alt="غلاف رحلة ابن بطوطة" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/رحلة_ابن_بطوطة" target="_blank" rel="noopener"><img src="covers/ibn-battuta.svg" alt="غلاف رحلة ابن بطوطة" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>رحلة ابن بطوطة <span class="la">Rihlat Ibn Battuta</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/رحلة_ابن_بطوطة" target="_blank" rel="noopener">رحلة ابن بطوطة</a> <span class="la">Rihlat Ibn Battuta</span></h3>
         <p class="au">ابن بطوطة</p><p>رحلة من المغرب إلى الصين في القرن الثامن الهجري: مدن وبشر وعجائب ومآكل وملوك.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/رحلة_ابن_بطوطة" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.wikisource.org/wiki/الأغاني" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/aghani.svg" alt="غلاف الأغاني" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/الأغاني" target="_blank" rel="noopener"><img src="covers/aghani.svg" alt="غلاف الأغاني" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>الأغاني <span class="la">Kitab al-Aghani</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/الأغاني" target="_blank" rel="noopener">الأغاني</a> <span class="la">Kitab al-Aghani</span></h3>
         <p class="au">أبو الفرج الأصفهاني</p><p>أخبار الشعراء والغناء في العصر العباسي: أشعار وألحان وحكايات مجالس وأخبار.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/الأغاني" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.wikisource.org/wiki/سيرة_ابن_هشام" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/sira.svg" alt="غلاف سيرة ابن هشام" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/سيرة_ابن_هشام" target="_blank" rel="noopener"><img src="covers/sira.svg" alt="غلاف سيرة ابن هشام" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>سيرة ابن هشام <span class="la">Sirat Ibn Hisham</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/سيرة_ابن_هشام" target="_blank" rel="noopener">سيرة ابن هشام</a> <span class="la">Sirat Ibn Hisham</span></h3>
         <p class="au">ابن هشام</p><p>أول سيرة كاملة للنبي محمد ﷺ، من مولده إلى وفاته، بأسانيدها وأشعارها.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/سيرة_ابن_هشام" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.wikisource.org/wiki/النظرات" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/nazaraat.svg" alt="غلاف النظرات" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/النظرات" target="_blank" rel="noopener"><img src="covers/nazaraat.svg" alt="غلاف النظرات" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>النظرات <span class="la">Al-Nazarat</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/النظرات" target="_blank" rel="noopener">النظرات</a> <span class="la">Al-Nazarat</span></h3>
         <p class="au">مصطفى لطفي المنفلوطي</p><p>مقالات في الأخلاق والمجتمع واللغة، بأسلوب المنفلوطي الأدبي اللي اتعلّم منه جيل كامل.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/النظرات" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/132" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/art-of-war.svg" alt="غلاف فن الحرب" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/132" target="_blank" rel="noopener"><img src="covers/art-of-war.svg" alt="غلاف فن الحرب" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>فن الحرب <span class="la">The Art of War</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/132" target="_blank" rel="noopener">فن الحرب</a> <span class="la">The Art of War</span></h3>
         <p class="au">صن تزو</p><p>أقدم كتاب في الاستراتيجيا: كيف تكسب المعركة قبل أن تبدأها، وكيف تخدع خصمك وتختار أرضك.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/132" target="_blank" rel="noopener">اقرأ مجاناً ↗</a><a class="dl" href="archive/the-art-of-war.epub" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/2680" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/meditations.svg" alt="غلاف التأملات" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/2680" target="_blank" rel="noopener"><img src="covers/meditations.svg" alt="غلاف التأملات" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>التأملات <span class="la">Meditations</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/2680" target="_blank" rel="noopener">التأملات</a> <span class="la">Meditations</span></h3>
         <p class="au">ماركوس أوريليوس</p><p>يوميات إمبراطور روماني مع نفسه: كيف يتحكم في غضبه وخوفه ويقبل ما لا يقدر على تغييره.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/2680" target="_blank" rel="noopener">اقرأ مجاناً ↗</a><a class="dl" href="archive/meditations.epub" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/1232" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/the-prince.svg" alt="غلاف الأمير" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/1232" target="_blank" rel="noopener"><img src="covers/the-prince.svg" alt="غلاف الأمير" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>الأمير <span class="la">The Prince</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/1232" target="_blank" rel="noopener">الأمير</a> <span class="la">The Prince</span></h3>
         <p class="au">نيكولو مكيافيلي</p><p>كتاب السياسة الأشهر: كيف يصل الحاكم إلى السلطة ويحتفظ بها، بأمثلة من التاريخ.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/1232" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/1228" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/origin.svg" alt="غلاف أصل الأنواع" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/1228" target="_blank" rel="noopener"><img src="covers/origin.svg" alt="غلاف أصل الأنواع" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>أصل الأنواع <span class="la">On the Origin of Species</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/1228" target="_blank" rel="noopener">أصل الأنواع</a> <span class="la">On the Origin of Species</span></h3>
         <p class="au">تشارلز داروين</p><p>الكتاب اللي غيّر علم الأحياء: الانتقاء الطبيعي وكيف تتغير الكائنات على مدى ملايين السنين.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/1228" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/205" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/walden.svg" alt="غلاف والدن" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/205" target="_blank" rel="noopener"><img src="covers/walden.svg" alt="غلاف والدن" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>والدن <span class="la">Walden</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/205" target="_blank" rel="noopener">والدن</a> <span class="la">Walden</span></h3>
         <p class="au">هنري ديفيد ثورو</p><p>سنتان في كوخ على بحيرة: تجربة حياة بسيطة، وتأمل في الشغل والمال والوقت والطبيعة.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/205" target="_blank" rel="noopener">اقرأ مجاناً ↗</a><a class="dl" href="archive/walden.epub" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/23" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/douglass.svg" alt="غلاف سيرة فريدريك دوغلاس" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/23" target="_blank" rel="noopener"><img src="covers/douglass.svg" alt="غلاف سيرة فريدريك دوغلاس" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>سيرة فريدريك دوغلاس <span class="la">Narrative of Frederick Douglass</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/23" target="_blank" rel="noopener">سيرة فريدريك دوغلاس</a> <span class="la">Narrative of Frederick Douglass</span></h3>
         <p class="au">فريدريك دوغلاس</p><p>سيرة عبد أمريكي هرب واتعلم القراءة بنفسه، وحكى العبودية من جواها بلغة قوية.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/23" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/1497" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/republic.svg" alt="غلاف الجمهورية" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/1497" target="_blank" rel="noopener"><img src="covers/republic.svg" alt="غلاف الجمهورية" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-book"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>كتاب</b></div>
-        <h3>الجمهورية <span class="la">The Republic</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/1497" target="_blank" rel="noopener">الجمهورية</a> <span class="la">The Republic</span></h3>
         <p class="au">أفلاطون</p><p>حوار عن العدل والدولة المثالية: الكهف والظل، والفلاسفة والحراس، وأول أسئلة العدالة.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/1497" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a></main><p class="empty">مفيش نتيجة بالفلتر ده.</p></div></section>
-<section class="panel" id="p-n" hidden><div class="wrap"><main class="grid"><a class="card" href="https://ar.wikisource.org/wiki/ألف_ليلة_وليلة" target="_blank" rel="noopener" data-lang="ar">
-      <img src="covers/layla.svg" alt="غلاف ألف ليلة وليلة" width="300" height="400" loading="lazy" decoding="async">
+    </article></main><p class="empty">مفيش نتيجة بالفلتر ده.</p></div></section>
+<section class="panel" id="p-n" hidden><div class="wrap"><main class="grid"><article class="card" data-lang="ar">
+      <a class="cover" href="https://ar.wikisource.org/wiki/ألف_ليلة_وليلة" target="_blank" rel="noopener"><img src="covers/layla.svg" alt="غلاف ألف ليلة وليلة" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>ألف ليلة وليلة <span class="la">One Thousand and One Nights</span></h3>
+        <h3><a href="https://ar.wikisource.org/wiki/ألف_ليلة_وليلة" target="_blank" rel="noopener">ألف ليلة وليلة</a> <span class="la">One Thousand and One Nights</span></h3>
         <p class="au">تراث شعبي</p><p>شهرزاد تحكي للملك كل ليلة حكاية قبل الفجر: علاء الدين والسندباد وعلي بابا ومدن عجيبة.</p>
         <div class="tags"><span>عربي</span><span>ويكي مصدر</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://ar.wikisource.org/wiki/ألف_ليلة_وليلة" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/1342" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/pride.svg" alt="غلاف كبرياء وهوى" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/1342" target="_blank" rel="noopener"><img src="covers/pride.svg" alt="غلاف كبرياء وهوى" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>كبرياء وهوى <span class="la">Pride and Prejudice</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/1342" target="_blank" rel="noopener">كبرياء وهوى</a> <span class="la">Pride and Prejudice</span></h3>
         <p class="au">جين أوستن</p><p>إليزابيث ودارسي: كبرياء من هنا وسوء فهم من هناك، وأشهر قصة حب في الأدب الإنجليزي.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/1342" target="_blank" rel="noopener">اقرأ مجاناً ↗</a><a class="dl" href="archive/pride-and-prejudice.epub" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/84" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/frankenstein.svg" alt="غلاف فرانكنشتاين" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/84" target="_blank" rel="noopener"><img src="covers/frankenstein.svg" alt="غلاف فرانكنشتاين" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>فرانكنشتاين <span class="la">Frankenstein</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/84" target="_blank" rel="noopener">فرانكنشتاين</a> <span class="la">Frankenstein</span></h3>
         <p class="au">ماري شيلي</p><p>عالِم يخلق مخلوقاً حياً ثم يهرب منه، فيتحول المخلوق إلى وحش يطارد سيده.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/84" target="_blank" rel="noopener">اقرأ مجاناً ↗</a><a class="dl" href="archive/frankenstein.epub" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/345" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/dracula.svg" alt="غلاف دراكولا" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/345" target="_blank" rel="noopener"><img src="covers/dracula.svg" alt="غلاف دراكولا" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>دراكولا <span class="la">Dracula</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/345" target="_blank" rel="noopener">دراكولا</a> <span class="la">Dracula</span></h3>
         <p class="au">برام ستوكر</p><p>رسائل ويوميات عن كونت من ترانسيلفانيا، وأشهر مصاص دماء في الأدب، ومطاردة بين لندن وقلعته.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/345" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/2701" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/moby.svg" alt="غلاف موبي ديك" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/2701" target="_blank" rel="noopener"><img src="covers/moby.svg" alt="غلاف موبي ديك" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>موبي ديك <span class="la">Moby-Dick</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/2701" target="_blank" rel="noopener">موبي ديك</a> <span class="la">Moby-Dick</span></h3>
         <p class="au">هرمان ملفيل</p><p>كابتن أهاب يطارد حوتاً أبيض في كل بحار العالم، ورحلة صيد تتحول إلى هوس وانقام.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/2701" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/35" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/time-machine.svg" alt="غلاف آلة الزمن" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/35" target="_blank" rel="noopener"><img src="covers/time-machine.svg" alt="غلاف آلة الزمن" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>آلة الزمن <span class="la">The Time Machine</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/35" target="_blank" rel="noopener">آلة الزمن</a> <span class="la">The Time Machine</span></h3>
         <p class="au">هـ. ج. ويلز</p><p>مخترع يسافر إلى سنة ٨٠٢٧٠١ فيجد بشراً منقسمين لنوعين، ويكتشف مصير الجنس البشري.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/35" target="_blank" rel="noopener">اقرأ مجاناً ↗</a><a class="dl" href="archive/the-time-machine.epub" download>⤓ نسخة محفوظة</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/11" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/alice.svg" alt="غلاف أليس في بلاد العجائب" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/11" target="_blank" rel="noopener"><img src="covers/alice.svg" alt="غلاف أليس في بلاد العجائب" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>أليس في بلاد العجائب <span class="la">Alice&#x27;s Adventures in Wonderland</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/11" target="_blank" rel="noopener">أليس في بلاد العجائب</a> <span class="la">Alice&#x27;s Adventures in Wonderland</span></h3>
         <p class="au">لويس كارول</p><p>أليس تسقط في جحر أرنب وتلاقي قطاً يضحك وشاياً مجنوناً وملكة تحكم بالصراخ. حكاية للأطفال والكبار.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/11" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/1661" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/sherlock.svg" alt="غلاف مغامرات شيرلوك هولمز" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/1661" target="_blank" rel="noopener"><img src="covers/sherlock.svg" alt="غلاف مغامرات شيرلوك هولمز" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>مغامرات شيرلوك هولمز <span class="la">The Adventures of Sherlock Holmes</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/1661" target="_blank" rel="noopener">مغامرات شيرلوك هولمز</a> <span class="la">The Adventures of Sherlock Holmes</span></h3>
         <p class="au">آرثر كونان دويل</p><p>١٢ قضية للمحقق الأشهر مع دكتور واطسون: لغز الهوية، والعصابة الحمراء، وفضيحة بوهيميا.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/1661" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/64317" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/gatsby.svg" alt="غلاف غاتسبي العظيم" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/64317" target="_blank" rel="noopener"><img src="covers/gatsby.svg" alt="غلاف غاتسبي العظيم" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>غاتسبي العظيم <span class="la">The Great Gatsby</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/64317" target="_blank" rel="noopener">غاتسبي العظيم</a> <span class="la">The Great Gatsby</span></h3>
         <p class="au">ف. سكوت فيتزجيرالد</p><p>حفلات فخمة في نيويورك العشرينيات، ورجل غامض يحلم بحب قديم، وحلم أمريكي بيتكسر.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/64317" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/5200" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/metamorphosis.svg" alt="غلاف التحول" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/5200" target="_blank" rel="noopener"><img src="covers/metamorphosis.svg" alt="غلاف التحول" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>التحول <span class="la">The Metamorphosis</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/5200" target="_blank" rel="noopener">التحول</a> <span class="la">The Metamorphosis</span></h3>
         <p class="au">فرانز كافكا</p><p>موظف يصحى من نومه فيلاقي نفسه حشرة ضخمة، وأهله يحاولون التكيف مع اللي حصل له.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/5200" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/36" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/war-worlds.svg" alt="غلاف حرب العوالم" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/36" target="_blank" rel="noopener"><img src="covers/war-worlds.svg" alt="غلاف حرب العوالم" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>حرب العوالم <span class="la">The War of the Worlds</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/36" target="_blank" rel="noopener">حرب العوالم</a> <span class="la">The War of the Worlds</span></h3>
         <p class="au">هـ. ج. ويلز</p><p>مخلوقات من المريخ تنزل في إنجلترا بأجهزة قتال، والبشر يجرّبون ينجوا من نهاية قريبة.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/36" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/174" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/dorian.svg" alt="غلاف صورة دوريان جراي" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/174" target="_blank" rel="noopener"><img src="covers/dorian.svg" alt="غلاف صورة دوريان جراي" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>صورة دوريان جراي <span class="la">The Picture of Dorian Gray</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/174" target="_blank" rel="noopener">صورة دوريان جراي</a> <span class="la">The Picture of Dorian Gray</span></h3>
         <p class="au">أوسكار وايلد</p><p>لوحة تتغير بدل صاحبها: الشباب يبقى والخطايا تظهر على الصورة، وأسئلة عن الجمال والأخلاق.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/174" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gutenberg.org/ebooks/164" target="_blank" rel="noopener" data-lang="en">
-      <img src="covers/leagues.svg" alt="غلاف عشرون ألف فرسخ تحت البحر" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card" data-lang="en">
+      <a class="cover" href="https://www.gutenberg.org/ebooks/164" target="_blank" rel="noopener"><img src="covers/leagues.svg" alt="غلاف عشرون ألف فرسخ تحت البحر" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-novel"><svg class="ic" aria-hidden="true"><use href="#i-novel"/></svg><b>رواية</b></div>
-        <h3>عشرون ألف فرسخ تحت البحر <span class="la">Twenty Thousand Leagues Under the Sea</span></h3>
+        <h3><a href="https://www.gutenberg.org/ebooks/164" target="_blank" rel="noopener">عشرون ألف فرسخ تحت البحر</a> <span class="la">Twenty Thousand Leagues Under the Sea</span></h3>
         <p class="au">جول فيرن</p><p>غواصة نوتيلوس وكابتن نيمو: رحلة تحت المحيطات بين حطام سفن ومدن غارقة وأخطبوط عملاق.</p>
         <div class="tags"><span>إنجليزي</span><span>Project Gutenberg</span><span>ملك عام</span></div>
-        <div class="go">اقرأ مجاناً ↗</div>
+        <div class="links"><a class="go" href="https://www.gutenberg.org/ebooks/164" target="_blank" rel="noopener">اقرأ مجاناً ↗</a></div>
       </div>
-    </a></main><p class="empty">مفيش نتيجة بالفلتر ده.</p></div></section>
-<section class="panel" id="p-s" hidden><div class="wrap"><main class="grid"><a class="card" href="https://www.blender.org/download/" target="_blank" rel="noopener">
-      <img src="covers/blender.svg" alt="غلاف Blender" width="300" height="400" loading="lazy" decoding="async">
+    </article></main><p class="empty">مفيش نتيجة بالفلتر ده.</p></div></section>
+<section class="panel" id="p-s" hidden><div class="wrap"><main class="grid"><article class="card">
+      <a class="cover" href="https://www.blender.org/download/" target="_blank" rel="noopener"><img src="covers/blender.svg" alt="غلاف Blender" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>Blender <span class="la">3D</span></h3>
+        <h3><a href="https://www.blender.org/download/" target="_blank" rel="noopener">Blender</a> <span class="la">3D</span></h3>
         <p>برنامج 3D كامل: نمذجة وتحريك ورندر ومؤثرات، مجاني ومفتوح المصدر من مؤسسة Blender.</p>
         <div class="tags"><span>برنامج</span><span>3D</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://www.blender.org/download/" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://krita.org/en/download/" target="_blank" rel="noopener">
-      <img src="covers/krita.svg" alt="غلاف Krita" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://krita.org/en/download/" target="_blank" rel="noopener"><img src="covers/krita.svg" alt="غلاف Krita" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>Krita <span class="la">رسم</span></h3>
+        <h3><a href="https://krita.org/en/download/" target="_blank" rel="noopener">Krita</a> <span class="la">رسم</span></h3>
         <p>رسم رقمي: فُرَش احترافية وتحريك بسيط، مفتوح المصدر ومجاني.</p>
         <div class="tags"><span>برنامج</span><span>رسم</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://krita.org/en/download/" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">
-      <img src="covers/davinci.svg" alt="غلاف DaVinci Resolve" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener"><img src="covers/davinci.svg" alt="غلاف DaVinci Resolve" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>DaVinci Resolve <span class="la">مونتاج</span></h3>
+        <h3><a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">DaVinci Resolve</a> <span class="la">مونتاج</span></h3>
         <p>مونتاج وتصحيح ألوان ومؤثرات، والنسخة المجانية فيها معظم أدوات النسخة المدفوعة.</p>
         <div class="tags"><span>برنامج</span><span>مونتاج</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://learn.microsoft.com/en-us/windows/powertoys/" target="_blank" rel="noopener">
-      <img src="covers/powertoys.svg" alt="غلاف PowerToys" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://learn.microsoft.com/en-us/windows/powertoys/" target="_blank" rel="noopener"><img src="covers/powertoys.svg" alt="غلاف PowerToys" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>PowerToys <span class="la">ويندوز</span></h3>
+        <h3><a href="https://learn.microsoft.com/en-us/windows/powertoys/" target="_blank" rel="noopener">PowerToys</a> <span class="la">ويندوز</span></h3>
         <p>أدوات مجانية من مايكروسوفت لويندوز: تقسيم الشاشة، تغيير أسماء بالجملة، وأوامر سريعة.</p>
         <div class="tags"><span>برنامج</span><span>ويندوز</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://learn.microsoft.com/en-us/windows/powertoys/" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.gimp.org/downloads/" target="_blank" rel="noopener">
-      <img src="covers/gimp.svg" alt="غلاف GIMP" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://www.gimp.org/downloads/" target="_blank" rel="noopener"><img src="covers/gimp.svg" alt="غلاف GIMP" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>GIMP <span class="la">صور</span></h3>
+        <h3><a href="https://www.gimp.org/downloads/" target="_blank" rel="noopener">GIMP</a> <span class="la">صور</span></h3>
         <p>تحرير صور كامل، بديل فوتوشوب مفتوح المصدر، بطبقات وفلاتر وإضافات.</p>
         <div class="tags"><span>برنامج</span><span>صور</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://www.gimp.org/downloads/" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://inkscape.org/release/" target="_blank" rel="noopener">
-      <img src="covers/inkscape.svg" alt="غلاف Inkscape" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://inkscape.org/release/" target="_blank" rel="noopener"><img src="covers/inkscape.svg" alt="غلاف Inkscape" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>Inkscape <span class="la">فيكتور</span></h3>
+        <h3><a href="https://inkscape.org/release/" target="_blank" rel="noopener">Inkscape</a> <span class="la">فيكتور</span></h3>
         <p>رسم فيكتور SVG احترافي: شعارات وأيقونات ورسومات تكبر من غير ما تتكسر.</p>
         <div class="tags"><span>برنامج</span><span>فيكتور</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://inkscape.org/release/" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.audacityteam.org/download/" target="_blank" rel="noopener">
-      <img src="covers/audacity.svg" alt="غلاف Audacity" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://www.audacityteam.org/download/" target="_blank" rel="noopener"><img src="covers/audacity.svg" alt="غلاف Audacity" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>Audacity <span class="la">صوت</span></h3>
+        <h3><a href="https://www.audacityteam.org/download/" target="_blank" rel="noopener">Audacity</a> <span class="la">صوت</span></h3>
         <p>تسجيل وتحرير صوت: تقطيع وتنقية وتصدير MP3، مفتوح المصدر.</p>
         <div class="tags"><span>برنامج</span><span>صوت</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://www.audacityteam.org/download/" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://code.visualstudio.com/" target="_blank" rel="noopener">
-      <img src="covers/vscode.svg" alt="غلاف VS Code" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://code.visualstudio.com/" target="_blank" rel="noopener"><img src="covers/vscode.svg" alt="غلاف VS Code" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>VS Code <span class="la">كود</span></h3>
+        <h3><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code</a> <span class="la">كود</span></h3>
         <p>محرر كود من مايكروسوفت، مجاني، مع إضافات لكل لغة وتكامل مع Git.</p>
         <div class="tags"><span>برنامج</span><span>كود</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://code.visualstudio.com/" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://aws.amazon.com/free/" target="_blank" rel="noopener">
-      <img src="covers/aws-free.svg" alt="غلاف AWS Free Tier" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://aws.amazon.com/free/" target="_blank" rel="noopener"><img src="covers/aws-free.svg" alt="غلاف AWS Free Tier" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>AWS Free Tier <span class="la">سحابة</span></h3>
+        <h3><a href="https://aws.amazon.com/free/" target="_blank" rel="noopener">AWS Free Tier</a> <span class="la">سحابة</span></h3>
         <p>رصيد وسيرفرات مجانية لمدة سنة للمشاريع الصغيرة، من أمازون.</p>
         <div class="tags"><span>سحابة</span><span>سحابة</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://aws.amazon.com/free/" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://azure.microsoft.com/en-us/pricing/free-services" target="_blank" rel="noopener">
-      <img src="covers/azure-free.svg" alt="غلاف Azure Free" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://azure.microsoft.com/en-us/pricing/free-services" target="_blank" rel="noopener"><img src="covers/azure-free.svg" alt="غلاف Azure Free" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>Azure Free <span class="la">سحابة</span></h3>
+        <h3><a href="https://azure.microsoft.com/en-us/pricing/free-services" target="_blank" rel="noopener">Azure Free</a> <span class="la">سحابة</span></h3>
         <p>حساب مجاني برصيد يبدأ من ٢٠٠ دولار لمدة ٣٠ يوم، وخدمات مجانية دائمة.</p>
         <div class="tags"><span>سحابة</span><span>سحابة</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://azure.microsoft.com/en-us/pricing/free-services" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a><a class="card" href="https://cloud.google.com/free" target="_blank" rel="noopener">
-      <img src="covers/gcp-free.svg" alt="غلاف Google Cloud Free" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://cloud.google.com/free" target="_blank" rel="noopener"><img src="covers/gcp-free.svg" alt="غلاف Google Cloud Free" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-software"><svg class="ic" aria-hidden="true"><use href="#i-software"/></svg><b>برنامج</b></div>
-        <h3>Google Cloud Free <span class="la">سحابة</span></h3>
+        <h3><a href="https://cloud.google.com/free" target="_blank" rel="noopener">Google Cloud Free</a> <span class="la">سحابة</span></h3>
         <p>رصيد تجريبي ٣٠٠ دولار لمدة ٩٠ يوم، وطبقة مجانية دائمة لخدمات كتير.</p>
         <div class="tags"><span>سحابة</span><span>سحابة</span></div>
-        <div class="go">التحميل الرسمي ↗</div>
+        <div class="links"><a class="go" href="https://cloud.google.com/free" target="_blank" rel="noopener">التحميل الرسمي ↗</a></div>
       </div>
-    </a></main><p class="empty">مفيش نتيجة.</p></div></section>
-<section class="panel" id="p-c" hidden><div class="wrap"><main class="grid"><a class="card" href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">
-      <img src="covers/cs50.svg" alt="غلاف CS50 من هارفارد" width="300" height="400" loading="lazy" decoding="async">
+    </article></main><p class="empty">مفيش نتيجة.</p></div></section>
+<section class="panel" id="p-c" hidden><div class="wrap"><main class="grid"><article class="card">
+      <a class="cover" href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener"><img src="covers/cs50.svg" alt="غلاف CS50 من هارفارد" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-course"><svg class="ic" aria-hidden="true"><use href="#i-course"/></svg><b>كورس</b></div>
-        <h3>CS50 من هارفارد <span class="la">علوم حاسب</span></h3>
+        <h3><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50 من هارفارد</a> <span class="la">علوم حاسب</span></h3>
         <p>أشهر مقدمة لعلوم الحاسب في العالم، محاضرات كاملة ومشاريع، ومجانية بالكامل.</p>
         <div class="tags"><span>علوم حاسب</span><span>مجاني</span></div>
-        <div class="go">ابدأ الكورس ↗</div>
+        <div class="links"><a class="go" href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">ابدأ الكورس ↗</a></div>
       </div>
-    </a><a class="card" href="https://ocw.mit.edu/" target="_blank" rel="noopener">
-      <img src="covers/mit-ocw.svg" alt="غلاف MIT OpenCourseWare" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://ocw.mit.edu/" target="_blank" rel="noopener"><img src="covers/mit-ocw.svg" alt="غلاف MIT OpenCourseWare" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-course"><svg class="ic" aria-hidden="true"><use href="#i-course"/></svg><b>كورس</b></div>
-        <h3>MIT OpenCourseWare <span class="la">كل التخصصات</span></h3>
+        <h3><a href="https://ocw.mit.edu/" target="_blank" rel="noopener">MIT OpenCourseWare</a> <span class="la">كل التخصصات</span></h3>
         <p>محاضرات وملاحظات وامتحانات معهد ماساتشوستس لكل التخصصات، مجاناً ومن غير تسجيل.</p>
         <div class="tags"><span>كل التخصصات</span><span>مجاني</span></div>
-        <div class="go">ابدأ الكورس ↗</div>
+        <div class="links"><a class="go" href="https://ocw.mit.edu/" target="_blank" rel="noopener">ابدأ الكورس ↗</a></div>
       </div>
-    </a><a class="card" href="https://learndigital.withgoogle.com/maharatgoogle" target="_blank" rel="noopener">
-      <img src="covers/google-skills.svg" alt="غلاف مهارات من Google" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://learndigital.withgoogle.com/maharatgoogle" target="_blank" rel="noopener"><img src="covers/google-skills.svg" alt="غلاف مهارات من Google" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-course"><svg class="ic" aria-hidden="true"><use href="#i-course"/></svg><b>كورس</b></div>
-        <h3>مهارات من Google <span class="la">مهارات رقمية</span></h3>
+        <h3><a href="https://learndigital.withgoogle.com/maharatgoogle" target="_blank" rel="noopener">مهارات من Google</a> <span class="la">مهارات رقمية</span></h3>
         <p>كورسات جوجل المجانية في التسويق والبرمجة والمهارات الرقمية، بشهادات إتمام.</p>
         <div class="tags"><span>مهارات رقمية</span><span>مجاني</span></div>
-        <div class="go">ابدأ الكورس ↗</div>
+        <div class="links"><a class="go" href="https://learndigital.withgoogle.com/maharatgoogle" target="_blank" rel="noopener">ابدأ الكورس ↗</a></div>
       </div>
-    </a><a class="card" href="https://learn.microsoft.com/en-us/training/" target="_blank" rel="noopener">
-      <img src="covers/ms-learn.svg" alt="غلاف Microsoft Learn" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://learn.microsoft.com/en-us/training/" target="_blank" rel="noopener"><img src="covers/ms-learn.svg" alt="غلاف Microsoft Learn" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-course"><svg class="ic" aria-hidden="true"><use href="#i-course"/></svg><b>كورس</b></div>
-        <h3>Microsoft Learn <span class="la">تقنية</span></h3>
+        <h3><a href="https://learn.microsoft.com/en-us/training/" target="_blank" rel="noopener">Microsoft Learn</a> <span class="la">تقنية</span></h3>
         <p>مسارات تدريب مايكروسوفت مجاناً: ويندوز وأوفيس والأمن والسحابة، بشهادات أساسيات.</p>
         <div class="tags"><span>تقنية</span><span>مجاني</span></div>
-        <div class="go">ابدأ الكورس ↗</div>
+        <div class="links"><a class="go" href="https://learn.microsoft.com/en-us/training/" target="_blank" rel="noopener">ابدأ الكورس ↗</a></div>
       </div>
-    </a><a class="card" href="https://www.freecodecamp.org/" target="_blank" rel="noopener">
-      <img src="covers/fcc.svg" alt="غلاف freeCodeCamp" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://www.freecodecamp.org/" target="_blank" rel="noopener"><img src="covers/fcc.svg" alt="غلاف freeCodeCamp" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-course"><svg class="ic" aria-hidden="true"><use href="#i-course"/></svg><b>كورس</b></div>
-        <h3>freeCodeCamp <span class="la">برمجة</span></h3>
+        <h3><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp</a> <span class="la">برمجة</span></h3>
         <p>تعلم برمجة الويب بالتمرين العملي خطوة بخطوة، وشهادات مجانية معتمدة.</p>
         <div class="tags"><span>برمجة</span><span>مجاني</span></div>
-        <div class="go">ابدأ الكورس ↗</div>
+        <div class="links"><a class="go" href="https://www.freecodecamp.org/" target="_blank" rel="noopener">ابدأ الكورس ↗</a></div>
       </div>
-    </a><a class="card" href="https://ar.khanacademy.org/" target="_blank" rel="noopener">
-      <img src="covers/khan-ar.svg" alt="غلاف أكاديمية خان بالعربي" width="300" height="400" loading="lazy" decoding="async">
+    </article><article class="card">
+      <a class="cover" href="https://ar.khanacademy.org/" target="_blank" rel="noopener"><img src="covers/khan-ar.svg" alt="غلاف أكاديمية خان بالعربي" width="300" height="400" loading="lazy" decoding="async"></a>
       <div class="body">
         <div class="kind k-course"><svg class="ic" aria-hidden="true"><use href="#i-course"/></svg><b>كورس</b></div>
-        <h3>أكاديمية خان بالعربي <span class="la">مدرسة</span></h3>
+        <h3><a href="https://ar.khanacademy.org/" target="_blank" rel="noopener">أكاديمية خان بالعربي</a> <span class="la">مدرسة</span></h3>
         <p>رياضيات وعلوم بالعربي من الابتدائي للثانوي، بشرح وفيديو وتمارين، مجاناً.</p>
         <div class="tags"><span>مدرسة</span><span>مجاني</span></div>
-        <div class="go">ابدأ الكورس ↗</div>
+        <div class="links"><a class="go" href="https://ar.khanacademy.org/" target="_blank" rel="noopener">ابدأ الكورس ↗</a></div>
       </div>
-    </a></main><p class="empty">مفيش نتيجة.</p></div></section>
+    </article></main><p class="empty">مفيش نتيجة.</p></div></section>
 <footer>
 <p class="cc">© جمال أيمن ٢٠٢٦</p>
 <p>الأغلفة والأيقونات من رسمنا. أسماء الألعاب والبرامج والكتب لأصحابها. الكتب والروايات من الملك العام.</p>

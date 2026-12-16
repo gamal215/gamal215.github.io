@@ -7,8 +7,8 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>إيلمارا</title>
-<link rel="preload" href="app.js" as="script">
 <link rel="stylesheet" href="app.css">
+<script defer src="app.js" id="sw-bundle"></script>
 <style>
 html,body{margin:0;background:#0b1020}
 html{background:#0b1020}
@@ -60,15 +60,19 @@ body{min-height:100dvh}
   <button type="button" id="sw-retry" hidden>أعد المحاولة</button>
 </div>
 <script>
-/* Boot: one request for the bundle, a loading screen from the first paint, and a real retry.
-   Before this, two watchdogs both fired at 4s: one appended a second full copy of app.js while
-   the first was still downloading, the other reloaded the whole document. The bundle is 654 KB
-   gzipped, which on a weak mobile link takes 8-15s, so both fired before it had arrived and a
-   phone could land on a blank page with no way back but a manual reload. */
+/* Boot: one request for the bundle (the deferred <script id="sw-bundle"> in <head>), a splash from
+   the first paint, and a bounded way out.
+   Before this the page preloaded app.js and then inserted the same URL again as a dynamic
+   <script async=false>. In a fresh browser that pair intermittently left the request pending for
+   ever: no onload, no onerror, the document stuck in "interactive", the splash up until a manual
+   reload (7 of 20 cold loads, 2026-12-16). Now the bundle is a single plain deferred request, so
+   there is no preload to match and nothing to wait on twice, and the page always reaches a real
+   state on its own: the game, or a retry button. Nothing here reloads the page. */
 (function () {
   var K = 'sw.boot.', splash = document.getElementById('sw-splash'),
       root = document.getElementById('root'), sub = document.getElementById('sw-sub'),
       note = document.getElementById('sw-note'), retryBtn = document.getElementById('sw-retry'),
+      bundle = document.getElementById('sw-bundle'),
       attempt = 0, done = false, failed = false, t0 = Date.now();
 
   function rec(n, v) { try { sessionStorage.setItem(K + n, v); } catch (e) {} }
@@ -79,6 +83,7 @@ body{min-height:100dvh}
     sessionStorage.removeItem(K + 'rej');
     sessionStorage.removeItem(K + 'empty');
     sessionStorage.removeItem(K + 'retry');
+    sessionStorage.removeItem(K + 'stall');
   } catch (e) {}
 
   window.addEventListener('error', function (e) {
@@ -118,39 +123,61 @@ body{min-height:100dvh}
     retryBtn.hidden = false;
   }
 
-  retryBtn.addEventListener('click', function () {
-    retryBtn.hidden = true;
-    sub.textContent = 'اللعبة بتتحمّل…';
-    note.textContent = '';
-    attempt = 0;
-    failed = false;
-    t0 = Date.now();
-    load();
-  });
+  function onLoaded() {
+    rec('loaded', 'attempt ' + attempt + ' t=' + (Date.now() - t0));
+    /* loaded, but nothing on screen: the bundle threw while starting up */
+    setTimeout(function () {
+      if (root.childElementCount > 0) return;
+      rec('empty', 'after load, attempt ' + attempt + ' t=' + (Date.now() - t0));
+      if (attempt < 2) load(); else fail('loaded but blank');
+    }, 1800);
+  }
 
+  function onError() {
+    rec('neterr', 'attempt ' + attempt + ' t=' + (Date.now() - t0));
+    if (attempt < 2) load(); else fail('network error');
+  }
+
+  /* One more request for the bundle, cache-busted: the retry button, or one automatic try after a
+     network error. Dynamic insertion is safe here because nothing else is fetching app.js. */
   function load() {
     attempt++;
     var s = document.createElement('script');
     s.src = 'app.js' + (attempt > 1 ? '?r=' + attempt + '-' + Date.now() : '');
-    s.async = false;
-    s.onload = function () {
-      rec('loaded', 'attempt ' + attempt + ' t=' + (Date.now() - t0));
-      /* loaded, but nothing on screen: the bundle threw while starting up */
-      setTimeout(function () {
-        if (root.childElementCount > 0) return;
-        rec('empty', 'after load, attempt ' + attempt + ' t=' + (Date.now() - t0));
-        if (attempt < 2) load(); else fail('loaded but blank');
-      }, 1800);
-    };
-    s.onerror = function () {
-      rec('neterr', 'attempt ' + attempt + ' t=' + (Date.now() - t0));
-      if (attempt < 2) load(); else fail('network error');
-    };
+    s.addEventListener('load', onLoaded);
+    s.addEventListener('error', onError);
     document.body.appendChild(s);
   }
 
+  retryBtn.addEventListener('click', function () {
+    retryBtn.hidden = true;
+    sub.textContent = 'اللعبة بتتحمّل…';
+    note.textContent = '';
+    failed = false;
+    t0 = Date.now();
+    rec('retry', 'manual t=0');
+    load();
+  });
+
+  if (bundle) {
+    attempt = 1;
+    bundle.addEventListener('load', onLoaded);
+    bundle.addEventListener('error', onError);
+  } else {
+    load();   /* no bundle tag (an older cached page): ask for it directly */
+  }
+
   setTimeout(slowHint, 6000);
-  load();
+
+  /* Nothing can leave the splash up for ever: past this point the player gets a button, not a
+     dead screen. This is a deadline, not a reload: the page never reloads itself. */
+  setTimeout(function () {
+    if (done || failed || root.childElementCount > 0) return;
+    rec('stall', 'no render at t=' + (Date.now() - t0));
+    sub.textContent = 'التحميل واقف';
+    note.textContent = 'الملف ما وصلش للآخر. اضغط أعد المحاولة.';
+    retryBtn.hidden = false;
+  }, 20000);
 
   /* ?fps=1 puts a live frame counter on screen, for reading the real number on a real phone. */
   if (/(^|[?&])fps=1/.test(location.search)) {

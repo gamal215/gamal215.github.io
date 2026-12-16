@@ -8,7 +8,7 @@ body { background: var(--ds-page); }
     font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, system-ui, sans-serif !important;
 }
 .lb-page { color: var(--ds-ink); }
-.lb-page p, .lb-page li { line-height: 1.75; }
+.lb-page p, .lb-page li { line-height: 1.95; font-size: 16px; color: rgba(252,244,221,.9); }
 
 .file-nav { display: flex; flex-wrap: nowrap; gap: 16px; border-bottom: 1px solid var(--ds-hairline); overflow-x: auto; scrollbar-width: none; }
 .file-nav::-webkit-scrollbar { display: none; }
@@ -433,6 +433,10 @@ html, body { background:var(--ds-page); color:var(--ds-ink); }
 /* الروايات: قراءة مريحة — تباين عالي وسطور مفتوحة، من غير تصغير خط */
 .lb-book-line, .lb-ledger-line, .lb-letter-line, .lb-station-line, .lb-person-role { color:rgba(252,244,221,.9); line-height:2; }
 .lb-station-title, .lb-person-name { color:#F9FBFF; }
+
+/* أكسنت واحد: خرز/شرايط الأقسام كلها منتي */
+.lb-shelf[data-k="0"], .lb-shelf[data-k="1"], .lb-shelf[data-k="2"] { border-top-color:#00DEB7; }
+.lb-shelf:hover { border-color:rgba(0,222,183,.6); }
 </style><style>
 :root{
   --ds-page:#fdfcfb; --ds-ink:#4d3533; --ds-ink-2:rgba(77,53,51,.7); --ds-ink-3:rgba(77,53,51,.5); --ds-ink-4:rgba(77,53,51,.2);
@@ -472,7 +476,7 @@ body { background: var(--ds-page); }
     font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, system-ui, sans-serif !important;
 }
 .lb-page { color: var(--ds-ink); }
-.lb-page p, .lb-page li { line-height: 1.75; }
+.lb-page p, .lb-page li { line-height: 1.95; font-size: 16px; color: rgba(252,244,221,.9); }
 
 .file-nav { display: flex; flex-wrap: nowrap; gap: 16px; border-bottom: 1px solid var(--ds-hairline); overflow-x: auto; scrollbar-width: none; }
 .file-nav::-webkit-scrollbar { display: none; }
@@ -897,6 +901,10 @@ html, body { background:var(--ds-page); color:var(--ds-ink); }
 /* الروايات: قراءة مريحة — تباين عالي وسطور مفتوحة، من غير تصغير خط */
 .lb-book-line, .lb-ledger-line, .lb-letter-line, .lb-station-line, .lb-person-role { color:rgba(252,244,221,.9); line-height:2; }
 .lb-station-title, .lb-person-name { color:#F9FBFF; }
+
+/* أكسنت واحد: خرز/شرايط الأقسام كلها منتي */
+.lb-shelf[data-k="0"], .lb-shelf[data-k="1"], .lb-shelf[data-k="2"] { border-top-color:#00DEB7; }
+.lb-shelf:hover { border-color:rgba(0,222,183,.6); }
 
 </style>
 <title>الجزار · كتاب حيّ</title>

@@ -1,0 +1,140 @@
+:root{
+  --paper:#f6f1e7;
+  --ink:#171512;
+  --muted:#6f6558;
+  --rule:#d9d0bf;
+  --card:#efe8da;
+  --serif:"Noto Naskh Arabic","Amiri","Traditional Arabic",Georgia,serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17.5px;
+  line-height:1.9;
+}
+a{color:inherit}
+bdi{unicode-bidi:isolate}
+
+/* ---------- top bar ---------- */
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.75rem 1.1rem;border-bottom:1px solid var(--rule);
+  position:sticky;top:0;background:rgba(246,241,231,.95);backdrop-filter:blur(6px);z-index:5;
+}
+.brand{font-weight:700;font-size:1.2rem;text-decoration:none}
+.brand::before{content:"";display:inline-block;width:.5rem;height:.5rem;background:var(--era,#6d5a3c);border-radius:50%;margin-inline-end:.45rem;vertical-align:.1em}
+.top nav{display:flex;gap:.9rem;font-size:.82rem;color:var(--muted);font-family:var(--ui)}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+main{max-width:44rem;margin:0 auto;padding:1.6rem 1.1rem 3rem}
+
+/* ---------- monumental header ---------- */
+.hero{padding:.6rem 0 .2rem}
+h1{
+  font-size:clamp(2.35rem,9vw,3.7rem);
+  line-height:1.12;margin:.35rem 0 .35rem;font-weight:700;letter-spacing:-.015em;
+}
+.sub{color:var(--muted);margin:0 0 .4rem;font-size:1.08rem}
+.sub.big{font-size:1.22rem;line-height:1.65;max-width:34rem}
+.page::before{content:"";display:block;width:3.5rem;height:3px;background:var(--era);margin:0 0 1rem}
+.years{
+  font-family:var(--ui);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;
+  color:var(--era);font-weight:700;letter-spacing:.09em;font-size:1.28rem;
+  margin:.2rem 0 1.5rem;padding-top:.55rem;border-top:1px solid var(--rule);display:block;
+}
+.kicker{display:flex;align-items:center;gap:.6rem;font-size:.75rem;color:var(--muted);font-family:var(--ui)}
+.chip{background:var(--era);color:#fbf7ee;padding:.18rem .55rem;border-radius:2px;font-size:.74rem}
+.kind{border:1px solid var(--rule);padding:.14rem .5rem;border-radius:2px}
+
+/* ---------- text ---------- */
+.lead{margin:0 0 1.9rem}
+.lead .line{font-size:1.15rem;line-height:1.8;color:#2a2620}
+h2{
+  font-size:1.14rem;margin:2.9rem 0 .8rem;font-weight:700;
+  counter-increment:sec;
+}
+h2::before{
+  content:counter(sec,decimal-leading-zero);
+  font-family:var(--ui);font-size:.72rem;color:var(--era);font-weight:700;
+  display:block;letter-spacing:.14em;margin-bottom:.15rem;
+}
+.page{counter-reset:sec}
+.body{max-width:41rem}
+.line{margin:0 0 1.05rem;position:relative}
+.line .s{
+  display:inline-block;margin-inline-start:.3rem;font-size:.6rem;line-height:1;
+  color:var(--era);text-decoration:none;border:1px solid currentColor;border-radius:2px;
+  padding:.2rem .28rem;vertical-align:.6em;font-variant-numeric:tabular-nums;font-family:var(--ui);
+}
+.line .s:hover{background:var(--era);color:#fbf7ee}
+.orig{
+  display:block;margin:.45rem 0 0;padding-inline-start:.8rem;
+  border-inline-start:2px solid var(--rule);color:#4a443a;font-size:.95rem;line-height:1.7;
+  font-family:var(--ui);direction:auto;
+}
+.line.analysis{
+  background:var(--card);border-inline-start:3px solid var(--era);
+  padding:.6rem .75rem;border-radius:2px;color:#332e26;
+}
+.tag{display:inline-block;font-size:.66rem;color:var(--era);border:1px solid currentColor;border-radius:2px;padding:.06rem .35rem;margin-inline-end:.4rem;vertical-align:.14em;font-family:var(--ui)}
+
+/* ---------- sources ---------- */
+.srcs{margin-top:3rem;border-top:1px solid var(--rule);padding-top:.7rem}
+.srcs h2::before{content:none}
+.srcs h2{font-size:.95rem;color:var(--muted);letter-spacing:.04em;margin-top:0}
+.srcs ol{margin:.4rem 0 0;padding-inline-start:1.3rem;font-size:.86rem;color:#3b362e;font-family:var(--ui);line-height:1.65}
+.srcs li{margin:.4rem 0}
+.srcs a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.srcs a:hover{border-color:var(--era)}
+.srcs .k{color:var(--muted);font-size:.74rem;margin-inline-start:.4rem;white-space:nowrap}
+.meta{color:var(--muted);font-size:.76rem;margin-top:1.8rem;font-family:var(--ui)}
+
+/* ---------- timeline ---------- */
+.timeline{margin-top:1.4rem}
+h2.era{
+  font-family:var(--ui);font-size:.82rem;color:var(--era);margin:2.2rem 0 .1rem;
+  letter-spacing:.1em;counter-increment:none;
+}
+h2.era::before{content:"";display:inline-block;width:.45rem;height:.45rem;background:var(--era);border-radius:50%;margin-inline-end:.5rem;vertical-align:.04em}
+.row{
+  display:flex;align-items:baseline;gap:.8rem;
+  padding:.85rem .2rem;border-bottom:1px solid var(--rule);text-decoration:none;
+}
+.row:hover{background:rgba(0,0,0,.03)}
+.row .t{order:1;flex:1;font-size:1.08rem;font-weight:700;line-height:1.45}
+.row .t em{display:block;font-style:normal;font-weight:400;font-size:.82rem;color:var(--muted);margin-top:.1rem}
+.row .y{
+  order:2;font-family:var(--ui);direction:ltr;unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted);
+  min-width:6.6rem;text-align:left;white-space:nowrap;
+}
+
+/* ---------- rights ledger ---------- */
+.rights{background:var(--card);border-radius:3px;padding:.75rem .85rem;margin:0 0 .8rem}
+.rights p{margin:.12rem 0}
+.r-org{font-weight:700}
+.r-lic{color:var(--era);font-size:.85rem;font-weight:700;font-family:var(--ui)}
+.r-note{font-size:.92rem;color:#3b362e}
+.r-src a{font-size:.76rem;color:var(--muted);font-family:var(--ui)}
+.all{font-size:.84rem;padding-inline-start:1.3rem;font-family:var(--ui);line-height:1.6}
+.all li{margin:.32rem 0}
+
+/* ---------- footer ---------- */
+.foot{max-width:44rem;margin:0 auto;padding:1.5rem 1.1rem 2.6rem;border-top:1px solid var(--rule);color:var(--muted)}
+.foot .mark{font-weight:700;color:var(--ink);margin:0;font-size:1rem}
+.foot .small{font-size:.75rem;margin:.25rem 0 0;font-family:var(--ui)}
+
+@media (max-width:400px){
+  body{font-size:17px}
+  main{padding:1.2rem .95rem 2.4rem}
+  .row .y{min-width:5.4rem;font-size:.74rem}
+  .top nav{gap:.65rem;font-size:.78rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .row{transition:background .15s ease}
+}

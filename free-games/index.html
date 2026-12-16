@@ -37,10 +37,10 @@ h1 em{font-style:normal;color:var(--gold)}
 .tab{flex:1;font:inherit;font-size:14px;font-weight:700;padding:10px 8px;border-radius:12px;border:1px solid var(--line);
 background:var(--card);color:var(--ink2);cursor:pointer}
 .tab[aria-selected="true"]{background:var(--gold);color:#14110d;border-color:var(--gold)}
-.bar{position:sticky;top:0;z-index:5;background:rgba(20,17,13,.97);border-bottom:1px solid var(--line);padding:9px 0 10px;margin-top:12px}
-.row{display:flex;gap:7px;overflow-x:auto;padding:0 14px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bar{background:rgba(20,17,13,.97);border-bottom:1px solid var(--line);padding:10px 0 11px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 2px}
 .row::-webkit-scrollbar{display:none}
-.chip{font:inherit;font-size:13px;padding:7px 13px;border-radius:999px;background:var(--card);color:var(--ink2);
+.chip{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;background:var(--card);color:var(--ink2);
 border:1px solid var(--line);white-space:nowrap;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--gold);color:#14110d;border-color:var(--gold);font-weight:700}
 .count{font-size:12.5px;color:var(--ink2);padding:0 14px 3px}
@@ -83,8 +83,8 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line)}
 </div>
 
 <div class="bar" id="bar">
-<div class="row" id="rg"><button class="chip" data-t="g" data-v="all" aria-pressed="true">الكل</button><button class="chip" data-t="g" data-v="fps" aria-pressed="false">تصويب</button><button class="chip" data-t="g" data-v="action" aria-pressed="false">أكشن</button><button class="chip" data-t="g" data-v="rts" aria-pressed="false">استراتيجية</button><button class="chip" data-t="g" data-v="build" aria-pressed="false">بناء وإدارة</button><button class="chip" data-t="g" data-v="platform" aria-pressed="false">منصات</button><button class="chip" data-t="g" data-v="adv" aria-pressed="false">مغامرات</button><button class="chip" data-t="g" data-v="rpg" aria-pressed="false">تقمص أدوار</button><button class="chip" data-t="g" data-v="race" aria-pressed="false">سباق</button><button class="chip" data-t="g" data-v="sim" aria-pressed="false">محاكاة ولغز</button></div>
-<div class="row" id="rs" style="margin-top:6px"><button class="chip" data-t="s" data-v="all" aria-pressed="true">كل الأحجام</button><button class="chip" data-t="s" data-v="small" aria-pressed="false">أقل من ١٠٠ ميجا</button><button class="chip" data-t="s" data-v="mid" aria-pressed="false">١٠٠ – ٥٠٠ ميجا</button><button class="chip" data-t="s" data-v="big" aria-pressed="false">أكبر من ٥٠٠ ميجا</button></div>
+<div class="row" id="rg"><button class="chip" data-t="g" data-v="all" aria-pressed="true">الكل</button><button class="chip" data-t="g" data-v="fps" aria-pressed="false">تصويب</button><button class="chip" data-t="g" data-v="action" aria-pressed="false">أكشن</button><button class="chip" data-t="g" data-v="rts" aria-pressed="false">استراتيجية</button><button class="chip" data-t="g" data-v="build" aria-pressed="false">بناء وإدارة</button><button class="chip" data-t="g" data-v="platform" aria-pressed="false">منصات</button><button class="chip" data-t="g" data-v="adv" aria-pressed="false">مغامرات</button><button class="chip" data-t="g" data-v="rpg" aria-pressed="false">RPG</button><button class="chip" data-t="g" data-v="race" aria-pressed="false">سباق</button><button class="chip" data-t="g" data-v="sim" aria-pressed="false">محاكاة</button></div>
+<div class="row" id="rs" style="margin-top:6px"><button class="chip" data-t="s" data-v="all" aria-pressed="true">أي حجم</button><button class="chip" data-t="s" data-v="small" aria-pressed="false">صغير</button><button class="chip" data-t="s" data-v="mid" aria-pressed="false">متوسط</button><button class="chip" data-t="s" data-v="big" aria-pressed="false">كبير</button></div>
 <div class="row" id="rl" style="margin-top:6px" hidden><button class="chip" data-t="lang" data-v="all" aria-pressed="true">الكل</button><button class="chip" data-t="lang" data-v="ar" aria-pressed="false">عربي</button><button class="chip" data-t="lang" data-v="en" aria-pressed="false">إنجليزي</button></div>
 <div class="count"><span class="n">-</span> نتيجة</div>
 </div>
@@ -209,7 +209,7 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line)}
       <div class="body">
         <h3>شاترد بكسل دنجن <span class="la">Shattered Pixel Dungeon</span></h3>
         <p>دنجن ببكسل آرت: ٢٦ عمق، أعداء وأدوات كتير، وكل محاولة مختلفة عن اللي قبلها.</p>
-        <div class="tags"><span>تقمص أدوار</span><span>متوسط · 103 ميجا</span></div>
+        <div class="tags"><span>RPG</span><span>متوسط · 103 ميجا</span></div>
         <div class="go">الصفحة الرسمية ↗</div>
       </div>
     </a><a class="card" href="https://crawl.develz.org/" target="_blank" rel="noopener" data-g="rpg" data-s="small">
@@ -217,7 +217,7 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line)}
       <div class="body">
         <h3>دنچن كرول <span class="la">Dungeon Crawl Stone Soup</span></h3>
         <p>روغلايك عميق في متاهات لا تنتهي: تختار شخصيتك وإلهك، وتنزل ١٥ مستوى، والموت نهائي.</p>
-        <div class="tags"><span>تقمص أدوار</span><span>صغير · 26 ميجا</span></div>
+        <div class="tags"><span>RPG</span><span>صغير · 26 ميجا</span></div>
         <div class="go">الصفحة الرسمية ↗</div>
       </div>
     </a><a class="card" href="https://cataclysmdda.org/" target="_blank" rel="noopener" data-g="rpg" data-s="mid">
@@ -225,7 +225,7 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line)}
       <div class="body">
         <h3>كاتاكليزم <span class="la">Cataclysm: Dark Days Ahead</span></h3>
         <p>بقاء بعد نهاية العالم: تجمع مؤن، تصنع أدوات، تعالج جروحك، وتنجو من زومبي وبرد وجوع في عالم مفتوح.</p>
-        <div class="tags"><span>تقمص أدوار</span><span>متوسط · 320 ميجا</span></div>
+        <div class="tags"><span>RPG</span><span>متوسط · 320 ميجا</span></div>
         <div class="go">الصفحة الرسمية ↗</div>
       </div>
     </a><a class="card" href="https://xonotic.org/" target="_blank" rel="noopener" data-g="fps" data-s="big">
@@ -273,7 +273,7 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line)}
       <div class="body">
         <h3>بودر توي <span class="la">The Powder Toy</span></h3>
         <p>صندوق رمل فيزيائي: تسقط رمل وماء ونار وتشوف التفاعلات، وتبني آلات ومفاعلات وتفجرها.</p>
-        <div class="tags"><span>محاكاة ولغز</span><span>صغير · 4 ميجا</span></div>
+        <div class="tags"><span>محاكاة</span><span>صغير · 4 ميجا</span></div>
         <div class="go">الصفحة الرسمية ↗</div>
       </div>
     </a></main>

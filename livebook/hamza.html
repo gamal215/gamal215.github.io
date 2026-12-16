@@ -33,7 +33,7 @@ body { background: var(--ds-page); }
     padding: 18px 18px 16px;
     border: 1px solid var(--ds-hairline);
     border-radius: 18px;
-    background: #fff;
+    background: var(--ds-surface);
     text-decoration: none;
     color: inherit;
 }
@@ -60,7 +60,7 @@ body { background: var(--ds-page); }
     min-height: 52px;
     border: 1px solid var(--ds-hairline);
     border-radius: 14px;
-    background: #fff;
+    background: var(--ds-surface);
     font-size: 22px;
     font-weight: 700;
     color: var(--ds-ink);
@@ -69,7 +69,7 @@ body { background: var(--ds-page); }
 .lb-guess-btn.is-picked { border-color: var(--ds-teal); background: var(--ds-success-wash); color: var(--ds-ink); }
 .lb-guess-note { font-size: 14px; color: var(--ds-ink-2); margin: 6px 0 0; }
 
-.lb-drill { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: #fff; }
+.lb-drill { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: var(--ds-surface); }
 .lb-drill-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--ds-ink-3); }
 .lb-count, .lb-target { }
 .lb-target { color: var(--ds-teal); }
@@ -129,7 +129,7 @@ body { background: var(--ds-page); }
     font-size: 15px;
     cursor: pointer;
 }
-.lb-reset { background: #fff; color: var(--ds-ink); margin-inline-start: 10px; }
+.lb-reset { background: var(--ds-surface); color: var(--ds-ink); margin-inline-start: 10px; }
 
 .lb-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .lb-rules li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ds-ink-2); }
@@ -145,7 +145,7 @@ body { background: var(--ds-page); }
 .lb-rule-text b { color: var(--ds-ink); }
 
 /* الرواية */
-.lb-ledger { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: #fff; }
+.lb-ledger { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: var(--ds-surface); }
 .lb-ledger-bar { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ds-ink-2); }
 .lb-ledger-bar b { font-size: 17px; color: var(--ds-ink); }
 .lb-names { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
@@ -190,7 +190,7 @@ body { background: var(--ds-page); }
     padding: 0 14px;
     border: 1px solid var(--ds-hairline);
     border-radius: 12px;
-    background: #fff;
+    background: var(--ds-surface);
     cursor: pointer;
     text-align: start;
 }
@@ -212,7 +212,7 @@ body { background: var(--ds-page); }
     padding: 6px 10px;
     border: 1px solid var(--ds-hairline);
     border-radius: 14px;
-    background: #fff;
+    background: var(--ds-surface);
     font-size: 15px;
     color: var(--ds-ink-2);
     cursor: pointer;
@@ -245,7 +245,7 @@ body { background: var(--ds-page); }
 }
 
 /* التنوين */
-.lb-sort { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: #fff; }
+.lb-sort { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: var(--ds-surface); }
 .lb-sort-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--ds-ink-3); }
 .lb-sort-tries { color: var(--ds-ink-3); }
 .lb-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; min-height: 44px; }
@@ -298,7 +298,7 @@ body { background: var(--ds-page); }
     padding: 0 12px;
     border: 1px solid var(--ds-hairline);
     border-radius: 14px;
-    background: #fff;
+    background: var(--ds-surface);
     font-size: 24px;
     font-weight: 700;
     color: var(--ds-ink);
@@ -308,7 +308,7 @@ body { background: var(--ds-page); }
 .lb-opt.is-wrong { border-color: var(--ds-red); background: var(--ds-danger-wash); }
 
 /* أسماء الإشارة */
-.lb-demo { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: #fff; }
+.lb-demo { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: var(--ds-surface); }
 .lb-demo-sky {
     position: relative;
     height: 130px;
@@ -333,9 +333,9 @@ body { background: var(--ds-page); }
 @media (min-width: 700px) { .lb-boxes.is-three { grid-template-columns: repeat(3, 1fr); } }
 
 /* بيت جدة الذي لا ينام */
-.lb-letters { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: #fff; }
+.lb-letters { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: var(--ds-surface); }
 .lb-letters-cards { display: grid; gap: 8px; }
-.lb-letter-card { border: 1px solid var(--ds-hairline); border-radius: 14px; padding: 12px 14px; background: #fffdf7; }
+.lb-letter-card { border: 1px solid var(--ds-hairline); border-radius: 14px; padding: 12px 14px; background: var(--ds-raised); }
 .lb-letter-title { display: block; font-size: 13px; color: var(--ds-teal); margin-bottom: 4px; }
 .lb-letter-card p { margin: 0; font-size: 15px; color: var(--ds-ink-2); }
 .lb-note {
@@ -377,11 +377,62 @@ body { background: var(--ds-page); }
     padding: 8px;
     border: 1px solid var(--ds-hairline);
     border-radius: 14px;
-    background: #fff;
+    background: var(--ds-surface);
     box-shadow: 0 12px 32px rgba(0, 0, 0, .10);
 }
 .lb-nav-list a { padding: 8px 10px; border-radius: 10px; min-height: 40px; display: flex; align-items: center; color: var(--ds-ink-2); text-decoration: none; }
 .lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
+
+/* ============================================================
+   الستايل الغامق — قرار جيمي 16 ديسمبر 2026 (مرجع: styles/livebook-template)
+   نفس التوكنز بتتنطبق على الموقع المستضاف وعلى الصفحات المستقلة.
+   ============================================================ */
+:root{
+  --ds-page:#10121E; --ds-ink:#FCF4DD; --ds-ink-2:rgba(252,244,221,.80);
+  --ds-ink-3:#A3A6B3; --ds-ink-4:rgba(252,244,221,.28);
+  --ds-hairline:rgba(252,244,221,.15); --ds-teal:#00DEB7;
+  --ds-raised:#161A2B; --ds-surface:#161A2B;
+  --ds-success-wash:rgba(0,222,183,.12); --ds-danger:#FF7A7A; --ds-danger-wash:rgba(255,122,122,.14);
+  --lb-glass:rgba(249,251,255,.10);
+}
+html, body { background:var(--ds-page); color:var(--ds-ink); }
+.lb-page { color:var(--ds-ink); }
+.file-title, .lb-h2 { color:#F9FBFF; }
+.file-fact { color:#A3A6B3; }
+.file-intro, .file-p { color:rgba(252,244,221,.86); }
+.file-group-heading { color:#F9FBFF; }
+.file-nav { border-bottom-color:rgba(252,244,221,.15); }
+.file-nav a { color:rgba(252,244,221,.62); }
+.file-nav a[aria-current="page"] { color:#FCF4DD; box-shadow:inset 0 -1px 0 #00DEB7; }
+.lb-nav-more summary { color:rgba(252,244,221,.75); }
+.lb-nav-list { background:#161A2B; border-color:rgba(252,244,221,.18); }
+.lb-nav-list a { color:#FCF4DD; }
+.lb-shelf, .lb-drill, .lb-ledger, .lb-demo, .lb-letters, .lb-letter-card, .lb-sort {
+  background:var(--lb-glass); border-color:rgba(252,244,221,.35);
+}
+.lb-shelf-title, .lb-strong { color:#F9FBFF; }
+.lb-shelf-line, .lb-shelf-meta { color:#A3A6B3; }
+.lb-shelf-label { color:#00DEB7; }
+.lb-steps { color:rgba(252,244,221,.8); }
+.lb-result-line { color:#00DEB7; }
+.lb-result-rule, .lb-result-count { color:rgba(252,244,221,.82); }
+.lb-hint { color:#A3A6B3; }
+.lb-hint.is-on { color:#FF9A9A; }
+.lb-opt { background:rgba(0,222,183,.08); border:1.5px solid rgba(0,222,183,.7); color:#FCF4DD; }
+.lb-opt.is-on { background:#00DEB7; color:#10121E; border-color:#00DEB7; font-weight:700; }
+.lb-opt.is-wrong { background:rgba(255,122,122,.14); border-color:#FF7A7A; color:#FFD9D9; }
+.lb-next { background:#00DEB7; color:#10121E; border-color:#00DEB7; }
+.lb-reset { background:transparent; color:#00DEB7; border-color:rgba(0,222,183,.7); }
+.lb-guess-btn { background:rgba(0,222,183,.08); border-color:rgba(0,222,183,.5); color:#FCF4DD; }
+.lb-guess-btn.is-picked { background:#00DEB7; color:#10121E; border-color:#00DEB7; }
+.lb-rule-num { background:#00DEB7; color:#10121E; }
+.lb-rule-text b { color:#F9FBFF; }
+.lb-rules li { color:rgba(252,244,221,.88); }
+.file-closing { color:#A3A6B3; border-top-color:rgba(252,244,221,.15); }
+.lb-foot { color:rgba(252,244,221,.72); }
+/* الروايات: قراءة مريحة — تباين عالي وسطور مفتوحة، من غير تصغير خط */
+.lb-book-line, .lb-ledger-line, .lb-letter-line, .lb-station-line, .lb-person-role { color:rgba(252,244,221,.9); line-height:2; }
+.lb-station-title, .lb-person-name { color:#F9FBFF; }
 </style><style>
 :root{
   --ds-page:#fdfcfb; --ds-ink:#4d3533; --ds-ink-2:rgba(77,53,51,.7); --ds-ink-3:rgba(77,53,51,.5); --ds-ink-4:rgba(77,53,51,.2);
@@ -446,7 +497,7 @@ body { background: var(--ds-page); }
     padding: 18px 18px 16px;
     border: 1px solid var(--ds-hairline);
     border-radius: 18px;
-    background: #fff;
+    background: var(--ds-surface);
     text-decoration: none;
     color: inherit;
 }
@@ -473,7 +524,7 @@ body { background: var(--ds-page); }
     min-height: 52px;
     border: 1px solid var(--ds-hairline);
     border-radius: 14px;
-    background: #fff;
+    background: var(--ds-surface);
     font-size: 22px;
     font-weight: 700;
     color: var(--ds-ink);
@@ -482,7 +533,7 @@ body { background: var(--ds-page); }
 .lb-guess-btn.is-picked { border-color: var(--ds-teal); background: var(--ds-success-wash); color: var(--ds-ink); }
 .lb-guess-note { font-size: 14px; color: var(--ds-ink-2); margin: 6px 0 0; }
 
-.lb-drill { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: #fff; }
+.lb-drill { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: var(--ds-surface); }
 .lb-drill-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--ds-ink-3); }
 .lb-count, .lb-target { }
 .lb-target { color: var(--ds-teal); }
@@ -542,7 +593,7 @@ body { background: var(--ds-page); }
     font-size: 15px;
     cursor: pointer;
 }
-.lb-reset { background: #fff; color: var(--ds-ink); margin-inline-start: 10px; }
+.lb-reset { background: var(--ds-surface); color: var(--ds-ink); margin-inline-start: 10px; }
 
 .lb-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .lb-rules li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ds-ink-2); }
@@ -558,7 +609,7 @@ body { background: var(--ds-page); }
 .lb-rule-text b { color: var(--ds-ink); }
 
 /* الرواية */
-.lb-ledger { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: #fff; }
+.lb-ledger { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: var(--ds-surface); }
 .lb-ledger-bar { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ds-ink-2); }
 .lb-ledger-bar b { font-size: 17px; color: var(--ds-ink); }
 .lb-names { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
@@ -603,7 +654,7 @@ body { background: var(--ds-page); }
     padding: 0 14px;
     border: 1px solid var(--ds-hairline);
     border-radius: 12px;
-    background: #fff;
+    background: var(--ds-surface);
     cursor: pointer;
     text-align: start;
 }
@@ -625,7 +676,7 @@ body { background: var(--ds-page); }
     padding: 6px 10px;
     border: 1px solid var(--ds-hairline);
     border-radius: 14px;
-    background: #fff;
+    background: var(--ds-surface);
     font-size: 15px;
     color: var(--ds-ink-2);
     cursor: pointer;
@@ -658,7 +709,7 @@ body { background: var(--ds-page); }
 }
 
 /* التنوين */
-.lb-sort { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: #fff; }
+.lb-sort { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: var(--ds-surface); }
 .lb-sort-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--ds-ink-3); }
 .lb-sort-tries { color: var(--ds-ink-3); }
 .lb-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; min-height: 44px; }
@@ -711,7 +762,7 @@ body { background: var(--ds-page); }
     padding: 0 12px;
     border: 1px solid var(--ds-hairline);
     border-radius: 14px;
-    background: #fff;
+    background: var(--ds-surface);
     font-size: 24px;
     font-weight: 700;
     color: var(--ds-ink);
@@ -721,7 +772,7 @@ body { background: var(--ds-page); }
 .lb-opt.is-wrong { border-color: var(--ds-red); background: var(--ds-danger-wash); }
 
 /* أسماء الإشارة */
-.lb-demo { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: #fff; }
+.lb-demo { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: var(--ds-surface); }
 .lb-demo-sky {
     position: relative;
     height: 130px;
@@ -746,9 +797,9 @@ body { background: var(--ds-page); }
 @media (min-width: 700px) { .lb-boxes.is-three { grid-template-columns: repeat(3, 1fr); } }
 
 /* بيت جدة الذي لا ينام */
-.lb-letters { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: #fff; }
+.lb-letters { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 14px; background: var(--ds-surface); }
 .lb-letters-cards { display: grid; gap: 8px; }
-.lb-letter-card { border: 1px solid var(--ds-hairline); border-radius: 14px; padding: 12px 14px; background: #fffdf7; }
+.lb-letter-card { border: 1px solid var(--ds-hairline); border-radius: 14px; padding: 12px 14px; background: var(--ds-raised); }
 .lb-letter-title { display: block; font-size: 13px; color: var(--ds-teal); margin-bottom: 4px; }
 .lb-letter-card p { margin: 0; font-size: 15px; color: var(--ds-ink-2); }
 .lb-note {
@@ -790,91 +841,77 @@ body { background: var(--ds-page); }
     padding: 8px;
     border: 1px solid var(--ds-hairline);
     border-radius: 14px;
-    background: #fff;
+    background: var(--ds-surface);
     box-shadow: 0 12px 32px rgba(0, 0, 0, .10);
 }
 .lb-nav-list a { padding: 8px 10px; border-radius: 10px; min-height: 40px; display: flex; align-items: center; color: var(--ds-ink-2); text-decoration: none; }
 .lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
 
-</style>
-<style>
-/* ستايل غامق لصفحات الدروس — نفس مرجع styles/livebook-demo */
+/* ============================================================
+   الستايل الغامق — قرار جيمي 16 ديسمبر 2026 (مرجع: styles/livebook-template)
+   نفس التوكنز بتتنطبق على الموقع المستضاف وعلى الصفحات المستقلة.
+   ============================================================ */
 :root{
-  --ds-page:#10121E; --ds-ink:#FCF4DD; --ds-ink-2:rgba(252,244,221,.78);
-  --ds-ink-3:rgba(252,244,221,.55); --ds-ink-4:rgba(252,244,221,.25);
-  --ds-hairline:rgba(252,244,221,.15); --ds-teal:#00DEB7; --ds-raised:#161A2B;
+  --ds-page:#10121E; --ds-ink:#FCF4DD; --ds-ink-2:rgba(252,244,221,.80);
+  --ds-ink-3:#A3A6B3; --ds-ink-4:rgba(252,244,221,.28);
+  --ds-hairline:rgba(252,244,221,.15); --ds-teal:#00DEB7;
+  --ds-raised:#161A2B; --ds-surface:#161A2B;
   --ds-success-wash:rgba(0,222,183,.12); --ds-danger:#FF7A7A; --ds-danger-wash:rgba(255,122,122,.14);
-  --lb-surface:#161A2B; --lb-glass:rgba(249,251,255,.10);
+  --lb-glass:rgba(249,251,255,.10);
 }
 html, body { background:var(--ds-page); color:var(--ds-ink); }
 .lb-page { color:var(--ds-ink); }
-
-/* الشريط العلوي */
+.file-title, .lb-h2 { color:#F9FBFF; }
+.file-fact { color:#A3A6B3; }
+.file-intro, .file-p { color:rgba(252,244,221,.86); }
+.file-group-heading { color:#F9FBFF; }
 .file-nav { border-bottom-color:rgba(252,244,221,.15); }
-.file-nav a { color:rgba(252,244,221,.6); }
+.file-nav a { color:rgba(252,244,221,.62); }
 .file-nav a[aria-current="page"] { color:#FCF4DD; box-shadow:inset 0 -1px 0 #00DEB7; }
 .lb-nav-more summary { color:rgba(252,244,221,.75); }
 .lb-nav-list { background:#161A2B; border-color:rgba(252,244,221,.18); }
 .lb-nav-list a { color:#FCF4DD; }
-
-/* العناوين والنص */
-.file-title, h1, h2, h3 { color:#F9FBFF; }
-.file-fact { color:rgba(252,244,221,.55); }
-.file-intro { color:#FCF4DD; }
-.file-group-heading { color:#F9FBFF; }
-.file-p { color:rgba(252,244,221,.78); }
-
-/* كارت الجملة الزجاجي */
-.lb-sort, .lb-drill, .lb-ledger, .lb-demo, .lb-letters, .lb-letter-card, .lb-box {
-  background:var(--lb-glass);
-  border:1px solid rgba(252,244,221,.45);
-  border-radius:14px;
-  padding:16px;
+.lb-shelf, .lb-drill, .lb-ledger, .lb-demo, .lb-letters, .lb-letter-card, .lb-sort {
+  background:var(--lb-glass); border-color:rgba(252,244,221,.35);
 }
-.lb-sort-head, .lb-drill-head, .lb-ledger-bar { color:rgba(252,244,221,.55); }
-.lb-sentence { color:#FCF4DD; font-size:24px; line-height:1.7; text-align:center; }
-
-/* الخيارات */
-.lb-opt {
-  min-height:48px; border-radius:12px;
-  background:rgba(0,222,183,.08); border:1.5px solid rgba(0,222,183,.7); color:#FCF4DD;
-}
+.lb-shelf-title, .lb-strong { color:#F9FBFF; }
+.lb-shelf-line, .lb-shelf-meta { color:#A3A6B3; }
+.lb-shelf-label { color:#00DEB7; }
+.lb-steps { color:rgba(252,244,221,.8); }
+.lb-result-line { color:#00DEB7; }
+.lb-result-rule, .lb-result-count { color:rgba(252,244,221,.82); }
+.lb-hint { color:#A3A6B3; }
+.lb-hint.is-on { color:#FF9A9A; }
+.lb-opt { background:rgba(0,222,183,.08); border:1.5px solid rgba(0,222,183,.7); color:#FCF4DD; }
 .lb-opt.is-on { background:#00DEB7; color:#10121E; border-color:#00DEB7; font-weight:700; }
 .lb-opt.is-wrong { background:rgba(255,122,122,.14); border-color:#FF7A7A; color:#FFD9D9; }
-
-/* الأزرار */
 .lb-next { background:#00DEB7; color:#10121E; border-color:#00DEB7; }
 .lb-reset { background:transparent; color:#00DEB7; border-color:rgba(0,222,183,.7); }
 .lb-guess-btn { background:rgba(0,222,183,.08); border-color:rgba(0,222,183,.5); color:#FCF4DD; }
 .lb-guess-btn.is-picked { background:#00DEB7; color:#10121E; border-color:#00DEB7; }
-.lb-guess-note, .lb-hint { color:rgba(252,244,221,.6); }
-.lb-hint.is-on { color:#FF9A9A; }
-
-/* القواعد: أرقام على خرز نيون */
-.lb-rules li { color:rgba(252,244,221,.85); }
-.lb-rule-num { background:#00DEB7; color:#10121E; font-weight:700; }
+.lb-rule-num { background:#00DEB7; color:#10121E; }
 .lb-rule-text b { color:#F9FBFF; }
+.lb-rules li { color:rgba(252,244,221,.88); }
+.file-closing { color:#A3A6B3; border-top-color:rgba(252,244,221,.15); }
+.lb-foot { color:rgba(252,244,221,.72); }
+/* الروايات: قراءة مريحة — تباين عالي وسطور مفتوحة، من غير تصغير خط */
+.lb-book-line, .lb-ledger-line, .lb-letter-line, .lb-station-line, .lb-person-role { color:rgba(252,244,221,.9); line-height:2; }
+.lb-station-title, .lb-person-name { color:#F9FBFF; }
 
-/* النتيجة والعدّاد */
-.lb-result-line { color:#00DEB7; }
-.lb-result-rule, .lb-result-count { color:rgba(252,244,221,.78); }
-
-/* التذييل والكريدت */
-.file-closing { color:rgba(252,244,221,.55); border-top-color:rgba(252,244,221,.15); }
-.lb-foot { color:rgba(252,244,221,.7); }
-
-/* عمود المحتوى: نفس عرض القالب (430px) */
+</style>
+<style>
+/* تخطيط صفحات الدروس فقط — نفس عرض القالب 430px وأزرار 48px */
 .file-card { max-width:430px; margin:0 auto; padding:18px 16px 0; }
-.file-title { font-size:26px; line-height:1.35; color:#F9FBFF; }
-.file-fact { font-size:13px; color:#A3A6B3; }
-.file-intro { font-size:15px; line-height:1.9; color:#FCF4DD; }
-.file-group-heading { font-size:18px; color:#F9FBFF; margin:22px 0 8px; }
-.file-p { font-size:14px; line-height:1.8; color:#A3A6B3; }
+.file-title { font-size:26px; line-height:1.35; }
+.file-fact { font-size:13px; }
+.file-intro { font-size:15px; line-height:1.9; }
+.file-group-heading { font-size:18px; margin:22px 0 8px; }
+.file-p { font-size:14px; line-height:1.8; }
+.lb-sort { border:1px solid rgba(252,244,221,.45); border-radius:14px; padding:16px; }
 .lb-sort-head { font-size:12px; color:#A3A6B3; }
 .lb-sentence { font-size:24px; color:#FCF4DD; min-height:44px; }
-.lb-opt { font-size:16px; }
-.lb-foot { margin-top:26px; padding-top:14px; border-top:1px solid rgba(252,244,221,.15);
-  font-size:12px; color:rgba(252,244,221,.7); }
+.lb-opt { min-height:48px; border-radius:12px; font-size:16px; }
+.lb-foot { margin-top:26px; padding-top:14px; border-top:1px solid rgba(252,244,221,.15); font-size:12px; }
 
 </style>
 <title>الهمزة المتطرفة بعد المد · كتاب حيّ</title>

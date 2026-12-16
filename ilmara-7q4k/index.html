@@ -8,7 +8,6 @@
 <meta name="referrer" content="no-referrer">
 <title>إيلمارا</title>
 <link rel="stylesheet" href="app.css">
-<script defer src="app.js" id="sw-bundle"></script>
 <style>
 html,body{margin:0;background:#0b1020}
 html{background:#0b1020}
@@ -60,19 +59,17 @@ body{min-height:100dvh}
   <button type="button" id="sw-retry" hidden>أعد المحاولة</button>
 </div>
 <script>
-/* Boot: one request for the bundle (the deferred <script id="sw-bundle"> in <head>), a splash from
-   the first paint, and a bounded way out.
-   Before this the page preloaded app.js and then inserted the same URL again as a dynamic
+/* Boot: one cancellable request for the bundle, a splash from the first paint, and a bounded way out.
+   History: the page used to preload app.js and then insert the same URL again as a dynamic
    <script async=false>. In a fresh browser that pair intermittently left the request pending for
-   ever: no onload, no onerror, the document stuck in "interactive", the splash up until a manual
-   reload (7 of 20 cold loads, 2026-12-16). Now the bundle is a single plain deferred request, so
-   there is no preload to match and nothing to wait on twice, and the page always reaches a real
-   state on its own: the game, or a retry button. Nothing here reloads the page. */
+   ever (no onload, no onerror, document stuck in "interactive", splash up until a manual reload:
+   7 of 20 cold loads, 2026-12-16). A plain deferred tag fixed most of it but one cold load in 20
+   still hung, so the bundle is now fetched with a 12s abortable request and run from a Blob URL:
+   no request can hold the page, and nothing here ever reloads it. */
 (function () {
   var K = 'sw.boot.', splash = document.getElementById('sw-splash'),
       root = document.getElementById('root'), sub = document.getElementById('sw-sub'),
       note = document.getElementById('sw-note'), retryBtn = document.getElementById('sw-retry'),
-      bundle = document.getElementById('sw-bundle'),
       attempt = 0, done = false, failed = false, t0 = Date.now();
 
   function rec(n, v) { try { sessionStorage.setItem(K + n, v); } catch (e) {} }
@@ -138,15 +135,43 @@ body{min-height:100dvh}
     if (attempt < 2) load(); else fail('network error');
   }
 
-  /* One more request for the bundle, cache-busted: the retry button, or one automatic try after a
-     network error. Dynamic insertion is safe here because nothing else is fetching app.js. */
+  /* The bundle is fetched here, not with a <script src>, so a request that stalls can be aborted
+     instead of leaving the page waiting for ever. 12s is the ceiling for one attempt; after that
+     one automatic retry, and then the button. The source runs from a Blob URL, same page, same
+     origin, so the bundle behaves exactly as it did as a plain script. */
+  var REQ_MS = 12000;
   function load() {
     attempt++;
-    var s = document.createElement('script');
-    s.src = 'app.js' + (attempt > 1 ? '?r=' + attempt + '-' + Date.now() : '');
-    s.addEventListener('load', onLoaded);
-    s.addEventListener('error', onError);
-    document.body.appendChild(s);
+    var url = 'app.js' + (attempt > 1 ? '?r=' + attempt + '-' + Date.now() : '');
+    if (!window.fetch || !window.Blob) {          /* very old browser: plain script tag */
+      var tag = document.createElement('script');
+      tag.src = url;
+      tag.addEventListener('load', onLoaded);
+      tag.addEventListener('error', onError);
+      document.body.appendChild(tag);
+      return;
+    }
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, REQ_MS);
+    rec('req', 'attempt ' + attempt + ' t=' + (Date.now() - t0));
+    fetch(url, ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+      .then(function (src) {
+        clearTimeout(timer);
+        rec('bytes', src.length + ' attempt ' + attempt + ' t=' + (Date.now() - t0));
+        var blob = new Blob([src], { type: 'text/javascript' });
+        var s = document.createElement('script');
+        var href = URL.createObjectURL(blob);
+        s.src = href;
+        s.addEventListener('load', function () { URL.revokeObjectURL(href); onLoaded(); });
+        s.addEventListener('error', function () { URL.revokeObjectURL(href); onError(); });
+        document.body.appendChild(s);
+      })
+      .catch(function (e) {
+        clearTimeout(timer);
+        rec('fetcherr', String((e && e.message) || e) + ' attempt ' + attempt + ' t=' + (Date.now() - t0));
+        onError();
+      });
   }
 
   retryBtn.addEventListener('click', function () {
@@ -159,13 +184,7 @@ body{min-height:100dvh}
     load();
   });
 
-  if (bundle) {
-    attempt = 1;
-    bundle.addEventListener('load', onLoaded);
-    bundle.addEventListener('error', onError);
-  } else {
-    load();   /* no bundle tag (an older cached page): ask for it directly */
-  }
+  load();
 
   setTimeout(slowHint, 6000);
 

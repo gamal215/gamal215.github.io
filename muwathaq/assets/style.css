@@ -138,3 +138,30 @@ h2.era::before{content:"";display:inline-block;width:.45rem;height:.45rem;backgr
 @media (prefers-reduced-motion:no-preference){
   .row{transition:background .15s ease}
 }
+
+/* ---------- images ---------- */
+.fig{margin:0 0 1.8rem}
+.fig img{
+  display:block;width:100%;height:auto;max-height:22rem;object-fit:cover;
+  border:1px solid var(--rule);background:var(--card);filter:grayscale(.12) contrast(1.03);
+}
+.fig figcaption{
+  font-family:var(--ui);font-size:.76rem;color:var(--muted);line-height:1.6;
+  margin-top:.45rem;padding-inline-start:.1rem;
+}
+.fig .lic{display:block;margin-top:.15rem}
+.fig .lic a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.row .th{
+  order:0;width:3.6rem;height:3.6rem;object-fit:cover;border-radius:2px;
+  filter:grayscale(.2);flex:0 0 auto;
+}
+
+/* ---------- video ---------- */
+.vid{margin:0 0 .6rem}
+.vid video{
+  display:block;width:100%;max-width:26rem;height:auto;margin:0 auto;
+  background:#12100e;border:1px solid var(--rule);border-radius:2px;
+}
+.vidmeta{font-family:var(--ui);font-size:.74rem;color:var(--muted);text-align:center;margin:.4rem 0 0}
+.vidsec{margin:1.2rem 0 2rem}
+.vidlink{display:block;text-align:center;font-family:var(--ui);font-size:.8rem;color:var(--era);text-decoration:none;margin-top:.4rem}

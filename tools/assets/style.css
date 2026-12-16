@@ -140,3 +140,7 @@ img,canvas,table{max-width:100%}
 }
 
 .back,.top nav a{display:inline-flex;align-items:center;min-height:44px}
+
+/* خط تجوال (Tajawal) — OFL 1.1 — github.com/google/fonts/ofl/tajawal */
+@font-face{font-family:'Tajawal';src:url('fonts/tajawal-bold.woff2') format('woff2');font-weight:700;font-display:swap}
+h1,.brand{font-family:'Tajawal',"Noto Kufi Arabic",system-ui,sans-serif;letter-spacing:0}

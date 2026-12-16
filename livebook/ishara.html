@@ -797,8 +797,88 @@ body { background: var(--ds-page); }
 .lb-nav-list a[aria-current="page"] { box-shadow: none; background: var(--ds-raised); color: var(--ds-ink); }
 
 </style>
+<style>
+/* ستايل غامق لصفحات الدروس — نفس مرجع styles/livebook-demo */
+:root{
+  --ds-page:#10121E; --ds-ink:#FCF4DD; --ds-ink-2:rgba(252,244,221,.78);
+  --ds-ink-3:rgba(252,244,221,.55); --ds-ink-4:rgba(252,244,221,.25);
+  --ds-hairline:rgba(252,244,221,.15); --ds-teal:#00DEB7; --ds-raised:#161A2B;
+  --ds-success-wash:rgba(0,222,183,.12); --ds-danger:#FF7A7A; --ds-danger-wash:rgba(255,122,122,.14);
+  --lb-surface:#161A2B; --lb-glass:rgba(249,251,255,.10);
+}
+html, body { background:var(--ds-page); color:var(--ds-ink); }
+.lb-page { color:var(--ds-ink); }
+
+/* الشريط العلوي */
+.file-nav { border-bottom-color:rgba(252,244,221,.15); }
+.file-nav a { color:rgba(252,244,221,.6); }
+.file-nav a[aria-current="page"] { color:#FCF4DD; box-shadow:inset 0 -1px 0 #00DEB7; }
+.lb-nav-more summary { color:rgba(252,244,221,.75); }
+.lb-nav-list { background:#161A2B; border-color:rgba(252,244,221,.18); }
+.lb-nav-list a { color:#FCF4DD; }
+
+/* العناوين والنص */
+.file-title, h1, h2, h3 { color:#F9FBFF; }
+.file-fact { color:rgba(252,244,221,.55); }
+.file-intro { color:#FCF4DD; }
+.file-group-heading { color:#F9FBFF; }
+.file-p { color:rgba(252,244,221,.78); }
+
+/* كارت الجملة الزجاجي */
+.lb-sort, .lb-drill, .lb-ledger, .lb-demo, .lb-letters, .lb-letter-card, .lb-box {
+  background:var(--lb-glass);
+  border:1px solid rgba(252,244,221,.45);
+  border-radius:14px;
+  padding:16px;
+}
+.lb-sort-head, .lb-drill-head, .lb-ledger-bar { color:rgba(252,244,221,.55); }
+.lb-sentence { color:#FCF4DD; font-size:24px; line-height:1.7; text-align:center; }
+
+/* الخيارات */
+.lb-opt {
+  min-height:48px; border-radius:12px;
+  background:rgba(0,222,183,.08); border:1.5px solid rgba(0,222,183,.7); color:#FCF4DD;
+}
+.lb-opt.is-on { background:#00DEB7; color:#10121E; border-color:#00DEB7; font-weight:700; }
+.lb-opt.is-wrong { background:rgba(255,122,122,.14); border-color:#FF7A7A; color:#FFD9D9; }
+
+/* الأزرار */
+.lb-next { background:#00DEB7; color:#10121E; border-color:#00DEB7; }
+.lb-reset { background:transparent; color:#00DEB7; border-color:rgba(0,222,183,.7); }
+.lb-guess-btn { background:rgba(0,222,183,.08); border-color:rgba(0,222,183,.5); color:#FCF4DD; }
+.lb-guess-btn.is-picked { background:#00DEB7; color:#10121E; border-color:#00DEB7; }
+.lb-guess-note, .lb-hint { color:rgba(252,244,221,.6); }
+.lb-hint.is-on { color:#FF9A9A; }
+
+/* القواعد: أرقام على خرز نيون */
+.lb-rules li { color:rgba(252,244,221,.85); }
+.lb-rule-num { background:#00DEB7; color:#10121E; font-weight:700; }
+.lb-rule-text b { color:#F9FBFF; }
+
+/* النتيجة والعدّاد */
+.lb-result-line { color:#00DEB7; }
+.lb-result-rule, .lb-result-count { color:rgba(252,244,221,.78); }
+
+/* التذييل والكريدت */
+.file-closing { color:rgba(252,244,221,.55); border-top-color:rgba(252,244,221,.15); }
+.lb-foot { color:rgba(252,244,221,.7); }
+
+/* عمود المحتوى: نفس عرض القالب (430px) */
+.file-card { max-width:430px; margin:0 auto; padding:18px 16px 0; }
+.file-title { font-size:26px; line-height:1.35; color:#F9FBFF; }
+.file-fact { font-size:13px; color:#A3A6B3; }
+.file-intro { font-size:15px; line-height:1.9; color:#FCF4DD; }
+.file-group-heading { font-size:18px; color:#F9FBFF; margin:22px 0 8px; }
+.file-p { font-size:14px; line-height:1.8; color:#A3A6B3; }
+.lb-sort-head { font-size:12px; color:#A3A6B3; }
+.lb-sentence { font-size:24px; color:#FCF4DD; min-height:44px; }
+.lb-opt { font-size:16px; }
+.lb-foot { margin-top:26px; padding-top:14px; border-top:1px solid rgba(252,244,221,.15);
+  font-size:12px; color:rgba(252,244,221,.7); }
+
+</style>
 <title>أسماء الإشارة · كتاب حيّ</title>
-</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="lb-page"><nav class="file-nav lb-nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><details class="lb-nav-more"><summary>الصفحات (21)</summary><div class="lb-nav-list"><a href="maqati.html">المقاطع</a><a href="tanween.html">التنوين</a><a href="taa.html">التاء</a><a href="ishara.html" aria-current="page">الإشارة</a><a href="istifham.html">الاستفهام</a><a href="jam3.html">الجمع</a><a href="tarqeem.html">الترقيم</a><a href="kalima.html">الكلمة</a><a href="hamza.html">الهمزة</a><a href="madi.html">الفعل</a><a href="jarr.html">الجر</a><a href="atf.html">العطف</a><a href="nafy.html">النفي</a><a href="adad.html">العدد</a><a href="review.html">مراجعة</a><a href="rewaya.html">الرواية</a><a href="khizana.html">الخزانة</a><a href="beit-gadda.html">بيت جدة</a><a href="gazzar.html">الجزار</a><a href="jumla.html">الجملة</a></div></details></nav><header class="file-header"><h1 class="file-title">أسماء الإشارة: هؤلاء وأولئك</h1><p class="file-fact">عربي · الصف الثالث الابتدائي · الترم الأول</p><p class="file-intro">لما بتشاور على ناس، الكلمة بتتغير حسب بُعدهم: «هؤلاء» للقريب، و«أولئك» للبعيد.</p></header><section class="file-group" aria-labelledby=":Ra:"><h2 id=":Ra:" class="file-group-heading">جرِّب المسافة</h2><p class="file-p">حرّك الشريط، وشوف المجموعة وهي بتبعد، والكلمة وهي بتتغير معاها.</p><div class="lb-demo"><div class="lb-demo-sky"><div class="lb-demo-group" style="transform:translateY(-10px) scale(0.91);opacity:0.94"><span class="lb-fig"></span><span class="lb-fig"></span><span class="lb-fig"></span></div></div><div class="lb-demo-word">هؤلاء</div><div dir="ltr"><input class="lb-slider" type="range" min="0" max="100" aria-label="بُعد المجموعة" value="20"/><div class="lb-demo-ends"><span>قريب</span><span>بعيد</span></div></div></div></section><section class="file-group" aria-labelledby=":Re:"><h2 id=":Re:" class="file-group-heading">كمّل الجملة</h2><p class="file-p">كل جملة بتقولك المسافة من غير ما تسمّيها. اختار الكلمة الصح.</p><div class="lb-sort"><div class="lb-sort-head"><span>جملة 1 من 6</span><span>صح: 0</span></div><p class="lb-sentence">___ مُتَسَلِّقُونَ فَوْقَ قِمَّةِ الْجَبَلِ.</p><div class="lb-opts is-two"><button type="button" class="lb-opt">هؤلاء</button><button type="button" class="lb-opt">أولئك</button></div><p class="lb-hint">اضغط على اسم الإشارة الذي يكمل الجملة.</p></div></section><section class="file-group" aria-labelledby=":Ri:"><h2 id=":Ri:" class="file-group-heading">القواعد</h2><ul class="lb-rules"><li><span class="lb-rule-num">1</span><span class="lb-rule-text"><b>هؤلاء</b> — لجمع العاقل القريب — هؤلاء أصدقائي</span></li><li><span class="lb-rule-num">2</span><span class="lb-rule-text"><b>أولئك</b> — لجمع العاقل البعيد — أولئك أصدقاء أخي</span></li><li><span class="lb-rule-num">3</span><span class="lb-rule-text"><b>للمفرد</b> — للقريب: هذا – هذه، وللبعيد: ذلك – تلك</span></li><li><span class="lb-rule-num">4</span><span class="lb-rule-text"><b>خد بالك</b> — هؤلاء وأولئك للعاقل. ولغير العاقل نقول هذه أو تلك</span></li></ul></section><footer class="file-closing">القاعدة والأمثلة من كتاب اللغة العربية للصف الثالث الابتدائي، الفصل الدراسي الأول، صفحة 28 (نسخة الوزارة 2026/2027). هذه الصفحة تدريب، وليست بديلًا عن الكتاب.</footer><footer class="lb-foot">© جمال أيمن 2026</footer></div></main><script type="application/json" id="lb-data">{"type":"quiz","label":"جملة","unit":"جمل","hint":"دوس على اسم الإشارة اللي يكمّل الجملة.","wrongHint":"مش دي. بصّ: الكلام عن ناس قريبين ولا بعيدين؟","items":[{"q":"___ مُتَسَلِّقُونَ فَوْقَ قِمَّةِ الْجَبَلِ.","options":["هؤلاء","أولئك"],"answer":"أولئك","why":"الجبل بعيد، والكلام عن أشخاص، فنقول «أولئك»."},{"q":"___ التَّلَامِيذُ الَّذِينَ بِجَانِبِي.","options":["هؤلاء","أولئك"],"answer":"هؤلاء","why":"الذين بجانبي قريبون مني، فنقول «هؤلاء»."},{"q":"___ أَصْدِقَاءُ أَخِي الْوَاقِفُونَ فِي آخِرِ الشَّارِعِ.","options":["هؤلاء","أولئك"],"answer":"أولئك","why":"آخر الشارع بعيد، فنقول «أولئك»."},{"q":"___ أَصْدِقَائِي الْوَاقِفُونَ مَعِي.","options":["هؤلاء","أولئك"],"answer":"هؤلاء","why":"الذين يقفون معي قريبون، فنقول «هؤلاء»."},{"q":"___ الْأُمَّهَاتُ الْجَالِسَاتُ أَمَامِي.","options":["هؤلاء","أولئك"],"answer":"هؤلاء","why":"أمامي أي قريب، فنقول «هؤلاء»."},{"q":"___ الْفَلَّاحُونَ فِي الْحَقْلِ الْبَعِيدِ.","options":["هؤلاء","أولئك"],"answer":"أولئك","why":"الحقل بعيد، فنقول «أولئك»."}]}</script>
+</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><div class="lb-page"><nav class="file-nav lb-nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><details class="lb-nav-more"><summary>الصفحات (22)</summary><div class="lb-nav-list"><a href="maqati.html">المقاطع</a><a href="tanween.html">التنوين</a><a href="taa.html">التاء</a><a href="ishara.html" aria-current="page">الإشارة</a><a href="istifham.html">الاستفهام</a><a href="jam3.html">الجمع</a><a href="tarqeem.html">الترقيم</a><a href="kalima.html">الكلمة</a><a href="hamza.html">الهمزة</a><a href="madi.html">الفعل</a><a href="jarr.html">الجر</a><a href="atf.html">العطف</a><a href="nafy.html">النفي</a><a href="adad.html">العدد</a><a href="review.html">مراجعة</a><a href="rewaya.html">الرواية</a><a href="khizana.html">الخزانة</a><a href="beit-gadda.html">بيت جدة</a><a href="gazzar.html">الجزار</a><a href="jumla.html">الجملة</a><a href="sawtiya.html">المقاطع الصوتية</a></div></details></nav><header class="file-header"><h1 class="file-title">أسماء الإشارة: هؤلاء وأولئك</h1><p class="file-fact">عربي · الصف الثالث الابتدائي · الترم الأول</p><p class="file-intro">لما بتشاور على ناس، الكلمة بتتغير حسب بُعدهم: «هؤلاء» للقريب، و«أولئك» للبعيد.</p></header><section class="file-group" aria-labelledby=":Ra:"><h2 id=":Ra:" class="file-group-heading">جرِّب المسافة</h2><p class="file-p">حرّك الشريط، وشوف المجموعة وهي بتبعد، والكلمة وهي بتتغير معاها.</p><div class="lb-demo"><div class="lb-demo-sky"><div class="lb-demo-group" style="transform:translateY(-10px) scale(0.91);opacity:0.94"><span class="lb-fig"></span><span class="lb-fig"></span><span class="lb-fig"></span></div></div><div class="lb-demo-word">هؤلاء</div><div dir="ltr"><input class="lb-slider" type="range" min="0" max="100" aria-label="بُعد المجموعة" value="20"/><div class="lb-demo-ends"><span>قريب</span><span>بعيد</span></div></div></div></section><section class="file-group" aria-labelledby=":Re:"><h2 id=":Re:" class="file-group-heading">كمّل الجملة</h2><p class="file-p">كل جملة بتقولك المسافة من غير ما تسمّيها. اختار الكلمة الصح.</p><div class="lb-sort"><div class="lb-sort-head"><span>جملة 1 من 6</span><span>صح: 0</span></div><p class="lb-sentence">___ مُتَسَلِّقُونَ فَوْقَ قِمَّةِ الْجَبَلِ.</p><div class="lb-opts is-two"><button type="button" class="lb-opt">هؤلاء</button><button type="button" class="lb-opt">أولئك</button></div><p class="lb-hint">اضغط على اسم الإشارة الذي يكمل الجملة.</p></div></section><section class="file-group" aria-labelledby=":Ri:"><h2 id=":Ri:" class="file-group-heading">القواعد</h2><ul class="lb-rules"><li><span class="lb-rule-num">1</span><span class="lb-rule-text"><b>هؤلاء</b> — لجمع العاقل القريب — هؤلاء أصدقائي</span></li><li><span class="lb-rule-num">2</span><span class="lb-rule-text"><b>أولئك</b> — لجمع العاقل البعيد — أولئك أصدقاء أخي</span></li><li><span class="lb-rule-num">3</span><span class="lb-rule-text"><b>للمفرد</b> — للقريب: هذا – هذه، وللبعيد: ذلك – تلك</span></li><li><span class="lb-rule-num">4</span><span class="lb-rule-text"><b>تنبيه</b> — هؤلاء وأولئك للعاقل. ولغير العاقل نقول هذه أو تلك</span></li></ul></section><footer class="file-closing">القاعدة والأمثلة من كتاب اللغة العربية للصف الثالث الابتدائي، الفصل الدراسي الأول، صفحة 28 (نسخة الوزارة 2026/2027). هذه الصفحة تدريب، وليست بديلًا عن الكتاب.</footer><footer class="lb-foot">© جمال أيمن 2026</footer></div></main><script type="application/json" id="lb-data">{"type":"quiz","label":"جملة","unit":"جمل","hint":"دوس على اسم الإشارة اللي يكمّل الجملة.","wrongHint":"مش دي. بصّ: الكلام عن ناس قريبين ولا بعيدين؟","items":[{"q":"___ مُتَسَلِّقُونَ فَوْقَ قِمَّةِ الْجَبَلِ.","options":["هؤلاء","أولئك"],"answer":"أولئك","why":"الجبل بعيد، والكلام عن أشخاص، فنقول «أولئك»."},{"q":"___ التَّلَامِيذُ الَّذِينَ بِجَانِبِي.","options":["هؤلاء","أولئك"],"answer":"هؤلاء","why":"الذين بجانبي قريبون مني، فنقول «هؤلاء»."},{"q":"___ أَصْدِقَاءُ أَخِي الْوَاقِفُونَ فِي آخِرِ الشَّارِعِ.","options":["هؤلاء","أولئك"],"answer":"أولئك","why":"آخر الشارع بعيد، فنقول «أولئك»."},{"q":"___ أَصْدِقَائِي الْوَاقِفُونَ مَعِي.","options":["هؤلاء","أولئك"],"answer":"هؤلاء","why":"الذين يقفون معي قريبون، فنقول «هؤلاء»."},{"q":"___ الْأُمَّهَاتُ الْجَالِسَاتُ أَمَامِي.","options":["هؤلاء","أولئك"],"answer":"هؤلاء","why":"أمامي أي قريب، فنقول «هؤلاء»."},{"q":"___ الْفَلَّاحُونَ فِي الْحَقْلِ الْبَعِيدِ.","options":["هؤلاء","أولئك"],"answer":"أولئك","why":"الحقل بعيد، فنقول «أولئك»."}]}</script>
 <script>
 (function () {
   var dataEl = document.getElementById('lb-data');

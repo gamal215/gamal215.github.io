@@ -140,10 +140,11 @@ body{min-height:100dvh}
      one automatic retry, and then the button. The source runs from a Blob URL, same page, same
      origin, so the bundle behaves exactly as it did as a plain script. */
   var REQ_MS = 8000;
+  var BUILD = '2026-12-17-1';   /* bump on every app.js change: the bundle URL carries it, so no player keeps an old copy */
   function load() {
     attempt++;
     armDeadline();
-    var url = 'app.js' + (attempt > 1 ? '?r=' + attempt + '-' + Date.now() : '');
+    var url = 'app.js?v=' + BUILD + (attempt > 1 ? '&r=' + attempt + '-' + Date.now() : '');
     if (!window.fetch || !window.Blob) {          /* very old browser: plain script tag */
       var tag = document.createElement('script');
       tag.src = url;
@@ -155,7 +156,7 @@ body{min-height:100dvh}
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, REQ_MS);
     rec('req', 'attempt ' + attempt + ' t=' + (Date.now() - t0));
-    fetch(url, ctrl ? { signal: ctrl.signal } : {})
+    fetch(url, ctrl ? { signal: ctrl.signal, cache: 'no-cache' } : { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
       .then(function (src) {
         clearTimeout(timer);

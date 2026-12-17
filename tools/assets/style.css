@@ -175,3 +175,4 @@ h1,.brand{font-family:'Tajawal',"Noto Kufi Arabic",system-ui,sans-serif;letter-s
 .xlinks a:hover{text-decoration:none;border-color:var(--acc)}
 .xlinks b{display:block;font-size:.98rem;color:var(--ink)}
 .xlinks span{display:block;color:var(--mut);font-size:.87rem;line-height:1.7}
+.xlinks ul li:only-child{grid-column:1/-1}

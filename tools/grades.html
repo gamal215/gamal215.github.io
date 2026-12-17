@@ -10,9 +10,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تقسيم كشوف الدرجات — أدوات جمال</title>
 <meta name="description" content="كشف Excel أو CSV واحد يطلعلك ملف لكل طالب أو لكل فصل أو كل عدد صفوف. في المتصفح، من غير رفع لأي سيرفر.">
+<link rel="canonical" href="https://gamal215.github.io/tools/grades.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/grades.html">
+<meta property="og:title" content="تقسيم كشوف الدرجات — أدوات جمال">
+<meta property="og:description" content="كشف Excel أو CSV واحد يطلعلك ملف لكل طالب أو لكل فصل أو كل عدد صفوف. في المتصفح، من غير رفع لأي سيرفر.">
+<meta property="og:image" content="https://gamal215.github.io/tools/assets/og/grades.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تقسيم كشوف الدرجات">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تقسيم كشوف الدرجات — أدوات جمال">
+<meta name="twitter:description" content="كشف Excel أو CSV واحد يطلعلك ملف لكل طالب أو لكل فصل أو كل عدد صفوف. في المتصفح، من غير رفع لأي سيرفر.">
+<meta name="twitter:image" content="https://gamal215.github.io/tools/assets/og/grades.png">
+
 <meta name="theme-color" content="#0f5c55">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://gamal215.github.io/tools/grades.html#app","name":"تقسيم كشوف الدرجات","url":"https://gamal215.github.io/tools/grades.html","description":"كشف Excel أو CSV واحد يطلعلك ملف لكل طالب أو لكل فصل أو كل عدد صفوف. في المتصفح، من غير رفع لأي سيرفر.","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"أي متصفح حديث","browserRequirements":"يشتغل من غير تسجيل ومن غير إنترنت","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"جمال أيمن"},"isPartOf":{"@type":"WebSite","name":"أدوات جمال","url":"https://gamal215.github.io/tools/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"الكشف بيتبعت على سيرفر؟","acceptedAnswer":{"@type":"Answer","text":"لأ. الكشف بيتقرا على جهازك، ومفيش أي حاجة بتطلع منه."}},{"@type":"Question","name":"الملف فيه أكتر من شيت، الأداة هتقرا أنهي واحد؟","acceptedAnswer":{"@type":"Answer","text":"بتشتغل على أول شيت في الملف. لو بياناتك في شيت تاني، انقلها لأول شيت أو احفظها في ملف لوحدها."}},{"@type":"Question","name":"الأسماء العربية ظهرت مشفرة في CSV؟","acceptedAnswer":{"@type":"Answer","text":"ده بيحصل في إكسل على ويندوز أحيانًا. افتح الملف من «بيانات ← من نص» واختار ترميز UTF-8، أو استخدم صيغة xlsx من الأول."}},{"@type":"Question","name":"أقدر أقسّم على صفحات للطباعة؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، فيه خيار «كل عدد صفوف أختاره» بيديك ملف لكل مجموعة صفوف، وده اللي بيظبط الطباعة على صفحة واحدة لكل مجموعة."}},{"@type":"Question","name":"الأداة بتقرا الدرجات كأرقام ولا نص؟","acceptedAnswer":{"@type":"Answer","text":"الدرجات اللي مكتوبة أرقام بتتقري كأرقام، وده اللي بيخلي الملف الناتج ينفع تحسب عليه في إكسل."}},{"@type":"Question","name":"الأداة بتشتغل على كشف فيه أعمدة عربية؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، بتقرا العناوين العربية زي الإنجليزية، بس خلي أول صف عناوين واضحة."}}]}]}</script>
 </head>
 <body>
 
@@ -84,6 +101,41 @@
 
     <p class="hint">الكشف بيتقرا على جهازك، ومش بيتبعت لأي مكان. لو عندك أكتر من شيت واحد في الملف، هنشتغل على أول شيت.</p>
   </section>
+
+<section class="about noprint" aria-label="عن الأداة">
+<div class="xlinks">
+  <p class="xh">من شغل جمال أيمن</p>
+  <ul>
+    <li><a href="https://github.com/gamal215/muarib/releases" rel="noopener"><b>مُعْرِب · تطبيق أندرويد</b><span>إعراب وصرف ومقررات وتحضير دروس، يشتغل من غير إنترنت.</span></a></li>
+    <li><a href="https://noor-platform-19f.pages.dev/" rel="noopener"><b>منصة نور</b><span>منصة تعليمية للمرحلة الابتدائية: دروس وتدريبات وتقارير لولي الأمر.</span></a></li>
+  </ul>
+</div>
+<h2>إيه اللي الأداة دي بتعمله</h2>
+<p>الأداة دي بتاخد كشف درجات واحد فيه كل الفصل، وتطلّع منه ملفات صغيرة، ملف لكل طالب، أو ملف لكل فصل، أو تقسيم على عدد صفوف تحدده إنت. الفكرة إنك تبقى قادر تبعت لكل ولي أمر درجات ابنه لوحده، من غير ما تبعت الكشف كله.</p>
+<p>بتختار طريقة التقسيم: حسب عمود معيّن (زي عمود الفصل أو المجموعة)، أو كل عدد صفوف تختاره (مثلًا كل ١٠ صفوف في ملف). وبتختار صيغة الملفات الناتجة: CSV بيفتح في إكسل على طول، أو ملفات إكسل بصيغة xlsx.</p>
+<p>وفي خيار مهم: «الصف الأول عناوين»، وده بيتكرر في كل ملف خارج، فكل ملف يبقى مفهوم لوحده وانت بتبص عليه. ولو الناتج أكتر من ملف، الأداة بتحطهم في ملف مضغوط واحد تنزّله مرة واحدة.</p>
+<h2>مثال عملي</h2>
+<p>مثال: عندك كشف فيه ٤٠ تلميذ، وأول عمود فيه اسم الطالب، وعمود تاني فيه الفصل، وأعمدة الدرجات. عايز ملف لكل طالب تبعته لولي أمره.</p>
+<p>تختار «حسب عمود»، وتحدد عمود اسم الطالب، وتختار «Excel (xlsx)» عشان الملف يفتح على الموبايل بسهولة. تدوس «قسّم الكشف»، وتستنى ثواني، وبعدها تنزّل الملف المضغوط.</p>
+<p>ولو عايز توزع على المدرسين بدل أولياء الأمور، اختار التقسيم حسب عمود الفصل، وهتلاقي ملف لكل فصل فيه درجات الفصل كله.</p>
+<h2>خطوات الاستخدام</h2>
+<ol>
+<li>جهّز الكشف في إكسل أو احفظه CSV، وخلي أول صف فيه العناوين.</li>
+<li>اسحب الملف وحطه في الخانة، واستنى لحد ما تقرا الصفوف.</li>
+<li>اختار طريقة التقسيم: حسب عمود، أو كل عدد صفوف، أو كل عدد صفحات.</li>
+<li>اختار صيغة الملفات: CSV أو Excel.</li>
+<li>اتأكد من خيار «الصف الأول عناوين» عشان العناوين تتكرر في كل ملف.</li>
+<li>دوس «قسّم الكشف»، وبعدها نزّل الملف المضغوط.</li>
+</ol>
+<p>ولو بتبعت الملفات لأولياء الأمور، استخدم صيغة PDF بدل إكسل: افتح ملف الطالب في إكسل واطبعه PDF، فتبقى الدرجات شكلها ثابت ومش قابلة للتعديل بالغلط.</p>
+<p>ولو بتعمل ده كل شهر، سمّي الملفات باسم واضح من الأول، زي «درجات-فصل-٣-١-ديسمبر»، فتلاقيها بسهولة بعدين على الموبايل أو على الكمبيوتر.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>الكشف بيتبعت على سيرفر؟</summary><p>لأ. الكشف بيتقرا على جهازك، ومفيش أي حاجة بتطلع منه.</p></details>
+<details><summary>الملف فيه أكتر من شيت، الأداة هتقرا أنهي واحد؟</summary><p>بتشتغل على أول شيت في الملف. لو بياناتك في شيت تاني، انقلها لأول شيت أو احفظها في ملف لوحدها.</p></details>
+<details><summary>الأسماء العربية ظهرت مشفرة في CSV؟</summary><p>ده بيحصل في إكسل على ويندوز أحيانًا. افتح الملف من «بيانات ← من نص» واختار ترميز UTF-8، أو استخدم صيغة xlsx من الأول.</p></details>
+<details><summary>أقدر أقسّم على صفحات للطباعة؟</summary><p>أيوه، فيه خيار «كل عدد صفوف أختاره» بيديك ملف لكل مجموعة صفوف، وده اللي بيظبط الطباعة على صفحة واحدة لكل مجموعة.</p></details>
+<details><summary>الأداة بتقرا الدرجات كأرقام ولا نص؟</summary><p>الدرجات اللي مكتوبة أرقام بتتقري كأرقام، وده اللي بيخلي الملف الناتج ينفع تحسب عليه في إكسل.</p></details><details><summary>الأداة بتشتغل على كشف فيه أعمدة عربية؟</summary><p>أيوه، بتقرا العناوين العربية زي الإنجليزية، بس خلي أول صف عناوين واضحة.</p></details>
+</section>
 
 </main>
 

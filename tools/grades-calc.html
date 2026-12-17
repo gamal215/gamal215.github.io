@@ -10,9 +10,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة درجات الفصل — أدوات جمال</title>
 <meta name="description" content="الصق درجات الفصل واعرف المتوسط وأعلى وأقل درجة ونسبة النجاح وتوزيع التقديرات، من غير ما تسجّل.">
+<link rel="canonical" href="https://gamal215.github.io/tools/grades-calc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/grades-calc.html">
+<meta property="og:title" content="حاسبة درجات الفصل — أدوات جمال">
+<meta property="og:description" content="الصق درجات الفصل واعرف المتوسط وأعلى وأقل درجة ونسبة النجاح وتوزيع التقديرات، من غير ما تسجّل.">
+<meta property="og:image" content="https://gamal215.github.io/tools/assets/og/grades-calc.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="حاسبة درجات الفصل">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة درجات الفصل — أدوات جمال">
+<meta name="twitter:description" content="الصق درجات الفصل واعرف المتوسط وأعلى وأقل درجة ونسبة النجاح وتوزيع التقديرات، من غير ما تسجّل.">
+<meta name="twitter:image" content="https://gamal215.github.io/tools/assets/og/grades-calc.png">
+
 <meta name="theme-color" content="#0f5c55">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://gamal215.github.io/tools/grades-calc.html#app","name":"حاسبة درجات الفصل","url":"https://gamal215.github.io/tools/grades-calc.html","description":"الصق درجات الفصل واعرف المتوسط وأعلى وأقل درجة ونسبة النجاح وتوزيع التقديرات، من غير ما تسجّل.","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"أي متصفح حديث","browserRequirements":"يشتغل من غير تسجيل ومن غير إنترنت","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"جمال أيمن"},"isPartOf":{"@type":"WebSite","name":"أدوات جمال","url":"https://gamal215.github.io/tools/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"الدرجات بتتكتب بالعربي ولا بالإنجليزي؟","acceptedAnswer":{"@type":"Answer","text":"الاتنين شغالين، اكتب ١٥ أو 15، والأداة بتفهم."}},{"@type":"Question","name":"ليه المتوسط طلع مش زي ما حسبت بإيدي؟","acceptedAnswer":{"@type":"Answer","text":"اتأكد إنك مسحت أي خانة فاضية أو شرطة في آخر الكشف، لأن الأداة بتقراها كدرجة. وكمان اتأكد إن الدرجة النهائية صح."}},{"@type":"Question","name":"بيتعامل مع درجات فيها كسور؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، بيتعامل مع الكسور زي ١٢٫٥، وبيطلع المتوسط بالكسر."}},{"@type":"Question","name":"أقدر أعرف مين الطالب اللي جاب أقل درجة؟","acceptedAnswer":{"@type":"Answer","text":"الأداة بتحسب الأرقام بس، مش الأسماء. لو محتاج تربط الدرجة بالاسم، رتب الكشف في إكسل وانت تلاقي صاحب الدرجة."}},{"@type":"Question","name":"أقدر أحسب درجات أكتر من مادة في نفس الوقت؟","acceptedAnswer":{"@type":"Answer","text":"لأ، كل مادة لوحدها، لأن الدرجة النهائية بتختلف. احسب كل مادة مرة."}},{"@type":"Question","name":"الغياب بيتحسب في المتوسط؟","acceptedAnswer":{"@type":"Answer","text":"لو سبت خانة الغياب فاضية أو كتبت صفر، هتتحسب كصفر وتقلّل المتوسط. امسح الغياب من القايمة قبل الحساب."}}]}]}</script>
 </head>
 <body>
 
@@ -67,6 +84,39 @@
 
     <p class="hint">التقديرات: ممتاز من ٩٠٪، جيد جدًا من ٨٠٪، جيد من ٦٥٪، مقبول من ٥٠٪، وضعيف أقل من كده. الدرجات بتتحسب على جهازك ومش بتتبعت لأي مكان.</p>
   </section>
+<section class="about noprint" aria-label="عن الأداة">
+<div class="xlinks">
+  <p class="xh">من شغل جمال أيمن</p>
+  <ul>
+    <li><a href="https://github.com/gamal215/muarib/releases" rel="noopener"><b>مُعْرِب · تطبيق أندرويد</b><span>إعراب وصرف ومقررات وتحضير دروس، يشتغل من غير إنترنت.</span></a></li>
+    <li><a href="https://noor-platform-19f.pages.dev/" rel="noopener"><b>منصة نور</b><span>منصة تعليمية للمرحلة الابتدائية: دروس وتدريبات وتقارير لولي الأمر.</span></a></li>
+  </ul>
+</div>
+<h2>إيه اللي الأداة دي بتعمله</h2>
+<p>الأداة دي بتحسب لك إحصائيات الفصل من الدرجات اللي بتلصقها. بتكتب الدرجة النهائية للمادة (يعني الدرجة من كام)، وبعدها تلصق درجات الطلاب زي ما هي من الكشف: كل درجة في سطر، أو مفصولة بمسافة أو فاصلة، والأداة تفهم الاتنين.</p>
+<p>وبعد ما تدوس «احسب»، بتطلعلك المتوسط، وأعلى درجة، وأقل درجة، وعدد الطلاب الناجحين ونسبة النجاح، وتوزيع التقديرات: ممتاز من ٩٠٪، جيد جدًا من ٨٠٪، جيد من ٦٥٪، مقبول من ٥٠٪، وضعيف أقل من كده. وبتشوف كمان الدرجات بالنسبة المئوية عشان تقارن فصل بفصل.</p>
+<p>وفيه زرار «انسخ الملخص» لو عايز تحط الأرقام في تقرير أو في محضر اجتماع المدرسين. وكل الحساب بيتم على جهازك، مفيش أي درجة بتطلع منه.</p>
+<h2>مثال عملي</h2>
+<p>مثال: فصل فيه ٣٠ تلميذ، والدرجة النهائية ٤٠. تلصق الدرجات من الكشف كما هي، وتكتب «٤٠» في خانة الدرجة النهائية، وتدوس «احسب».</p>
+<p>هتلاقي مثلًا: المتوسط ٢٨٫٤، وأعلى درجة ٤٠، وأقل درجة ١٢، ونسبة النجاح ٨٣٪، وتوزيع التقديرات بيقولك كام طالب في كل مستوى. وده اللي بيوريك على طول إذا كان الفصل محتاج مراجعة في جزء معين، أو إن فيه مجموعة متأخرة محتاجة متابعة.</p>
+<p>ولو عندك فصلين، احسب كل واحد لوحده، واكتب الأرقام جنب بعض في ورقة، عشان تعرف الفرق بينهم في اجتماع المدرسين.</p>
+<h2>خطوات الاستخدام</h2>
+<ol>
+<li>اكتب الدرجة النهائية للمادة، يعني الدرجة من كام.</li>
+<li>الصق درجات الطلاب، كل درجة في سطر، أو مفصولة بمسافة أو فاصلة.</li>
+<li>دوس «احسب»، وشوف المتوسط وأعلى وأقل درجة ونسبة النجاح وتوزيع التقديرات.</li>
+<li>دوس «انسخ الملخص» لو عايز تحطه في تقرير أو محضر.</li>
+</ol>
+<p>ولو بتقارن فصلين، اكتب نتيجة كل فصل في ورقة وسجّل التاريخ، فالفرق بين الشهرين يبان بالأرقام مش بالإحساس. وده بيساعد في تحديد الفصل اللي محتاج حصة مراجعة.</p>
+<p>والاستخدام الأهم في اجتماع المدرسين: بتعرف في ثانية إذا كان الفصل مستواه متوسط ولا فيه مشكلة، وبتقارن فصلين بنفس المادة وبنفس الامتحان. والأرقام دي بتحمي كلامك في الاجتماع، بدل ما تقول «حسيت إن الفصل ضعيف».</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>الدرجات بتتكتب بالعربي ولا بالإنجليزي؟</summary><p>الاتنين شغالين، اكتب ١٥ أو 15، والأداة بتفهم.</p></details>
+<details><summary>ليه المتوسط طلع مش زي ما حسبت بإيدي؟</summary><p>اتأكد إنك مسحت أي خانة فاضية أو شرطة في آخر الكشف، لأن الأداة بتقراها كدرجة. وكمان اتأكد إن الدرجة النهائية صح.</p></details>
+<details><summary>بيتعامل مع درجات فيها كسور؟</summary><p>أيوه، بيتعامل مع الكسور زي ١٢٫٥، وبيطلع المتوسط بالكسر.</p></details>
+<details><summary>أقدر أعرف مين الطالب اللي جاب أقل درجة؟</summary><p>الأداة بتحسب الأرقام بس، مش الأسماء. لو محتاج تربط الدرجة بالاسم، رتب الكشف في إكسل وانت تلاقي صاحب الدرجة.</p></details>
+<details><summary>أقدر أحسب درجات أكتر من مادة في نفس الوقت؟</summary><p>لأ، كل مادة لوحدها، لأن الدرجة النهائية بتختلف. احسب كل مادة مرة.</p></details><details><summary>الغياب بيتحسب في المتوسط؟</summary><p>لو سبت خانة الغياب فاضية أو كتبت صفر، هتتحسب كصفر وتقلّل المتوسط. امسح الغياب من القايمة قبل الحساب.</p></details>
+</section>
+
 </main>
 
 <footer>

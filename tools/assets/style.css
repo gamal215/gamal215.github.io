@@ -144,3 +144,34 @@ img,canvas,table{max-width:100%}
 /* خط تجوال (Tajawal) — OFL 1.1 — github.com/google/fonts/ofl/tajawal */
 @font-face{font-family:'Tajawal';src:url('fonts/tajawal-bold.woff2') format('woff2');font-weight:700;font-display:swap}
 h1,.brand{font-family:'Tajawal',"Noto Kufi Arabic",system-ui,sans-serif;letter-spacing:0}
+
+/* ===== بحث في الأدوات (الصفحة الرئيسية) ===== */
+.search{margin:0 0 4px}
+.search input{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem;min-height:48px}
+.search input::placeholder{color:var(--mut)}
+.sres{margin:10px 0 0;color:var(--mut);font-size:.92rem;line-height:1.7}
+.sres b{color:var(--acc)}
+
+/* ===== قسم الشرح تحت كل أداة ===== */
+.about{margin:30px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.about h2{font-size:1.12rem;margin:22px 0 8px;color:var(--acc)}
+.about h2:first-of-type{margin-top:0}
+.about p{margin:0 0 10px;font-size:.98rem;line-height:1.9}
+.about ol,.about ul{margin:0 0 12px;padding-inline-start:1.4em;font-size:.98rem;line-height:1.9}
+.about li{margin:0 0 6px}
+.about details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card);margin:0 0 8px}
+.about summary{cursor:pointer;font-weight:700;font-size:.98rem;color:var(--ink);list-style:none}
+.about summary::-webkit-details-marker{display:none}
+.about summary::after{content:"+";float:left;color:var(--acc);font-weight:700;padding-inline-start:10px}
+.about details[open] summary::after{content:"−"}
+.about details p{margin:8px 0 0;color:var(--mut);font-size:.95rem}
+
+/* ===== روابط مشاريع جمال التانية ===== */
+.xlinks{margin:18px 0 6px;border:1px solid var(--line);border-radius:var(--radius);background:var(--acc-soft);padding:14px 16px}
+.xlinks .xh{margin:0 0 10px;font-weight:700;color:var(--acc);font-size:.95rem}
+.xlinks ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media(min-width:600px){.xlinks ul{grid-template-columns:1fr 1fr}}
+.xlinks a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.xlinks a:hover{text-decoration:none;border-color:var(--acc)}
+.xlinks b{display:block;font-size:.98rem;color:var(--ink)}
+.xlinks span{display:block;color:var(--mut);font-size:.87rem;line-height:1.7}

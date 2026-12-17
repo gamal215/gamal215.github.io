@@ -10,9 +10,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تحويل نص لصورة — أدوات جمال</title>
 <meta name="description" content="حوّل حكمة أو آية أو كارت دعائي لصورة جاهزة للنشر، بخلفية ومقاس تختارهما. في المتصفح، بدون رفع.">
+<link rel="canonical" href="https://gamal215.github.io/tools/card.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/card.html">
+<meta property="og:title" content="تحويل نص لصورة — أدوات جمال">
+<meta property="og:description" content="حوّل حكمة أو آية أو كارت دعائي لصورة جاهزة للنشر، بخلفية ومقاس تختارهما. في المتصفح، بدون رفع.">
+<meta property="og:image" content="https://gamal215.github.io/tools/assets/og/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تحويل نص لصورة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تحويل نص لصورة — أدوات جمال">
+<meta name="twitter:description" content="حوّل حكمة أو آية أو كارت دعائي لصورة جاهزة للنشر، بخلفية ومقاس تختارهما. في المتصفح، بدون رفع.">
+<meta name="twitter:image" content="https://gamal215.github.io/tools/assets/og/card.png">
+
 <meta name="theme-color" content="#0f5c55">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://gamal215.github.io/tools/card.html#app","name":"تحويل نص لصورة","url":"https://gamal215.github.io/tools/card.html","description":"حوّل حكمة أو آية أو كارت دعائي لصورة جاهزة للنشر، بخلفية ومقاس تختارهما. في المتصفح، بدون رفع.","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"أي متصفح حديث","browserRequirements":"يشتغل من غير تسجيل ومن غير إنترنت","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"جمال أيمن"},"isPartOf":{"@type":"WebSite","name":"أدوات جمال","url":"https://gamal215.github.io/tools/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"أقدر أستخدم صورة خلفية من عندي؟","acceptedAnswer":{"@type":"Answer","text":"لأ، الأداة فيها خلفيات جاهزة بس، عشان الصورة تطلع نضيفة وسريعة ومن غير مشاكل حقوق."}},{"@type":"Question","name":"النص العربي بيطلع متقطع الحروف؟","acceptedAnswer":{"@type":"Answer","text":"لأ، الصورة بتترسم على المتصفح اللي بيعرف يوصل الحروف العربية صح، فالنص بيطلع متصل زي ما هو."}},{"@type":"Question","name":"أقدر أشيل اسم «© جمال أيمن» من الصورة؟","acceptedAnswer":{"@type":"Answer","text":"لأ، التوقيع بيتحط تلقائيًا، وهو اللي بيحفظ حق الصورة."}},{"@type":"Question","name":"الصورة بتنزل بجودة عالية؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، بتنزل بنفس مقاس المعاينة بالظبط، فتنفع للنشر على السوشيال ميديا والطباعة الصغيرة."}},{"@type":"Question","name":"النص الطويل بيطلع صغير؟","acceptedAnswer":{"@type":"Answer","text":"لو النص كتير، قسّمه على صورتين، أو اختار مقاس الستوري اللي بياخد نص أكتر."}},{"@type":"Question","name":"الصورة بتنزل امتداد إيه؟","acceptedAnswer":{"@type":"Answer","text":"الصورة بتنزل بصيغة PNG، ودي اللي بتخلي النص واضح ومن غير تشويش في الواتساب وفيسبوك."}},{"@type":"Question","name":"أقدر أعمل صورة فيها اسمي أو اسم المدرسة؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، اكتب الاسم في آخر النص، أو في سطر تحت النص، وهيطلع جزء من الصورة مع توقيع «© جمال أيمن» في الأسفل."}},{"@type":"Question","name":"المعاينة بتاخد وقت على موبايل ضعيف؟","acceptedAnswer":{"@type":"Answer","text":"المعاينة بتتحدث وانت بتغيّر الإعدادات، ولو الموبايل بطيء، غيّر النص الأول وبعدها المقاس والخلفية."}}]}]}</script>
 </head>
 <body>
 
@@ -71,6 +88,41 @@
   <section class="panel" style="padding:12px">
     <canvas id="cv" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)"></canvas>
   </section>
+
+<section class="about noprint" aria-label="عن الأداة">
+<div class="xlinks">
+  <p class="xh">من شغل جمال أيمن</p>
+  <ul>
+    <li><a href="https://github.com/gamal215/muarib/releases" rel="noopener"><b>مُعْرِب · تطبيق أندرويد</b><span>إعراب وصرف ومقررات وتحضير دروس، يشتغل من غير إنترنت.</span></a></li>
+    <li><a href="https://noor-platform-19f.pages.dev/" rel="noopener"><b>منصة نور</b><span>منصة تعليمية للمرحلة الابتدائية: دروس وتدريبات وتقارير لولي الأمر.</span></a></li>
+  </ul>
+</div>
+<h2>إيه اللي الأداة دي بتعمله</h2>
+<p>الأداة دي بتحوّل نص لصورة جاهزة للنشر. بتكتب النص، وتختار الخلفية (أخضر غامق، أو كريمي هادي، أو أزرق ليلي، أو تدرّج غروب، أو رملي فاتح)، وتختار المقاس، وتظبط حجم الخط، والصورة بتظهرلك في المعاينة بنفس المقاس النهائي بالظبط.</p>
+<p>وفي المقاسات: مربع ١٠٨٠×١٠٨٠ لفيسبوك وإنستجرام، وستوري ١٠٨٠×١٩٢٠ لواتساب وإنستجرام، وعريض ١٢٠٠×٦٣٠ لبوست فيسبوك. وبعد ما تظبط كل حاجة، تدوس «تنزيل الصورة» وتلاقيها في التنزيلات.</p>
+<p>واسمك «© جمال أيمن» بيتحط أسفل الصورة تلقائيًا، فالتوقيع بيبقى موجود في كل صورة تطلعها، وده بيمنع إن حد ياخدها من غير ما يبان مصدرها.</p>
+<h2>مثال عملي</h2>
+<p>مثال: عايز تعمل بوست بحكمة عن العلم لمجموعة الفصل. تكتب «العلم نور، والجهل ظلام»، تختار خلفية «أخضر غامق»، ومقاس مربع ١٠٨٠×١٠٨٠، وتظبط حجم الخط لحد ما النص يبقى واضح من غير ما يبقى كبير أوي.</p>
+<p>في المعاينة تشوف الشكل النهائي، ولو النص طويل ومش داخل، قلّل حجم الخط أو قصّر النص. بعد كده تنزّل الصورة، وتبعتها على واتساب أو تنشرها.</p>
+<p>وفي بطاقات الدعوة لنشاط مدرسي، استخدم مقاس الستوري ١٠٨٠×١٩٢٠ عشان تبان كاملة على شاشة الموبايل.</p>
+<h2>خطوات الاستخدام</h2>
+<ol>
+<li>اكتب النص في الخانة.</li>
+<li>اختار الخلفية اللي تناسب الموضوع: أخضر غامق للجد، وكريمي للآيات والأدعية، ورملي للحِكم.</li>
+<li>اختار المقاس حسب المكان اللي هتنشر فيه.</li>
+<li>حرّك حجم الخط لحد ما النص يبقى واضح.</li>
+<li>دوس «تنزيل الصورة».</li>
+</ol>
+<p>ولو بتعمل بطاقات لمجموعة الفصل، اختار خلفية واحدة لكل البطاقات عشان يبقى ليهم شكل موحد، وحدد مقاس واحد، فالمنشورات تبان من نفس العائلة وانت بتنشر.</p>
+<p>والاستخدام المدرسي: كارت دعوة لاجتماع أولياء الأمور، أو بطاقة تحفيز لتلميذ، أو صورة في مجموعة الفصل فيها موعد الامتحان. وكل صورة بتطلع وفيها اسمك أسفلها، فالمصدر معروف دايمًا.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>أقدر أستخدم صورة خلفية من عندي؟</summary><p>لأ، الأداة فيها خلفيات جاهزة بس، عشان الصورة تطلع نضيفة وسريعة ومن غير مشاكل حقوق.</p></details>
+<details><summary>النص العربي بيطلع متقطع الحروف؟</summary><p>لأ، الصورة بتترسم على المتصفح اللي بيعرف يوصل الحروف العربية صح، فالنص بيطلع متصل زي ما هو.</p></details>
+<details><summary>أقدر أشيل اسم «© جمال أيمن» من الصورة؟</summary><p>لأ، التوقيع بيتحط تلقائيًا، وهو اللي بيحفظ حق الصورة.</p></details>
+<details><summary>الصورة بتنزل بجودة عالية؟</summary><p>أيوه، بتنزل بنفس مقاس المعاينة بالظبط، فتنفع للنشر على السوشيال ميديا والطباعة الصغيرة.</p></details>
+<details><summary>النص الطويل بيطلع صغير؟</summary><p>لو النص كتير، قسّمه على صورتين، أو اختار مقاس الستوري اللي بياخد نص أكتر.</p></details><details><summary>الصورة بتنزل امتداد إيه؟</summary><p>الصورة بتنزل بصيغة PNG، ودي اللي بتخلي النص واضح ومن غير تشويش في الواتساب وفيسبوك.</p></details><details><summary>أقدر أعمل صورة فيها اسمي أو اسم المدرسة؟</summary><p>أيوه، اكتب الاسم في آخر النص، أو في سطر تحت النص، وهيطلع جزء من الصورة مع توقيع «© جمال أيمن» في الأسفل.</p></details>
+<details><summary>المعاينة بتاخد وقت على موبايل ضعيف؟</summary><p>المعاينة بتتحدث وانت بتغيّر الإعدادات، ولو الموبايل بطيء، غيّر النص الأول وبعدها المقاس والخلفية.</p></details>
+</section>
 
 </main>
 

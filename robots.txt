@@ -2,3 +2,4 @@ User-agent: *
 Disallow: /ilmara-7q4k/
 Disallow: /bla-leil/
 Allow: /
+Sitemap: https://gamal215.github.io/tools/sitemap.xml

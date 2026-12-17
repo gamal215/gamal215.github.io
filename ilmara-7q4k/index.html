@@ -139,9 +139,10 @@ body{min-height:100dvh}
      instead of leaving the page waiting for ever. 12s is the ceiling for one attempt; after that
      one automatic retry, and then the button. The source runs from a Blob URL, same page, same
      origin, so the bundle behaves exactly as it did as a plain script. */
-  var REQ_MS = 12000;
+  var REQ_MS = 8000;
   function load() {
     attempt++;
+    armDeadline();
     var url = 'app.js' + (attempt > 1 ? '?r=' + attempt + '-' + Date.now() : '');
     if (!window.fetch || !window.Blob) {          /* very old browser: plain script tag */
       var tag = document.createElement('script');
@@ -189,14 +190,19 @@ body{min-height:100dvh}
   setTimeout(slowHint, 6000);
 
   /* Nothing can leave the splash up for ever: past this point the player gets a button, not a
-     dead screen. This is a deadline, not a reload: the page never reloads itself. */
-  setTimeout(function () {
-    if (done || failed || root.childElementCount > 0) return;
-    rec('stall', 'no render at t=' + (Date.now() - t0));
-    sub.textContent = 'التحميل واقف';
-    note.textContent = 'الملف ما وصلش للآخر. اضغط أعد المحاولة.';
-    retryBtn.hidden = false;
-  }, 20000);
+     dead screen. The clock belongs to the attempt, so a retry that is still downloading never
+     turns into a failure screen mid-progress. This is a deadline, not a reload. */
+  var stallTimer = null;
+  function armDeadline() {
+    clearTimeout(stallTimer);
+    stallTimer = setTimeout(function () {
+      if (done || failed || root.childElementCount > 0) return;
+      rec('stall', 'no render at t=' + (Date.now() - t0));
+      sub.textContent = 'التحميل واقف';
+      note.textContent = 'الملف ما وصلش للآخر. اضغط أعد المحاولة.';
+      retryBtn.hidden = false;
+    }, 20000);
+  }
 
   /* ?fps=1 puts a live frame counter on screen, for reading the real number on a real phone. */
   if (/(^|[?&])fps=1/.test(location.search)) {

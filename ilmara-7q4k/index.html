@@ -139,8 +139,8 @@ body{min-height:100dvh}
      instead of leaving the page waiting for ever. 12s is the ceiling for one attempt; after that
      one automatic retry, and then the button. The source runs from a Blob URL, same page, same
      origin, so the bundle behaves exactly as it did as a plain script. */
-  var REQ_MS = 8000;
-  var BUILD = '2026-12-18-13';   /* bump on every app.js change: the bundle URL carries it, so no player keeps an old copy */
+  var REQ_MS = 18000;
+  var BUILD = '2026-12-18-14';   /* bump on every app.js change: the bundle URL carries it, so no player keeps an old copy */
   function load() {
     attempt++;
     armDeadline();
@@ -202,7 +202,7 @@ body{min-height:100dvh}
       sub.textContent = 'التحميل واقف';
       note.textContent = 'الملف ما وصلش للآخر. اضغط أعد المحاولة.';
       retryBtn.hidden = false;
-    }, 20000);
+    }, 40000);
   }
 
   /* Frame counter is hidden by default: it only appears with ?fps=1, or after three quick

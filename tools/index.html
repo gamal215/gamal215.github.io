@@ -38,9 +38,9 @@
       <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
     </a>
     <nav aria-label="روابط">
-      <a href="#teacher">للمدرس</a>
-      <a href="#files">ملفات</a>
-      <a href="#text">نصوص</a>
+      <a href="#attendance">الحضور</a>
+      <a href="#prep">التحضير</a>
+      <a href="#text">النصوص</a>
       <a href="https://t.me/noor_primary">قناة نور</a>
     </nav>
   </div>
@@ -61,88 +61,104 @@
     <p class="sres" id="sres" aria-live="polite" hidden></p>
   </section>
 
-  <h2 class="sec" id="teacher">للمدرس</h2>
+  <h2 class="sec" id="attendance">الحضور والغياب والمتابعة</h2>
   <ul class="grid">
-    <li class="card" data-kw="ورقة عمل شيت مذكرة اختبار امتحان اسئلة طباعة بنود">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4H7z"/><path d="M5 7h14v14H5z"/><path d="M8 12h8M8 16h5"/></svg> مذكرة وورقة عمل</h3>
-      <p>اكتب الأسئلة سطر سطر، واختار أسطر الإجابة، واطبع ورقة A4 جاهزة.</p>
-      <a class="go" href="worksheet.html">افتح الأداة ←</a>
-    </li>
-    <li class="card" data-kw="اختيار من متعدد اسئلة امتحان مفتاح اجابة كويز تدريب">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 12h9M4 18h5"/><path d="M16 15l2 2 3-3"/></svg> مولّد أسئلة اختيار من متعدد</h3>
-      <p>الصق نص الدرس وتطلع ورقة أسئلة بأربع اختيارات ومفتاح إجابة.</p>
-      <a class="go" href="mcq.html">افتح الأداة ←</a>
-    </li>
-    <li class="card" data-kw="تحضير مذكرة درس اهداف وسائل خطوات تقويم حصة">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h3"/></svg> مذكرة تحضير درس</h3>
-      <p>أهداف ووسائل وخطوات وتقويم، على ورقة A4 واحدة جاهزة للطباعة.</p>
-      <a class="go" href="lesson.html">افتح الأداة ←</a>
-    </li>
-    <li class="card" data-kw="خط كتابة تدريب سطور حروف املاء تلاميذ">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M4 14h16"/><path d="M17 3l3.5 3.5-9 9H8v-3.5z"/></svg> ورقة تدريب على الكتابة</h3>
-      <p>سطور جاهزة للطباعة، ونموذج باهت في أول كل سطر يكتب التلميذ وراه.</p>
-      <a class="go" href="handwriting.html">افتح الأداة ←</a>
-    </li>
-    <li class="card" data-kw="عشوائي قرعة اسماء طلاب اختيار توزيع">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l9 10h4"/><path d="M3 17h4l9-10h4"/><path d="M17 4l3 3-3 3"/><path d="M17 14l3 3-3 3"/></svg> اختيار طالب عشوائي</h3>
-      <p>أسماء الفصل مرة واحدة، وكل ضغطة تطلعلك طالب من غير تكرار.</p>
-      <a class="go" href="picker.html">افتح الأداة ←</a>
-    </li>
-    <li class="card" data-kw="مؤقت وقت عد تنازلي ساعة حصة سبورة">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg> مؤقّت الحصة</h3>
-      <p>أرقام كبيرة للسبورة أو الموبايل، بيرن في آخر الوقت.</p>
-      <a class="go" href="timer.html">افتح الأداة ←</a>
-    </li>
-    <li class="card" data-kw="بطاقات مراجعة فلاش كروت قص توزيع مصطلحات">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="14" rx="2"/><path d="M8 9h5M8 13h3"/><path d="M18 8v11a2 2 0 0 1-2 2H7"/></svg> بطاقات مراجعة للطباعة</h3>
-      <p>كلمة ومعناها في كل بطاقة، على ورقة A4 تتقص وتتوزع.</p>
-      <a class="go" href="cards.html">افتح الأداة ←</a>
-    </li>
-    <li class="card" data-kw="تقسيم كشف درجات اكسل csv ملفات لكل طالب فصل">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11M3 14.5h18"/></svg> تقسيم كشوف الدرجات</h3>
-      <p>كشف Excel أو CSV واحد يطلع ملف لكل طالب أو لكل فصل.</p>
-      <a class="go" href="grades.html">افتح الأداة ←</a>
-    </li>
-    <li class="card" data-kw="حاسبة متوسط نسبة نجاح تقديرات درجات احصائيات">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12 15V7M16 15v-6"/></svg> حاسبة درجات الفصل</h3>
-      <p>الصق الدرجات، واعرف المتوسط ونسبة النجاح وتوزيع التقديرات.</p>
-      <a class="go" href="grades-calc.html">افتح الأداة ←</a>
-    </li>
-    <li class="card" data-kw="كشف حضور غياب متابعة واجب اسماء الفصل جدول توقيع">
+<li class="card" data-kw="كشف حضور غياب متابعة واجب اسماء الفصل جدول توقيع">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16"/><path d="M13 13l1.6 1.6L17.5 12"/></svg> كشف الحضور والمتابعة</h3>
       <p>أسماء الفصل وأعمدة أيام الشهر، كشف A4 تكمّل فيه الحضور والواجب بالقلم.</p>
       <a class="go" href="attendance.html">افتح الأداة ←</a>
     </li>
-    <li class="card" data-kw="جدول حصص اسبوع ايام مواد خانات">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9M15 10v9"/></svg> جدول الحصص</h3>
-      <p>جدول أسبوعي تكتب فيه المادة والفصل، ويطلع ورقة A4 واحدة.</p>
-      <a class="go" href="timetable.html">افتح الأداة ←</a>
+  </ul>
+
+  <h2 class="sec" id="grades">الدرجات والتقييم</h2>
+  <ul class="grid">
+<li class="card" data-kw="تقسيم كشف درجات اكسل csv ملفات لكل طالب فصل">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11M3 14.5h18"/></svg> تقسيم كشوف الدرجات</h3>
+      <p>كشف Excel أو CSV واحد يطلع ملف لكل طالب أو لكل فصل.</p>
+      <a class="go" href="grades.html">افتح الأداة ←</a>
     </li>
-    <li class="card" data-kw="شهادة تقدير تكريم تفوق تلميذ">
+<li class="card" data-kw="حاسبة متوسط نسبة نجاح تقديرات درجات احصائيات">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12 15V7M16 15v-6"/></svg> حاسبة درجات الفصل</h3>
+      <p>الصق الدرجات، واعرف المتوسط ونسبة النجاح وتوزيع التقديرات.</p>
+      <a class="go" href="grades-calc.html">افتح الأداة ←</a>
+    </li>
+<li class="card" data-kw="شهادة تقدير تكريم تفوق تلميذ">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8 13l-1 8 5-2 5 2-1-8"/></svg> شهادات التقدير</h3>
       <p>شهادة A4 أفقية باسم التلميذ وسبب التكريم، جاهزة للطباعة.</p>
       <a class="go" href="certificate.html">افتح الأداة ←</a>
     </li>
   </ul>
 
+  <h2 class="sec" id="prep">التحضير والخطط</h2>
+  <ul class="grid">
+<li class="card" data-kw="تحضير مذكرة درس اهداف وسائل خطوات تقويم حصة">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h3"/></svg> مذكرة تحضير درس</h3>
+      <p>أهداف ووسائل وخطوات وتقويم، على ورقة A4 واحدة جاهزة للطباعة.</p>
+      <a class="go" href="lesson.html">افتح الأداة ←</a>
+    </li>
+<li class="card" data-kw="جدول حصص اسبوع ايام مواد خانات">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9M15 10v9"/></svg> جدول الحصص</h3>
+      <p>جدول أسبوعي تكتب فيه المادة والفصل، ويطلع ورقة A4 واحدة.</p>
+      <a class="go" href="timetable.html">افتح الأداة ←</a>
+    </li>
+<li class="card" data-kw="اختيار من متعدد اسئلة امتحان مفتاح اجابة كويز تدريب">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 12h9M4 18h5"/><path d="M16 15l2 2 3-3"/></svg> مولّد أسئلة اختيار من متعدد</h3>
+      <p>الصق نص الدرس وتطلع ورقة أسئلة بأربع اختيارات ومفتاح إجابة.</p>
+      <a class="go" href="mcq.html">افتح الأداة ←</a>
+    </li>
+  </ul>
+
+  <h2 class="sec" id="print">ورق مطبوع للتلاميذ</h2>
+  <ul class="grid">
+<li class="card" data-kw="ورقة عمل شيت مذكرة اختبار امتحان اسئلة طباعة بنود">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4H7z"/><path d="M5 7h14v14H5z"/><path d="M8 12h8M8 16h5"/></svg> مذكرة وورقة عمل</h3>
+      <p>اكتب الأسئلة سطر سطر، واختار أسطر الإجابة، واطبع ورقة A4 جاهزة.</p>
+      <a class="go" href="worksheet.html">افتح الأداة ←</a>
+    </li>
+<li class="card" data-kw="بطاقات مراجعة فلاش كروت قص توزيع مصطلحات">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="14" rx="2"/><path d="M8 9h5M8 13h3"/><path d="M18 8v11a2 2 0 0 1-2 2H7"/></svg> بطاقات مراجعة للطباعة</h3>
+      <p>كلمة ومعناها في كل بطاقة، على ورقة A4 تتقص وتتوزع.</p>
+      <a class="go" href="cards.html">افتح الأداة ←</a>
+    </li>
+<li class="card" data-kw="خط كتابة تدريب سطور حروف املاء تلاميذ">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M4 14h16"/><path d="M17 3l3.5 3.5-9 9H8v-3.5z"/></svg> ورقة تدريب على الكتابة</h3>
+      <p>سطور جاهزة للطباعة، ونموذج باهت في أول كل سطر يكتب التلميذ وراه.</p>
+      <a class="go" href="handwriting.html">افتح الأداة ←</a>
+    </li>
+  </ul>
+
+  <h2 class="sec" id="class">أدوات الحصة</h2>
+  <ul class="grid">
+<li class="card" data-kw="عشوائي قرعة اسماء طلاب اختيار توزيع">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l9 10h4"/><path d="M3 17h4l9-10h4"/><path d="M17 4l3 3-3 3"/><path d="M17 14l3 3-3 3"/></svg> اختيار طالب عشوائي</h3>
+      <p>أسماء الفصل مرة واحدة، وكل ضغطة تطلعلك طالب من غير تكرار.</p>
+      <a class="go" href="picker.html">افتح الأداة ←</a>
+    </li>
+<li class="card" data-kw="مؤقت وقت عد تنازلي ساعة حصة سبورة">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg> مؤقّت الحصة</h3>
+      <p>أرقام كبيرة للسبورة أو الموبايل، بيرن في آخر الوقت.</p>
+      <a class="go" href="timer.html">افتح الأداة ←</a>
+    </li>
+  </ul>
+
   <h2 class="sec" id="files">ملفات PDF والصور</h2>
   <ul class="grid">
-    <li class="card" data-kw="دمج تقسيم ملفات صفحات ضغط pdf zip">
+<li class="card" data-kw="دمج تقسيم ملفات صفحات ضغط pdf zip">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h5"/></svg> دمج وتقسيم PDF</h3>
       <p>اجمع كذا ملف في واحد، طلّع صفحات معيّنة، أو قسّم الملف.</p>
       <a class="go" href="pdf.html">افتح الأداة ←</a>
     </li>
-    <li class="card" data-kw="صور pdf تحويل تصوير شيت سبورة ملف واحد">
+<li class="card" data-kw="صور pdf تحويل تصوير شيت سبورة ملف واحد">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M17 9l4-2v10l-4-2"/></svg> صور إلى PDF</h3>
       <p>صوّر الشيت أو السبورة، وحوّل الصور لملف PDF واحد مرتب.</p>
       <a class="go" href="img2pdf.html">افتح الأداة ←</a>
     </li>
-    <li class="card" data-kw="ضغط صور تقليل حجم جودة jpg webp">
+<li class="card" data-kw="ضغط صور تقليل حجم جودة jpg webp">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg> ضغط الصور</h3>
       <p>قلّل حجم الصور قبل ما تبعتها، من غير ما تخسر وضوحها.</p>
       <a class="go" href="images.html">افتح الأداة ←</a>
     </li>
-    <li class="card" data-kw="pdf صور تحويل صفحات png jpg سكرين">
+<li class="card" data-kw="pdf صور تحويل صفحات png jpg سكرين">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><rect x="9" y="12" width="6" height="5" rx="1"/><path d="M9.5 15.5l1.5-1.5 1.5 1.5 1.5-1.5"/></svg> تحويل PDF لصور</h3>
       <p>حوّل كل صفحة من ملف PDF لصورة PNG أو JPG، تنزّلها لوحدها أو كلها مرة واحدة.</p>
       <a class="go" href="pdf2img.html">افتح الأداة ←</a>
@@ -151,32 +167,32 @@
 
   <h2 class="sec" id="text">نصوص عربية</h2>
   <ul class="grid">
-    <li class="card" data-kw="عد كلمات حروف جمل وقت قراءة القاء تعبير">
+<li class="card" data-kw="عد كلمات حروف جمل وقت قراءة القاء تعبير">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h14M5 16h9"/></svg> عدّ الكلمات والحروف</h3>
       <p>كلمات وحروف وجُمل، مع وقت القراءة والإلقاء التقريبي.</p>
       <a class="go" href="words.html">افتح الأداة ←</a>
     </li>
-    <li class="card" data-kw="تشكيل حركات اواخر كلمات اعراب قواعد">
+<li class="card" data-kw="تشكيل حركات اواخر كلمات اعراب قواعد">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c3-1 4-3 4-6 0-4 3-7 7-7h5"/><path d="M17 4l3 3-3 3"/><path d="M8 20h8"/></svg> تشكيل أواخر الكلمات</h3>
       <p>حركة آخر كل كلمة حسب القواعد، ومع كل حركة سببها.</p>
       <a class="go" href="tashkeel.html">افتح الأداة ←</a>
     </li>
-    <li class="card" data-kw="اعراب نحو جملة مبتدا خبر فاعل مفعول علامة">
+<li class="card" data-kw="اعراب نحو جملة مبتدا خبر فاعل مفعول علامة">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg> الإعراب المساعد</h3>
       <p>اكتب جملة وشوف نوع كل كلمة وإعرابها وعلامة الإعراب، مع سبب مختصر.</p>
       <a class="go" href="irab.html">افتح الأداة ←</a>
     </li>
-    <li class="card" data-kw="نص صورة بوست حكمة تصميم كارت خلفية">
+<li class="card" data-kw="نص صورة بوست حكمة تصميم كارت خلفية">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg> تحويل نص لصورة</h3>
       <p>كارت دعائي أو حكمة على خلفية تختارها، وينزل صورة جاهزة.</p>
       <a class="go" href="card.html">افتح الأداة ←</a>
     </li>
-    <li class="card" data-kw="ارقام تحويل عربي انجليزي فاصلة عشرية">
+<li class="card" data-kw="ارقام تحويل عربي انجليزي فاصلة عشرية">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3-3"/><path d="M20 15H7l3 3"/></svg> تحويل الأرقام</h3>
       <p>حوّل الأرقام العربية (٠١٢٣) لإنجليزية (0123) وبالعكس، والتحويل بيحصل وأنت بتكتب.</p>
       <a class="go" href="digits.html">افتح الأداة ←</a>
     </li>
-    <li class="card" data-kw="تفقيط مبلغ شيك ايصال كلام عملة جنيه قرش">
+<li class="card" data-kw="تفقيط مبلغ شيك ايصال كلام عملة جنيه قرش">
       <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 9-9-3-3-9 9z"/><path d="M14 6l3 3"/><path d="M4 20l1-4"/></svg> تفقيط المبالغ</h3>
       <p>اكتب المبلغ وطلعيه بالكلام العربي صح، جاهز للإيصالات والشيكات.</p>
       <a class="go" href="tafqeet.html">افتح الأداة ←</a>

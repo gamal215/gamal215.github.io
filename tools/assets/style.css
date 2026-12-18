@@ -183,3 +183,12 @@ h1,.brand{font-family:'Tajawal',"Noto Kufi Arabic",system-ui,sans-serif;letter-s
 .related ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .related a{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;font-size:.9rem;color:var(--acc);font-weight:700}
 .related a:hover{border-color:var(--acc);text-decoration:none;background:var(--acc-soft)}
+
+/* ===== الهيدر على الشاشات الضيقة ===== */
+@media(max-width:560px){
+  header.top .wrap{gap:8px}
+  .brand{font-size:1rem}
+  .brand span small{display:none}
+  .top nav{gap:11px}
+  .top nav a{font-size:.84rem}
+}

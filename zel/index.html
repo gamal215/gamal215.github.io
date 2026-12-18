@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="google" content="notranslate">
+<title>ظل</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0a0c;overflow:hidden;
+    -webkit-user-select:none;user-select:none;touch-action:none;
+    font-family:"Noto Kufi Arabic",Tahoma,sans-serif}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  canvas{display:block;background:#0b0a0c;touch-action:none}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="cv"></canvas></div>
+<script>
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+var W=360,H=800,DPR=Math.min(3,window.devicePixelRatio||1);
+function fit(){
+  var s=Math.min(window.innerWidth/W,window.innerHeight/H);
+  cv.style.width=(W*s)+'px'; cv.style.height=(H*s)+'px';
+  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize',fit); fit();
+
+var FLOOR=690;
+var G={state:'title',t:0,hold:false,run:0,beamX:120,beamDir:1,beamSpeed:120,
+       px:70,dist:0,best:0,flat:0,burn:0,sweeps:0,shake:0,stam:1,tired:0,beams:[]};
+try{G.best=parseInt(localStorage.getItem('zel_best')||'0',10)||0;}catch(e){}
+
+function reset(){
+  G.t=0;G.hold=false;G.run=0;G.beamX=100;G.beamDir=1;G.beamSpeed=150;
+  G.px=70;G.dist=0;G.flat=0;G.burn=0;G.sweeps=0;G.shake=0;G.stam=1;G.tired=0;
+  G.beams=[{x:60,d:1,s:175},{x:270,d:1,s:205}];
+}
+
+function step(dt){
+  G.t+=dt;
+  // two beams sweep the wall out of step
+  for(var bi=0;bi<G.beams.length;bi++){
+    var b=G.beams[bi];
+    b.x+=b.d*b.s*dt;
+    if(b.x>W-30){b.x=W-30;b.d=-1;G.sweeps++;}
+    if(b.x<30){b.x=30;b.d=1;G.sweeps++;}
+    b.s=Math.min(330,150+bi*35+G.sweeps*8);
+  }
+
+  // holding costs stamina: you can only stay flat for so long
+  if(G.stam<=0) G.tired=1;
+  if(G.tired && G.stam>0.35) G.tired=0;
+  var wantFlat=(G.hold && !G.tired)?1:0;
+  if(wantFlat) G.stam=Math.max(0,G.stam-dt*0.45); else G.stam=Math.min(1,G.stam+dt*0.42);
+  // hold = flatten against the wall (safe, still); release = run
+  var target=wantFlat;
+  G.flat+=(target-G.flat)*Math.min(1,dt*12);
+  if(!wantFlat && G.flat<0.55){
+    G.px+=150*dt;
+    G.dist+=150*dt;
+    if(G.px>W-70){ G.px=W-70; }
+  }
+  if(G.dist>G.best){G.best=Math.floor(G.dist);try{localStorage.setItem('zel_best',String(G.best));}catch(e){}}
+
+  // caught in the light while in the open
+  var half=34*(1-0.55*G.flat);
+  var lit=false;
+  for(var bi2=0;bi2<G.beams.length;bi2++){ if(Math.abs(G.beams[bi2].x-(G.px+10))<half) lit=true; }
+  if(G.t<2.2) lit=false;
+  if(lit && G.flat<0.72){ G.burn+=dt*2.2; G.shake=1; } else { G.burn=Math.max(0,G.burn-dt*1.2); }
+  if(G.burn>1){ G.state='over'; }
+}
+
+function drawFigure(x,y,flat,spin){
+  ctx.save(); ctx.translate(x,y);
+  var sq=1-0.42*flat;
+  ctx.fillStyle='#050507';
+  // legs
+  ctx.lineWidth=7; ctx.lineCap='round'; ctx.strokeStyle='#050507';
+  var stride=flat>0.5?0:Math.sin(G.t*14)*7;
+  ctx.beginPath(); ctx.moveTo(0,-52*sq); ctx.lineTo(-6+stride,-0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,-52*sq); ctx.lineTo(8-stride,-0); ctx.stroke();
+  // body
+  ctx.beginPath(); ctx.moveTo(0,-52*sq); ctx.lineTo(0,-92*sq); ctx.stroke();
+  // arms
+  ctx.beginPath(); ctx.moveTo(0,-84*sq); ctx.lineTo(-13,-64*sq); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,-84*sq); ctx.lineTo(13,-64*sq); ctx.stroke();
+  // head
+  ctx.beginPath(); ctx.ellipse(0,-104*sq,11,13*sq,0,0,6.283); ctx.fill();
+  ctx.restore();
+}
+
+function draw(){
+  // wall
+  var bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#0b0a0c'); bg.addColorStop(0.6,'#100e11'); bg.addColorStop(1,'#08070a');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  // bricks
+  ctx.strokeStyle='rgba(255,255,255,.045)'; ctx.lineWidth=1;
+  for(var y=120;y<FLOOR;y+=54){
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+    var off=((y/54)%2)*40;
+    for(var x=off;x<W;x+=80){ ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+54); ctx.stroke(); }
+  }
+  // floor line
+  ctx.strokeStyle='rgba(255,255,255,.10)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(0,FLOOR); ctx.lineTo(W,FLOOR); ctx.stroke();
+
+  // beams: warm cones from above
+  for(var bi3=0;bi3<G.beams.length;bi3++){
+    var bx=G.beams[bi3].x;
+    var bg2=ctx.createLinearGradient(bx,60,bx,FLOOR);
+    bg2.addColorStop(0,'rgba(255,214,150,.55)');
+    bg2.addColorStop(1,'rgba(255,196,120,.16)');
+    ctx.fillStyle=bg2;
+    ctx.beginPath();
+    ctx.moveTo(bx-8,60); ctx.lineTo(bx+8,60);
+    ctx.lineTo(bx+62,FLOOR); ctx.lineTo(bx-62,FLOOR); ctx.closePath(); ctx.fill();
+    var pl=ctx.createRadialGradient(bx,FLOOR,4,bx,FLOOR,78);
+    pl.addColorStop(0,'rgba(255,214,150,.42)'); pl.addColorStop(1,'rgba(255,214,150,0)');
+    ctx.fillStyle=pl; ctx.beginPath(); ctx.ellipse(bx,FLOOR,78,26,0,0,6.283); ctx.fill();
+    ctx.fillStyle='#1b1610'; ctx.fillRect(bx-12,44,24,14);
+    ctx.fillStyle='rgba(255,226,170,.9)'; ctx.fillRect(bx-7,56,14,4);
+  }
+
+  // figure (shake when burning)
+  var sx=G.px+(G.shake>0?Math.sin(G.t*60)*3:0);
+  drawFigure(sx,FLOOR,G.flat,0);
+
+  // heat
+  if(G.burn>0.02){
+    ctx.fillStyle='rgba(255,90,40,'+(0.20*G.burn)+')';
+    ctx.fillRect(0,0,W,H);
+  }
+
+  // hud
+  ctx.textAlign='center';
+  if(G.state==='over'){ ctx.globalAlpha=0.0; }
+  ctx.fillStyle='rgba(240,232,220,.88)';
+  ctx.font='700 26px "Noto Kufi Arabic",Tahoma,sans-serif';
+  ctx.fillText(Math.floor(G.dist)+' م',W/2,64);
+  ctx.font='500 12px "Noto Kufi Arabic",Tahoma,sans-serif';
+  ctx.fillStyle='rgba(240,232,220,.42)';
+  ctx.fillText('على الحيط',W/2,86);
+  ctx.globalAlpha=1.0;
+  ctx.fillStyle='rgba(255,255,255,.12)'; ctx.fillRect(80,104,W-160,4);
+  ctx.fillStyle=(G.tired?'rgba(255,110,80,.9)':'rgba(255,214,150,.85)');
+  ctx.fillRect(80,104,(W-160)*Math.max(0,G.stam),4);
+
+  if(G.state==='title'){
+    ctx.fillStyle='rgba(8,7,10,.62)'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#f0e8dc'; ctx.font='700 46px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('ظل',W/2,320);
+    ctx.fillStyle='rgba(240,232,220,.78)';
+    ctx.font='500 16px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('إنت ظل على حيطة، والنور بيدوّر عليك',W/2,382);
+    ctx.fillText('سيب صباعك تجري — دوس تفضل ساكن',W/2,410);
+    ctx.fillStyle='rgba(240,232,220,.9)'; ctx.font='600 18px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('ابدأ',W/2,470);
+    if(G.best>0){ctx.fillStyle='rgba(240,232,220,.5)';ctx.font='500 14px "Noto Kufi Arabic",Tahoma,sans-serif';
+      ctx.fillText('أبعد مسافة: '+G.best+' م',W/2,520);}
+  }
+  if(G.state==='over'){
+    ctx.fillStyle='rgba(8,7,10,.76)'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#ffd0a8'; ctx.font='700 40px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('اتكشف',W/2,330);
+    ctx.fillStyle='rgba(240,232,220,.85)'; ctx.font='600 22px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText(Math.floor(G.dist)+' متر',W/2,392);
+    ctx.font='500 15px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('أبعد مسافة: '+G.best+' م',W/2,432);
+    ctx.fillStyle='rgba(240,232,220,.9)'; ctx.font='600 18px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('تاني',W/2,500);
+  }
+}
+
+function down(e){
+  e.preventDefault();
+  if(G.state!=='play'){ G.state='play'; reset(); }
+  G.hold=true;
+}
+function up(e){ if(e)e.preventDefault(); G.hold=false; }
+cv.addEventListener('mousedown',down); window.addEventListener('mouseup',up);
+cv.addEventListener('touchstart',down,{passive:false}); window.addEventListener('touchend',up,{passive:false});
+window.addEventListener('keydown',function(e){if(e.code==='Space'){e.preventDefault();down(e);}});
+window.addEventListener('keyup',function(e){if(e.code==='Space')up(e);});
+
+// hooks: #bot=N measures, #t=SEC fast-forwards, #auto plays in real time
+function botStep(){
+  // hide when the beam is close ahead, otherwise run
+  var danger=false;
+  for(var i=0;i<G.beams.length;i++){ if(Math.abs(G.beams[i].x-(G.px+10))<95) danger=true; }
+  G.hold=danger;
+}
+var mbot=location.hash.match(/bot=(\d+)/);
+if(mbot){
+  var N=parseInt(mbot[1],10), res=[];
+  for(var k=0;k<N;k++){
+    G.state='play'; reset(); var el=0,d=1/60;
+    while(el<180){ botStep(); step(d); el+=d; if(G.state!=='play')break; }
+    res.push(Math.floor(G.dist));
+  }
+  var avg=res.reduce(function(a,b){return a+b;},0)/res.length;
+  document.title='DIST '+res.join(',')+' AVG '+avg.toFixed(1);
+}
+var mh=location.hash.match(/t=(\d+(?:\.\d+)?)/);
+if(location.hash.indexOf('auto')>=0){
+  G.state='play'; reset();
+  setInterval(function(){
+    if(G.state!=='play'){ G.state='play'; reset(); return; }
+    botStep();
+  },16);
+}
+if(mh && !mbot){
+  G.state='play'; reset();
+  var T=parseFloat(mh[1]), d2=1/60, el2=0;
+  while(el2<T){ botStep(); step(d2); el2+=d2; if(G.state!=='play')break; }
+}
+
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-last)/1000); last=now;
+  G.shake=Math.max(0,G.shake-dt*3);
+  if(G.state==='play') step(dt); else G.t+=dt;
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="google" content="notranslate">
+<title>خطوة</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0d14;overflow:hidden;
+    -webkit-user-select:none;user-select:none;touch-action:none;
+    font-family:"Noto Kufi Arabic",Tahoma,sans-serif}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  canvas{display:block;background:#0a0d14;touch-action:none}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="cv"></canvas></div>
+<script>
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+var W=360,H=800,DPR=Math.min(3,window.devicePixelRatio||1);
+function fit(){
+  var s=Math.min(window.innerWidth/W,window.innerHeight/H);
+  cv.style.width=(W*s)+'px'; cv.style.height=(H*s)+'px';
+  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize',fit); fit();
+
+var GRAV=1500, JUMPVY=-470;
+var G={state:'title',t:0,hold:false,charge:0,roofs:[],idx:0,score:0,best:0,cam:0,
+       p:{x:0,y:0,vx:0,vy:0,onRoof:true},stars:[],fall:0};
+try{G.best=parseInt(localStorage.getItem('khatwa_best')||'0',10)||0;}catch(e){}
+
+var GROUND=580;      // roof top line (screen space, camera-independent)
+var ROOFH=240;
+
+function makeRoof(x,w){
+  return {x:x,w:w,windows:Array.from({length:Math.max(2,Math.floor(w/46))},function(){
+    return {dx:8+Math.random()*(w-30),dy:22+Math.random()*(ROOFH-60),on:Math.random()<0.55};
+  })};
+}
+
+function reset(){
+  G.t=0;G.charge=0;G.score=0;G.idx=0;G.cam=0;G.fall=0;
+  G.roofs=[makeRoof(40,190)];
+  var x=230;
+  G.teach=3;
+  for(var i=0;i<8;i++){
+    var w=110+Math.random()*90;
+    G.roofs.push(makeRoof(x,w));
+    var gap=(i<3)?(70+Math.random()*40):(110+Math.random()*130);
+    x+=w+gap;
+  }
+  G.p={x:40+95,y:GROUND,vx:0,vy:0,onRoof:true};
+  G.stars=[]; for(var s=0;s<40;s++) G.stars.push({x:Math.random()*W,y:Math.random()*420,r:Math.random()*1.3+0.4});
+}
+
+function nextRoof(){ return G.roofs[G.idx+1]; }
+
+function step(dt){
+  G.t+=dt;
+  var p=G.p;
+  if(p.onRoof){
+    if(G.hold){ G.charge=Math.min(1,G.charge+dt*0.80); }
+    else if(G.charge>0){
+      // release: jump
+      p.onRoof=false;
+      p.vx=90+G.charge*470;
+      p.vy=JUMPVY*(0.85+0.25*G.charge);
+      G.charge=0;
+    }
+  } else {
+    var prevY=p.y;
+    p.vy+=GRAV*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
+    if(p.vy>0){
+      for(var i=0;i<G.roofs.length;i++){
+        var r=G.roofs[i];
+        if(p.x>=r.x && p.x<=r.x+r.w && prevY<=GROUND+2 && p.y>=GROUND){
+          p.y=GROUND; p.vy=0; p.vx=0; p.onRoof=true;
+          if(i>G.idx){ G.idx=i; G.score=G.idx; if(G.score>G.best){G.best=G.score;try{localStorage.setItem('khatwa_best',String(G.best));}catch(e){}} }
+          // extend the city
+          while(G.roofs.length<G.idx+9){
+            var last=G.roofs[G.roofs.length-1];
+            var w=100+Math.random()*100;
+            var gp=(G.roofs.length<4)?(70+Math.random()*40):(110+Math.random()*130);
+            G.roofs.push(makeRoof(last.x+last.w+gp,w));
+          }
+          break;
+        }
+      }
+      if(!p.onRoof && p.y>GROUND+260){
+        if(G.idx<3){
+          // teaching: put them back where they stood, no death
+          var r0=G.roofs[G.idx];
+          p.x=r0.x+r0.w/2; p.y=GROUND; p.vx=0; p.vy=0; p.onRoof=true; G.charge=0; G.fall=0;
+        } else { G.state='over'; }
+      }
+    }
+  }
+  // camera follows
+  var target=Math.max(0,p.x-58);
+  G.cam+=(target-G.cam)*Math.min(1,dt*6);
+}
+
+function drawFigure(x,y,charge,onRoof,spin){
+  ctx.save(); ctx.translate(x,y);
+  if(spin){ ctx.rotate(spin); }
+  var crouch=onRoof?charge*14:0;
+  ctx.strokeStyle='#0b0f18'; ctx.fillStyle='#0b0f18';
+  var hy=-78+crouch;
+  // legs
+  ctx.lineWidth=6; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(0,hy+34); ctx.lineTo(-10+crouch*0.4,0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,hy+34); ctx.lineTo(11-crouch*0.3,0); ctx.stroke();
+  // body
+  ctx.beginPath(); ctx.moveTo(0,hy+34); ctx.lineTo(0,hy-8); ctx.stroke();
+  // arms (back when charging)
+  ctx.beginPath(); ctx.moveTo(0,hy+2); ctx.lineTo(-10-charge*10,hy+22+crouch); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,hy+2); ctx.lineTo(11+charge*8,hy+22+crouch); ctx.stroke();
+  // head
+  ctx.beginPath(); ctx.arc(0,hy-20,13,0,6.283); ctx.fill();
+  ctx.restore();
+}
+
+function draw(){
+  // sky
+  var sky=ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#0a1020'); sky.addColorStop(0.55,'#111a2b'); sky.addColorStop(1,'#0a0d14');
+  ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
+  // stars
+  for(var i=0;i<G.stars.length;i++){
+    var s=G.stars[i];
+    ctx.fillStyle='rgba(210,225,245,'+(0.25+0.5*Math.abs(Math.sin(G.t*0.8+i)))+')';
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283); ctx.fill();
+  }
+  // moon
+  ctx.fillStyle='rgba(226,236,250,.85)';
+  ctx.beginPath(); ctx.arc(292,120,34,0,6.283); ctx.fill();
+  ctx.fillStyle='#0f1626';
+  ctx.beginPath(); ctx.arc(278,110,32,0,6.283); ctx.fill();
+
+  // rooftops
+  for(var i=0;i<G.roofs.length;i++){
+    var r=G.roofs[i], rx=r.x-G.cam;
+    if(rx>W+40||rx+r.w<-40) continue;
+    var rg=ctx.createLinearGradient(0,GROUND,0,GROUND+ROOFH);
+    rg.addColorStop(0,'#131c2b'); rg.addColorStop(1,'#080c13');
+    ctx.fillStyle=rg;
+    ctx.fillRect(rx,GROUND,r.w,ROOFH);
+    ctx.fillStyle='rgba(255,220,150,.55)';
+    for(var k=0;k<r.windows.length;k++){
+      var win=r.windows[k];
+      if(!win.on) continue;
+      ctx.fillRect(rx+win.dx,GROUND+win.dy,14,18);
+    }
+    ctx.fillStyle='rgba(170,200,240,.42)';
+    ctx.fillRect(rx,GROUND-3,r.w,3);
+  }
+
+  // charge meter above the player
+  if(G.charge>0.02){
+    var px=G.p.x-G.cam;
+    ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(px-26,GROUND-116,52,6);
+    ctx.fillStyle='rgba(255,214,140,.95)'; ctx.fillRect(px-26,GROUND-116,52*G.charge,6);
+  }
+
+  // player
+  drawFigure(G.p.x-G.cam,G.p.y,G.charge,G.p.onRoof,G.p.onRoof?0:(G.p.y-GROUND)*0.004);
+
+  // hud
+  ctx.textAlign='center';
+  ctx.fillStyle='rgba(232,240,252,.9)';
+  ctx.font='700 26px "Noto Kufi Arabic",Tahoma,sans-serif';
+  ctx.fillText(G.score+'',W/2,64);
+  ctx.font='500 12px "Noto Kufi Arabic",Tahoma,sans-serif';
+  ctx.fillStyle='rgba(232,240,252,.45)';
+  ctx.fillText('سطوح',W/2,86);
+
+  if(G.state==='title'){
+    ctx.fillStyle='rgba(6,9,16,.62)'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#e8f0fc'; ctx.font='700 46px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('خطوة',W/2,320);
+    ctx.fillStyle='rgba(232,240,252,.78)';
+    ctx.font='500 16px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('دوس وافضل دايس تشحن القفزة',W/2,382);
+    ctx.fillText('وامنع صباعك تنط',W/2,410);
+    ctx.fillStyle='rgba(232,240,252,.9)'; ctx.font='600 18px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('ابدأ',W/2,470);
+    if(G.best>0){ctx.fillStyle='rgba(232,240,252,.5)';ctx.font='500 14px "Noto Kufi Arabic",Tahoma,sans-serif';
+      ctx.fillText('أطول مسافة: '+G.best,W/2,520);}
+  }
+  if(G.state==='over'){
+    ctx.fillStyle='rgba(6,9,16,.74)'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#e8f0fc'; ctx.font='700 40px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('وقعت',W/2,330);
+    ctx.fillStyle='rgba(232,240,252,.85)'; ctx.font='600 22px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText(G.score+' سطوح',W/2,392);
+    ctx.font='500 15px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('أطول مسافة: '+G.best,W/2,432);
+    ctx.fillStyle='rgba(232,240,252,.9)'; ctx.font='600 18px "Noto Kufi Arabic",Tahoma,sans-serif';
+    ctx.fillText('تاني',W/2,500);
+  }
+}
+
+function down(e){
+  e.preventDefault();
+  if(G.state!=='play'){ G.state='play'; reset(); }
+  G.hold=true;
+}
+function up(e){ if(e)e.preventDefault(); G.hold=false; }
+cv.addEventListener('mousedown',down); window.addEventListener('mouseup',up);
+cv.addEventListener('touchstart',down,{passive:false}); window.addEventListener('touchend',up,{passive:false});
+window.addEventListener('keydown',function(e){if(e.code==='Space'){e.preventDefault();down(e);}});
+window.addEventListener('keyup',function(e){if(e.code==='Space')up(e);});
+
+// hooks: #bot=N measures, #t=SEC fast-forwards, #auto plays in real time
+var mbot=location.hash.match(/bot=(\d+)/);
+if(mbot){
+  var N=parseInt(mbot[1],10), res=[];
+  for(var k=0;k<N;k++){
+    G.state='play'; reset(); var el=0,d=1/60;
+    while(el<240){
+      // bot: charge until the predicted landing lands inside the next roof
+      var r=nextRoof();
+      if(G.p.onRoof){
+        var need=(r.x+r.w/2)-G.p.x;
+        var want=Math.max(0,Math.min(1,(need/0.63-90)/470));
+        G.hold=(G.charge<want);
+        if(Math.abs(G.charge-want)<0.02) G.hold=false;
+      }
+      step(d); el+=d; if(G.state!=='play')break;
+    }
+    res.push(G.score);
+  }
+  var avg=res.reduce(function(a,b){return a+b;},0)/res.length;
+  document.title='ROOFS '+res.join(',')+' AVG '+avg.toFixed(1);
+}
+var mh=location.hash.match(/t=(\d+(?:\.\d+)?)/);
+if(location.hash.indexOf('auto')>=0){
+  G.state='play'; reset();
+  setInterval(function(){
+    if(G.state!=='play'){ G.state='play'; reset(); return; }
+    if(G.p.onRoof){
+      var r=nextRoof(), need=(r.x+r.w/2)-G.p.x;
+      var want=Math.max(0,Math.min(1,(need/0.63-90)/470));
+      G.hold=(G.charge<want-0.02);
+    }
+  },16);
+}
+if(mh && !mbot){
+  G.state='play'; reset();
+  var T=parseFloat(mh[1]), d2=1/60, el2=0;
+  while(el2<T){
+    if(G.p.onRoof){
+      var r2=nextRoof(), need2=(r2.x+r2.w/2)-G.p.x;
+      var want2=Math.max(0,Math.min(1,(need2/0.63-90)/470));
+      G.hold=(G.charge<want2-0.02);
+    }
+    step(d2); el2+=d2; if(G.state!=='play')break;
+  }
+}
+
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(G.state==='play') step(dt); else G.t+=dt;
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

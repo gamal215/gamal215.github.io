@@ -1,0 +1,297 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  أول نسخة من الموقع: ٧ ديسمبر ٢٠٢٦.
+  Built by Gamal Ayman. First version: 7 December 2026.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كشف الحضور والمتابعة للطباعة — أدوات جمال</title>
+<meta name="description" content="اعمل كشف حضور وغياب أو متابعة واجب للفصل جاهز للطباعة: أسماء التلاميذ وأعمدة أيام الشهر على ورقة A4، من غير تسجيل.">
+<link rel="canonical" href="https://gamal215.github.io/tools/attendance.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/attendance.html">
+<meta property="og:title" content="كشف الحضور والمتابعة للطباعة — أدوات جمال">
+<meta property="og:description" content="اعمل كشف حضور وغياب أو متابعة واجب للفصل جاهز للطباعة: أسماء التلاميذ وأعمدة أيام الشهر على ورقة A4، من غير تسجيل.">
+<meta property="og:image" content="https://gamal215.github.io/tools/assets/og/attendance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="كشف الحضور والمتابعة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كشف الحضور والمتابعة للطباعة — أدوات جمال">
+<meta name="twitter:description" content="اعمل كشف حضور وغياب أو متابعة واجب للفصل جاهز للطباعة: أسماء التلاميذ وأعمدة أيام الشهر على ورقة A4، من غير تسجيل.">
+<meta name="twitter:image" content="https://gamal215.github.io/tools/assets/og/attendance.png">
+
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .at-wrap{max-width:900px;margin:20px auto 60px;padding:0 18px}
+  .at{background:#fff;color:#141414;border:1px solid #cfcfcf;border-radius:6px;padding:14px;font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif}
+  .at h2{margin:0;text-align:center;color:#0f5c55;font-size:1.3rem}
+  .at .sub{text-align:center;color:#555;font-size:.88rem;margin:2px 0 4px}
+  .at .month{text-align:center;color:#0f5c55;font-size:.9rem;font-weight:700;margin:0 0 10px}
+  table.atable{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.atable th,table.atable td{border:1px solid #9a9a9a;padding:3px 2px;text-align:center;vertical-align:middle}
+  table.atable th{background:#eaf1ef;color:#0f5c55;font-weight:700;font-size:.78rem;line-height:1.3}
+  table.atable td.name{text-align:right;padding:3px 6px;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  table.atable td.num{color:#555;font-size:.8rem;width:26px}
+  table.atable td.sum{width:44px;background:#fbfdfc}
+  table.atable tbody tr{height:34px}
+  table.atable tbody tr:nth-child(even) td{background:#fcfdfd}
+  table.atable tbody tr:nth-child(even) td.sum{background:#f7fbfa}
+  .fs-s table.atable td.name{font-size:.78rem}
+  .fs-l table.atable td.name{font-size:1rem}
+  .at .legend{margin:8px 0 0;font-size:.75rem;color:#666;text-align:center}
+  .at-foot{margin-top:10px;display:flex;justify-content:space-between;align-items:flex-end;font-size:.8rem;color:#444}
+  .at-foot .sign{border-top:1px solid #7f9a95;padding-top:3px;min-width:150px;text-align:center}
+  .at .copy{text-align:center;font-size:.65rem;color:#999;margin-top:8px}
+  @media print{
+    html,body{background:#fff}
+    @page{size:A4 portrait;margin:10mm}
+    .noprint{display:none !important}
+    .at-wrap{margin:0;padding:0;max-width:none}
+    .at{border:0;border-radius:0;padding:0}
+    table.atable th,table.atable td{padding:2px}
+    table.atable thead{display:table-header-group}
+    table.atable tbody tr{height:9mm;break-inside:avoid;page-break-inside:avoid}
+    table.atable th{font-size:8.5pt}
+    .at h2{font-size:15pt}
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://gamal215.github.io/tools/attendance.html#app","name":"كشف الحضور والمتابعة","url":"https://gamal215.github.io/tools/attendance.html","description":"اعمل كشف حضور وغياب أو متابعة واجب للفصل جاهز للطباعة: أسماء التلاميذ وأعمدة أيام الشهر على ورقة A4، من غير تسجيل.","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"أي متصفح حديث","browserRequirements":"يشتغل من غير تسجيل ومن غير إنترنت","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"جمال أيمن"},"isPartOf":{"@type":"WebSite","name":"أدوات جمال","url":"https://gamal215.github.io/tools/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"الأسماء بتتحفظ لو قفلت الصفحة؟","acceptedAnswer":{"@type":"Answer","text":"لأ، الأداة مش بتخزن حاجة. لو عايز ترجع لنفس الأسماء، احفظ نسخة PDF، أو احتفظ بقايمة الأسماء في ملف على جهازك."}},{"@type":"Question","name":"ينفع أكتب في الخانات على الموبايل؟","acceptedAnswer":{"@type":"Answer","text":"الخانات معمولة للطباعة والكتابة بالقلم. الأداة مش بتخزن علامات إلكترونية، فاطبع الكشف الأول وبعدها اكتب فيه."}},{"@type":"Question","name":"الأسماء الطويلة بتتقص في الجدول؟","acceptedAnswer":{"@type":"Answer","text":"الاسم بياخد مساحة كبيرة من عرض الورقة، ولو طويل جدًا بيتقص بنقط. اختار حجم كتابة أصغر أو اكتب الاسم الأول واسم العائلة بس."}},{"@type":"Question","name":"الكشف بيكمّل على صفحتين، ده طبيعي؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، لو الأسماء كتير. عنوان الأعمدة بيتكرر فوق كل صفحة، فتقدر تكمل الكتابة من غير لبس. ولو عايز صفحة واحدة، اختار حجم كتابة أصغر أو قلّل عدد الأعمدة."}},{"@type":"Question","name":"أقدر أضيف عمود ملاحظات؟","acceptedAnswer":{"@type":"Answer","text":"مفيش عمود ملاحظات في الكشف. لو محتاجه، اكتب الملاحظات في آخر العمود الأخير، أو اطبع ورقة ملاحظات لوحدها."}},{"@type":"Question","name":"ينفع أعمل كشف لكل فصل لوحده؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، بدّل قايمة الأسماء واسم الفصل، واطبع. كل فصل بياخد ورقة مستقلة."}}]}]}</script>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap noprint">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>كشف الحضور والمتابعة</h1>
+    <p class="lede">الصق أسماء الفصل، واختار الشهر وعدد الأيام، واطبع كشف حضور أو متابعة واجب على ورقة A4 تكمّل فيها بالقلم.</p>
+  </section>
+
+  <section class="panel">
+    <label class="fld"><span>عنوان الكشف</span>
+      <input type="text" id="a-title" value="كشف المتابعة" maxlength="50">
+    </label>
+    <label class="fld"><span>المدرسة أو الفصل</span>
+      <input type="text" id="a-sub" value="مدرسة برمبال الجديدة الابتدائية · الصف الثالث/١" maxlength="90">
+    </label>
+    <label class="fld"><span>الشهر</span>
+      <input type="text" id="a-month" value="ديسمبر ٢٠٢٦" maxlength="30">
+    </label>
+    <label class="fld"><span>اسم المعلم</span>
+      <input type="text" id="a-teacher" value="جمال أيمن" maxlength="40">
+    </label>
+    <label class="fld"><span>نوع الكشف</span>
+      <select id="a-type">
+        <option value="attend" selected>حضور وغياب</option>
+        <option value="homework">متابعة الواجب</option>
+        <option value="grades">درجات الأنشطة</option>
+        <option value="behaviour">سلوك ومشاركة</option>
+      </select>
+    </label>
+    <label class="fld"><span>عدد الأعمدة (أيام المتابعة)</span>
+      <select id="a-days">
+        <option value="5">٥</option><option value="10" selected>١٠</option><option value="15">١٥</option><option value="20">٢٠</option><option value="25">٢٥</option>
+      </select>
+    </label>
+    <label class="fld"><span>حجم الكتابة</span>
+      <select id="a-size">
+        <option value="fs-s">صغير (أسماء أكتر في الصفحة)</option>
+        <option value="fs-m" selected>وسط</option>
+        <option value="fs-l">كبير (لتلاميذ صغيرين)</option>
+      </select>
+    </label>
+    <label class="fld"><span>أسماء التلاميذ، اسم في كل سطر</span>
+      <textarea id="a-names" rows="8" style="min-height:150px">أحمد محمود
+مريم سيد
+يوسف علي
+سلمى إبراهيم
+عمر خالد</textarea>
+    </label>
+
+    <div class="row">
+      <button class="btn" id="a-print">اطبع الكشف</button>
+      <button class="btn ghost small" id="a-clear">امسح الأسماء</button>
+    </div>
+    <p class="hint">الكشف بيتطبع على A4 رأسية، والخانات فاضية تكمّل فيها بالقلم. لو الأسماء كتير، الكشف بيكمّل على صفحة تانية والعناوين بتتكرر فوق كل صفحة.</p>
+  </section>
+<section class="about noprint" aria-label="عن الأداة">
+<div class="xlinks">
+  <p class="xh">من شغل جمال أيمن</p>
+  <ul>
+    <li><a href="https://github.com/gamal215/muarib/releases" rel="noopener"><b>مُعْرِب · تطبيق أندرويد</b><span>إعراب وصرف ومقررات وتحضير دروس، يشتغل من غير إنترنت.</span></a></li>
+  </ul>
+</div>
+<div class="related">
+  <p class="rh">أدوات ليها علاقة</p>
+  <ul><li><a href="worksheet.html">مذكرة وورقة عمل</a></li><li><a href="grades.html">تقسيم كشوف الدرجات</a></li><li><a href="grades-calc.html">حاسبة درجات</a></li></ul>
+</div>
+
+<h2>إيه اللي الأداة دي بتعمله</h2>
+<p>الأداة دي بتعمل كشف متابعة جاهز للطباعة، بدل ما ترسم الجدول بإيدك في الكشكول كل شهر. بتلصق أسماء الفصل مرة واحدة، اسم في كل سطر، وبتختار الشهر وعدد الأعمدة، والأداة ترتب الأسماء في صفوف وأيام الشهر في أعمدة، وتطلع ورقة A4 تقدر تعلّقها في الفصل وتكمّل فيها بالقلم كل يوم.</p>
+<p>وفيها أربع أنواع للكشف: حضور وغياب، ومتابعة الواجب، ودرجات الأنشطة، وسلوك ومشاركة. النوع بيغيّر عنوان العمود الأخير والعلامات المكتوبة تحت الجدول، فالكشف يبقى مفهوم لأي حد يبص عليه، إنت أو الوكيل أو ولي الأمر.</p>
+<p>وبتحدد عدد الأعمدة من ٥ لـ٢٥ يوم، وحجم الكتابة صغير أو وسط أو كبير. لو عندك ٤٠ اسم، اختار «صغير» عشان الصفحة تشيلهم كلهم، ولو الفصل صغير أو التلاميذ بيحتاجوا خط واضح، اختار «كبير».</p>
+<h2>مثال عملي</h2>
+<p>مثال: فصل الصف الثالث/١ فيه ٣٢ تلميذ، وعايز كشف حضور لشهر ديسمبر. تلصق الأسماء، وتكتب في العنوان «كشف الحضور»، وفي المدرسة أو الفصل «مدرسة برمبال الجديدة الابتدائية · الصف الثالث/١»، وفي الشهر «ديسمبر ٢٠٢٦»، وتختار نوع الكشف «حضور وغياب» وعدد الأعمدة ٢٠ وحجم الكتابة «صغير».</p>
+<p>بعد كده تدوس «اطبع الكشف»، ولو الأسماء أكتر من الصفحة الكشف بيكمّل على ورقة تانية وعنوان الأعمدة بيتكرر فوق كل صفحة، فمفيش لبس وانت بتكتب. وتعلّق الورقة في الفصل، وتكتب كل يوم: ✓ للحاضر، و«غ» للغائب، و«ت» للمتأخر.</p>
+<p>ولو عايز كشف تاني لمتابعة الواجب، نفس الأسماء ونفس الخطوات، بس بدّل نوع الكشف لـ«متابعة الواجب»، والعمود الأخير يبقى «المجموع» تجمع فيه بنفسك.</p>
+<h2>خطوات الاستخدام</h2>
+<ol>
+<li>اكتب عنوان الكشف، والمدرسة أو الفصل، والشهر.</li>
+<li>اختار نوع الكشف من القايمة، عشان عنوان العمود الأخير والعلامات يتظبطوا.</li>
+<li>الصق أسماء التلاميذ في الخانة، اسم في كل سطر.</li>
+<li>اختار عدد الأعمدة وحجم الكتابة اللي يناسب عدد الأسماء.</li>
+<li>دوس «اطبع الكشف»، واقفل «الترويسة والتذييل» من نافذة الطباعة.</li>
+</ol>
+<p>ولو بتطبع كشف لكل شهر، احفظ نسخة PDF باسم الشهر والفصل، زي «حضور-٣-١-ديسمبر»، فتبقى عندك سلسلة كاملة في آخر السنة تورّي بها انتظام التلميذ لو حد سأل. ولو بتعمل الكشف دايمًا، اكتب الأسماء مرة واحدة في ملف على جهازك وانسخهم في الخانة كل شهر.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>الأسماء بتتحفظ لو قفلت الصفحة؟</summary><p>لأ، الأداة مش بتخزن حاجة. لو عايز ترجع لنفس الأسماء، احفظ نسخة PDF، أو احتفظ بقايمة الأسماء في ملف على جهازك.</p></details>
+<details><summary>ينفع أكتب في الخانات على الموبايل؟</summary><p>الخانات معمولة للطباعة والكتابة بالقلم. الأداة مش بتخزن علامات إلكترونية، فاطبع الكشف الأول وبعدها اكتب فيه.</p></details>
+<details><summary>الأسماء الطويلة بتتقص في الجدول؟</summary><p>الاسم بياخد مساحة كبيرة من عرض الورقة، ولو طويل جدًا بيتقص بنقط. اختار حجم كتابة أصغر أو اكتب الاسم الأول واسم العائلة بس.</p></details>
+<details><summary>الكشف بيكمّل على صفحتين، ده طبيعي؟</summary><p>أيوه، لو الأسماء كتير. عنوان الأعمدة بيتكرر فوق كل صفحة، فتقدر تكمل الكتابة من غير لبس. ولو عايز صفحة واحدة، اختار حجم كتابة أصغر أو قلّل عدد الأعمدة.</p></details>
+<details><summary>أقدر أضيف عمود ملاحظات؟</summary><p>مفيش عمود ملاحظات في الكشف. لو محتاجه، اكتب الملاحظات في آخر العمود الأخير، أو اطبع ورقة ملاحظات لوحدها.</p></details>
+<details><summary>ينفع أعمل كشف لكل فصل لوحده؟</summary><p>أيوه، بدّل قايمة الأسماء واسم الفصل، واطبع. كل فصل بياخد ورقة مستقلة.</p></details>
+</section>
+
+</main>
+
+<div class="at-wrap">
+  <article class="at fs-m" id="at">
+    <h2 id="s-title">كشف المتابعة</h2>
+    <p class="sub" id="s-sub">مدرسة برمبال الجديدة الابتدائية · الصف الثالث/١</p>
+    <p class="month" id="s-month">ديسمبر ٢٠٢٦</p>
+    <table class="atable" id="atable"></table>
+    <p class="legend" id="s-legend">✓ حاضر · غ غائب · ت تأخير</p>
+    <div class="at-foot">
+      <div>عدد التلاميذ: <b id="s-count">٠</b></div>
+      <div class="sign">توقيع المعلم</div>
+    </div>
+    <div class="copy">© جمال أيمن · أدوات جمال</div>
+  </article>
+</div>
+
+<footer class="noprint">
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>أدوات مجانية بالكامل. بدون إعلانات، وبدون تسجيل، وبدون أي بيانات عنك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
+
+  var LAST = {
+    attend: 'الحضور',
+    homework: 'المجموع',
+    grades: 'المجموع',
+    behaviour: 'التقييم'
+  };
+  var LEGEND = {
+    attend: '✓ حاضر · غ غائب · ت تأخير',
+    homework: '✓ تم · ن ناقص · غ غياب',
+    grades: 'اكتب درجة النشاط في الخانة',
+    behaviour: 'ممتاز · جيد · يحتاج متابعة'
+  };
+
+  function names() {
+    return $('a-names').value.split(/\r?\n/)
+      .map(function (s) { return s.trim(); })
+      .filter(function (s) { return s.length > 0; });
+  }
+
+  function build() {
+    var list = names();
+    var days = parseInt($('a-days').value, 10);
+    var type = $('a-type').value;
+
+    $('s-title').textContent = $('a-title').value || 'كشف المتابعة';
+    $('s-sub').textContent = $('a-sub').value;
+    $('s-month').textContent = $('a-month').value;
+    $('s-legend').textContent = LEGEND[type] || '';
+    $('s-count').textContent = ar(list.length);
+    $('at').className = 'at ' + $('a-size').value;
+
+    var table = $('atable');
+    table.innerHTML = '';
+
+    var thead = document.createElement('thead');
+    var hr = document.createElement('tr');
+    var thN = document.createElement('th');
+    thN.textContent = 'م';
+    thN.style.width = '26px';
+    hr.appendChild(thN);
+    var thName = document.createElement('th');
+    thName.textContent = 'اسم التلميذ';
+    thName.style.width = '30%';
+    hr.appendChild(thName);
+    for (var d = 1; d <= days; d++) {
+      var th = document.createElement('th');
+      th.textContent = ar(d);
+      hr.appendChild(th);
+    }
+    var thSum = document.createElement('th');
+    thSum.textContent = LAST[type] || 'المجموع';
+    hr.appendChild(thSum);
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    var tb = document.createElement('tbody');
+    list.forEach(function (name, i) {
+      var tr = document.createElement('tr');
+      var c1 = document.createElement('td');
+      c1.className = 'num';
+      c1.textContent = ar(i + 1);
+      tr.appendChild(c1);
+      var c2 = document.createElement('td');
+      c2.className = 'name';
+      c2.textContent = name;
+      tr.appendChild(c2);
+      for (var k = 0; k < days; k++) tr.appendChild(document.createElement('td'));
+      var cs = document.createElement('td');
+      cs.className = 'sum';
+      tr.appendChild(cs);
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+  }
+
+  ['a-title', 'a-sub', 'a-month', 'a-teacher', 'a-names'].forEach(function (id) {
+    $(id).addEventListener('input', build);
+  });
+  ['a-type', 'a-days', 'a-size'].forEach(function (id) {
+    $(id).addEventListener('change', build);
+  });
+  $('a-print').addEventListener('click', function () { window.print(); });
+  $('a-clear').addEventListener('click', function () {
+    $('a-names').value = '';
+    $('a-names').focus();
+    build();
+  });
+
+  build();
+})();
+</script>
+</body>
+</html>

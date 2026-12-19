@@ -1,0 +1,304 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  أول نسخة من الموقع: ٧ ديسمبر ٢٠٢٦.
+  Built by Gamal Ayman. First version: 7 December 2026.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توزيع المنهج للطباعة — أدوات جمال</title>
+<meta name="description" content="اعمل توزيع منهج جاهز للطباعة: اكتب الدروس، واختار أول يوم وعدد الأسابيع، والأداة تحسب تواريخ كل أسبوع وتطلعها على ورقة A4.">
+<link rel="canonical" href="https://gamal215.github.io/tools/plan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/plan.html">
+<meta property="og:title" content="توزيع المنهج للطباعة — أدوات جمال">
+<meta property="og:description" content="اعمل توزيع منهج جاهز للطباعة: اكتب الدروس، واختار أول يوم وعدد الأسابيع، والأداة تحسب تواريخ كل أسبوع وتطلعها على ورقة A4.">
+<meta property="og:image" content="https://gamal215.github.io/tools/assets/og/plan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="توزيع المنهج">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="توزيع المنهج للطباعة — أدوات جمال">
+<meta name="twitter:description" content="اعمل توزيع منهج جاهز للطباعة: اكتب الدروس، واختار أول يوم وعدد الأسابيع، والأداة تحسب تواريخ كل أسبوع وتطلعها على ورقة A4.">
+<meta name="twitter:image" content="https://gamal215.github.io/tools/assets/og/plan.png">
+
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .pl-wrap{max-width:900px;margin:20px auto 60px;padding:0 18px}
+  .pl{background:#fff;color:#141414;border:1px solid #cfcfcf;border-radius:6px;padding:14px;font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif}
+  .pl h2{margin:0;text-align:center;color:#0f5c55;font-size:1.3rem}
+  .pl .sub{text-align:center;color:#555;font-size:.88rem;margin:2px 0 2px}
+  .pl .meta{text-align:center;color:#555;font-size:.8rem;margin:0 0 10px}
+  table.ptable{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.ptable th,table.ptable td{border:1px solid #9a9a9a;padding:4px 5px;vertical-align:middle}
+  table.ptable th{background:#eaf1ef;color:#0f5c55;font-weight:700;font-size:.8rem;text-align:center}
+  table.ptable td.wk{width:34px;text-align:center;color:#0f5c55;font-weight:700}
+  table.ptable td.dt{width:78px;text-align:center;font-size:.82rem;white-space:nowrap}
+  table.ptable td.lesson{text-align:right;font-size:.9rem;line-height:1.5}
+  table.ptable td.per{width:42px;text-align:center;font-size:.85rem}
+  table.ptable td.note{width:96px}
+  table.ptable tbody tr:nth-child(even) td{background:#fcfdfd}
+  .pl .legend{margin:8px 0 0;font-size:.72rem;color:#777;text-align:center}
+  .pl-foot{margin-top:10px;display:flex;justify-content:space-between;align-items:flex-end;font-size:.8rem;color:#444}
+  .pl-foot .sign{border-top:1px solid #7f9a95;padding-top:3px;min-width:150px;text-align:center}
+  .pl .copy{text-align:center;font-size:.65rem;color:#999;margin-top:8px}
+  @media print{
+    html,body{background:#fff}
+    @page{size:A4 portrait;margin:10mm}
+    .noprint{display:none !important}
+    .pl-wrap{margin:0;padding:0;max-width:none}
+    .pl{border:0;border-radius:0;padding:0}
+    table.ptable thead{display:table-header-group}
+    table.ptable tbody tr{break-inside:avoid;page-break-inside:avoid;height:9mm}
+    table.ptable th{font-size:8.5pt}
+    .pl h2{font-size:15pt}
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://gamal215.github.io/tools/plan.html#app","name":"توزيع المنهج","url":"https://gamal215.github.io/tools/plan.html","description":"اعمل توزيع منهج جاهز للطباعة: اكتب الدروس، واختار أول يوم وعدد الأسابيع، والأداة تحسب تواريخ كل أسبوع وتطلعها على ورقة A4.","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"أي متصفح حديث","browserRequirements":"يشتغل من غير تسجيل ومن غير إنترنت","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"جمال أيمن"},"isPartOf":{"@type":"WebSite","name":"أدوات جمال","url":"https://gamal215.github.io/tools/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"التواريخ بتتحسب إزاي بالظبط؟","acceptedAnswer":{"@type":"Answer","text":"الأسبوع الأول بيبدأ من التاريخ اللي تختاره، وكل أسبوع بعده بسبعة أيام، وآخر الأسبوع بعد أربعة أيام، على أساس إن الأسبوع الدراسي من الأحد للخميس."}},{"@type":"Question","name":"عندي دروس أكتر من عدد الأسابيع، أعمل إيه؟","acceptedAnswer":{"@type":"Answer","text":"الأداة بتحط كل درس في أسبوع، فالدروس الزيادة مش هتظهر. زوّد عدد الأسابيع، أو اجمع درس ومراجعته في سطر واحد."}},{"@type":"Question","name":"ينفع أكتب أكتر من درس في أسبوع واحد؟","acceptedAnswer":{"@type":"Answer","text":"ينفع، اكتبهم في سطر واحد مفصولين بفاصلة، زي «الدرس الخامس، تدريبات الدرس الخامس»."}},{"@type":"Question","name":"التوزيع بيتحفظ لو قفلت الصفحة؟","acceptedAnswer":{"@type":"Answer","text":"لأ، مفيش حاجة بتتخزن. اطبعه أو احفظه PDF قبل ما تقفل."}},{"@type":"Question","name":"أقدر أطبع على ورق أفقي؟","acceptedAnswer":{"@type":"Answer","text":"التوزيع متظبط على A4 رأسية عشان الأعمدة تبان واضحة. لو محتاج أفقي، اختار «أفقي» من إعدادات الطابعة، والجدول هيتمدد على العرض."}},{"@type":"Question","name":"أقدر أستخدمه لتوزيع المراجعة أو خطة النشاط؟","acceptedAnswer":{"@type":"Answer","text":"ينفع، اكتب في الدروس بنود الخطة بدل أسماء الدروس، وغيّر العنوان لـ«خطة المراجعة» أو «خطة النشاط»."}}]}]}</script>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap noprint">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>توزيع المنهج</h1>
+    <p class="lede">اكتب دروس الترم سطر سطر، وحدد أول يوم دراسة وعدد الأسابيع، والأداة تحسب تواريخ كل أسبوع وتطلع التوزيع على ورقة A4 جاهزة للتسليم.</p>
+  </section>
+
+  <section class="panel">
+    <label class="fld"><span>عنوان الورقة</span>
+      <input type="text" id="p-title" value="توزيع المنهج" maxlength="50">
+    </label>
+    <label class="fld"><span>المادة والصف</span>
+      <input type="text" id="p-subject" value="اللغة العربية · الصف الثالث الابتدائي" maxlength="90">
+    </label>
+    <label class="fld"><span>الفصل الدراسي</span>
+      <select id="p-term">
+        <option selected>الفصل الدراسي الأول</option>
+        <option>الفصل الدراسي الثاني</option>
+      </select>
+    </label>
+    <label class="fld"><span>اسم المعلم</span>
+      <input type="text" id="p-teacher" value="جمال أيمن" maxlength="40">
+    </label>
+    <label class="fld"><span>أول يوم في الدراسة</span>
+      <input type="date" id="p-start" value="2026-09-20">
+    </label>
+    <label class="fld"><span>عدد الأسابيع</span>
+      <select id="p-weeks">
+        <option value="8">٨ أسابيع</option>
+        <option value="10">١٠ أسابيع</option>
+        <option value="12" selected>١٢ أسبوع</option>
+        <option value="14">١٤ أسبوع</option>
+        <option value="16">١٦ أسبوع</option>
+      </select>
+    </label>
+    <label class="fld"><span>عدد الحصص في الأسبوع</span>
+      <input type="number" id="p-periods" value="5" min="1" max="12" inputmode="numeric">
+    </label>
+    <label class="fld"><span>الدروس أو الموضوعات، سطر لكل درس (بالترتيب على الأسابيع)</span>
+      <textarea id="p-lessons" rows="9" style="min-height:170px">الوحدة الأولى: أسماء الإشارة
+تدريبات على أسماء الإشارة
+الوحدة الثانية: الضمائر
+الضمير المتصل والمنفصل
+تدريبات على الضمائر
+الوحدة الثالثة: الجملة الاسمية
+المبتدأ والخبر
+تدريبات على الجملة الاسمية
+مراجعة عامة
+اختبار نصف الترم
+الوحدة الرابعة: العدد والمعدود
+مراجعة نهائية</textarea>
+    </label>
+
+    <div class="row">
+      <button class="btn" id="p-print">اطبع التوزيع</button>
+      <button class="btn ghost small" id="p-clear">امسح الدروس</button>
+    </div>
+    <p class="hint">التواريخ بتتحسب لوحدها: كل سطر بند بياخد أسبوع، والأسبوع من أول يوم الدراسة لآخر يوم فيه. لو الدروس أقل من الأسابيع، الأسابيع الزيادة بتطلع فاضية تكتب فيها بالقلم.</p>
+  </section>
+<section class="about noprint" aria-label="عن الأداة">
+<div class="xlinks">
+  <p class="xh">من شغل جمال أيمن</p>
+  <ul>
+    <li><a href="https://github.com/gamal215/muarib/releases" rel="noopener"><b>مُعْرِب · تطبيق أندرويد</b><span>إعراب وصرف ومقررات وتحضير دروس، يشتغل من غير إنترنت.</span></a></li>
+  </ul>
+</div>
+<div class="related">
+  <p class="rh">أدوات ليها علاقة</p>
+  <ul><li><a href="lesson.html">مذكرة تحضير</a></li><li><a href="timetable.html">جدول الحصص</a></li><li><a href="attendance.html">كشف الحضور</a></li></ul>
+</div>
+
+<h2>إيه اللي الأداة دي بتعمله</h2>
+<p>الأداة دي بتعمل توزيع منهج جاهز للتسليم، بدل ما تعمل الجدول بإيدك وتحسب التواريخ كل ترم. بتكتب المادة والصف، وتختار الفصل الدراسي، وتحدد أول يوم في الدراسة وعدد الأسابيع، وبعدها تلصق الدروس سطر سطر. الأداة تحط كل درس في أسبوع، وتحسب تاريخ أول الأسبوع وآخره لوحدها.</p>
+<p>والحساب بسيط ومفهوم: الأسبوع الأول بيبدأ من التاريخ اللي كتبته، وكل أسبوع بعده بسبعة أيام، وآخر الأسبوع بعد أربعة أيام، لأن الأسبوع الدراسي في مصر من الأحد للخميس. لو مدرستك بتشتغل السبت، تعدّل التواريخ بالقلم بعد الطباعة، والأداة بتقولك ده في سطر صغير تحت الجدول.</p>
+<p>وفي الجدول ستة أعمدة: رقم الأسبوع، ومن، وإلى، والدرس أو الموضوع، وعدد الحصص، وعمود ملاحظات فاضي تكتب فيه بالقلم. ولو الدروس أقل من الأسابيع، الأسابيع الزيادة بتطلع فاضية، وده مفيد لو فيه أسابيع مراجعة أو امتحانات هتحددها بعدين.</p>
+<h2>مثال عملي</h2>
+<p>مثال: توزيع منهج اللغة العربية للصف الثالث في الترم الأول. تكتب في المادة والصف «اللغة العربية · الصف الثالث الابتدائي»، وتختار «الفصل الدراسي الأول»، وتحدد أول يوم «٢٠ سبتمبر ٢٠٢٦»، وعدد الأسابيع ١٢، وعدد الحصص في الأسبوع ٥.</p>
+<p>وبعدها تلصق الدروس: «الوحدة الأولى: أسماء الإشارة»، ثم «تدريبات على أسماء الإشارة»، ثم «الوحدة الثانية: الضمائر»، وهكذا لحد آخر درس. الأداة تحط كل سطر في أسبوع، فالأسبوع الأول يطلع من ٢٠/٩ لـ٢٤/٩ وفيه درس أسماء الإشارة، والأسبوع التاني من ٢٧/٩ لـ١/١٠، وهكذا.</p>
+<p>وبعد ما تراجع التواريخ، تدوس «اطبع التوزيع» وتسلّمه للإدارة، أو تحفظه PDF في ملف التحضير. ولو الإدارة طلبت تعديل بسيط، تغيّر سطر أو تاريخ البداية والأداة تعيد حساب الجدول كله في ثانية.</p>
+<h2>خطوات الاستخدام</h2>
+<ol>
+<li>اكتب المادة والصف، واختار الفصل الدراسي، واسم المعلم.</li>
+<li>حدد أول يوم في الدراسة من التقويم، وعدد الأسابيع، وعدد الحصص في الأسبوع.</li>
+<li>الصق الدروس أو الموضوعات، سطر لكل درس، بالترتيب اللي هتدرّس بيه.</li>
+<li>بص على التواريخ اللي طلعت، واتأكد إن أول يوم صح.</li>
+<li>دوس «اطبع التوزيع»، واقفل «الترويسة والتذييل» من نافذة الطباعة.</li>
+</ol>
+<p>ولو بتعمل توزيع لكل مادة، احفظ كل واحد PDF باسم المادة والصف والترم، زي «توزيع-عربي-٣-١»، فتلاقي كل حاجة جاهزة لو الإدارة طلبتها في أي وقت. ولو المدرسة عدّلت التقويم في نص الترم، غيّر تاريخ البداية أو عدد الأسابيع، واطبع نسخة جديدة.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>التواريخ بتتحسب إزاي بالظبط؟</summary><p>الأسبوع الأول بيبدأ من التاريخ اللي تختاره، وكل أسبوع بعده بسبعة أيام، وآخر الأسبوع بعد أربعة أيام، على أساس إن الأسبوع الدراسي من الأحد للخميس.</p></details>
+<details><summary>عندي دروس أكتر من عدد الأسابيع، أعمل إيه؟</summary><p>الأداة بتحط كل درس في أسبوع، فالدروس الزيادة مش هتظهر. زوّد عدد الأسابيع، أو اجمع درس ومراجعته في سطر واحد.</p></details>
+<details><summary>ينفع أكتب أكتر من درس في أسبوع واحد؟</summary><p>ينفع، اكتبهم في سطر واحد مفصولين بفاصلة، زي «الدرس الخامس، تدريبات الدرس الخامس».</p></details>
+<details><summary>التوزيع بيتحفظ لو قفلت الصفحة؟</summary><p>لأ، مفيش حاجة بتتخزن. اطبعه أو احفظه PDF قبل ما تقفل.</p></details>
+<details><summary>أقدر أطبع على ورق أفقي؟</summary><p>التوزيع متظبط على A4 رأسية عشان الأعمدة تبان واضحة. لو محتاج أفقي، اختار «أفقي» من إعدادات الطابعة، والجدول هيتمدد على العرض.</p></details>
+<details><summary>أقدر أستخدمه لتوزيع المراجعة أو خطة النشاط؟</summary><p>ينفع، اكتب في الدروس بنود الخطة بدل أسماء الدروس، وغيّر العنوان لـ«خطة المراجعة» أو «خطة النشاط».</p></details>
+</section>
+
+</main>
+
+<div class="pl-wrap">
+  <article class="pl" id="pl">
+    <h2 id="s-title">توزيع المنهج</h2>
+    <p class="sub" id="s-subject">اللغة العربية · الصف الثالث الابتدائي</p>
+    <p class="meta" id="s-meta">الفصل الدراسي الأول · إعداد: جمال أيمن</p>
+    <table class="ptable" id="ptable"></table>
+    <p class="legend">الأسبوع من الأحد للخميس، ولو مدرستك بتشتغل السبت عدّل التواريخ بالقلم.</p>
+    <div class="pl-foot">
+      <div>عدد الأسابيع: <b id="s-count">١٢</b></div>
+      <div class="sign">توقيع المعلم</div>
+    </div>
+    <div class="copy">© جمال أيمن · أدوات جمال</div>
+  </article>
+</div>
+
+<footer class="noprint">
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>أدوات مجانية بالكامل. بدون إعلانات، وبدون تسجيل، وبدون أي بيانات عنك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
+
+  function d2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmt(d) {
+    return ar(d2(d.getDate())) + '/' + ar(d2(d.getMonth() + 1));
+  }
+
+  function lessons() {
+    return $('p-lessons').value.split(/\r?\n/)
+      .map(function (s) { return s.trim(); })
+      .filter(function (s) { return s.length > 0; });
+  }
+
+  function build() {
+    var weeks = parseInt($('p-weeks').value, 10);
+    var periods = $('p-periods').value || '';
+    var list = lessons();
+
+    $('s-title').textContent = $('p-title').value || 'توزيع المنهج';
+    $('s-subject').textContent = $('p-subject').value;
+    $('s-meta').textContent = $('p-term').value + ' · إعداد: ' + ($('p-teacher').value || '');
+    $('s-count').textContent = ar(weeks);
+
+    var start = new Date($('p-start').value + 'T00:00:00');
+    if (isNaN(start.getTime())) start = new Date();
+
+    var table = $('ptable');
+    table.innerHTML = '';
+
+    var thead = document.createElement('thead');
+    var hr = document.createElement('tr');
+    ['الأسبوع', 'من', 'إلى', 'الدرس أو الموضوع', 'الحصص', 'ملاحظات'].forEach(function (t) {
+      var th = document.createElement('th');
+      th.textContent = t;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    var tb = document.createElement('tbody');
+    for (var i = 0; i < weeks; i++) {
+      var ws = new Date(start.getTime());
+      ws.setDate(ws.getDate() + i * 7);
+      var we = new Date(ws.getTime());
+      we.setDate(we.getDate() + 4);
+
+      var tr = document.createElement('tr');
+      var c0 = document.createElement('td');
+      c0.className = 'wk';
+      c0.textContent = ar(i + 1);
+      tr.appendChild(c0);
+
+      var c1 = document.createElement('td');
+      c1.className = 'dt';
+      c1.textContent = fmt(ws);
+      tr.appendChild(c1);
+
+      var c2 = document.createElement('td');
+      c2.className = 'dt';
+      c2.textContent = fmt(we);
+      tr.appendChild(c2);
+
+      var c3 = document.createElement('td');
+      c3.className = 'lesson';
+      c3.textContent = list[i] || '';
+      tr.appendChild(c3);
+
+      var c4 = document.createElement('td');
+      c4.className = 'per';
+      c4.textContent = list[i] ? ar(periods) : '';
+      tr.appendChild(c4);
+
+      var c5 = document.createElement('td');
+      c5.className = 'note';
+      tr.appendChild(c5);
+
+      tb.appendChild(tr);
+    }
+    table.appendChild(tb);
+  }
+
+  ['p-title', 'p-subject', 'p-teacher', 'p-start', 'p-periods', 'p-lessons'].forEach(function (id) {
+    $(id).addEventListener('input', build);
+  });
+  ['p-term', 'p-weeks'].forEach(function (id) {
+    $(id).addEventListener('change', build);
+  });
+  $('p-print').addEventListener('click', function () { window.print(); });
+  $('p-clear').addEventListener('click', function () {
+    $('p-lessons').value = '';
+    $('p-lessons').focus();
+    build();
+  });
+
+  build();
+})();
+</script>
+</body>
+</html>

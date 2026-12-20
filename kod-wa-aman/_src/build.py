@@ -1554,6 +1554,11 @@ def build_lesson_ex(lang, L):
     lab_link = ('<p><a class="btn ghost small" href="%s">%s</a></p>'
                 % (rel("lab/index.html", lang, depth) + "#" + lab_ex["id"],
                    "جرّبه في المختبر" if lang == "ar" else "Try it in the lab")) if lab_ex else ''
+    path_id = ""
+    for (li_, lvl_) in enumerate(C.LEVELS):
+        for ei_, _ep in enumerate(lvl_["episodes"]):
+            if C.READY.get((li_, ei_)) == slug:
+                path_id = "l%d-%d" % (li_, ei_ + 1)
     wr = ex.get("write")
     write_html, write_js = "", ""
     if wr:
@@ -1571,7 +1576,7 @@ def build_lesson_ex(lang, L):
             '<p data-writeresult style="margin:8px 0 0"></p>'
             '<p style="color:var(--dim);font-size:14px;margin:8px 0 0">%s</p>'
             '</div>'
-        ) % (slug, esc(",".join(wr.get("require", []))), ok_msg, bad_msg,
+        ) % (path_id, esc(",".join(wr.get("require", []))), ok_msg, bad_msg,
              ("تقريرك" if lang == "ar" else "Your report"), wr["prompt"],
              "rtl" if lang == "ar" else "ltr",
              ("تحقق من التقرير" if lang == "ar" else "Check the report"), esc(wr["hint"]))
@@ -1630,6 +1635,7 @@ document.addEventListener('DOMContentLoaded', function(){
             steps,
             ("يبدو أنك تحتاج مساعدة، فهذه أول خطوة." if lang == "ar"
              else "You look stuck, so here is the first step.")),
+        '<span data-lesson-id="%s" hidden></span>' % path_id,
         term_markup(user, FS_TREES[slug](user), ex["flag"]),
         write_html,
         '<p style="color:var(--dim);font-size:14px">%s</p>'

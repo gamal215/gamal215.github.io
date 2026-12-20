@@ -107,7 +107,7 @@
       if (!v) return out(T.usage + 'check <flag>', 'err');
       crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (d) {
         var hex = Array.prototype.map.call(new Uint8Array(d), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-        if (hex === ANSWER) { out(T.solved, 'ok'); solved = true; }
+        if (hex === ANSWER) { out(T.solved, 'ok'); solved = true; lessonMark(); }
         else { out(T.wrong, 'err'); failed(); }
         render();
       });
@@ -814,6 +814,18 @@
   var LAB = labRoot ? JSON.parse(labRoot.textContent) : null;
   var labEx = null;
   var labRan = [];
+
+  function lessonMark() {
+    var el = document.querySelector('[data-lesson-id]');
+    if (!el) return;
+    var id = el.getAttribute('data-lesson-id');
+    if (!id) return;
+    try {
+      var o = JSON.parse(localStorage.getItem('kod.progress.v1') || '{}') || {};
+      o[id] = 1;
+      localStorage.setItem('kod.progress.v1', JSON.stringify(o));
+    } catch (e) {}
+  }
 
   function labProgress() {
     try { return JSON.parse(localStorage.getItem('kod.progress.v1') || '{}') || {}; } catch (e) { return {}; }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرسالة المخفية — كود وأمان</title>
+<meta name="description" content="دورة لينكس وكالي بالعربي، مجانية، من الصفر — مع مختبر آمن وتحديات قانونية.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
+  <nav class="main"><a href="../../index.html">الرئيسية</a><a href="../../learn/index.html">المسار</a><a href="../../challenges/index.html">التحديات</a><a href="../../lab/index.html">المختبر</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></nav>
+</div></header>
+<main class="wrap">
+
+<p style="margin-top:20px"><a href="../index.html">→ كل التحديات</a></p>
+<h1>الرسالة المخفية</h1>
+<p><span class="tag">forensics</span> <span class="badge">سهل</span> <span class="badge">⏱ ٨ دقايق</span></p>
+<div class="rule warn">
+  <strong>القاعدة الذهبية:</strong> التحدي ده على بيئة إحنا بنيناها. مفيش أي هدف حقيقي هنا،
+  وممنوع تطبّق أي خطوة منه على شبكة أو جهاز مش بتاعك.
+</div>
+<p>ملف مرفق فيه بيانات مخفية وسط كلام عادي. استخرجها بأدوات لينكس الأساسية.</p>
+
+<h2>الملف</h2>
+<div class="card">
+  <p style="margin-top:0"><a class="btn small" href="message.txt" download>نزّل message.txt</a></p>
+  <p style="color:var(--dim);margin-bottom:0">ملف نصي عادي. جوّاه كلام كتير… وجواه حاجة تانية.</p>
+</div>
+<h2>تلميح</h2>
+<div class="card"><p style="margin:0">الملف نص، بس مش كل حاجة فيه مقروءة. بص على شكل النص نفسه،
+مش على معناه.</p></div>
+
+<h2>ابعت الـflag</h2>
+<div class="card">
+  <p style="margin-top:0;color:var(--dim)">الـflag شكله <code>KOD{...}</code>. بيتأكد في المتصفح،
+  مفيش أي حاجة بتتبعت لسيرفر.</p>
+  <form data-flag="2a23912d08e70e7e278d4510de41ee5dc3996bf9337f18769cf9689e6a3ca9ed" onsubmit="return checkFlag(event)">
+    <input type="text" name="flag" placeholder="KODEllipsis" autocomplete="off" spellcheck="false">
+    <p style="margin:10px 0 0"><button class="btn" type="submit">تحقّق</button>
+    <span data-result style="margin-inline-start:10px"></span></p>
+  </form>
+</div>
+<h2>لو وقفت</h2>
+<div class="card">
+  <p style="margin-top:0">اكتب سؤالك في <a href="../../community/index.html">المنتدى</a> واذكر اسم التحدي.
+  مفيش حرق للحل في التعليقات — التلميحات بس.</p>
+</div>
+
+</main>
+<footer class="site">
+  © جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. مفيش أي هدف غير مختبرك.
+</footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

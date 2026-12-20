@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إيه هو لينكس — كود وأمان</title>
+<meta name="description" content="دورة لينكس وكالي بالعربي، مجانية، من الصفر — مع مختبر آمن وتحديات قانونية.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
+  <nav class="main"><a href="../../index.html">الرئيسية</a><a href="../../learn/index.html">المسار</a><a href="../../challenges/index.html">التحديات</a><a href="../../lab/index.html">المختبر</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></nav>
+</div></header>
+<main class="wrap">
+
+<p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
+<h1>إيه هو لينكس وليه السيرفرات كلها بيه</h1>
+<p><span class="badge ready">المستوى ٠ · الحلقة ١</span> <span class="badge">١٠–١٢ دقيقة</span></p>
+
+<div class="card" style="text-align:center;color:var(--dim)">
+  مكان الفيديو — بيتحط هنا لما الحلقة تتنشر.
+</div>
+
+<h2>الخلاصة في سطرين</h2>
+<p>لينكس مش برنامج واحد، ده <strong>نظام تشغيل</strong> مبني على نواة اسمها Linux، ومعاه أدوات
+مفتوحة المصدر. أكتر من ٩٠٪ من السيرفرات اللي بتشغّل النت بتشتغل بيه، وكل أندرويد في الدنيا
+جوّاه نواة لينكس.</p>
+
+<h2>ليه كل السيرفرات بيه</h2>
+<ol>
+  <li><strong>مجاني ومفتوح.</strong> مفيش ترخيص تدفعه على كل سيرفر.</li>
+  <li><strong>بيشتغل على أي حاجة.</strong> من راوتر صغير لسيرفر ضخم.</li>
+  <li><strong>ثابت من غير ما تقفله.</strong> السيرفر بيشتغل شهور من غير إعادة تشغيل.</li>
+  <li><strong>الطرفية.</strong> كل حاجة بتتعمل بأمر مكتوب، فبتتكرر وتتأتمت.</li>
+</ol>
+
+<h2>كلام هتسمعه كتير</h2>
+<table>
+  <tr><th>الكلمة</th><th>معناها ببساطة</th></tr>
+  <tr><td>Kernel</td><td>قلب النظام: بيكلّم العتاد ويوزّع الذاكرة والعمليات.</td></tr>
+  <tr><td>Distro</td><td>توزيعة: لينكس + أدوات + طريقة تثبيت. زي أوبنتو وكالي.</td></tr>
+  <tr><td>Shell</td><td>البرنامج اللي بتكتب فيه الأوامر (bash مثلًا).</td></tr>
+  <tr><td>Terminal</td><td>الشاشة اللي جواها بتكلّم الـshell.</td></tr>
+  <tr><td>Root</td><td>المستخدم الأعلى صلاحية في النظام.</td></tr>
+</table>
+
+<h2>جرّب دلوقتي</h2>
+<p>لو عندك لينكس أو WSL، اكتب الأوامر دي واحد واحد وشوف النتيجة:</p>
+<pre><code>whoami      # انت مين
+uname -a    # إيه نظامك ونواة إيه
+uptime      # النظام شغّال من امتى
+df -h       # المساحة فاضلة قد إيه
+free -h     # الذاكرة</code></pre>
+
+<h2>التمرين</h2>
+<div class="card">
+  <ol style="margin:0">
+    <li>اكتب الأمر <code>whoami</code> — إيه اللي طلع؟ وليه مش <code>root</code>؟</li>
+    <li>اكتب <code>uptime</code> — الجهاز شغّال من كام يوم؟</li>
+    <li>اكتب <code>df -h</code> — أنهي قسم (partition) فيه مساحة أقل، وليه ده مهم؟</li>
+  </ol>
+</div>
+
+<h2>الحلقة الجاية</h2>
+<p>تنزيل أوبنتو على جهاز وهمي — أول خطوة عملية.</p>
+
+</main>
+<footer class="site">
+  © جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. مفيش أي هدف غير مختبرك.
+</footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

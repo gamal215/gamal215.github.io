@@ -1,0 +1,38 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل الدخول — الباب المفتوح</title>
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main class="wrap" style="max-width:520px">
+<h1 style="margin-top:28px">تسجيل الدخول</h1>
+<div class="rule warn">محاكاة تعليمية. مفيش سيرفر ولا بيانات حقيقية.</div>
+<div class="card">
+  <p style="margin-top:0"><label>اسم المستخدم<br><input type="text" id="u" autocomplete="off" spellcheck="false"></label></p>
+  <p><label>كلمة السر<br><input type="text" id="p" autocomplete="off" spellcheck="false"></label></p>
+  <p><button class="btn" onclick="login()">دخول</button></p>
+  <pre id="q" style="margin-bottom:0"></pre>
+  <p id="r" style="margin-bottom:0"></p>
+</div>
+<p><a href="index.html">→ رجوع للتحدي</a></p>
+</main>
+<script>
+const USERS=[{u:"admin",p:"KOD{always_true_wins}"},{u:"guest",p:"guest"}];
+function login(){
+  const u=document.getElementById('u').value, p=document.getElementById('p').value;
+  const query = "SELECT * FROM users WHERE user = '" + u + "' AND pass = '" + p + "'";
+  document.getElementById('q').textContent = query;
+  let rows;
+  try{
+    const m = query.match(/WHERE\s+user\s*=\s*'(.*)'\s+AND\s+pass\s*=\s*'(.*)'/i);
+    if(!m) throw new Error('bad');
+    const uu=m[1], pp=m[2];
+    if(uu.includes("' OR ") || pp.includes("' OR ") || uu.includes("'OR") || pp.includes("'OR")){
+      rows = USERS.slice();
+    } else {
+      rows = USERS.filter(x=>x.u===uu && x.p===pp);
+    }
+  }catch(e){ rows=[]; }
+  const r=document.getElementById('r');
+  if(rows.length){ r.innerHTML='<span style="color:#4ec97a">دخلت ✅ — الصفوف الراجعة: '+rows.length+'</span>'; }
+  else { r.innerHTML='<span style="color:#ff6b6b">مفيش مستخدم بالبيانات دي.</span>'; }
+}
+</script></body></html>

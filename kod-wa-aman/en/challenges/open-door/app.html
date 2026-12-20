@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in — The open door</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head><body>
+<main class="wrap" id="main" style="max-width:520px">
+<h1 style="margin-top:28px">Sign in</h1>
+<div class="rule warn">A teaching simulation. No server, no real data.</div>
+<div class="card">
+<p style="margin-top:0"><label>Username<br><input type="text" id="u" autocomplete="off" spellcheck="false"></label></p>
+<p><label>Password<br><input type="text" id="p" autocomplete="off" spellcheck="false"></label></p>
+<p><button class="btn" type="button" id="go">Sign in</button></p>
+<pre id="q" style="margin-bottom:0" aria-live="polite"></pre>
+<p id="r" style="margin-bottom:0" aria-live="polite"></p>
+</div>
+<p><a href="index.html">→ Back to the challenge</a> · <a href="../../../challenges/open-door/app.html" hreflang="ar" lang="ar">العربية</a></p>
+</main>
+<script>
+var USERS=[{u:"admin",p:"KOD{always_true_wins}"},{u:"guest",p:"guest"}];
+var OK="You are in ✅", BAD="No user with those details.";
+
+function login(){
+  var u=document.getElementById('u').value, p=document.getElementById('p').value;
+  var query = "SELECT * FROM users WHERE user = '" + u + "' AND pass = '" + p + "'";
+  document.getElementById('q').textContent = query;
+  var rows;
+  try{
+    var m = query.match(/WHERE\s+user\s*=\s*'(.*)'\s*AND\s+pass\s*=\s*'(.*)'/i);
+    if(!m) throw new Error('bad');
+    var uu=m[1], pp=m[2];
+    if(uu.indexOf("' OR ")>-1 || pp.indexOf("' OR ")>-1 || uu.indexOf("'OR")>-1 || pp.indexOf("'OR")>-1){
+      rows = USERS.slice();
+    } else {
+      rows = USERS.filter(function(x){ return x.u===uu && x.p===pp; });
+    }
+  }catch(e){ rows=[]; }
+  var r=document.getElementById('r');
+  if(rows.length){
+    var out = '<span style="color:#4ec97a">'+OK+'</span>';
+    rows.forEach(function(x){ out += '<pre style="margin-top:10px">user: '+x.u+'  |  pass: '+x.p+'</pre>'; });
+    r.innerHTML = out;
+  } else {
+    r.innerHTML = '<span style="color:#ff6b6b">'+BAD+'</span>';
+  }
+}
+document.getElementById('go').addEventListener('click', login);
+
+</script></body></html>

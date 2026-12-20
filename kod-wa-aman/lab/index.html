@@ -5,47 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المختبر الآمن — كود وأمان</title>
 <meta name="description" content="دورة لينكس وكالي بالعربي، مجانية، من الصفر — مع مختبر آمن وتحديات قانونية.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lab/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lab/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lab/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lab/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="المختبر الآمن — كود وأمان">
+<meta property="og:description" content="دورة لينكس وكالي بالعربي، مجانية، من الصفر — مع مختبر آمن وتحديات قانونية.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lab/index.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
 <header class="site"><div class="bar">
-  <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
-  <nav class="main"><a href="../index.html">الرئيسية</a><a href="../learn/index.html">المسار</a><a href="../challenges/index.html">التحديات</a><a href="../lab/index.html">المختبر</a><a href="../community/index.html">المنتدى</a><a href="../about/index.html">عن</a></nav>
+<a class="brand" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
+<a class="lang" href="../en/lab/index.html" hreflang="en" lang="en">English</a>
+<nav class="main" aria-label="الرئيسية"><a href="../index.html">الرئيسية</a><a href="../learn/index.html">المسار</a><a href="../challenges/index.html">التحديات</a><a href="../lab/index.html" class="on">المختبر</a><a href="../world/index.html">عالم الأمن</a><a href="../community/index.html">المنتدى</a><a href="../about/index.html">عن</a></nav>
 </div></header>
-<main class="wrap">
-
+<main class="wrap" id="main">
 <h1>مختبرك الآمن</h1>
-<div class="rule warn">
-  <strong>اقرا ده الأول.</strong> أي اختبار على شبكة أو جهاز مش بتاعك — حتى لو «تجربة صغيرة» —
-  جريمة في القانون المصري (قانون مكافحة جرائم تقنية المعلومات) وفي كل الدول تقريبًا،
-  وممكن تتحوّل لقضية وانت مش واخد بالك. كل التطبيق هنا على جهازك انت، على أجهزة وهمية جوّاه.
-</div>
+<div class="rule warn"><strong>اقرا ده الأول.</strong> أي اختبار على شبكة أو جهاز مش بتاعك — حتى لو «تجربة صغيرة» — جريمة في القانون المصري (قانون مكافحة جرائم تقنية المعلومات) وفي كل الدول تقريبًا، وممكن تتحوّل لقضية وانت مش واخد بالك. كل التطبيق هنا على جهازك انت، على أجهزة وهمية جوّاه.</div>
 <h2>إيه اللي هتحتاجه</h2>
-<ul>
-  <li>جهاز فيه ٨ جيجا رام أو أكتر (٤ ممكنة بس هتكون بطيئة).</li>
-  <li>VirtualBox — مجاني ومفتوح المصدر.</li>
-  <li>صورة أوبنتو — مجانية من الموقع الرسمي.</li>
-  <li>بعد المستوى ٣: أجهزة تدريب مخصصة للاختبار (زي DVWA وMetasploitable) بتتنزّل على نفس الجهاز الوهمي.</li>
-</ul>
+<ul><li>جهاز فيه ٨ جيجا رام أو أكتر (٤ ممكنة بس هتكون بطيئة).</li><li>VirtualBox — مجاني ومفتوح المصدر.</li><li>صورة أوبنتو — مجانية من الموقع الرسمي.</li><li>بعد المستوى ٣: أجهزة تدريب مخصصة للاختبار (زي DVWA وMetasploitable) بتتنزّل على نفس الجهاز الوهمي.</li></ul>
 <h2>الخطوات</h2>
-<ol>
-  <li>نزّل VirtualBox وثبّته.</li>
-  <li>اعمل جهاز وهمي جديد واختار صورة أوبنتو.</li>
-  <li>خد «snapshot» قبل أي تجربة — ترجّع بيه في ثانية لو خربت حاجة.</li>
-  <li>اعمل شبكة داخلية (Host-only) بين أجهزتك الوهمية: كده التجارب معزولة عن شبكتك الحقيقية.</li>
-</ol>
-<div class="rule ok">
-  <strong>قاعدة ثابتة:</strong> «مفيش هدف غير مختبرك». لو مش متأكد إن الجهاز بتاعك، متعملش أي حاجة.
-</div>
+<ol><li>نزّل VirtualBox وثبّته.</li><li>اعمل جهاز وهمي جديد واختار صورة أوبنتو.</li><li>خد «snapshot» قبل أي تجربة — ترجّع بيه في ثانية لو خربت حاجة.</li><li>اعمل شبكة داخلية (Host-only) بين أجهزتك الوهمية: كده التجارب معزولة عن شبكتك الحقيقية.</li></ol>
+<div class="rule ok"><strong>قاعدة ثابتة:</strong> «مفيش هدف غير مختبرك». لو مش متأكد إن الجهاز بتاعك، متعملش أي حاجة.</div>
 <h2>مش معاك جهاز قوي؟</h2>
-<p>ينفع تبدأ بالطرفية على أي لينكس، أو حتى WSL على ويندوز، للمستويين ٠ و١. الأجهزة الوهمية
-بتلزم من المستوى ٣.</p>
-
+<p>ينفع تبدأ بالطرفية على أي لينكس، أو حتى WSL على ويندوز، للمستويين ٠ و١. الأجهزة الوهمية بتلزم من المستوى ٣.</p>
+<p><a class="btn ghost small" href="../challenges/index.html">التحديات</a></p>
 </main>
-<footer class="site">
-  © جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. مفيش أي هدف غير مختبرك.
-</footer>
+<footer class="site"><div class="links"><a href="../learn/index.html">المسار</a><a href="../world/index.html">عالم الأمن</a><a href="../community/index.html">المنتدى</a><a href="../about/index.html">عن</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. مفيش أي هدف غير مختبرك.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · مفيش تسجيل · مفيش إعلانات</div></footer>
 <script src="../assets/app.js" defer></script>
+
 </body>
 </html>

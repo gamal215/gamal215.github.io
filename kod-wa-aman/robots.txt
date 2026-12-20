@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /kod-wa-aman/_src/
+Sitemap: https://gamal215.github.io/kod-wa-aman/sitemap.xml

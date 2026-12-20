@@ -1,0 +1,1007 @@
+# -*- coding: utf-8 -*-
+"""Static site generator for «كود وأمان» / Kod wa Aman.
+
+    python3 build.py            # writes the site next to this folder
+    python3 build.py --out DIR  # writes somewhere else
+
+Output is plain HTML/CSS/JS, no build step at runtime, no dependencies.
+"""
+import html
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import content as C
+import world as W
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE_DIR = os.path.dirname(HERE)          # .../kod-wa-aman
+BASE = C.SITE
+
+LANGS = ("ar", "en")
+LANG_ATTR = {"ar": ("ar", "rtl"), "en": ("en", "ltr")}
+
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'"
+           "%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E")
+
+BRAND_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" '
+             'stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/>'
+             '<path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg>')
+
+DESC = {
+    "ar": "دورة لينكس وكالي بالعربي، مجانية، من الصفر — مع مختبر آمن وتحديات قانونية.",
+    "en": "A free, from-scratch Linux and Kali course in Arabic and English, with a safe lab and legal challenges.",
+}
+
+
+def ui(lang, key):
+    return C.UI[lang][key]
+
+
+def abs_url(page, lang):
+    return BASE + ("" if lang == "ar" else "en/") + page
+
+
+def rel(page, lang, depth):
+    return ("../" * depth) + ("" if lang == "ar" else "en/") + page
+
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+
+def head(lang, page, title, desc, depth, extra_head=""):
+    la, dr = LANG_ATTR[lang]
+    other = "en" if lang == "ar" else "ar"
+    css = ("../" * depth) + "assets/style.css"
+    parts = [
+        "<!doctype html>",
+        '<html lang="%s" dir="%s">' % (la, dr),
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        "<title>%s</title>" % esc(title),
+        '<meta name="description" content="%s">' % esc(desc),
+        '<meta name="theme-color" content="#0d1117">',
+        '<link rel="canonical" href="%s">' % abs_url(page, lang),
+        '<link rel="alternate" hreflang="ar" href="%s">' % abs_url(page, "ar"),
+        '<link rel="alternate" hreflang="en" href="%s">' % abs_url(page, "en"),
+        '<link rel="alternate" hreflang="x-default" href="%s">' % abs_url(page, "ar"),
+        '<meta property="og:type" content="website">',
+        '<meta property="og:title" content="%s">' % esc(title),
+        '<meta property="og:description" content="%s">' % esc(desc),
+        '<meta property="og:url" content="%s">' % abs_url(page, lang),
+        '<meta property="og:locale" content="%s">' % ("ar_EG" if lang == "ar" else "en_US"),
+        '<meta name="twitter:card" content="summary">',
+        '<link rel="stylesheet" href="%s">' % css,
+        '<link rel="icon" href="%s">' % FAVICON,
+        extra_head,
+        "</head>",
+    ]
+    return "\n".join(p for p in parts if p)
+
+
+def lang_hint(lang, page, depth):
+    """A dismissible bar for visitors whose browser is in the other language."""
+    other = "en" if lang == "ar" else "ar"
+    label = C.UI[lang]["lang_hint"]
+    go = C.UI[lang]["lang_hint_go"]
+    close = C.UI[lang]["lang_hint_close"]
+    href = rel(page, other, depth)
+    return ('<div class="langbar" data-langhint hidden><div class="wrap">'
+            '<span>%s</span> <a href="%s">%s</a>'
+            '<button type="button" aria-label="%s">✕</button></div></div>'
+            % (esc(label), href, esc(go), esc(close)))
+
+
+def header(lang, page, depth, active):
+    other = "en" if lang == "ar" else "ar"
+    nav = []
+    for key, path in C.NAV:
+        cls = ' class="on"' if key == active else ""
+        nav.append('<a href="%s"%s>%s</a>' % (rel(path, lang, depth), cls, ui(lang, "nav_" + key)))
+    return "\n".join([
+        '<a class="skip" href="#main">%s</a>' % ui(lang, "skip"),
+        lang_hint(lang, page, depth) if page == "index.html" else "",
+        '<header class="site"><div class="bar">',
+        '<a class="brand" href="%s">%s<span>%s</span></a>' % (rel("index.html", lang, depth), BRAND_SVG, ui(lang, "brand")),
+        '<a class="lang" href="%s" hreflang="%s" lang="%s">%s</a>'
+        % (rel(page, other, depth), other, other, C.UI[lang]["lang_other"]),
+        '<nav class="main" aria-label="%s">%s</nav>' % (esc(ui(lang, "nav_home")), "".join(nav)),
+        "</div></header>",
+    ])
+
+
+def footer(lang, depth):
+    links = ('<div class="links">'
+             '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a>'
+             "</div>") % (
+        rel("learn/index.html", lang, depth), ui(lang, "nav_learn"),
+        rel("world/index.html", lang, depth), ui(lang, "nav_world"),
+        rel("community/index.html", lang, depth), ui(lang, "nav_community"),
+        rel("about/index.html", lang, depth), ui(lang, "nav_about"),
+    )
+    return ('<footer class="site">%s<div>%s</div><div style="margin-top:6px;font-size:13px">%s</div></footer>'
+            % (links, ui(lang, "footer"), ui(lang, "free")))
+
+
+def page_shell(lang, page, depth, active, title, desc, body, extra_head="", extra_scripts=""):
+    js = ('<script src="%s" defer></script>' % (("../" * depth) + "assets/app.js"))
+    return "\n".join([
+        head(lang, page, title, desc, depth, extra_head),
+        "<body>",
+        header(lang, page, depth, active),
+        '<main class="wrap" id="main">',
+        body,
+        "</main>",
+        footer(lang, depth),
+        js,
+        extra_scripts,
+        "</body>",
+        "</html>",
+        "",
+    ])
+
+
+def lessons_json(lang, depth):
+    """Ordered lesson list for the continue-card (read by app.js)."""
+    import json
+    items = []
+    for li, lvl in enumerate(C.LEVELS):
+        for ei, ep in enumerate(lvl["episodes"]):
+            lid = "l%d-%d" % (li, ei + 1)
+            items.append({
+                "id": lid,
+                "title": ep[0] if lang == "ar" else ep[1],
+                "href": rel("lesson/linux-01/index.html", lang, depth) if ep[4] else "",
+                "ready": 1 if ep[4] else 0,
+            })
+    return '<script type="application/json" id="kod-lessons">%s</script>' % json.dumps(items, ensure_ascii=False)
+
+
+# ------------------------------------------------------------------ home
+def build_home(lang):
+    page, depth = "index.html", (0 if lang == "ar" else 1)
+    t = C.UI[lang]
+    levels = []
+    for lvl in C.LEVELS:
+        levels.append(
+            '<div class="card lvl">'
+            '<div class="num">%s</div><div>'
+            "<h3 style=\"margin-top:0\">%s <span class=\"badge\">%s</span></h3>"
+            '<p style="margin:4px 0">%s</p>'
+            '<p style="margin:4px 0;color:var(--dim)"><strong>%s</strong> %s</p>'
+            "</div></div>" % (
+                lvl["num"] if lang == "ar" else lvl["num_en"],
+                lvl["title"] if lang == "ar" else lvl["title_en"],
+                lvl["badge"] if lang == "ar" else lvl["badge_en"],
+                lvl["desc"] if lang == "ar" else lvl["desc_en"],
+                t["after_level"], lvl["outcome"] if lang == "ar" else lvl["outcome_en"],
+            ))
+
+    ch = []
+    for c in C.CHALLENGES:
+        ch.append(
+            '<a class="card link" href="%s">'
+            '<span class="tag">%s</span>'
+            '<h3 style="margin:8px 0 4px">%s</h3>'
+            '<p style="margin:0;color:var(--dim)">%s</p>'
+            '<p style="margin:8px 0 0;color:var(--dim);font-size:14px">⏱ %s · %s</p>'
+            "</a>" % (
+                rel("challenges/%s/index.html" % c["slug"], lang, depth), c["tag"],
+                c["title"] if lang == "ar" else c["title_en"],
+                c["desc"] if lang == "ar" else c["desc_en"],
+                c["minutes"] if lang == "ar" else c["minutes_en"],
+                t[c["diff"]],
+            ))
+
+    if lang == "ar":
+        hero = """
+<section class="hero">
+  <h1>لينكس وكالي بالعربي، من الصفر — ببلاش.</h1>
+  <p class="lead">٣٨ حلقة على ٥ مستويات، مكتوبة إحنا مش منقولة. مع مختبر آمن على جهازك،
+  وتحديات قانونية على بيئتنا إحنا، وخريطة للمشهد العالمي اللي بيتكلموا عنه.</p>
+  <div class="stats">
+    <div class="stat"><b>٣٨</b>حلقة</div>
+    <div class="stat"><b>٥</b>مستويات</div>
+    <div class="stat"><b>٣</b>تحديات عملية</div>
+    <div class="stat"><b>٢</b>لغة: عربي وإنجليزي</div>
+  </div>
+  <div class="cta">
+    <a class="btn" href="learn/index.html">ابدأ المسار</a>
+    <a class="btn ghost" href="lab/index.html">جهّز مختبرك الآمن</a>
+    <a class="btn ghost" href="world/index.html">شوف خريطة عالم الأمن</a>
+  </div>
+  <div class="rule warn">
+    <strong>قبل أي حاجة:</strong> كل اللي هنا تعليمي ودفاعي. التطبيق على أي شبكة أو جهاز مش بتاعك
+    جريمة في القانون المصري وفي كل مكان. التطبيق على مختبرك انت بس.
+  </div>
+</section>"""
+        continue_card = ('<div class="card" data-continue data-continue-label="كمّل من هنا" '
+                         'data-continue-note="التقدّم بيتحفظ على جهازك انت بس. مفيش تسجيل ومفيش إيميل." '
+                         'data-open-label="افتح الحلقة"></div>')
+        faq = """
+<h2>أسئلة بتتكرر</h2>
+<div class="card">
+  <h3 style="margin-top:0">محتاج أسجّل؟</h3>
+  <p style="margin-bottom:0">لأ. مفيش تسجيل ولا إيميل. التقدّم بيتحفظ على جهازك انت، ولو مسحت بيانات المتصفح بيروح — بس مفيش حاجة بتتبعت لأي سيرفر.</p>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">محتاج جهاز قوي؟</h3>
+  <p style="margin-bottom:0">لأ للمستويين الأولين. الطرفية على أي لينكس أو WSL كفاية. الأجهزة الوهمية بتلزم من المستوى ٣، و٤ جيجا رام بتشتغل بس ببطء.</p>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">أقدر أتعلم بالإنجليزي؟</h3>
+  <p style="margin-bottom:0">أيوه — فيه زرار <strong>English</strong> فوق في كل صفحة، والموقع كله متكرر بالإنجليزي بنفس المحتوى والمسارات.</p>
+</div>"""
+        sec_path, sec_ch, sec_start = "المسار", "التحديات", "من وين تبدأ النهاردة"
+        start_card = ('<h3 style="margin-top:0">الحلقة الأولى: إيه هو لينكس وليه السيرفرات كلها بيه</h3>'
+                      "<p>١٠ دقايق تفرق معاك أكتر من عشر كورسات. ابدأ بيها وبعدها اعمل أول تمرين.</p>"
+                      '<a class="btn small" href="lesson/linux-01/index.html">افتح الحلقة</a>')
+    else:
+        hero = """
+<section class="hero">
+  <h1>Linux and Kali, from zero — free.</h1>
+  <p class="lead">38 lessons across five levels, written by us rather than copied. A safe lab on your own machine,
+  legal challenges on our own environment, and a map of the world everyone keeps talking about.</p>
+  <div class="stats">
+    <div class="stat"><b>38</b>lessons</div>
+    <div class="stat"><b>5</b>levels</div>
+    <div class="stat"><b>3</b>hands-on challenges</div>
+    <div class="stat"><b>2</b>languages: Arabic and English</div>
+  </div>
+  <div class="cta">
+    <a class="btn" href="en/learn/index.html">Start the path</a>
+    <a class="btn ghost" href="en/lab/index.html">Set up your lab</a>
+    <a class="btn ghost" href="en/world/index.html">See the security map</a>
+  </div>
+  <div class="rule warn">
+    <strong>Before anything else:</strong> everything here is educational and defensive. Testing any network or
+    device that is not yours is a crime in Egypt and almost everywhere else. Test your own lab, nothing else.
+  </div>
+</section>"""
+        continue_card = ('<div class="card" data-continue data-continue-label="Continue here" '
+                         'data-continue-note="Progress is saved on your device only. No sign-up, no email." '
+                         'data-open-label="Open lesson"></div>')
+        faq = """
+<h2>Questions people ask</h2>
+<div class="card">
+  <h3 style="margin-top:0">Do I need to sign up?</h3>
+  <p style="margin-bottom:0">No. No account, no email. Progress is stored in your browser and disappears if you clear it — nothing is sent to a server.</p>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">Do I need a powerful machine?</h3>
+  <p style="margin-bottom:0">Not for the first two levels: a terminal on any Linux install or WSL is enough. Virtual machines start to matter at level 3, and 4 GB of RAM works, slowly.</p>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">Can I read it in Arabic?</h3>
+  <p style="margin-bottom:0">Yes — the <strong>العربية</strong> button sits at the top of every page, and the whole site is mirrored in Arabic with the same lessons and paths.</p>
+</div>"""
+        sec_path, sec_ch, sec_start = "The path", "Challenges", "Start here today"
+        start_card = ('<h3 style="margin-top:0">Lesson one: what Linux is, and why every server runs it</h3>'
+                      "<p>Ten minutes that will do more for you than ten courses. Start there, then do the exercise.</p>"
+                      '<a class="btn small" href="lesson/linux-01/index.html">Open the lesson</a>')
+
+    if lang == "en":
+        hero = (hero
+                .replace('href="en/learn/index.html"', 'href="%s"' % rel("learn/index.html", lang, depth))
+                .replace('href="en/lab/index.html"', 'href="%s"' % rel("lab/index.html", lang, depth))
+                .replace('href="en/world/index.html"', 'href="%s"' % rel("world/index.html", lang, depth)))
+
+    body = "\n".join([
+        hero,
+        continue_card,
+        "<h2>%s</h2>" % sec_path,
+        "\n".join(levels),
+        '<p><a class="btn ghost small" href="%s">%s</a></p>' % (rel("learn/index.html", lang, depth), "المسار كامل" if lang == "ar" else "See the full path"),
+        "<h2>%s</h2>" % sec_ch,
+        '<div class="grid">%s</div>' % "".join(ch),
+        "<h2>%s</h2>" % sec_start,
+        '<div class="card">%s</div>' % start_card,
+        faq,
+        lessons_json(lang, depth),
+    ])
+
+    ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course",'
+          '"name":"%s","description":"%s","inLanguage":["ar","en"],'
+          '"provider":{"@type":"Person","name":"Gamal Ayman","url":"https://gamal215.github.io/"},'
+          '"isAccessibleForFree":true,"hasCourseInstance":{"@type":"CourseInstance",'
+          '"courseMode":"online","courseWorkload":"PT12H"}}</script>'
+          % (esc("كود وأمان — لينكس وكالي بالعربي" if lang == "ar" else "Kod wa Aman — Linux and Kali"),
+             esc(DESC[lang])))
+
+    title = ("لينكس وكالي بالعربي — كود وأمان" if lang == "ar"
+             else "Linux and Kali from zero — Kod wa Aman")
+    return page_shell(lang, page, depth, "home", title, DESC[lang], body, extra_head=ld)
+
+
+# ------------------------------------------------------------------ learn
+def build_learn(lang):
+    page, depth = "learn/index.html", (1 if lang == "ar" else 2)
+    t = C.UI[lang]
+    blocks = []
+    n = 0
+    for li, lvl in enumerate(C.LEVELS):
+        rows = []
+        for ei, ep in enumerate(lvl["episodes"]):
+            n += 1
+            lid = "l%d-%d" % (li, ei + 1)
+            title = ep[0] if lang == "ar" else ep[1]
+            mins = ep[2] if lang == "ar" else ep[3]
+            ready = ep[4]
+            num = ("%d" % n)
+            if ready:
+                inner = ('<a href="%s">%s</a>' % (rel("lesson/linux-01/index.html", lang, depth), esc(title)))
+                state = ('<span class="badge ready" data-state data-done-label="%s" data-todo-label="%s" '
+                         'data-todo-class="ready">%s</span>'
+                         % (t["done_label"], t["ready"], t["ready"]))
+            else:
+                inner = esc(title)
+                state = ('<span class="badge soon" data-state data-done-label="%s" data-todo-label="%s" '
+                         'data-todo-class="soon">%s</span>'
+                         % (t["done_label"], t["soon"], t["soon"]))
+            rows.append(
+                '<li data-lesson="%s" data-level="%d" data-search-text="%s">'
+                '<span class="n" aria-hidden="true">%s</span>'
+                '<span class="t">%s<span class="meta"><span>⏱ %s</span>%s</span></span>'
+                "</li>" % (lid, li, esc(title + " " + lvl["title"] + " " + lvl["title_en"]), num, inner, esc(mins), state))
+
+        blocks.append(
+            '<section data-levelblock>'
+            '<div class="lvlhead"><h2>%s %s — %s</h2>'
+            '<span class="badge">%s</span><span class="badge">%s</span></div>'
+            '<div class="progressline" data-levelbar="%d"><span>%s</span><div class="bar-track">'
+            '<div class="bar-fill"></div></div><span data-count>0 / %d</span></div>'
+            '<p style="color:var(--dim);margin:6px 0 0">%s</p>'
+            '<ul class="lessons">%s</ul></section>' % (
+                t["level_word"], lvl["num"] if lang == "ar" else lvl["num_en"],
+                esc(lvl["title"] if lang == "ar" else lvl["title_en"]),
+                lvl["badge"] if lang == "ar" else lvl["badge_en"],
+                t[lvl["diff"]],
+                li, t["progress"], len(lvl["episodes"]),
+                esc(lvl["desc"] if lang == "ar" else lvl["desc_en"]),
+                "".join(rows),
+            ))
+
+    total = sum(len(l["episodes"]) for l in C.LEVELS)
+    lead = ("امشي بالترتيب. المستوى ٠ و١ هما اللي بيخلّوا الناس يكمّلوا — مش سكيب."
+            if lang == "ar" else
+            "Take it in order. Levels 0 and 1 are what make people finish — do not skip them.")
+
+    body = "\n".join([
+        "<h1>%s</h1>" % ("مسار التعلّم" if lang == "ar" else "The learning path"),
+        '<p class="lead">%s</p>' % lead,
+        '<div class="card"><div class="progressline" data-totalbar><strong>%s</strong>'
+        '<div class="bar-track"><div class="bar-fill"></div></div>'
+        "<span data-count>0 / %d</span></div>"
+        '<p style="margin:6px 0 0;color:var(--dim);font-size:14px">%s</p></div>'
+        % (t["progress"], total, esc(t["continue_note"])),
+        '<div class="search"><div class="searchrow">'
+        '<input type="search" data-search placeholder="%s" aria-label="%s">'
+        '<span class="count"><b data-searchcount>%d</b> %s</span></div>'
+        '<p data-searchempty style="display:none;color:var(--dim)">%s</p></div>'
+        % (esc(t["search_ph"]), esc(t["search_ph"]), total, esc(t["search_count"]), esc(t["no_results"])),
+        "\n".join(blocks),
+        '<div class="rule"><strong>%s</strong> %s</div>' % (
+            ("الترتيب مش اختياري:" if lang == "ar" else "Order is not optional:"),
+            ("كل مستوى مبني على اللي قبله. لو انت عارف حاجة، اعمل تمرين المستوى بسرعة وكمّل، مش تتخطاه."
+             if lang == "ar" else
+             "Every level builds on the one before. If you already know something, do that level's exercise quickly and move on; do not skip it.")),
+    ])
+
+    title = ("مسار التعلّم — كود وأمان" if lang == "ar" else "The learning path — Kod wa Aman")
+    return page_shell(lang, page, depth, "learn", title, DESC[lang], body)
+
+
+# ------------------------------------------------------------------ lesson
+def build_lesson(lang):
+    page, depth = "lesson/linux-01/index.html", (2 if lang == "ar" else 3)
+    t = C.UI[lang]
+    L = C.LESSON1[lang]
+
+    objs = "".join("<li>%s</li>" % esc(o) for o in L["objectives"])
+
+    body_parts = []
+    for kind, val in L["body"]:
+        if kind == "pre":
+            body_parts.append("<pre><code>%s</code></pre>" % val)
+        elif kind in ("h2", "p"):
+            body_parts.append("<%s>%s</%s>" % (kind, val, kind))
+        elif kind == "ol":
+            body_parts.append("<ol>%s</ol>" % "".join("<li>%s</li>" % i for i in val))
+        elif kind == "table":
+            head_row = "".join("<th>%s</th>" % esc(c) for c in val[0])
+            rows = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % esc(c) for c in r) for r in val[1:])
+            body_parts.append("<table><tr>%s</tr>%s</table>" % (head_row, rows))
+        elif kind == "exercise":
+            body_parts.append('<div class="card"><ol style="margin:0">%s</ol></div>'
+                              % "".join("<li>%s</li>" % i for i in val))
+
+    mark = ('<div class="donebtn"><button class="btn" type="button" data-donebtn="l0-1" '
+            'aria-pressed="false" data-off-label="%s" data-on-label="%s">%s</button>'
+            '<span style="color:var(--dim);font-size:14px">%s</span></div>'
+            % (esc(t["mark_done"]), esc(t["marked"]), esc(t["mark_done"]), esc(t["continue_note"])))
+
+    body = "\n".join([
+        '<p style="margin-top:20px"><a href="%s">%s</a></p>' % (rel("learn/index.html", lang, depth), t["back_path"]),
+        "<h1>%s</h1>" % esc(L["title"]),
+        '<div class="lessonmeta"><span class="badge ready">%s</span><span class="badge">⏱ %s</span></div>'
+        % (esc(L["subtitle"]), esc(L["time"])),
+        '<div class="objectives"><h2>%s</h2><ul>%s</ul></div>'
+        % ("هتطلع من الحلقة إيه" if lang == "ar" else "What you take from this lesson", objs),
+        '<div class="card" style="text-align:center;color:var(--dim)">%s</div>' % esc(L["video_note"]),
+        "\n".join(body_parts),
+        mark,
+        '<div class="lessonnav">'
+        '<a class="btn ghost small" href="%s">%s</a>'
+        '<a class="btn ghost small is-disabled" href="#" aria-disabled="true">%s</a></div>'
+        % (rel("learn/index.html", lang, depth), t["prev_lesson"], t["next_lesson"]),
+    ])
+
+    title = ("%s — كود وأمان" % L["title"] if lang == "ar" else "%s — Kod wa Aman" % L["title"])
+    return page_shell(lang, page, depth, "learn", title, L["objectives"][0], body)
+
+
+# ------------------------------------------------------------------ challenges
+def build_challenges(lang):
+    page, depth = "challenges/index.html", (1 if lang == "ar" else 2)
+    t = C.UI[lang]
+    cards = []
+    for c in C.CHALLENGES:
+        cards.append(
+            '<a class="card link" href="%s"><span class="tag">%s</span>'
+            '<h3 style="margin:8px 0 4px">%s</h3>'
+            '<p style="margin:0;color:var(--dim)">%s</p>'
+            '<p style="margin:8px 0 0;color:var(--dim);font-size:14px">⏱ %s · %s</p></a>' % (
+                rel("challenges/%s/index.html" % c["slug"], lang, depth), c["tag"],
+                c["title"] if lang == "ar" else c["title_en"],
+                c["desc"] if lang == "ar" else c["desc_en"],
+                c["minutes"] if lang == "ar" else c["minutes_en"], t[c["diff"]]))
+
+    if lang == "ar":
+        lead = "تلات تحديات على بيئتنا إحنا. كل واحد بيعلّمك حاجة واحدة، وكلهم قانونيين بالكامل."
+        warn = ('<strong>قبل ما تبدأ:</strong> كل تحدّي هنا على مختبر إحنا بنيناه. مفيش أي هدف حقيقي، '
+                "وممنوع أي خطوة منه على شبكة حد تاني. القانون المصري بيعتبر ده جريمة، وانت مسؤول عن اللي بتعمله.")
+        h2 = "إزاي بتتحل"
+        h1 = "التحديات"
+    else:
+        lead = "Three challenges on an environment we built. Each teaches one thing, and all of them are legal."
+        warn = ('<strong>Before you start:</strong> every challenge here runs on a lab we built. There is no real target, '
+                "and no step from any of them belongs on someone else's network. Egyptian law treats that as a crime, and you are responsible for what you do.")
+        h2 = "How a challenge works"
+        h1 = "Challenges"
+
+    body = "\n".join([
+        "<h1>%s</h1>" % h1,
+        '<p class="lead">%s</p>' % lead,
+        '<div class="rule warn">%s <a href="%s">%s</a></div>'
+        % (warn, rel("lab/index.html", lang, depth), "جهّز مختبرك الآمن" if lang == "ar" else "Set up your safe lab"),
+        '<div class="grid">%s</div>' % "".join(cards),
+        "<h2>%s</h2>" % h2,
+        '<div class="card"><ol style="margin:0">%s</ol></div>'
+        % "".join("<li>%s</li>" % esc(s) for s in C.CHALLENGE_STEPS[lang]),
+    ])
+    title = ("التحديات — كود وأمان" if lang == "ar" else "Challenges — Kod wa Aman")
+    return page_shell(lang, page, depth, "challenges", title, DESC[lang], body)
+
+
+def build_challenge(lang, c):
+    page, depth = "challenges/%s/index.html" % c["slug"], (2 if lang == "ar" else 3)
+    t = C.UI[lang]
+    title = c["title"] if lang == "ar" else c["title_en"]
+    desc = c["desc"] if lang == "ar" else c["desc_en"]
+    hint = c["hint"] if lang == "ar" else c["hint_en"]
+    fname, ar_btn, en_btn, ar_note, en_note = c["file"]
+    btn = ar_btn if lang == "ar" else en_btn
+    note = ar_note if lang == "ar" else en_note
+
+    if lang == "ar":
+        golden = ('<strong>القاعدة الذهبية:</strong> التحدي ده على بيئة إحنا بنيناها. مفيش أي هدف حقيقي هنا، '
+                  "وممنوع تطبّق أي خطوة منه على شبكة أو جهاز مش بتاعك.")
+        h_file, h_hint, h_flag, h_stuck = "الملف" if c["slug"] != "open-door" else "التطبيق", "تلميح", "ابعت الـflag", "لو وقفت"
+        flag_note = "الـflag شكله <code>KOD{...}</code>. بيتأكد في المتصفح، مفيش أي حاجة بتتبعت لسيرفر."
+        ok, bad = "صح ✅ التحدي اتحل.", "مش صح. جرّب تاني."
+        stuck = ('اكتب سؤالك في <a href="%s">المنتدى</a> واذكر اسم التحدي. مفيش حرق للحل — التلميحات بس.'
+                 % rel("community/index.html", lang, depth))
+        back = "→ كل التحديات"
+        req = ""
+    else:
+        golden = ('<strong>The golden rule:</strong> this challenge runs on an environment we built. There is no real '
+                  "target here, and no step from it belongs on a network or device that is not yours.")
+        h_file, h_hint, h_flag, h_stuck = "The file" if c["slug"] != "open-door" else "The app", "Hint", "Submit the flag", "If you are stuck"
+        flag_note = "The flag looks like <code>KOD{...}</code>. It is checked in your browser; nothing is sent to a server."
+        ok, bad = "Correct ✅ Challenge solved.", "Not right. Try again."
+        stuck = ('Ask in the <a href="%s">community</a> and name the challenge. No spoilers — hints only.'
+                 % rel("community/index.html", lang, depth))
+        back = "→ All challenges"
+        req = ""
+
+    if c["slug"] == "log-trace":
+        req = ('<h2>%s</h2><div class="card"><ol style="margin:0">%s</ol>'
+               '<p style="margin-bottom:0;color:var(--dim)">%s</p></div>'
+               % (("المطلوب" if lang == "ar" else "What to find"),
+                  "".join("<li>%s</li>" % x for x in (
+                      ["لاقي عنوان IP المهاجم.", "لاقي أول طلب في محاولة الاختراق.", "اعرف إيه الخطأ في السيرفر اللي سمح للمحاولة تنجح."]
+                      if lang == "ar" else
+                      ["Find the attacker's IP address.", "Find the first request of the attack.", "Identify the server mistake that let the attempt work."])),
+                  ("الـflag شكله <code>KOD{IP}</code> — حط عنوان الـIP مكان IP." if lang == "ar"
+                   else "The flag looks like <code>KOD{IP}</code> — put the IP address where IP is.")))
+
+    file_href = rel("challenges/%s/%s" % (c["slug"], fname), lang, depth)
+    body = "\n".join([
+        '<p style="margin-top:20px"><a href="%s">%s</a></p>' % (rel("challenges/index.html", lang, depth), back),
+        "<h1>%s</h1>" % esc(title),
+        '<p><span class="tag">%s</span> <span class="badge">%s</span> <span class="badge">⏱ %s</span></p>'
+        % (c["tag"], t[c["diff"]], esc(c["minutes"] if lang == "ar" else c["minutes_en"])),
+        '<div class="rule warn">%s</div>' % golden,
+        "<p>%s</p>" % esc(desc),
+        "<h2>%s</h2>" % h_file,
+        '<div class="card"><p style="margin-top:0"><a class="btn small" href="%s"%s>%s</a></p>'
+        '<p style="color:var(--dim);margin-bottom:0">%s</p></div>'
+        % (file_href, "" if fname == "app.html" else " download", esc(btn), esc(note)),
+        req,
+        "<h2>%s</h2>" % h_hint,
+        '<div class="card"><p style="margin:0">%s</p></div>' % esc(hint),
+        "<h2>%s</h2>" % h_flag,
+        '<div class="card"><p style="margin-top:0;color:var(--dim)">%s</p>'
+        '<form data-flag="%s" data-ok="%s" data-bad="%s" onsubmit="return checkFlag(event)">'
+        '<input type="text" name="flag" placeholder="KOD{...}" autocomplete="off" spellcheck="false" aria-label="flag">'
+        '<p style="margin:10px 0 0"><button class="btn" type="submit">%s</button>'
+        '<span data-result style="margin-inline-start:10px" aria-live="polite"></span></p></form></div>'
+        % (flag_note, c["flag"], esc(ok), esc(bad), "تحقّق" if lang == "ar" else "Check"),
+        "<h2>%s</h2>" % h_stuck,
+        '<div class="card"><p style="margin:0">%s</p></div>' % stuck,
+    ])
+
+    title_full = ("%s — كود وأمان" % title if lang == "ar" else "%s — Kod wa Aman" % title)
+    return page_shell(lang, page, depth, "challenges", title_full, desc, body)
+
+
+# ------------------------------------------------------------------ lab / community / about
+LAB = {
+    "ar": {
+        "h1": "مختبرك الآمن",
+        "warn": ('<strong>اقرا ده الأول.</strong> أي اختبار على شبكة أو جهاز مش بتاعك — حتى لو «تجربة صغيرة» — '
+                 "جريمة في القانون المصري (قانون مكافحة جرائم تقنية المعلومات) وفي كل الدول تقريبًا، "
+                 "وممكن تتحوّل لقضية وانت مش واخد بالك. كل التطبيق هنا على جهازك انت، على أجهزة وهمية جوّاه."),
+        "need": "إيه اللي هتحتاجه",
+        "need_items": [
+            "جهاز فيه ٨ جيجا رام أو أكتر (٤ ممكنة بس هتكون بطيئة).",
+            "VirtualBox — مجاني ومفتوح المصدر.",
+            "صورة أوبنتو — مجانية من الموقع الرسمي.",
+            "بعد المستوى ٣: أجهزة تدريب مخصصة للاختبار (زي DVWA وMetasploitable) بتتنزّل على نفس الجهاز الوهمي.",
+        ],
+        "steps": "الخطوات",
+        "steps_items": [
+            "نزّل VirtualBox وثبّته.",
+            "اعمل جهاز وهمي جديد واختار صورة أوبنتو.",
+            "خد «snapshot» قبل أي تجربة — ترجّع بيه في ثانية لو خربت حاجة.",
+            "اعمل شبكة داخلية (Host-only) بين أجهزتك الوهمية: كده التجارب معزولة عن شبكتك الحقيقية.",
+        ],
+        "rule": ('<strong>قاعدة ثابتة:</strong> «مفيش هدف غير مختبرك». لو مش متأكد إن الجهاز بتاعك، متعملش أي حاجة.'),
+        "weak_h": "مش معاك جهاز قوي؟",
+        "weak": ("ينفع تبدأ بالطرفية على أي لينكس، أو حتى WSL على ويندوز، للمستويين ٠ و١. الأجهزة الوهمية بتلزم من المستوى ٣."),
+    },
+    "en": {
+        "h1": "Your safe lab",
+        "warn": ('<strong>Read this first.</strong> Testing any network or device that is not yours — even “a small test” — '
+                 "is a crime under Egypt's cybercrime law and in almost every country, and it can turn into a case before "
+                 "you notice. Everything you practise here happens on your own machine, inside virtual machines."),
+        "need": "What you need",
+        "need_items": [
+            "A machine with 8 GB of RAM or more (4 GB works, slowly).",
+            "VirtualBox — free and open source.",
+            "An Ubuntu image — free from the official site.",
+            "From level 3: practice targets built for testing (DVWA, Metasploitable) installed on the same virtual machine.",
+        ],
+        "steps": "The steps",
+        "steps_items": [
+            "Download VirtualBox and install it.",
+            "Create a new virtual machine and point it at the Ubuntu image.",
+            "Take a snapshot before anything you try — one second to roll back when something breaks.",
+            "Put your virtual machines on a host-only network, so experiments stay away from your real network.",
+        ],
+        "rule": ('<strong>A fixed rule:</strong> “no target but your lab”. If you are not certain the machine is yours, do nothing.'),
+        "weak_h": "No powerful machine?",
+        "weak": ("A terminal on any Linux install, or WSL on Windows, carries you through levels 0 and 1. Virtual machines matter from level 3."),
+    },
+}
+
+COMMUNITY = {
+    "ar": {
+        "h1": "المنتدى",
+        "lead": "أسئلة، حلول، وأفكار — من غير تعقيد ومن غير فلوس.",
+        "note": ('<strong>بصراحة:</strong> المنتدى لسه بيتفتح. لحد ما يبقى فيه مكان مخصص للأسئلة، '
+                 "أي سؤال بيتبعت على صفحة المشاكل في GitHub، وإحنا بنجاوب هناك."),
+        "btn": "افتح صفحة الأسئلة",
+        "rules_h": "قواعد بسيطة",
+        "rules": [
+            "مفيش حرق حلول التحديات — تلميحات بس.",
+            "مفيش أي كلام عن اختراق جهة حقيقية، ولا روابط لأسواق أو أدوات مش قانونية.",
+            "السؤال الغامض بياخد وقت أطول — اكتب اللي عملته واللي ظهرلك.",
+        ],
+        "else_h": "وفي نفس الوقت",
+        "else": [
+            ("الخريطة", "خريطة عالم الأمن: مين كان فين، وإيه اللي حصل، وإيه الدرس.", "world/index.html"),
+            ("المختبر", "جهّز بيئة آمنة على جهازك قبل أي تمرين.", "lab/index.html"),
+            ("عن الموقع", "سياسة المحتوى، ومين ورا المشروع.", "about/index.html"),
+        ],
+    },
+    "en": {
+        "h1": "Community",
+        "lead": "Questions, solutions and ideas — no friction, no money.",
+        "note": ('<strong>Straight answer:</strong> the forum is not open yet. Until there is a dedicated place for '
+                 "questions, ask on the GitHub issues page and we answer there."),
+        "btn": "Open the questions page",
+        "rules_h": "A few rules",
+        "rules": [
+            "No spoiling challenge answers — hints only.",
+            "Nothing about attacking a real organisation, and no links to markets or unlawful tools.",
+            "A vague question takes longer — write what you did and what you saw.",
+        ],
+        "else_h": "Meanwhile",
+        "else": [
+            ("The map", "The security world map: who was where, what happened, what it teaches.", "world/index.html"),
+            ("The lab", "Set up a safe environment before you practise.", "lab/index.html"),
+            ("About", "Content policy, and who is behind this.", "about/index.html"),
+        ],
+    },
+}
+
+ABOUT = {
+    "ar": {
+        "h1": "عن كود وأمان",
+        "lead": "قناة وموقع بيعليمك لينكس والأمن بالعربي، من الصفر، وببلاش.",
+        "policy_h": "سياسة المحتوى",
+        "policy": [
+            ("تعليمي ودفاعي.", "بنشرح إزاي الهجمة بتحصل عشان تحمي نفسك، مش عشان تعتدي على حد."),
+            ("مفيش هدف حقيقي.", "كل التطبيق على مختبر بيتعمل على جهازك."),
+            ("القانون.", "الاختبار على أنظمة مش بتاعتك جريمة. مفيش استثناء ومفيش «بس للتجربة»."),
+            ("الديب ويب.", "بنشرح إزاي شغال وإزاي بتتتبع فيه وإزاي تتحمى منه — مفيش روابط ولا توصيل لأي حاجة غير قانونية."),
+            ("اللغات.", "كل صفحة ليها نسخة عربية وإنجليزية، بنفس المحتوى. مفيش نسخة «أقل» من التانية."),
+        ],
+        "who_h": "مين وراه",
+        "who": ("جمال أيمن — مدرّس عربي وبيصنع محتوى تعليمي بالعربي. الموقع والقناة مشروع واحد: "
+                "الحلقة على يوتيوب، والنص والتمرين والتحدي هنا."),
+        "free": "كل حاجة هنا مجانية: مفيش اشتراك، مفيش محتوى مدفوع، ومفيش إعلانات داخل الدروس.",
+    },
+    "en": {
+        "h1": "About Kod wa Aman",
+        "lead": "A channel and a site that teach Linux and security in Arabic and English, from zero, for free.",
+        "policy_h": "Content policy",
+        "policy": [
+            ("Educational and defensive.", "We explain how an attack works so you can defend against it, not so you can use it on someone."),
+            ("No real target.", "All practice happens in a lab on your own machine."),
+            ("Law.", "Testing systems that are not yours is a crime. No exceptions, no “just trying it”."),
+            ("The dark web.", "We explain how it works, how it is traced and how to defend against it — with no links and no access to anything unlawful."),
+            ("Languages.", "Every page exists in Arabic and English with the same content. Neither is the “lesser” version."),
+        ],
+        "who_h": "Who is behind it",
+        "who": ("Gamal Ayman — an Arabic teacher who makes educational content in Arabic. The site and the channel are one project: "
+                "the episode on YouTube, the text, the exercise and the challenge here."),
+        "free": "Everything here is free: no subscription, no paid content, no ads inside lessons.",
+    },
+}
+
+
+def build_lab(lang):
+    page, depth = "lab/index.html", (1 if lang == "ar" else 2)
+    d = LAB[lang]
+    body = "\n".join([
+        "<h1>%s</h1>" % d["h1"],
+        '<div class="rule warn">%s</div>' % d["warn"],
+        "<h2>%s</h2>" % d["need"],
+        "<ul>%s</ul>" % "".join("<li>%s</li>" % esc(x) for x in d["need_items"]),
+        "<h2>%s</h2>" % d["steps"],
+        "<ol>%s</ol>" % "".join("<li>%s</li>" % esc(x) for x in d["steps_items"]),
+        '<div class="rule ok">%s</div>' % d["rule"],
+        "<h2>%s</h2>" % d["weak_h"],
+        "<p>%s</p>" % esc(d["weak"]),
+        '<p><a class="btn ghost small" href="%s">%s</a></p>'
+        % (rel("challenges/index.html", lang, depth), C.UI[lang]["nav_challenges"]),
+    ])
+    title = ("المختبر الآمن — كود وأمان" if lang == "ar" else "Your safe lab — Kod wa Aman")
+    return page_shell(lang, page, depth, "lab", title, DESC[lang], body)
+
+
+def build_community(lang):
+    page, depth = "community/index.html", (1 if lang == "ar" else 2)
+    d = COMMUNITY[lang]
+    issues = "https://github.com/gamal215/gamal215.github.io/issues/new"
+    body = "\n".join([
+        "<h1>%s</h1>" % d["h1"],
+        '<p class="lead">%s</p>' % d["lead"],
+        '<div class="card"><p style="margin-top:0">%s</p>'
+        '<p style="margin-bottom:0"><a class="btn" href="%s" rel="noopener" target="_blank">%s</a></p></div>'
+        % (d["note"], issues, d["btn"]),
+        "<h2>%s</h2>" % d["rules_h"],
+        '<div class="card"><ul style="margin:0">%s</ul></div>' % "".join("<li>%s</li>" % esc(r) for r in d["rules"]),
+        "<h2>%s</h2>" % d["else_h"],
+        '<div class="grid">%s</div>' % "".join(
+            '<a class="card link" href="%s"><h3 style="margin:0 0 4px">%s</h3>'
+            '<p style="margin:0;color:var(--dim)">%s</p></a>' % (rel(href, lang, depth), esc(t), esc(x))
+            for t, x, href in d["else"]),
+    ])
+    title = ("المنتدى — كود وأمان" if lang == "ar" else "Community — Kod wa Aman")
+    return page_shell(lang, page, depth, "community", title, DESC[lang], body)
+
+
+def build_about(lang):
+    page, depth = "about/index.html", (1 if lang == "ar" else 2)
+    d = ABOUT[lang]
+    body = "\n".join([
+        "<h1>%s</h1>" % d["h1"],
+        '<p class="lead">%s</p>' % d["lead"],
+        "<h2>%s</h2>" % d["policy_h"],
+        '<div class="card"><ul style="margin:0">%s</ul></div>'
+        % "".join("<li><strong>%s</strong> %s</li>" % (esc(a), esc(b)) for a, b in d["policy"]),
+        "<h2>%s</h2>" % d["who_h"],
+        "<p>%s</p>" % esc(d["who"]),
+        '<div class="rule ok">%s</div>' % esc(d["free"]),
+        '<p><a class="btn ghost small" href="%s">%s</a></p>'
+        % (rel("world/index.html", lang, depth), C.UI[lang]["nav_world"]),
+    ])
+    title = ("عن كود وأمان" if lang == "ar" else "About Kod wa Aman")
+    return page_shell(lang, page, depth, "about", title, DESC[lang], body)
+
+
+# ------------------------------------------------------------------ world
+def build_world(lang):
+    page, depth = "world/index.html", (1 if lang == "ar" else 2)
+    t = C.UI[lang]
+
+    rows = []
+    for r in W.ROWS:
+        name = r["name"]
+        years = r["years"] if lang == "ar" else r["years_en"]
+        status = r["status_ar"] if lang == "ar" else r["status_en"]
+        what = r["what_ar"] if lang == "ar" else r["what_en"]
+        who = r["who_ar"] if lang == "ar" else r["who_en"]
+        fate = r["fate_ar"] if lang == "ar" else r["fate_en"]
+        lesson = r["lesson_ar"] if lang == "ar" else r["lesson_en"]
+        srcs = " · ".join('<a href="%s" rel="noopener" target="_blank">%s</a>' % (u, esc(lbl)) for lbl, u in r["src"])
+        lab_name = "الاسم" if lang == "ar" else "Name"
+        lab_what = "إيه اللي كان بيتباع" if lang == "ar" else "What was sold"
+        lab_who = "مين" if lang == "ar" else "Who"
+        lab_fate = "إيه اللي حصل" if lang == "ar" else "What happened"
+        lab_lesson = "الدرس" if lang == "ar" else "Lesson"
+        rows.append(
+            "<tr>"
+            '<td data-label="%s" class="name"><strong>%s</strong><br><span class="pill %s">%s</span> <span class="src">%s</span></td>'
+            '<td data-label="%s" class="what">%s</td>'
+            '<td data-label="%s">%s</td>'
+            '<td data-label="%s">%s<br><span class="src">%s</span></td>'
+            '<td data-label="%s">%s</td>'
+            "</tr>" % (
+                lab_name, esc(name), r["status"], esc(status), esc(years),
+                lab_what, esc(what),
+                lab_who, esc(who),
+                lab_fate, esc(fate), srcs,
+                lab_lesson, esc(lesson),
+            ))
+
+    heads = (("الاسم", "إيه اللي كان بيتباع", "مين", "إيه اللي حصل", "الدرس") if lang == "ar"
+             else ("Name", "What was sold", "Who", "What happened", "Lesson"))
+    table = ('<div class="world"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
+             % ("".join("<th>%s</th>" % h for h in heads), "".join(rows)))
+
+    pats = "".join('<div class="card"><h3 style="margin-top:0">%s</h3><p style="margin-bottom:0">%s</p></div>'
+                   % (esc(a), esc(b)) for a, b in W.PATTERNS[lang])
+    caught = "".join("<li><strong>%s</strong> — %s</li>" % (esc(a), esc(b)) for a, b in W.CAUGHT[lang])
+    defence = "".join('<div class="card"><h3 style="margin-top:0">%s</h3><p style="margin-bottom:0">%s</p></div>'
+                      % (esc(a), esc(b)) for a, b in W.DEFENCE[lang])
+    law = "".join("<li>%s</li>" % esc(x) for x in W.LAW[lang])
+    comms = "".join(
+        '<a class="card link" href="%s" rel="noopener" target="_blank">'
+        '<h3 style="margin:0 0 4px">%s</h3>'
+        '<p style="margin:0;color:var(--dim)">%s</p>'
+        '<p style="margin:8px 0 0;font-size:13.5px;color:var(--dim)">%s</p></a>' % (
+            c["url"], esc(c["name"]),
+            esc(c["what_ar"] if lang == "ar" else c["what_en"]),
+            esc(("المستوى: " if lang == "ar" else "Level: ") + (c["level_ar"] if lang == "ar" else c["level_en"])))
+        for c in W.COMMUNITIES)
+    srcs = "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, esc(lbl))
+                   for lbl, u in W.SOURCES)
+
+    if lang == "ar":
+        h1 = "خريطة عالم الأمن"
+        lead = ("مين كان فين، وإيه اللي حصل له، وإيه اللي بيتعلمه منه اللي بيشتغل في المجال ده. "
+                "كل صف في الجدول وراه مصدر رسمي — إحنا بنقرا التقارير، مش الموقع نفسه.")
+        warn = ('<strong>خط أحمر:</strong> إحنا مش بنزور مواقع التسريبات ولا بنسجّل في أي منتدى، ومفيش أي رابط ليها هنا. '
+                "كل اللي في الصفحة دي جاي من تقارير رسمية وصحفية، وده اللي بيخليها دقيقة — المنتديات دي نفسها مليانة كلام متضارب ونصب.")
+        h_table = "المنتديات والأسواق"
+        h_pat = "اللعبة كلها في ٦ سطور"
+        h_caught = "إيه اللي بيوقّعهم"
+        h_def = "اللي بيهمّك انت"
+        h_law = "القانون"
+        h_comm = "مجتمعات مفتوحة تستاهل المتابعة"
+        h_src = "المصادر"
+        comm_note = "كلها مجانية، ومفتوحة، ومش محتاجة دعوة."
+    else:
+        h1 = "Map of the security world"
+        lead = ("Who was where, what happened to them, and what the people doing this work learn from it. "
+                "Every row cites an official source — we read the reports, not the sites.")
+        warn = ('<strong>A red line:</strong> we do not visit leak sites, we do not register on any forum, and there is no link '
+                "to one here. Everything on this page comes from official and press reporting, which is also what makes it "
+                "accurate — those forums are full of contradictory claims and scams.")
+        h_table = "Forums and markets"
+        h_pat = "The whole game in six lines"
+        h_caught = "What gets them caught"
+        h_def = "What it means for you"
+        h_law = "The law"
+        h_comm = "Open communities worth following"
+        h_src = "Sources"
+        comm_note = "All free, all open, none of them needs an invitation."
+
+    body = "\n".join([
+        "<h1>%s</h1>" % h1,
+        '<p class="lead">%s</p>' % lead,
+        '<div class="rule warn">%s</div>' % warn,
+        "<h2>%s</h2>" % h_table,
+        table,
+        '<p class="src">%s</p>' % esc(t["source_note"]),
+        "<h2>%s</h2>" % h_pat,
+        pats,
+        "<h2>%s</h2>" % h_caught,
+        '<div class="card"><ul style="margin:0">%s</ul></div>' % caught,
+        "<h2>%s</h2>" % h_def,
+        defence,
+        "<h2>%s</h2>" % h_law,
+        '<div class="card"><ul style="margin:0">%s</ul></div>' % law,
+        "<h2>%s</h2>" % h_comm,
+        '<p style="color:var(--dim)">%s</p>' % comm_note,
+        '<div class="grid">%s</div>' % comms,
+        "<h2>%s</h2>" % h_src,
+        '<div class="card"><ul style="margin:0;font-size:14.5px">%s</ul></div>' % srcs,
+    ])
+
+    title = ("خريطة عالم الأمن — كود وأمان" if lang == "ar" else "Map of the security world — Kod wa Aman")
+    desc = ("مين كان فين في عالم منتديات التسريب والأسواق المظلمة، وإيه اللي حصل لهم، وإيه الدرس."
+            if lang == "ar" else
+            "Who was where in the world of leak forums and dark markets, what happened to them, and what it teaches.")
+    return page_shell(lang, page, depth, "world", title, desc, body)
+
+
+# ------------------------------------------------------------------ extras
+def build_app(lang):
+    """The deliberately broken login page used by the open-door challenge."""
+    la, dr = LANG_ATTR[lang]
+    depth = 3 if lang == "en" else 2
+    other = "en" if lang == "ar" else "ar"
+    if lang == "ar":
+        title = "تسجيل الدخول — الباب المفتوح"
+        user_l, pass_l, go = "اسم المستخدم", "كلمة السر", "دخول"
+        warn = "محاكاة تعليمية. مفيش سيرفر ولا بيانات حقيقية."
+        ok, bad = "دخلت ✅", "مفيش مستخدم بالبيانات دي."
+        back = "→ رجوع للتحدي"
+    else:
+        title = "Sign in — The open door"
+        user_l, pass_l, go = "Username", "Password", "Sign in"
+        warn = "A teaching simulation. No server, no real data."
+        ok, bad = "You are in ✅", "No user with those details."
+        back = "→ Back to the challenge"
+
+    css = ("../" * depth) + "assets/style.css"
+    back_href = ("../" * (depth - 1)) + "index.html" if lang == "ar" else ("../" * (depth - 1)) + "index.html"
+    other_href = ("../" * depth) + ("en/" if lang == "ar" else "") + "challenges/open-door/app.html"
+    return "\n".join([
+        "<!doctype html>",
+        '<html lang="%s" dir="%s"><head><meta charset="utf-8">' % (la, dr),
+        '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        "<title>%s</title>" % esc(title),
+        '<link rel="stylesheet" href="%s">' % css,
+        '<link rel="icon" href="%s">' % FAVICON,
+        "</head><body>",
+        '<main class="wrap" id="main" style="max-width:520px">',
+        '<h1 style="margin-top:28px">%s</h1>' % ("تسجيل الدخول" if lang == "ar" else "Sign in"),
+        '<div class="rule warn">%s</div>' % esc(warn),
+        '<div class="card">',
+        '<p style="margin-top:0"><label>%s<br><input type="text" id="u" autocomplete="off" spellcheck="false"></label></p>' % esc(user_l),
+        '<p><label>%s<br><input type="text" id="p" autocomplete="off" spellcheck="false"></label></p>' % esc(pass_l),
+        '<p><button class="btn" type="button" id="go">%s</button></p>' % esc(go),
+        '<pre id="q" style="margin-bottom:0" aria-live="polite"></pre>',
+        '<p id="r" style="margin-bottom:0" aria-live="polite"></p>',
+        "</div>",
+        '<p><a href="index.html">%s</a> · <a href="%s" hreflang="%s" lang="%s">%s</a></p>'
+        % (esc(back), other_href, other, other, C.UI[lang]["lang_other"]),
+        "</main>",
+        "<script>",
+        'var USERS=[{u:"admin",p:"KOD{always_true_wins}"},{u:"guest",p:"guest"}];',
+        'var OK=%s, BAD=%s;' % (repr(ok).replace("'", '"'), repr(bad).replace("'", '"')),
+        """
+function login(){
+  var u=document.getElementById('u').value, p=document.getElementById('p').value;
+  var query = "SELECT * FROM users WHERE user = '" + u + "' AND pass = '" + p + "'";
+  document.getElementById('q').textContent = query;
+  var rows;
+  try{
+    var m = query.match(/WHERE\\s+user\\s*=\\s*'(.*)'\\s*AND\\s+pass\\s*=\\s*'(.*)'/i);
+    if(!m) throw new Error('bad');
+    var uu=m[1], pp=m[2];
+    if(uu.indexOf("' OR ")>-1 || pp.indexOf("' OR ")>-1 || uu.indexOf("'OR")>-1 || pp.indexOf("'OR")>-1){
+      rows = USERS.slice();
+    } else {
+      rows = USERS.filter(function(x){ return x.u===uu && x.p===pp; });
+    }
+  }catch(e){ rows=[]; }
+  var r=document.getElementById('r');
+  if(rows.length){
+    var out = '<span style="color:#4ec97a">'+OK+'</span>';
+    rows.forEach(function(x){ out += '<pre style="margin-top:10px">user: '+x.u+'  |  pass: '+x.p+'</pre>'; });
+    r.innerHTML = out;
+  } else {
+    r.innerHTML = '<span style="color:#ff6b6b">'+BAD+'</span>';
+  }
+}
+document.getElementById('go').addEventListener('click', login);
+""",
+        "</script></body></html>",
+        "",
+    ])
+
+
+def build_sitemap():
+    pages = ["index.html", "learn/index.html", "lesson/linux-01/index.html", "challenges/index.html",
+             "challenges/hidden-message/index.html", "challenges/open-door/index.html",
+             "challenges/log-trace/index.html", "lab/index.html", "world/index.html",
+             "community/index.html", "about/index.html"]
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for p in pages:
+        out.append("  <url>")
+        out.append("    <loc>%s</loc>" % abs_url(p, "ar"))
+        out.append('    <xhtml:link rel="alternate" hreflang="en" href="%s"/>' % abs_url(p, "en"))
+        out.append('    <xhtml:link rel="alternate" hreflang="ar" href="%s"/>' % abs_url(p, "ar"))
+        out.append("  </url>")
+        out.append("  <url>")
+        out.append("    <loc>%s</loc>" % abs_url(p, "en"))
+        out.append('    <xhtml:link rel="alternate" hreflang="ar" href="%s"/>' % abs_url(p, "ar"))
+        out.append('    <xhtml:link rel="alternate" hreflang="en" href="%s"/>' % abs_url(p, "en"))
+        out.append("  </url>")
+    out.append("</urlset>")
+    return "\n".join(out) + "\n"
+
+
+def build_robots():
+    return "User-agent: *\nAllow: /\nDisallow: /kod-wa-aman/_src/\nSitemap: %ssitemap.xml\n" % BASE
+
+
+def write(path, text):
+    full = os.path.join(SITE_DIR, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(text)
+    return full
+
+
+def main():
+    out = SITE_DIR
+    if "--out" in sys.argv:
+        out = sys.argv[sys.argv.index("--out") + 1]
+        globals()["SITE_DIR"] = out
+
+    pages = []
+    for lang in LANGS:
+        pre = "" if lang == "ar" else "en/"
+        pages.append((pre + "index.html", build_home(lang)))
+        pages.append((pre + "learn/index.html", build_learn(lang)))
+        pages.append((pre + "lesson/linux-01/index.html", build_lesson(lang)))
+        pages.append((pre + "challenges/index.html", build_challenges(lang)))
+        for c in C.CHALLENGES:
+            pages.append((pre + "challenges/%s/index.html" % c["slug"], build_challenge(lang, c)))
+        pages.append((pre + "challenges/open-door/app.html", build_app(lang)))
+        pages.append((pre + "lab/index.html", build_lab(lang)))
+        pages.append((pre + "world/index.html", build_world(lang)))
+        pages.append((pre + "community/index.html", build_community(lang)))
+        pages.append((pre + "about/index.html", build_about(lang)))
+
+    for path, text in pages:
+        write(path, text)
+    write("sitemap.xml", build_sitemap())
+    write("robots.txt", build_robots())
+    print("wrote %d pages" % len(pages))
+
+
+if __name__ == "__main__":
+    main()

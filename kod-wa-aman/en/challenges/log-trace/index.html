@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A trace in the log — Kod wa Aman</title>
+<meta name="description" content="One day of web server logs with a simulated attack inside. Find the entry point and the mistake that let it work.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/en/challenges/log-trace/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/challenges/log-trace/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/challenges/log-trace/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/challenges/log-trace/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A trace in the log — Kod wa Aman">
+<meta property="og:description" content="One day of web server logs with a simulated attack inside. Find the entry point and the mistake that let it work.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/en/challenges/log-trace/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../../en/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>Kod wa Aman</span></a>
+<a class="lang" href="../../../challenges/log-trace/index.html" hreflang="ar" lang="ar">العربية</a>
+<nav class="main" aria-label="Home"><a href="../../../en/index.html">Home</a><a href="../../../en/learn/index.html">Path</a><a href="../../../en/challenges/index.html" class="on">Challenges</a><a href="../../../en/lab/index.html">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../../en/challenges/index.html">→ All challenges</a></p>
+<h1>A trace in the log</h1>
+<p><span class="tag">blue team</span> <span class="badge">intermediate</span> <span class="badge">⏱ 15 min</span></p>
+<div class="rule warn"><strong>The golden rule:</strong> this challenge runs on an environment we built. There is no real target here, and no step from it belongs on a network or device that is not yours.</div>
+<p>One day of web server logs with a simulated attack inside. Find the entry point and the mistake that let it work.</p>
+<h2>The file</h2>
+<div class="card"><p style="margin-top:0"><a class="btn small" href="../../../en/challenges/log-trace/access.log" download>Download access.log</a></p><p style="color:var(--dim);margin-bottom:0">One day of web server logs with a simulated attack inside.</p></div>
+<h2>What to find</h2><div class="card"><ol style="margin:0"><li>Find the attacker's IP address.</li><li>Find the first request of the attack.</li><li>Identify the server mistake that let the attempt work.</li></ol><p style="margin-bottom:0;color:var(--dim)">The flag looks like <code>KOD{IP}</code> — put the IP address where IP is.</p></div>
+<h2>Hint</h2>
+<div class="card"><p style="margin:0">The log is mostly ordinary traffic. The attacker leaves a fingerprint in the tool they used — look at the User-Agent and the odd paths.</p></div>
+<h2>Submit the flag</h2>
+<div class="card"><p style="margin-top:0;color:var(--dim)">The flag looks like <code>KOD{...}</code>. It is checked in your browser; nothing is sent to a server.</p><form data-flag="d549cf9fcfecbdb784fcd41092a7a27f868efabddba8d0da573e82caa991956b" data-ok="Correct ✅ Challenge solved." data-bad="Not right. Try again." onsubmit="return checkFlag(event)"><input type="text" name="flag" placeholder="KOD{...}" autocomplete="off" spellcheck="false" aria-label="flag"><p style="margin:10px 0 0"><button class="btn" type="submit">Check</button><span data-result style="margin-inline-start:10px" aria-live="polite"></span></p></form></div>
+<h2>If you are stuck</h2>
+<div class="card"><p style="margin:0">Ask in the <a href="../../../en/community/index.html">community</a> and name the challenge. No spoilers — hints only.</p></div>
+</main>
+<footer class="site"><div class="links"><a href="../../../en/learn/index.html">Path</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></div><div>© Gamal Ayman 2026 — everything here is educational and defensive. No target but your own lab.</div><div style="margin-top:6px;font-size:13px">Completely free · no sign-up · no ads</div></footer>
+<script src="../../../assets/app.js" defer></script>
+
+</body>
+</html>

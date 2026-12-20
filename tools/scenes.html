@@ -1,0 +1,929 @@
+<!doctype html>
+<!--
+  أدوات جمال — مناظر سينمائية بالكود.
+  من عمل جمال أيمن. أول نسخة: ٢٠ ديسمبر ٢٠٢٦.
+  Built from scratch by Gamal Ayman. First version: 20 December 2026.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مناظر سينمائية بالكود — أدوات جمال</title>
+<meta name="description" content="مولّد مناظر سينمائية عربية في المتصفح: صحراء وقت الغروب، النيل، سوق شعبي، ليل بنجوم، ومدينة قديمة، بكاميرا بتتحرك وموسيقى بتتولد لحظيًا. تنزيل WebM أو لقطة PNG.">
+<link rel="canonical" href="https://gamal215.github.io/tools/scenes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/scenes.html">
+<meta property="og:title" content="مناظر سينمائية بالكود — أدوات جمال">
+<meta property="og:description" content="مولّد مناظر سينمائية عربية في المتصفح: صحراء وقت الغروب، النيل، سوق شعبي، ليل بنجوم، ومدينة قديمة، بكاميرا بتتحرك وموسيقى بتتولد لحظيًا. تنزيل WebM أو لقطة PNG.">
+<meta property="og:image" content="https://gamal215.github.io/tools/assets/og/scenes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مناظر سينمائية بالكود">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مناظر سينمائية بالكود — أدوات جمال">
+<meta name="twitter:description" content="مولّد مناظر سينمائية عربية في المتصفح: صحراء وقت الغروب، النيل، سوق شعبي، ليل بنجوم، ومدينة قديمة، بكاميرا بتتحرك وموسيقى بتتولد لحظيًا. تنزيل WebM أو لقطة PNG.">
+<meta name="twitter:image" content="https://gamal215.github.io/tools/assets/og/scenes.png">
+
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .stage{position:relative;margin:16px 0 0;border-radius:var(--radius);overflow:hidden;background:#05080a;border:1px solid var(--line)}
+  .stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05080a}
+  .stage .badge{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:rgba(5,10,12,.55);color:#f3efe6;font-size:.75rem;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+  .stage .rec{position:absolute;inset-block-start:10px;inset-inline-end:10px;background:rgba(150,30,20,.75);color:#fff;font-size:.75rem;padding:4px 10px;border-radius:999px;display:none}
+  .stage .rec.on{display:block}
+  .stage .hintcam{position:absolute;inset-block-end:8px;inset-inline-end:10px;color:rgba(255,255,255,.45);font-size:.7rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:.92rem;cursor:pointer;min-height:42px}
+  .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+  @media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#0b1414}}
+  .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .row2 .btn{min-width:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .sw{display:inline-flex;align-items:center;gap:8px;font-size:.92rem}
+  input[type=range]{min-height:32px}
+  .mini{display:grid;gap:10px;grid-template-columns:1fr}
+  @media(min-width:620px){.mini{grid-template-columns:1fr 1fr}}
+  .mini label.fld{margin:0}
+  .note2{font-size:.85rem;color:var(--mut);line-height:1.8;margin:10px 0 0}
+  @media print{.stage,.chips,.row2{display:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://gamal215.github.io/tools/scenes.html#app","name":"مناظر سينمائية بالكود","url":"https://gamal215.github.io/tools/scenes.html","description":"مولّد مناظر سينمائية عربية في المتصفح: صحراء وقت الغروب، النيل، سوق شعبي، ليل بنجوم، ومدينة قديمة، بكاميرا بتتحرك وموسيقى بتتولد لحظيًا. تنزيل WebM أو لقطة PNG.","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"أي متصفح حديث","browserRequirements":"يشتغل من غير تسجيل ومن غير إنترنت","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"جمال أيمن"},"isPartOf":{"@type":"WebSite","name":"أدوات جمال","url":"https://gamal215.github.io/tools/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"المشهد مش بيتحرك عندي، أعمل إيه؟","acceptedAnswer":{"@type":"Answer","text":"لو ظهرت لك رسالة إن المتصفح مش مشغّل WebGL، يبقى الرسم بالكارت مقفول في المتصفح ده. جرّب تحديث المتصفح، أو افتح الصفحة في كروم أو فايرفوكس. ولو المشهد شغال بس بطيء، شوف العدّاد تحت: لما الرقم يفضل تحت ٢٢، الصفحة بتنزّل الدقة لوحدها."}},{"@type":"Question","name":"الفيديو مش بينزل عندي، ليه؟","acceptedAnswer":{"@type":"Answer","text":"التسجيل محتاج متصفح حديث بيدعم MediaRecorder، وكروم أسلم حاجة. كمان لازم تسيب الصفحة مفتوحة وقدامها طول مدة التسجيل، لأن التسجيل بيتم جوه المتصفح نفسه، وأول ما تخرج من الصفحة بيتوقف."}},{"@type":"Question","name":"الموسيقى بتتسجّل مع الفيديو؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، لو شغّلتها قبل ما تدوس «سجّل فيديو» بتتسجّل مع الصورة في نفس الملف. ولو سجّلت من غير موسيقى، الفيديو بينزل صامت."}},{"@type":"Question","name":"ينفع أستخدم المشهد في يوتيوب أو في المونتاج؟","acceptedAnswer":{"@type":"Answer","text":"صيغة WebM بتتفتح على يوتيوب وفي معظم برامج المونتاج. ولو برنامجك رفضها، حوّلها لـ MP4 بأي محوّل، أو استخدم اللقطة PNG لو عايز صورة ثابتة بس."}},{"@type":"Question","name":"الأداة بتاخد من النت حاجة؟","acceptedAnswer":{"@type":"Answer","text":"لأ. مفيش صور ولا فيديو ولا ملف صوت بيتحمّل، والصفحة كلها بتشتغل من غير إنترنت بعد ما تفتحها أول مرة."}}]}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>مناظر سينمائية بالكود</h1>
+    <p class="lede">خمس مناظر عربية بتترسم لحظيًا على جهازك: صحراء وقت الغروب، النيل، سوق شعبي، ليل بنجوم، ومدينة قديمة. كاميرا بتتحرك، وموسيقى بتتولد مع الصورة، وتنزّل المشهد فيديو WebM أو لقطة PNG.</p>
+  </section>
+
+  <section class="panel" style="padding:14px">
+    <div class="stage" id="stage">
+      <canvas id="cv" width="960" height="540" aria-label="مشهد متحرك"></canvas>
+      <div class="badge" id="badge">صحراء وقت الغروب</div>
+      <div class="rec" id="recBadge">● بتسجّل <span id="recTime">٠:٠٠</span></div>
+      <div class="hintcam">كاميرا تلقائية</div>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="اختار المشهد">
+      <button class="chip" data-scene="auto" aria-pressed="true">تلقائي</button>
+      <button class="chip" data-scene="desert" aria-pressed="false">صحراء وقت الغروب</button>
+      <button class="chip" data-scene="nile" aria-pressed="false">النيل</button>
+      <button class="chip" data-scene="market" aria-pressed="false">سوق شعبي</button>
+      <button class="chip" data-scene="night" aria-pressed="false">ليل بنجوم</button>
+      <button class="chip" data-scene="city" aria-pressed="false">مدينة قديمة</button>
+    </div>
+
+    <div class="row2">
+      <button class="btn" id="btnMusic">شغّل الموسيقى</button>
+      <button class="btn ghost" id="btnRec">سجّل فيديو</button>
+      <button class="btn ghost" id="btnShot">لقطة PNG</button>
+      <button class="btn ghost small" id="btnFull">ملء الشاشة</button>
+      <span class="pill" id="fps">—</span>
+    </div>
+
+    <div class="mini" style="margin-top:14px">
+      <label class="fld"><span>سرعة حركة الكاميرا: <b id="spdVal">عادية</b></span>
+        <input type="range" id="speed" min="0" max="2" step="1" value="1">
+      </label>
+      <label class="fld"><span>المقام</span>
+        <select id="maqam">
+          <option value="hijaz" selected>حجاز (شرقي حزين)</option>
+          <option value="nahawand">نهاوند (حنين)</option>
+          <option value="rast">رست (هادئ فخم)</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="note2" id="status">كل حاجة بتتحسب على جهازك: مفيش صور ولا فيديوهات ولا ملفات صوت بتتحمّل، والمشهد بيترسم بالكود لحظة بلحظة. التسجيل بيتم جوه المتصفح، والملف بينزل على جهازك.</p>
+  </section>
+<section class="about noprint" aria-label="عن الأداة">
+<div class="xlinks">
+  <p class="xh">من شغل جمال أيمن</p>
+  <ul>
+    <li><a href="https://github.com/gamal215/muarib/releases" rel="noopener"><b>مُعْرِب · تطبيق أندرويد</b><span>إعراب وصرف ومقررات وتحضير دروس، يشتغل من غير إنترنت.</span></a></li>
+  </ul>
+</div>
+<div class="related">
+  <p class="rh">أدوات ليها علاقة</p>
+  <ul><li><a href="card.html">تحويل نص لصورة</a></li><li><a href="images.html">ضغط الصور</a></li><li><a href="words.html">عدّ الكلمات</a></li></ul>
+</div>
+
+<h2>إيه اللي الصفحة دي بتعمله</h2>
+<p>الصفحة دي بترسم مناظر عربية كاملة جوه المتصفح، من غير أي صورة ولا فيديو ولا ملف صوتي. المشهد بيتبني بالكود: السما وتدرّجها، والشمس، والرمل، والمية، والنخل، والبيوت، والنجوم. كل لمحة في المشهد محسوبة على جهازك في اللحظة نفسها، وعشان كده الصفحة خفيفة، ومفيش أي محتوى بيتحمّل من النت غير تنسيق الموقع.</p>
+
+<h2>المشاهد الخمسة</h2>
+<ul>
+  <li><b>صحراء وقت الغروب:</b> شمس على وش الغروب، وتلات سلاسل رمل ورا بعض، وجمال ماشية على الخط البعيد.</li>
+  <li><b>النيل:</b> قمر في السما، ومية بترفرف، وفلوكة شراعية، ونخل على البر التاني، وبوص على الحرف.</li>
+  <li><b>سوق شعبي:</b> حارة ضيقة، وعروش مخططة على الجنبين، وسلاسل لمبات معلّقة، وفوانيس، وناس واقفين في الضلمة.</li>
+  <li><b>ليل بنجوم:</b> سما مليانة نجوم، وشريط المجرّة، وهلال، وقرية على تل بعيد بقبة ومنارة.</li>
+  <li><b>مدينة قديمة:</b> سطوح وقباب ومنارات، وطيور بتعدّي في السما.</li>
+</ul>
+
+<h2>الكاميرا والموسيقى</h2>
+<p>الكاميرا بتتحرك لوحدها، وكل ست ثواني لحداشر بتحصل قطعة في التصوير، والانتقال بينها ناعم من غير ما تحسّ. ولو سبت الاختيار على «تلقائي»، المشهد بيتغيّر لوحده كل تسع ثواني تقريبًا، وفيه مقبض للسرعة: بطيئة أو عادية أو سريعة.</p>
+<p>الموسيقى بتتولّد بالكود كمان، من غير أي ملف صوت: خلفية صوتية هادية مستمرة، ونغمات بتتكرر على المقام اللي تختاره، وضربة إيقاع خفيفة، وصدى واسع. وفيه تلات مقامات: حجاز، ونهاوند، ورست، وكل واحد ليه مزاج مختلف.</p>
+
+<h2>إزاي تنزّل فيديو أو لقطة</h2>
+<ol>
+  <li>اختار المشهد من الشرائح اللي فوق، أو سيبها على «تلقائي».</li>
+  <li>دوس «شغّل الموسيقى» لو عايز الصوت يبقى مع الفيديو.</li>
+  <li>دوس «سجّل فيديو»، وسيب الصفحة مفتوحة لحد ما تخلص، وبعدها دوس «اقفل التسجيل». الملف بينزل على جهازك بصيغة WebM.</li>
+  <li>لو عايز صورة ثابتة، دوس «لقطة PNG»، وهتنزل بمقاس الشاشة اللي عندك.</li>
+  <li>«ملء الشاشة» بيكبّر المشهد على الشاشة كلها، وده أحسن حاجة تعملها قبل التسجيل.</li>
+</ol>
+<p>مثال عملي: تفتح المشهد على «صحراء وقت الغروب»، وتكبّر الشاشة، وتشغّل الموسيقى على مقام حجاز، وتسجّل عشرين ثانية. هينزل عندك ملف فيديو فيه الكاميرا وهي بتتحرك، والصوت معاه، وتقدر تحطه خلفية لشرح قصير أو مقدمة لفيديو.</p>
+
+<h2>ليه بتشتغل على موبايل ضعيف</h2>
+<p>الرسم كله بيتحسب على كرت الشاشة، ومفيش أي صور أو فيديوهات تتزحّم في الذاكرة. وفيه عدّاد إطارات تحت بيوريك سرعة الجهاز دلوقتي. لو الجهاز تعب، الصفحة بتنزّل دقة الرسم لوحدها لحد ما الحركة ترجع ناعمة، والملامح الأساسية للمشهد بتفضل زي ما هي.</p>
+
+<h2>استخدامات للمدرس</h2>
+<p>تقدر تسجّل خلفية متحركة لشرح قصير، أو مقدمة لفيديو، أو خلفية لستوري عن درس النيل أو الصحراء أو العمارة القديمة. ولو عايز تحط كلام على اللقطة، نزّل الصورة الأول، وبعدها استخدم أداة «تحويل نص لصورة» أو أداة «ضغط الصور» لو الملف طلع كبير.</p>
+
+<h2>أسئلة متكررة</h2>
+<details><summary>المشهد مش بيتحرك عندي، أعمل إيه؟</summary><p>لو ظهرت لك رسالة إن المتصفح مش مشغّل WebGL، يبقى الرسم بالكارت مقفول في المتصفح ده. جرّب تحديث المتصفح، أو افتح الصفحة في كروم أو فايرفوكس. ولو المشهد شغال بس بطيء، شوف العدّاد تحت: لما الرقم يفضل تحت ٢٢، الصفحة بتنزّل الدقة لوحدها.</p></details>
+<details><summary>الفيديو مش بينزل عندي، ليه؟</summary><p>التسجيل محتاج متصفح حديث بيدعم MediaRecorder، وكروم أسلم حاجة. كمان لازم تسيب الصفحة مفتوحة وقدامها طول مدة التسجيل، لأن التسجيل بيتم جوه المتصفح نفسه، وأول ما تخرج من الصفحة بيتوقف.</p></details>
+<details><summary>الموسيقى بتتسجّل مع الفيديو؟</summary><p>أيوه، لو شغّلتها قبل ما تدوس «سجّل فيديو» بتتسجّل مع الصورة في نفس الملف. ولو سجّلت من غير موسيقى، الفيديو بينزل صامت.</p></details>
+<details><summary>ينفع أستخدم المشهد في يوتيوب أو في المونتاج؟</summary><p>صيغة WebM بتتفتح على يوتيوب وفي معظم برامج المونتاج. ولو برنامجك رفضها، حوّلها لـ MP4 بأي محوّل، أو استخدم اللقطة PNG لو عايز صورة ثابتة بس.</p></details>
+<details><summary>الأداة بتاخد من النت حاجة؟</summary><p>لأ. مفيش صور ولا فيديو ولا ملف صوت بيتحمّل، والصفحة كلها بتشتغل من غير إنترنت بعد ما تفتحها أول مرة.</p></details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>أدوات مجانية بالكامل. بدون إعلانات، وبدون تسجيل، وبدون أي بيانات عنك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+/* ===== محرّك المشاهد: WebGL خام وشيدرات مكتوبة من الصفر ===== */
+(function () {
+  'use strict';
+
+  var cv = document.getElementById('cv');
+  var gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' })
+        || cv.getContext('experimental-webgl');
+
+  var statusEl = document.getElementById('status');
+  if (!gl) {
+    if (statusEl) statusEl.textContent = 'المتصفح ده مش مشغّل WebGL، فالمشاهد مش هتشتغل. جرّب تحديث المتصفح أو متصفح تاني.';
+    return;
+  }
+
+  var VERT = [
+    'attribute vec2 a_pos;',
+    'void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }'
+  ].join('\n');
+
+  var HEAD = [
+    'precision mediump float;',
+    'uniform vec2 u_res;',
+    'uniform float u_time;',
+    'uniform vec2 u_cam;',
+    'uniform float u_zoom;',
+    'uniform float u_fade;',
+    'float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }',
+    'float noise(vec2 p){',
+    '  vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);',
+    '  float a = hash(i), b = hash(i+vec2(1.0,0.0)), c = hash(i+vec2(0.0,1.0)), d = hash(i+vec2(1.0,1.0));',
+    '  return mix(mix(a,b,f.x), mix(c,d,f.x), f.y);',
+    '}',
+    'float fbm(vec2 p){ float s = 0.0, a = 0.5; for(int i=0;i<3;i++){ s += a*noise(p); p *= 2.03; a *= 0.5; } return s; }',
+    'float rect(vec2 p, vec2 c, vec2 h){ vec2 d = abs(p-c)-h; return smoothstep(0.0015,-0.0015,max(d.x,d.y)); }',
+    'float circ(vec2 p, vec2 c, float r){ return smoothstep(0.0015,-0.0015,length(p-c)-r); }',
+    'vec3 grade(vec3 c){ return pow(max(c,0.0), vec3(0.92)); }',
+    'void main(){',
+    '  vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / u_res.y;',
+    '  uv = uv*u_zoom + u_cam;',
+    '  float t = u_time;',
+    '  vec3 col = vec3(0.0);'
+  ].join('\n');
+
+  var TAIL = [
+    '  col = grade(col);',
+    '  col *= u_fade;',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+
+  /* ---------- ١) صحراء وقت الغروب ---------- */
+  var DESERT = [
+    '  vec3 sky = mix(vec3(0.99,0.66,0.36), vec3(0.44,0.24,0.40), smoothstep(-0.02,0.40,uv.y));',
+    '  sky = mix(sky, vec3(0.11,0.09,0.22), smoothstep(0.26,0.78,uv.y));',
+    '  col = sky;',
+    '  vec2 sp = vec2(0.30, 0.085);',
+    '  float d = length((uv-sp)*vec2(1.0,1.22));',
+    '  float disc = smoothstep(0.078,0.066,d);',
+    '  col += vec3(1.0,0.74,0.40)*(disc*1.10 + exp(-6.0*d)*0.32);',
+    '  col += vec3(1.0,0.52,0.26)*0.13*exp(-24.0*abs(uv.y-0.01));',
+    '  vec2 sg = floor((uv+0.9)*110.0);',
+    '  float st = step(0.994, hash(sg));',
+    '  col += vec3(0.92,0.93,1.0)*st*0.32*smoothstep(0.34,0.62,uv.y);',
+    '  float h1 = -0.010 + 0.052*sin(uv.x*1.05+0.6) + 0.022*sin(uv.x*2.6+1.4) + 0.010*fbm(vec2(uv.x*2.0,1.0));',
+    '  float h2 = -0.120 + 0.060*sin(uv.x*0.80+2.2) + 0.026*sin(uv.x*1.9+0.3) + 0.012*fbm(vec2(uv.x*1.6,2.0));',
+    '  float h3 = -0.270 + 0.070*sin(uv.x*0.55+4.1) + 0.030*fbm(vec2(uv.x*1.2,3.0));',
+    '  col = mix(col, vec3(0.55,0.33,0.31), smoothstep(0.0,0.005,h1-uv.y));',
+    '  col += vec3(1.0,0.70,0.40)*0.16*exp(-160.0*abs(uv.y-h1))*step(0.0,h1-uv.y+0.004);',
+    '  col = mix(col, vec3(0.28,0.16,0.19), smoothstep(0.0,0.005,h2-uv.y));',
+    '  col += vec3(1.0,0.62,0.34)*0.10*exp(-200.0*abs(uv.y-h2))*step(0.0,h2-uv.y+0.004);',
+    '  col = mix(col, vec3(0.10,0.06,0.08), smoothstep(0.0,0.005,h3-uv.y));',
+    '  for (int i=0;i<3;i++){',
+    '    float fi = float(i);',
+    '    vec2 cp = uv - vec2(0.00 + fi*0.040, h2 + 0.016 + 0.004*sin(fi*2.0));',
+    '    float hump = smoothstep(0.0075,0.0035, length((cp-vec2(0.0,0.004))*vec2(1.0,1.35)));',
+    '    float neck = smoothstep(0.0030,0.0015, length((cp-vec2(-0.008,0.008))*vec2(1.4,1.0)));',
+    '    float legs = step(abs(cp.x+0.004),0.0016)*step(cp.y,-0.001)*step(-0.009,cp.y);',
+    '    col = mix(col, vec3(0.07,0.045,0.055), max(max(hump,neck),legs)*0.92);',
+    '  }'
+  ].join('\n');
+
+  /* ---------- ٢) النيل ---------- */
+  var NILE = [
+    '  float hz = 0.02;',
+    '  vec3 sky = mix(vec3(0.97,0.62,0.37), vec3(0.13,0.17,0.38), smoothstep(hz,0.58,uv.y));',
+    '  vec2 mp = vec2(-0.34,0.33);',
+    '  float md = length(uv-mp);',
+    '  sky += vec3(0.98,0.95,0.86)*smoothstep(0.040,0.031,md)*0.95;',
+    '  sky += vec3(0.50,0.58,0.85)*0.11*exp(-8.0*md);',
+    '  sky += vec3(1.0,0.72,0.42)*0.18*exp(-14.0*abs(uv.y-hz));',
+    '  vec3 water = mix(vec3(0.09,0.14,0.20), vec3(0.02,0.04,0.07), smoothstep(0.0,0.40,hz-uv.y));',
+    '  float w1 = sin(uv.y*130.0 + t*1.5 + fbm(vec2(uv.x*4.0, uv.y*26.0))*4.0);',
+    '  float w2 = sin(uv.y*260.0 - t*2.2 + uv.x*9.0);',
+    '  water += 0.018*w1 + 0.010*w2;',
+    '  water += vec3(1.0,0.70,0.40)*0.10*exp(-18.0*abs(uv.y-hz));',
+    '  float refl = exp(-110.0*pow(uv.x+0.34,2.0));',
+    '  water += vec3(0.95,0.93,0.85)*refl*(0.24+0.16*sin(uv.y*120.0+t*2.4))*0.55;',
+    '  col = (uv.y > hz) ? sky : water;',
+    '  float bankTop = hz + 0.008;',
+    '  float bankMask = step(uv.y, bankTop) * step(hz - 0.011, uv.y);',
+    '  col = mix(col, vec3(0.08,0.07,0.09), bankMask*0.92);',
+    '  for (int i=0;i<8;i++){',
+    '    float fi = float(i);',
+    '    float px = -0.66 + fi*0.185 + 0.012*sin(fi*3.1);',
+    '    float ph = 0.045 + 0.030*fract(fi*0.41);',
+    '    float trunk = step(abs(uv.x-px),0.0028)*step(bankTop, uv.y)*step(uv.y, bankTop+ph);',
+    '    float crown = smoothstep(0.014,0.005, length((uv-vec2(px, bankTop+ph+0.004))*vec2(1.0,0.62)));',
+    '    float droop = smoothstep(0.006,0.002, length((uv-vec2(px-0.012, bankTop+ph-0.004))*vec2(1.6,0.8)));',
+    '    col = mix(col, vec3(0.05,0.05,0.062), max(max(trunk,crown),droop)*0.92);',
+    '  }',
+    '  float sx = -0.08;',
+    '  float mastTop = hz + 0.235;',
+    '  float sh = clamp((mastTop - uv.y)/(mastTop - hz), 0.0, 1.0);',
+    '  float sail = step(abs(uv.x - sx), 0.0016 + sh*0.062) * step(hz+0.012, uv.y) * step(uv.y, mastTop);',
+    '  col = mix(col, vec3(0.92,0.89,0.82), sail*0.94);',
+    '  float mast = step(abs(uv.x-sx),0.0018)*step(uv.y, mastTop+0.012)*step(hz, uv.y);',
+    '  col = mix(col, vec3(0.05,0.05,0.06), mast*0.92);',
+    '  float hull = smoothstep(0.0060,0.0, abs(uv.y-(hz-0.014))) * smoothstep(0.078,0.058, abs(uv.x-sx));',
+    '  col = mix(col, vec3(0.04,0.04,0.05), hull*0.96);',
+    '  for (int r=0;r<9;r++){',
+    '    float fr = float(r);',
+    '    float rx = 0.26 + fr*0.050 + 0.008*sin(t*0.8+fr*1.7);',
+    '    float rh = 0.30 + 0.16*fract(fr*0.37);',
+    '    float reed = step(abs(uv.x-rx),0.0026)*step(-0.50, uv.y)*step(uv.y, -0.50+rh);',
+    '    float tip = smoothstep(0.006,0.0, length((uv-vec2(rx+0.004*sin(t*0.8+fr), -0.50+rh))*vec2(1.0,1.8)));',
+    '    col = mix(col, vec3(0.03,0.035,0.045), max(reed,tip*0.7)*0.88);',
+    '  }'
+  ].join('\n');
+
+  /* ---------- ٣) سوق شعبي ---------- */
+  var MARKET = [
+    '  vec3 bg = mix(vec3(0.34,0.16,0.09), vec3(0.04,0.025,0.025), smoothstep(-0.2,0.5,uv.y));',
+    '  col = bg;',
+    '  col += vec3(1.0,0.62,0.28)*0.62*exp(-7.0*length((uv-vec2(0.0,0.04))*vec2(1.1,1.0)));',
+    '  float k = clamp((uv.y+0.50)/0.92, 0.0, 1.0);',
+    '  float xe = mix(0.50, 0.155, k);',
+    '  float ax = abs(uv.x);',
+    '  float wall = smoothstep(xe-0.006, xe+0.010, ax);',
+    '  vec3 wallCol = mix(vec3(0.045,0.028,0.024), vec3(0.10,0.055,0.040), k);',
+    '  col = mix(col, wallCol, wall*0.95);',
+    '  float d = ax - xe;',
+    '  float bw = 0.30*xe;',
+    '  float band = step(-bw, d)*step(d, 0.006);',
+    '  float stripes = step(0.5, fract(uv.y*13.0 + k*1.5));',
+    '  vec3 cloth = mix(vec3(0.50,0.11,0.09), vec3(0.88,0.68,0.28), stripes);',
+    '  col = mix(col, cloth*0.95, band*0.94);',
+    '  float hem = smoothstep(0.006,0.0,abs(d+bw))*step(uv.y,0.10);',
+    '  col = mix(col, vec3(0.06,0.04,0.03), hem*0.7);',
+    '  for (int i=0;i<7;i++){',
+    '    float fi = float(i);',
+    '    float by = -0.44 + fi*0.082;',
+    '    float kk = clamp((by+0.50)/0.92, 0.0, 1.0);',
+    '    float bx = mix(0.50, 0.155, kk) - 0.030;',
+    '    for (int sd=0; sd<2; sd++){',
+    '      float fs = float(sd)*2.0 - 1.0;',
+    '      float rr = length((uv-vec2(fs*bx, by))*vec2(1.0,1.15));',
+    '      float rad = 0.028 - 0.012*kk;',
+    '      col += vec3(1.0,0.72,0.34)*smoothstep(rad, rad*0.45, rr)*1.05;',
+    '      col += vec3(1.0,0.50,0.20)*0.20*exp(-16.0*rr);',
+    '    }',
+    '  }',
+    '  for (int kk2=0;kk2<2;kk2++){',
+    '    float fk = float(kk2);',
+    '    float y0 = 0.42 - fk*0.17;',
+    '    float sag = 0.11;',
+    '    float xk = clamp(uv.x/0.50, -1.0, 1.0);',
+    '    float cy = y0 - sag*(1.0 - xk*xk);',
+    '    float cord = smoothstep(0.0022,0.0, abs(uv.y-cy)) * step(abs(uv.x), 0.50);',
+    '    col = mix(col, vec3(0.05,0.035,0.025), cord*0.85);',
+    '    for (int b=0;b<5;b++){',
+    '      float fb = float(b);',
+    '      float bx2 = -0.38 + fb*0.19 + fk*0.04;',
+    '      float bxk = clamp(bx2/0.50, -1.0, 1.0);',
+    '      float by2 = y0 - sag*(1.0 - bxk*bxk) - 0.030;',
+    '      float rr2 = length((uv-vec2(bx2,by2))*vec2(1.0,1.14));',
+    '      col += vec3(1.0,0.74,0.36)*smoothstep(0.022,0.012,rr2)*1.10;',
+    '      col += vec3(1.0,0.50,0.20)*0.22*exp(-17.0*rr2);',
+    '      col = mix(col, vec3(0.06,0.04,0.03), smoothstep(0.0016,0.0,abs(uv.x-bx2))*smoothstep(0.004,0.0,abs(uv.y-(by2+0.028))));',
+    '    }',
+    '  }',
+    '  for (int l=0;l<2;l++){',
+    '    float fl = float(l);',
+    '    float lx = -0.10 + fl*0.24;',
+    '    float ly = 0.02 + 0.015*sin(t*0.7+fl);',
+    '    float body = rect(uv, vec2(lx, ly), vec2(0.020, 0.030));',
+    '    float cap = circ(uv, vec2(lx, ly+0.034), 0.015);',
+    '    col = mix(col, vec3(0.06,0.04,0.03), max(body,cap)*0.9);',
+    '    col += vec3(1.0,0.72,0.34)*0.40*exp(-11.0*length((uv-vec2(lx,ly))*vec2(1.0,0.8)));',
+    '    col = mix(col, vec3(0.05,0.035,0.025), smoothstep(0.0014,0.0,abs(uv.x-lx))*step(ly+0.05, uv.y)*0.8);',
+    '  }',
+    '  for (int dd=0;dd<7;dd++){',
+    '    float fd = float(dd);',
+    '    vec2 dp = uv - vec2(-0.36 + fd*0.125 + 0.030*sin(t*0.5+fd*2.3), -0.20 + 0.30*fract(fd*0.61+0.2));',
+    '    col += vec3(1.0,0.82,0.55)*0.075*smoothstep(0.008,0.0,length(dp));',
+    '  }',
+    '  for (int h=0;h<3;h++){',
+    '    float fh = float(h);',
+    '    float hx = -0.20 + fh*0.28 + 0.006*sin(t*0.4+fh);',
+    '    float head = circ(uv, vec2(hx, -0.445), 0.052);',
+    '    float body2 = rect(uv, vec2(hx, -0.56), vec2(0.080, 0.085));',
+    '    col = mix(col, vec3(0.020,0.015,0.014), max(head,body2)*0.95);',
+    '  }'
+  ].join('\n');
+
+  /* ---------- ٤) ليل بنجوم ---------- */
+  var NIGHT = [
+    '  vec3 sky = mix(vec3(0.04,0.06,0.14), vec3(0.005,0.008,0.03), smoothstep(-0.1,0.7,uv.y));',
+    '  col = sky;',
+    '  float band = exp(-18.0*pow(uv.y - uv.x*0.45 - 0.12, 2.0));',
+    '  col += vec3(0.35,0.38,0.60)*0.22*band*(0.5+fbm(vec2(uv.x*3.0, uv.y*3.0)));',
+    '  vec2 g = floor((uv + 0.7)*140.0);',
+    '  float st = hash(g);',
+    '  float star = step(0.9875, st);',
+    '  float tw = 0.55 + 0.45*sin(t*2.4 + st*40.0);',
+    '  col += vec3(0.95,0.96,1.0)*star*tw*smoothstep(0.35,1.0,hash(g+3.7));',
+    '  vec2 mp = vec2(0.34, 0.30);',
+    '  float md = length(uv-mp);',
+    '  float moon = smoothstep(0.070,0.058,md) - smoothstep(0.070,0.058,length(uv-mp-vec2(0.028,0.018)));',
+    '  col += vec3(0.95,0.94,0.86)*max(moon,0.0)*1.05;',
+    '  col += vec3(0.45,0.50,0.75)*0.10*exp(-7.0*md);',
+    '  float ridge = -0.22 + 0.03*sin(uv.x*1.6+0.4) + 0.02*fbm(vec2(uv.x*3.0, 7.0));',
+    '  col = mix(col, vec3(0.02,0.025,0.035), smoothstep(0.0,0.005,ridge-uv.y));',
+    '  float dome = smoothstep(0.055,0.050,length((uv-vec2(-0.30, ridge+0.02))*vec2(1.0,0.85)));',
+    '  float base = smoothstep(0.0,0.004,ridge-uv.y)*step(abs(uv.x+0.30),0.055);',
+    '  col = mix(col, vec3(0.015,0.018,0.026), max(dome,base));',
+    '  float minar = step(abs(uv.x+0.42),0.010) * smoothstep(ridge+0.10, ridge+0.08, uv.y) * step(uv.y, ridge+0.02);',
+    '  col = mix(col, vec3(0.015,0.018,0.026), minar);'
+  ].join('\n');
+
+  /* ---------- ٥) مدينة قديمة ---------- */
+  var CITY = [
+    '  vec3 sky = mix(vec3(0.99,0.77,0.47), vec3(0.52,0.36,0.38), smoothstep(-0.05,0.42,uv.y));',
+    '  sky = mix(sky, vec3(0.20,0.17,0.25), smoothstep(0.38,0.80,uv.y));',
+    '  col = sky;',
+    '  col += vec3(1.0,0.80,0.45)*0.20*exp(-7.0*length(uv-vec2(-0.46,0.02)));',
+    '  col += vec3(1.0,0.86,0.62)*0.06*fbm(vec2(uv.x*2.4+t*0.03, uv.y*3.0));',
+    '  float ground = -0.13 + 0.008*sin(uv.x*2.2);',
+    '  float bld = step(uv.y, ground);',
+    '  bld = max(bld, rect(uv, vec2(-0.64, ground+0.055), vec2(0.095, 0.055)));',
+    '  bld = max(bld, rect(uv, vec2(-0.42, ground+0.095), vec2(0.085, 0.095)));',
+    '  bld = max(bld, rect(uv, vec2(-0.16, ground+0.050), vec2(0.095, 0.050)));',
+    '  bld = max(bld, rect(uv, vec2(0.12, ground+0.085), vec2(0.100, 0.085)));',
+    '  bld = max(bld, rect(uv, vec2(0.40, ground+0.045), vec2(0.110, 0.045)));',
+    '  bld = max(bld, rect(uv, vec2(0.68, ground+0.070), vec2(0.085, 0.070)));',
+    '  bld = max(bld, circ(uv, vec2(-0.42, ground+0.190), 0.070));',
+    '  bld = max(bld, circ(uv, vec2(0.12, ground+0.170), 0.078));',
+    '  bld = max(bld, rect(uv, vec2(-0.42, ground+0.268), vec2(0.005, 0.010)));',
+    '  bld = max(bld, rect(uv, vec2(0.12, ground+0.255), vec2(0.006, 0.011)));',
+    '  bld = max(bld, rect(uv, vec2(-0.28, ground+0.205), vec2(0.007, 0.205)));',
+    '  bld = max(bld, rect(uv, vec2(-0.28, ground+0.285), vec2(0.015, 0.007)));',
+    '  bld = max(bld, circ(uv, vec2(-0.28, ground+0.425), 0.011));',
+    '  bld = max(bld, rect(uv, vec2(0.28, ground+0.170), vec2(0.006, 0.170)));',
+    '  bld = max(bld, rect(uv, vec2(0.28, ground+0.240), vec2(0.013, 0.006)));',
+    '  bld = max(bld, circ(uv, vec2(0.28, ground+0.350), 0.009));',
+    '  col = mix(col, vec3(0.18,0.12,0.14), bld*0.97);',
+    '  for (int i=0;i<5;i++){',
+    '    float fi = float(i);',
+    '    vec2 bp = uv - vec2(-0.52 + fi*0.14 + 0.03*sin(t*0.25+fi*1.7), 0.30 + 0.045*sin(fi*2.1) + 0.012*sin(t*0.6+fi));',
+    '    float v = smoothstep(0.0022,0.0, abs(bp.y + 0.85*abs(bp.x))) * smoothstep(0.013,0.0, abs(bp.x));',
+    '    col = mix(col, vec3(0.22,0.15,0.16), v*0.6);',
+    '  }'
+  ].join('\n');
+
+  var SOURCES = {
+    desert: HEAD + DESERT + TAIL,
+    nile:   HEAD + NILE + TAIL,
+    market: HEAD + MARKET + TAIL,
+    night:  HEAD + NIGHT + TAIL,
+    city:   HEAD + CITY + TAIL
+  };
+
+  var NAMES = {
+    desert: 'صحراء وقت الغروب',
+    nile: 'النيل',
+    market: 'سوق شعبي',
+    night: 'ليل بنجوم',
+    city: 'مدينة قديمة'
+  };
+  var ORDER = ['desert', 'nile', 'market', 'night', 'city'];
+
+  function compile(type, src) {
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      if (window.console) console.error(gl.getShaderInfoLog(sh));
+      return null;
+    }
+    return sh;
+  }
+
+  var programs = {};
+  function program(key) {
+    if (programs[key]) return programs[key];
+    var fs = compile(gl.FRAGMENT_SHADER, SOURCES[key]);
+    var vs = compile(gl.VERTEX_SHADER, VERT);
+    if (!fs || !vs) return null;
+    var p = gl.createProgram();
+    gl.attachShader(p, vs);
+    gl.attachShader(p, fs);
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+    p._u = {
+      res: gl.getUniformLocation(p, 'u_res'),
+      time: gl.getUniformLocation(p, 'u_time'),
+      cam: gl.getUniformLocation(p, 'u_cam'),
+      zoom: gl.getUniformLocation(p, 'u_zoom'),
+      fade: gl.getUniformLocation(p, 'u_fade')
+    };
+    programs[key] = p;
+    return p;
+  }
+
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+
+  var state = {
+    scene: 'desert',
+    auto: true,
+    speed: 1,
+    time: 0,
+    fade: 1,
+    cam: [0, 0],
+    camTarget: [0, 0],
+    zoom: 1,
+    zoomTarget: 1.06,
+    nextCut: 6,
+    nextScene: 10,
+    quality: 1
+  };
+
+  function resize() {
+    var w = cv.clientWidth || 640;
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * state.quality;
+    var h = Math.round(w * 9 / 16);
+    var pw = Math.max(320, Math.round(w * dpr));
+    var ph = Math.max(180, Math.round(h * dpr));
+    if (cv.width !== pw || cv.height !== ph) {
+      cv.width = pw;
+      cv.height = ph;
+    }
+  }
+
+  function cut() {
+    state.camTarget = [(Math.random() - 0.5) * 0.22, (Math.random() - 0.5) * 0.10];
+    state.zoomTarget = 1.02 + Math.random() * 0.12;
+    state.fade = 0.0;
+  }
+
+  var last = 0, acc = 0, frames = 0, slow = 0;
+
+  /* عدّاد الإطارات: بيقيس بمعيار الوقت الحقيقي */
+  var fCount = 0, fStart = 0;
+  setInterval(function () {
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    if (!fStart) { fStart = now; fCount = 0; return; }
+    if (document.hidden || !fCount) { fStart = now; return; }
+    var span = now - fStart;
+    if (span < 900) return;
+    var fps = Math.round(fCount * 1000 / span);
+    fCount = 0; fStart = now;
+    var el = document.getElementById('fps');
+    if (el) el.textContent = fps + ' إطار/ث';
+    if (fps < 22) { slow++; if (slow >= 2 && state.quality > 0.55) { state.quality -= 0.2; slow = 0; } }
+    else slow = 0;
+  }, 1000);
+
+  function draw(ts) {
+    var dt = last ? Math.min((ts - last) / 1000, 0.1) : 0.016;
+    last = ts;
+    acc += dt;
+
+    var step = 1 / 30;
+    if (acc < step) { requestAnimationFrame(draw); return; }
+    acc = 0;
+
+    state.time += dt * state.speed;
+    if (state.fade < 1) state.fade = Math.min(1, state.fade + dt * 3.2);
+
+    state.cam[0] += (state.camTarget[0] - state.cam[0]) * Math.min(1, dt * 0.8);
+    state.cam[1] += (state.camTarget[1] - state.cam[1]) * Math.min(1, dt * 0.8);
+    state.zoom += (state.zoomTarget - state.zoom) * Math.min(1, dt * 0.6);
+
+    if (state.time > state.nextCut) { cut(); state.nextCut = state.time + 6 + Math.random() * 5; }
+    if (state.auto && state.time > state.nextScene) {
+      var i = ORDER.indexOf(state.scene);
+      setScene(ORDER[(i + 1) % ORDER.length], true);
+      state.nextScene = state.time + 9;
+    }
+
+    resize();
+    gl.viewport(0, 0, cv.width, cv.height);
+
+    var p = program(state.scene);
+    if (!p) { requestAnimationFrame(draw); return; }
+    gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    var loc = gl.getAttribLocation(p, 'a_pos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform2f(p._u.res, cv.width, cv.height);
+    gl.uniform1f(p._u.time, state.time);
+    gl.uniform2f(p._u.cam, state.cam[0], state.cam[1]);
+    gl.uniform1f(p._u.zoom, state.zoom);
+    gl.uniform1f(p._u.fade, state.fade < 0.02 ? 0.0 : Math.min(1, state.fade));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    fCount++;
+
+    requestAnimationFrame(draw);
+  }
+
+  function setScene(key, keepTime) {
+    if (!SOURCES[key]) return;
+    state.scene = key;
+    state.fade = 0.0;
+    if (!keepTime) { state.time = 0; state.nextCut = 6; }
+    var badge = document.getElementById('badge');
+    if (badge) badge.textContent = NAMES[key];
+    var chips = document.querySelectorAll('#chips .chip');
+    for (var i = 0; i < chips.length; i++) {
+      var k = chips[i].getAttribute('data-scene');
+      chips[i].setAttribute('aria-pressed', String(k === key || (state.auto && k === 'auto')));
+    }
+  }
+
+  window.SCENES = {
+    set: function (key) {
+      if (key === 'auto') {
+        state.auto = true;
+        state.nextScene = state.time + 9;
+        setScene(ORDER[Math.floor(Math.random() * ORDER.length)], true);
+        return;
+      }
+      state.auto = false;
+      setScene(key, false);
+    },
+    setSpeed: function (v) { state.speed = v; },
+    names: NAMES,
+    state: state,
+    canvas: cv,
+    gl: gl
+  };
+
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); }, false);
+  window.addEventListener('resize', resize);
+
+  setScene('desert', false);
+  resize();
+  requestAnimationFrame(draw);
+})();
+</script>
+<script>
+/* ===== موسيقى تصويرية بتتولد بالكود (Web Audio) ===== */
+(function () {
+  'use strict';
+  var S = window.SCENES;
+  if (!S) return;
+
+  var ctx = null, master = null, wet = null, dest = null, playing = false, sched = null;
+  var lastNote = 0, noteStep = 0;
+  var SCALES = {
+    hijaz: [0, 1, 4, 5, 7, 8, 11],
+    nahawand: [0, 2, 3, 5, 7, 8, 10],
+    rast: [0, 2, 4, 5, 7, 9, 10]
+  };
+  var ROOT = 146.83; /* D3 */
+
+  function f(semi) { return ROOT * Math.pow(2, semi / 12); }
+
+  function impulse(sec) {
+    var n = Math.floor(ctx.sampleRate * sec);
+    var buf = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) {
+      var d = buf.getChannelData(c);
+      for (var i = 0; i < n; i++) {
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6);
+      }
+    }
+    return buf;
+  }
+
+  function init() {
+    if (ctx) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = 0.0;
+
+    var conv = ctx.createConvolver();
+    conv.buffer = impulse(2.4);
+    wet = ctx.createGain();
+    wet.gain.value = 0.34;
+
+    dest = ctx.createMediaStreamDestination();
+
+    master.connect(ctx.destination);
+    master.connect(dest);
+    wet.connect(master);
+    conv.connect(wet);
+
+    /* درون: أساس وخامسة */
+    var lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 620;
+    lp.connect(master);
+    [0, 7].forEach(function (semi, i) {
+      var o = ctx.createOscillator();
+      o.type = i ? 'triangle' : 'sawtooth';
+      o.frequency.value = f(semi);
+      var g = ctx.createGain();
+      g.gain.value = i ? 0.05 : 0.075;
+      var lfo = ctx.createOscillator();
+      var lg = ctx.createGain();
+      lfo.frequency.value = 0.06 + i * 0.03;
+      lg.gain.value = i ? 0.018 : 0.03;
+      lfo.connect(lg);
+      lg.connect(g.gain);
+      o.connect(g);
+      g.connect(lp);
+      o.start();
+      lfo.start();
+    });
+  }
+
+  function pluck(semi, when, vel) {
+    var o = ctx.createOscillator();
+    o.type = 'triangle';
+    o.frequency.value = f(semi);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0, when);
+    g.gain.linearRampToValueAtTime(0.16 * (vel || 1), when + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0008, when + 1.5);
+    o.connect(g);
+    g.connect(master);
+    g.connect(wet);
+    o.start(when);
+    o.stop(when + 1.6);
+  }
+
+  function dum(when, vel) {
+    var o = ctx.createOscillator();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(96, when);
+    o.frequency.exponentialRampToValueAtTime(52, when + 0.18);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(0.22 * (vel || 1), when + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0005, when + 0.34);
+    o.connect(g);
+    g.connect(master);
+    o.start(when);
+    o.stop(when + 0.4);
+  }
+
+  function tick() {
+    if (!playing || !ctx) return;
+    var now = ctx.currentTime;
+    var scale = SCALES[(document.getElementById('maqam') || {}).value] || SCALES.hijaz;
+    if (now > lastNote) {
+      /* نغمة كل ~١.٤ ثانية بتردد عشوائي في المقام */
+      var oct = Math.random() < 0.25 ? 12 : 0;
+      var idx = Math.floor(Math.random() * scale.length);
+      pluck(scale[idx] + oct, now + 0.02, 0.7 + Math.random() * 0.5);
+      noteStep++;
+      if (noteStep % 2 === 0) pluck(scale[(idx + 2) % scale.length] + oct, now + 0.34, 0.45);
+      if (noteStep % 3 === 0) dum(now + 0.02, 0.7);
+      lastNote = now + 1.1 + Math.random() * 0.9;
+    }
+  }
+
+  function start() {
+    init();
+    if (!ctx) return false;
+    if (ctx.state === 'suspended') ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(0.55, ctx.currentTime, 0.8);
+    if (!sched) sched = setInterval(tick, 400);
+    playing = true;
+    return true;
+  }
+
+  function stop() {
+    playing = false;
+    if (ctx) master.gain.setTargetAtTime(0.0, ctx.currentTime, 0.5);
+  }
+
+  window.SCENES.music = {
+    start: start, stop: stop,
+    isPlaying: function () { return playing; },
+    stream: function () { return dest ? dest.stream : null; }
+  };
+})();
+
+/* ===== التسجيل واللقطات والأزرار ===== */
+(function () {
+  'use strict';
+  var S = window.SCENES;
+  if (!S) return;
+
+  var cv = S.canvas;
+  var btnMusic = document.getElementById('btnMusic');
+  var btnRec = document.getElementById('btnRec');
+  var btnShot = document.getElementById('btnShot');
+  var btnFull = document.getElementById('btnFull');
+  var recBadge = document.getElementById('recBadge');
+  var recTime = document.getElementById('recTime');
+  var statusEl = document.getElementById('status');
+  var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
+  function clock(sec) { return ar(Math.floor(sec / 60)) + ':' + ar(('0' + Math.floor(sec % 60)).slice(-2)); }
+
+  /* الموسيقى */
+  btnMusic.addEventListener('click', function () {
+    if (S.music.isPlaying()) {
+      S.music.stop();
+      btnMusic.textContent = 'شغّل الموسيقى';
+      btnMusic.classList.add('ghost');
+    } else {
+      if (S.music.start()) {
+        btnMusic.textContent = 'اقفل الموسيقى';
+        btnMusic.classList.remove('ghost');
+      } else if (statusEl) {
+        statusEl.textContent = 'المتصفح ده مش بيدعم Web Audio، فالموسيقى مش هتشتغل. المشهد نفسه شغال عادي.';
+      }
+    }
+  });
+
+  /* تسجيل الفيديو */
+  var rec = null, chunks = [], t0 = 0, tick = null, url = null;
+
+  function pickMime() {
+    var list = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm'];
+    for (var i = 0; i < list.length; i++) {
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported(list[i])) return list[i];
+    }
+    return '';
+  }
+
+  btnRec.addEventListener('click', function () {
+    if (rec && rec.state === 'recording') {
+      rec.stop();
+      return;
+    }
+    if (!window.MediaRecorder || !cv.captureStream) {
+      if (statusEl) statusEl.textContent = 'التسجيل مش مدعوم في المتصفح ده. استخدم لقطة PNG، أو افتح الصفحة في كروم.';
+      return;
+    }
+    var stream = cv.captureStream(30);
+    var a = S.music.stream();
+    if (a && a.getAudioTracks().length) {
+      stream.addTrack(a.getAudioTracks()[0]);
+    }
+    var mime = pickMime();
+    try {
+      rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 5000000 } : undefined);
+    } catch (e) {
+      if (statusEl) statusEl.textContent = 'التسجيل مش مدعوم في المتصفح ده.';
+      return;
+    }
+    chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = function () {
+      var blob = new Blob(chunks, { type: 'video/webm' });
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(blob);
+      var name = 'مشهد-' + (S.names[S.state.scene] || '') + '-' + Date.now() + '.webm';
+      AD.download(blob, AD.safeName(name, 'scene.webm'));
+      recBadge.classList.remove('on');
+      btnRec.textContent = 'سجّل فيديو';
+      btnRec.classList.add('ghost');
+      if (tick) { clearInterval(tick); tick = null; }
+      if (statusEl) statusEl.textContent = 'الفيديو نزل على جهازك بصيغة WebM (حوالي ' + AD.fmtSize(blob.size) + ').';
+    };
+    rec.start(1000);
+    t0 = Date.now();
+    recBadge.classList.add('on');
+    btnRec.textContent = 'اقفل التسجيل';
+    btnRec.classList.remove('ghost');
+    tick = setInterval(function () {
+      recTime.textContent = clock((Date.now() - t0) / 1000);
+    }, 500);
+    if (statusEl) statusEl.textContent = 'بنسجّل دلوقتي. سيب الصفحة مفتوحة، وكل ما المشهد يتحرك بيتسجل مع الموسيقى لو شغالة.';
+  });
+
+  /* لقطة PNG */
+  btnShot.addEventListener('click', function () {
+    cv.toBlob(function (blob) {
+      if (!blob) return;
+      var name = 'مشهد-' + (S.names[S.state.scene] || '') + '-' + Date.now() + '.png';
+      AD.download(blob, AD.safeName(name, 'scene.png'));
+      if (statusEl) statusEl.textContent = 'اللقطة نزلت على جهازك بصيغة PNG بمقاس ' + cv.width + '×' + cv.height + '.';
+    }, 'image/png');
+  });
+
+  /* ملء الشاشة */
+  btnFull.addEventListener('click', function () {
+    var el = document.getElementById('stage');
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  });
+
+  /* شرائح المشاهد */
+  var chips = document.querySelectorAll('#chips .chip');
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener('click', function () {
+      var k = this.getAttribute('data-scene');
+      S.set(k);
+      var all = document.querySelectorAll('#chips .chip');
+      for (var j = 0; j < all.length; j++) all[j].setAttribute('aria-pressed', String(all[j] === this));
+      if (k === 'auto') {
+        var a = document.querySelectorAll('#chips .chip')[0];
+        a.setAttribute('aria-pressed', 'true');
+      }
+    });
+  }
+
+  /* السرعة */
+  var spd = document.getElementById('speed');
+  var spdVal = document.getElementById('spdVal');
+  spd.addEventListener('input', function () {
+    var v = parseInt(spd.value, 10);
+    S.setSpeed([0.45, 1, 1.8][v]);
+    spdVal.textContent = ['بطيئة', 'عادية', 'سريعة'][v];
+  });
+
+  /* روابط مباشرة للمشهد: ?scene=nile&t=3&still=1 */
+  var q = new URLSearchParams(location.search);
+  if (q.get('scene') && S.names[q.get('scene')]) {
+    S.set(q.get('scene'));
+    var all = document.querySelectorAll('#chips .chip');
+    for (var m = 0; m < all.length; m++) {
+      all[m].setAttribute('aria-pressed', String(all[m].getAttribute('data-scene') === q.get('scene')));
+    }
+  }
+  if (q.get('t')) {
+    S.state.time = parseFloat(q.get('t')) || 0;
+    S.state.fade = 1;
+  }
+  if (q.get('still')) {
+    S.state.speed = 0;
+    S.state.nextCut = 1e9;
+    S.state.nextScene = 1e9;
+  }
+})();
+</script>
+</body>
+</html>

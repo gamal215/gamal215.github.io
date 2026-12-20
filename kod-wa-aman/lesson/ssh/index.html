@@ -35,19 +35,19 @@
 <h2>ليه مفتاح مش باسورد</h2>
 <p>الباسورد ممكن يتخمّن ويتسرق. المفتاح قطعتين: <strong>خاص</strong> بيفضل على جهازك ومحدش يشوفه، و<strong>عام</strong> بتحطه على السيرفر. السيرفر بيسأل جهازك يثبت إنه معاه الخاص، ومفيش باسورد بيمشي في الشبكة.</p>
 <pre><code>ssh-keygen -t ed25519</code></pre>
-<p>الأمر بيعمل ملفين في <code>~/.ssh</code>: <code>id_ed25519</code> (الخاص) و<code>id_ed25519.pub</code> (العام). اللي بيطلع للسيرفر هو الـ<code>.pub</code> بس — عمري ما تبعت التاني.</p>
+<p>الأمر بيعمل ملفين في <code dir="ltr" style="unicode-bidi:isolate">~/.ssh</code>: <code dir="ltr" style="unicode-bidi:isolate">id_ed25519</code> (الخاص) و<code dir="ltr" style="unicode-bidi:isolate">id_ed25519.pub</code> (العام). اللي بيطلع للسيرفر هو الـ<code dir="ltr" style="unicode-bidi:isolate">.pub</code> بس — عمري ما تبعت التاني.</p>
 <h2>ليه ٦٠٠</h2>
-<p>لو المفتاح الخاص اتقرا من أي مستخدم تاني على الجهاز، المفتاح ده بقى مش سري. عشان كده SSH بيرفض يشتغل لو الصلاحيات مفتوحة، وبيطلب منك <code>chmod 600</code>.</p>
+<p>لو المفتاح الخاص اتقرا من أي مستخدم تاني على الجهاز، المفتاح ده بقى مش سري. عشان كده SSH بيرفض يشتغل لو الصلاحيات مفتوحة، وبيطلب منك <code dir="ltr" style="unicode-bidi:isolate">chmod 600</code>.</p>
 <pre><code>ls -l ~/.ssh
 chmod 600 ~/.ssh/id_ed25519</code></pre>
 <h2>الدخول</h2>
-<p>أول مرة بتدخل سيرفر، SSH بيوريك بصمة المفتاح بتاعه ويسألك تأكد. بعد كده بيسجّلها في <code>known_hosts</code>؛ لو البصمة اتغيرت بعدين، SSH هيوقفك — وده صح، معناه ممكن يكون فيه حد في النص.</p>
+<p>أول مرة بتدخل سيرفر، SSH بيوريك بصمة المفتاح بتاعه ويسألك تأكد. بعد كده بيسجّلها في <code dir="ltr" style="unicode-bidi:isolate">known_hosts</code>؛ لو البصمة اتغيرت بعدين، SSH هيوقفك — وده صح، معناه ممكن يكون فيه حد في النص.</p>
 <pre><code>ssh learner@192.168.56.20
 scp file.txt learner@host:~</code></pre>
-<div class="rule"><p style="margin:0"><code>scp</code> بينسخ ملف على الجهاز التاني بنفس المفتاح. نفس قاعدة SSH: لو البصمة غريبة، اسأل قبل ما تكمل.</p></div>
+<div class="rule"><p style="margin:0"><code dir="ltr" style="unicode-bidi:isolate">scp</code> بينسخ ملف على الجهاز التاني بنفس المفتاح. نفس قاعدة SSH: لو البصمة غريبة، اسأل قبل ما تكمل.</p></div>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">اعمل مفتاح جديد في <code>~/.ssh</code> اسمه <code>kod</code>، وبعدها بص على صلاحياته بـ<code>ls -l</code>. اكتب <code>check</code> والرقم اللي المفروض تكون عليه صلاحيات المفتاح الخاص.</p></div>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code>ssh-keygen -t ed25519 -f ~/.ssh/kod</code></li><li class="is-hidden"><code>ls -l ~/.ssh</code></li><li class="is-hidden">بص على أول حروف صلاحيات المفتاح الخاص</li><li class="is-hidden"><code>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="rule"><p style="margin:0">اعمل مفتاح جديد في <code dir="ltr" style="unicode-bidi:isolate">~/.ssh</code> اسمه <code dir="ltr" style="unicode-bidi:isolate">kod</code>، وبعدها بص على صلاحياته بـ<code dir="ltr" style="unicode-bidi:isolate">ls -l</code>. اكتب <code dir="ltr" style="unicode-bidi:isolate">check</code> والرقم اللي المفروض تكون عليه صلاحيات المفتاح الخاص.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">ssh-keygen -t ed25519 -f ~/.ssh/kod</code></li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">ls -l ~/.ssh</code></li><li class="is-hidden">بص على أول حروف صلاحيات المفتاح الخاص</li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {".ssh": {"type": "dir", "children": {"known_hosts": {"type": "file", "content": "|1|aGVsbG8=|d29ybGQ= ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExample\n", "perm": "-rw-r--r--"}}}}}}}}, "_check": "284b7e6d788f363f910f7beb1910473e23ce9d6c871f1ce0f31f22a982d48ad4"}</script>
 <p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/logs/index.html">الحلقة الجاية: السجلات: journalctl</a></div>

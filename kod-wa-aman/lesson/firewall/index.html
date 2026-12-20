@@ -33,19 +33,19 @@
 <div class="lessonmeta"><span class="badge ready">المستوى ٢ · الحلقة ١٨</span><span class="badge">⏱ ١٢–١٤ دقيقة</span></div>
 <div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تشوف قواعد الجدار الناري الحالية.</li><li>تفهم الفرق بين بورت للعالم وبورت لمكان محدد.</li><li>تلاقي البورت اللي مش المفروض يكون مفتوح.</li></ul></div>
 <h2>قاعدة واحدة بتكفي</h2>
-<p><code>ufw</code> واجهة بسيطة على iptables. الفكرة: كل حاجة مقفولة، وتفتح اللي محتاجه بس.</p>
+<p><code dir="ltr" style="unicode-bidi:isolate">ufw</code> واجهة بسيطة على iptables. الفكرة: كل حاجة مقفولة، وتفتح اللي محتاجه بس.</p>
 <pre><code>sudo ufw status
 sudo ufw default deny</code></pre>
-<p><code>default deny incoming</code> معناه أي حاجة جاية من برّه مرفوضة إلا اللي مسموح بيها. ده الوضع الصح لأي جهاز.</p>
+<p><code dir="ltr" style="unicode-bidi:isolate">default deny incoming</code> معناه أي حاجة جاية من برّه مرفوضة إلا اللي مسموح بيها. ده الوضع الصح لأي جهاز.</p>
 <h2>Anywhere معناها كل حاجة</h2>
-<p><code>ALLOW</code> من <code>Anywhere</code> معناه البورت مفتوح للعالم كله. لو ده بورت قاعدة بيانات، فأنت حاطط الداتابيز على النت.</p>
+<p><code dir="ltr" style="unicode-bidi:isolate">ALLOW</code> من <code dir="ltr" style="unicode-bidi:isolate">Anywhere</code> معناه البورت مفتوح للعالم كله. لو ده بورت قاعدة بيانات، فأنت حاطط الداتابيز على النت.</p>
 <pre><code>sudo ufw allow 443
 sudo ufw delete allow 3306</code></pre>
-<div class="rule"><p style="margin:0">قاعدة بيانات أو لوحة تحكم المفروض تتفتح لمكان واحد بس: <code>ufw allow from 192.168.56.0/24 to any port 3306</code>. لو مفتوحة من <code>Anywhere</code>، أي سكانر على النت هيشوفها في دقايق.</p></div>
-<table><tr><th>القاعدة</th><th>معناها</th></tr><tr><td><code>ALLOW … Anywhere</code></td><td>مفتوح للعالم</td></tr><tr><td><code>ALLOW … 192.168.56.0/24</code></td><td>مفتوح للشبكة الداخلية بس</td></tr><tr><td><code>DENY … Anywhere</code></td><td>مقفول</td></tr></table>
+<div class="rule"><p style="margin:0">قاعدة بيانات أو لوحة تحكم المفروض تتفتح لمكان واحد بس: <code dir="ltr" style="unicode-bidi:isolate">ufw allow from 192.168.56.0/24 to any port 3306</code>. لو مفتوحة من <code dir="ltr" style="unicode-bidi:isolate">Anywhere</code>، أي سكانر على النت هيشوفها في دقايق.</p></div>
+<table><tr><th>القاعدة</th><th>معناها</th></tr><tr><td><code dir="ltr" style="unicode-bidi:isolate">ALLOW … Anywhere</code></td><td>مفتوح للعالم</td></tr><tr><td><code dir="ltr" style="unicode-bidi:isolate">ALLOW … 192.168.56.0/24</code></td><td>مفتوح للشبكة الداخلية بس</td></tr><tr><td><code dir="ltr" style="unicode-bidi:isolate">DENY … Anywhere</code></td><td>مقفول</td></tr></table>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">بص على قواعد الجدار الناري. فيه بورت واحد مفتوح للعالم كله ومش المفروض يكون كده. اكتب <code>check</code> ورقم البورت.</p></div>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code>sudo ufw status</code></li><li class="is-hidden">بص على اللي مكتوب جنبه <code>Anywhere</code></li><li class="is-hidden">اللي مش 22 ولا 443</li><li class="is-hidden"><code>check</code> ورقم البورت</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="rule"><p style="margin:0">بص على قواعد الجدار الناري. فيه بورت واحد مفتوح للعالم كله ومش المفروض يكون كده. اكتب <code dir="ltr" style="unicode-bidi:isolate">check</code> ورقم البورت.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">sudo ufw status</code></li><li class="is-hidden">بص على اللي مكتوب جنبه <code dir="ltr" style="unicode-bidi:isolate">Anywhere</code></li><li class="is-hidden">اللي مش 22 ولا 443</li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">check</code> ورقم البورت</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_ufw": [{"to": "22/tcp", "action": "ALLOW", "from": "Anywhere"}, {"to": "443/tcp", "action": "ALLOW", "from": "Anywhere"}, {"to": "3306/tcp", "action": "ALLOW", "from": "Anywhere"}, {"to": "22/tcp (v6)", "action": "ALLOW", "from": "Anywhere (v6)"}], "_check": "757db91a80964d58a2b0d26bffd641bcbe142aae4f7f4771233619fa53fc179c"}</script>
 <p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/wifi/index.html">الحلقة الجاية: الواي فاي وWPA2</a></div>

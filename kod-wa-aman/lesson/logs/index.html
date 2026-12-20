@@ -33,12 +33,12 @@
 <div class="lessonmeta"><span class="badge ready">المستوى ١ · الحلقة ١١</span><span class="badge">⏱ ١٢–١٤ دقيقة</span></div>
 <div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تقرا سجل خدمة معينة.</li><li>تفلتر الأخطاء بس.</li><li>تلاقي سبب فشل خدمة من السجل نفسه.</li></ul></div>
 <h2>السجل مش رفاهية</h2>
-<p>أي حاجة بتحصل على الجهاز بتتكتب في السجل: خدمة قامت، خدمة وقعت، حد حاول يدخل. <code>journalctl</code> هو اللي بيقرا سجل systemd.</p>
+<p>أي حاجة بتحصل على الجهاز بتتكتب في السجل: خدمة قامت، خدمة وقعت، حد حاول يدخل. <code dir="ltr" style="unicode-bidi:isolate">journalctl</code> هو اللي بيقرا سجل systemd.</p>
 <pre><code>journalctl -u ssh
 journalctl -p err</code></pre>
-<p><code>-u ssh</code> بيقرا سجل خدمة واحدة. <code>-p err</code> بيوريك الأخطاء بس — ده اللي بتستخدمه لما تكون مش عارف تبدأ منين.</p>
+<p><code dir="ltr" style="unicode-bidi:isolate">-u ssh</code> بيقرا سجل خدمة واحدة. <code dir="ltr" style="unicode-bidi:isolate">-p err</code> بيوريك الأخطاء بس — ده اللي بتستخدمه لما تكون مش عارف تبدأ منين.</p>
 <h2>آخر السطور</h2>
-<p>السجل طويل، وأنت عادة عايز آخر حاجة حصلت. <code>tail</code> بيديك آخر سطور ملف، و<code>-n</code> بتحدد عددها.</p>
+<p>السجل طويل، وأنت عادة عايز آخر حاجة حصلت. <code dir="ltr" style="unicode-bidi:isolate">tail</code> بيديك آخر سطور ملف، و<code dir="ltr" style="unicode-bidi:isolate">-n</code> بتحدد عددها.</p>
 <pre><code>tail -n 5 /var/log/syslog
 journalctl -u ssh -p err</code></pre>
 <div class="rule"><p style="margin:0">لو خدمة وقعت، آخر سطرين في سجلها غالبًا هما السبب. اقرا من الآخر لورا، مش من الأول.</p></div>
@@ -48,8 +48,8 @@ journalctl -u ssh -p err</code></pre>
   | grep Failed
 journalctl -u ssh | grep -c</code></pre>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">فيه خدمة واحدة فشلت وهي شغالة. اقرا الأخطاء بس، ولاقي اسم الخدمة اللي فشلت (من غير <code>.service</code>)، واكتب <code>check</code> والاسم.</p></div>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code>journalctl -p err</code></li><li class="is-hidden">بص على السطور اللي فيها Failed</li><li class="is-hidden">اسم الخدمة قبل <code>.service</code></li><li class="is-hidden"><code>check</code> والاسم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="rule"><p style="margin:0">فيه خدمة واحدة فشلت وهي شغالة. اقرا الأخطاء بس، ولاقي اسم الخدمة اللي فشلت (من غير <code dir="ltr" style="unicode-bidi:isolate">.service</code>)، واكتب <code dir="ltr" style="unicode-bidi:isolate">check</code> والاسم.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">journalctl -p err</code></li><li class="is-hidden">بص على السطور اللي فيها Failed</li><li class="is-hidden">اسم الخدمة قبل <code dir="ltr" style="unicode-bidi:isolate">.service</code></li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">check</code> والاسم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_journal": [{"unit": "ssh", "prio": "info", "line": "Dec 20 09:14:02 kod sshd[812]: Server listening on 0.0.0.0 port 22."}, {"unit": "ssh", "prio": "info", "line": "Dec 20 10:02:11 kod sshd[1201]: Failed password for root from 198.51.100.7 port 5512 ssh2"}, {"unit": "ssh", "prio": "err", "line": "Dec 20 10:02:19 kod sshd[1201]: error: maximum authentication attempts exceeded for root"}, {"unit": "backup", "prio": "err", "line": "Dec 20 03:00:04 kod backup.service: Failed with result 'exit-code'."}, {"unit": "backup", "prio": "err", "line": "Dec 20 03:00:04 kod backup.service: Main process exited, code=exited, status=1/FAILURE"}, {"unit": "cron", "prio": "info", "line": "Dec 20 03:00:01 kod cron[640]: (root) CMD (/usr/local/bin/backup.sh)"}], "_units": {"backup": {"desc": "Nightly backup", "state": "stopped"}}, "_check": "54d00d867758cef816bc4685f58e327b949712b07ebd17c3485f3ffc9e9f5133"}</script>
 <p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/bash-01/index.html">الحلقة الجاية: أول سكربت</a></div>

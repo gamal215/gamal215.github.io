@@ -36,19 +36,19 @@
 <p>السكربت ملف فيه أوامر بتتنفّذ بالترتيب. بدل ما تكتب خمس أوامر كل يوم، بتكتبهم مرة وتشغّل الملف.</p>
 <pre><code>cat count.sh
 bash count.sh notes.txt</code></pre>
-<p>أول سطر <code>#!/bin/bash</code> بيقول للنظام يشتغل بأي مفسّر. لو نسيته، النظام ممكن يشغّل السكربت بـ sh بدل bash وتفشل أوامر كتير.</p>
+<p>أول سطر <code dir="ltr" style="unicode-bidi:isolate">#!/bin/bash</code> بيقول للنظام يشتغل بأي مفسّر. لو نسيته، النظام ممكن يشغّل السكربت بـ sh بدل bash وتفشل أوامر كتير.</p>
 <h2>المتغيرات</h2>
-<p>المتغير اسم بيشيل قيمة: <code>file="$1"</code> معناها خد أول حاجة المستخدم كتبها بعد اسم السكربت. <code>$1</code> أول مدخل، <code>$2</code> التاني، وهكذا.</p>
+<p>المتغير اسم بيشيل قيمة: <code dir="ltr" style="unicode-bidi:isolate">file="$1"</code> معناها خد أول حاجة المستخدم كتبها بعد اسم السكربت. <code dir="ltr" style="unicode-bidi:isolate">$1</code> أول مدخل، <code dir="ltr" style="unicode-bidi:isolate">$2</code> التاني، وهكذا.</p>
 <pre><code>file="$1"
 wc -l "$file"</code></pre>
-<div class="rule"><p style="margin:0">دايمًا حط المتغير بين علامتين تنصيص: <code>"$file"</code>. من غيرهم، أي مسافة في اسم الملف هتكسر الأمر وتقسمه لاتنين.</p></div>
+<div class="rule"><p style="margin:0">دايمًا حط المتغير بين علامتين تنصيص: <code dir="ltr" style="unicode-bidi:isolate">"$file"</code>. من غيرهم، أي مسافة في اسم الملف هتكسر الأمر وتقسمه لاتنين.</p></div>
 <h2>تشغيله</h2>
-<p><code>bash script.sh</code> بيشغّله من غير صلاحية تنفيذ. لو عايز تشغّله لوحده بـ<code>./script.sh</code>، لازم الأول <code>chmod +x</code>.</p>
+<p><code dir="ltr" style="unicode-bidi:isolate">bash script.sh</code> بيشغّله من غير صلاحية تنفيذ. لو عايز تشغّله لوحده بـ<code dir="ltr" style="unicode-bidi:isolate">./script.sh</code>، لازم الأول <code dir="ltr" style="unicode-bidi:isolate">chmod +x</code>.</p>
 <pre><code>chmod +x count.sh
 ./count.sh notes.txt</code></pre>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">جوّه مجلدك فيه <code>notes.txt</code> وسكربت <code>count.sh</code>. شغّل السكربت على الملف، واكتب <code>check</code> والرقم اللي طبعه.</p></div>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code>ls</code></li><li class="is-hidden"><code>cat count.sh</code></li><li class="is-hidden"><code>bash count.sh notes.txt</code></li><li class="is-hidden"><code>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="rule"><p style="margin:0">جوّه مجلدك فيه <code dir="ltr" style="unicode-bidi:isolate">notes.txt</code> وسكربت <code dir="ltr" style="unicode-bidi:isolate">count.sh</code>. شغّل السكربت على الملف، واكتب <code dir="ltr" style="unicode-bidi:isolate">check</code> والرقم اللي طبعه.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">ls</code></li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">cat count.sh</code></li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">bash count.sh notes.txt</code></li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"notes.txt": {"type": "file", "content": "سطر واحد\nسطرين\nتلاتة\nأربعة\nخمسة\n", "perm": "-rw-r--r--"}, "count.sh": {"type": "file", "content": "#!/bin/bash\n# بيعدّ سطور الملف اللي بتديه له\nfile=\"$1\"\nwc -l \"$file\"\n", "perm": "-rw-r--r--"}}}}}}, "_check": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"}</script>
 <p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/bash-02/index.html">الحلقة الجاية: سكربت بياخد مدخلات</a></div>

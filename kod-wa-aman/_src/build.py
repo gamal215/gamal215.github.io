@@ -131,9 +131,20 @@ def footer(lang, depth):
             % (links, ui(lang, "footer"), ui(lang, "free")))
 
 
+
+CODE_ISOLATE = '<code dir="ltr" style="unicode-bidi:isolate">'
+
+
+def isolate_code(html):
+    """Latin tokens inside Arabic prose get reordered by bidi. Isolating each inline
+    <code> keeps it whole and in the order it was written. <pre><code> blocks are
+    already LTR and are left alone."""
+    return html.replace("<pre><code>", "\x00PRECODE\x00").replace("<code>", CODE_ISOLATE).replace("\x00PRECODE\x00", "<pre><code>")
+
+
 def page_shell(lang, page, depth, active, title, desc, body, extra_head="", extra_scripts=""):
     js = ('<script src="%s" defer></script>' % (("../" * depth) + "assets/app.js"))
-    return "\n".join([
+    return isolate_code("\n".join([
         head(lang, page, title, desc, depth, extra_head),
         "<body>",
         header(lang, page, depth, active),
@@ -146,7 +157,7 @@ def page_shell(lang, page, depth, active, title, desc, body, extra_head="", extr
         "</body>",
         "</html>",
         "",
-    ])
+    ]))
 
 
 def lessons_json(lang, depth):

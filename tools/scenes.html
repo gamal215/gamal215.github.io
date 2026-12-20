@@ -90,8 +90,10 @@
 
     <div class="row2">
       <button class="btn" id="btnMusic">شغّل الموسيقى</button>
-      <button class="btn ghost" id="btnRec">سجّل فيديو</button>
-      <button class="btn ghost" id="btnShot">لقطة PNG</button>
+      <button class="btn ghost" id="btnRec">نزّل فيديو</button>
+      <button class="btn" id="btnShotV">صورة عمودية 1080×1920</button>
+      <button class="btn" id="btnShotS">صورة مربعة 1080×1080</button>
+      <button class="btn ghost" id="btnShot">لقطة الشاشة</button>
       <button class="btn ghost small" id="btnFull">ملء الشاشة</button>
       <button class="btn ghost small" id="btnLite" aria-pressed="false">وضع خفيف</button>
       <span class="pill" id="fps">—</span>
@@ -1036,6 +1038,30 @@
   }
 
   window.SCENES = {
+    snap: function (w, h, zoom, cb) {
+      var ow = cv.width, oh = cv.height;
+      cv.width = w; cv.height = h;
+      gl.viewport(0, 0, w, h);
+      var p = program(state.scene);
+      if (!p) { cv.width = ow; cv.height = oh; gl.viewport(0, 0, ow, oh); if (cb) cb(null); return; }
+      gl.useProgram(p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      var loc = gl.getAttribLocation(p, 'a_pos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform2f(p._u.res, w, h);
+      gl.uniform1f(p._u.time, state.time);
+      gl.uniform2f(p._u.cam, state.cam[0], state.cam[1]);
+      gl.uniform1f(p._u.zoom, state.zoom * (zoom || 1));
+      gl.uniform1f(p._u.fade, 1.0);
+      gl.uniform1f(p._u.lite, 0.0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      var data = null;
+      try { data = cv.toDataURL('image/png'); } catch (e) { data = null; }
+      cv.width = ow; cv.height = oh;
+      gl.viewport(0, 0, ow, oh);
+      if (cb) cb(data);
+    },
     set: function (key) {
       if (key === 'auto') {
         state.auto = true;
@@ -1214,6 +1240,8 @@
   var btnMusic = document.getElementById('btnMusic');
   var btnRec = document.getElementById('btnRec');
   var btnShot = document.getElementById('btnShot');
+  var btnShotV = document.getElementById('btnShotV');
+  var btnShotS = document.getElementById('btnShotS');
   var btnFull = document.getElementById('btnFull');
   var recBadge = document.getElementById('recBadge');
   var recTime = document.getElementById('recTime');
@@ -1240,7 +1268,7 @@
   });
 
   /* تسجيل الفيديو */
-  var rec = null, chunks = [], t0 = 0, tick = null, url = null;
+  var rec = null, chunks = [], t0 = 0, tick = null, url = null, autoStop = null;
 
   function pickMime() {
     var list = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm'];
@@ -1280,7 +1308,7 @@
       var name = 'مشهد-' + (S.names[S.state.scene] || '') + '-' + Date.now() + '.webm';
       AD.download(blob, AD.safeName(name, 'scene.webm'));
       recBadge.classList.remove('on');
-      btnRec.textContent = 'سجّل فيديو';
+      btnRec.textContent = 'نزّل فيديو';
       btnRec.classList.add('ghost');
       if (tick) { clearInterval(tick); tick = null; }
       if (statusEl) statusEl.textContent = 'الفيديو نزل على جهازك بصيغة WebM (حوالي ' + AD.fmtSize(blob.size) + ').';
@@ -1288,13 +1316,36 @@
     rec.start(1000);
     t0 = Date.now();
     recBadge.classList.add('on');
-    btnRec.textContent = 'اقفل التسجيل';
+    btnRec.textContent = 'بنزّل الفيديو…';
     btnRec.classList.remove('ghost');
     tick = setInterval(function () {
       recTime.textContent = clock((Date.now() - t0) / 1000);
     }, 500);
-    if (statusEl) statusEl.textContent = 'بنسجّل دلوقتي. سيب الصفحة مفتوحة، وكل ما المشهد يتحرك بيتسجل مع الموسيقى لو شغالة.';
+    if (statusEl) statusEl.textContent = 'بنسجّل ٨ ثواني من المشهد مع الموسيقى لو شغالة، وبعدها الفيديو بينزل لوحده.';
+    clearTimeout(autoStop);
+    autoStop = setTimeout(function () { if (rec && rec.state === 'recording') rec.stop(); }, 8000);
   });
+
+
+  /* صور جاهزة للنشر: عمودية ومربعة */
+  function saveShot(w, h, z, label) {
+    if (!S.snap) { if (statusEl) statusEl.textContent = 'المتصفح ده مش بيدعم حفظ الصور.'; return; }
+    if (statusEl) statusEl.textContent = 'بنجهّز صورة ' + label + ' (' + w + '×' + h + ')…';
+    setTimeout(function () {
+      S.snap(w, h, z, function (data) {
+        if (!data) { if (statusEl) statusEl.textContent = 'حصلت مشكلة في تجهيز الصورة. جرّب تاني.'; return; }
+        var bin = atob(data.split(',')[1]), arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        var blob = new Blob([arr], { type: 'image/png' });
+        var name = 'مشهد-' + (S.names[S.state.scene] || '') + '-' + w + 'x' + h + '.png';
+        AD.download(blob, AD.safeName(name, 'scene.png'));
+        if (statusEl) statusEl.textContent = 'الصورة نزلت على جهازك: ' + w + '×' + h + ' بكسل، جاهزة للريلز أو البوست.';
+      });
+    }, 40);
+  }
+
+  if (btnShotV) btnShotV.addEventListener('click', function () { saveShot(1080, 1920, 1.58, 'عمودية'); });
+  if (btnShotS) btnShotS.addEventListener('click', function () { saveShot(1080, 1080, 0.92, 'مربعة'); });
 
   /* لقطة PNG */
   btnShot.addEventListener('click', function () {

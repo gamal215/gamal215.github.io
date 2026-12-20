@@ -13,6 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content as C
 import world as W
+import glossary as G
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.dirname(HERE)          # .../kod-wa-aman
@@ -803,6 +804,20 @@ def build_world(lang):
     srcs = "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, esc(lbl))
                    for lbl, u in W.SOURCES)
 
+    docs_cards = "".join(
+        '<a class="card link doc" href="%s" rel="noopener" target="_blank">'
+        '<span class="badge">%s</span>'
+        '<h3 style="margin:8px 0 4px">%s</h3>'
+        '<p style="margin:0;color:var(--dim)">%s</p></a>' % (
+            url, esc(issuer),
+            esc(t_ar if lang == "ar" else t_en),
+            esc(w_ar if lang == "ar" else w_en))
+        for t_ar, t_en, w_ar, w_en, issuer, url in W.DOCS)
+    h_docs = "المستندات الأصلية" if lang == "ar" else "The original documents"
+    docs_note = ("الوثيقة نفسها، مش مقال عنها. دي اللي بتتبني عليها الحلقة، ودي اللي بتمنع أي رقم إنه يبقى تخمين."
+                 if lang == "ar" else
+                 "The document itself, not an article about it. This is what an episode gets built on, and what stops any number from being a guess.")
+
     if lang == "ar":
         h1 = "خريطة عالم الأمن"
         lead = ("مين كان فين، وإيه اللي حصل له، وإيه اللي بيتعلمه منه اللي بيشتغل في المجال ده. "
@@ -851,6 +866,9 @@ def build_world(lang):
         "<h2>%s</h2>" % h_comm,
         '<p style="color:var(--dim)">%s</p>' % comm_note,
         '<div class="grid">%s</div>' % comms,
+        "<h2>%s</h2>" % h_docs,
+        '<p style="color:var(--dim)">%s</p>' % docs_note,
+        '<div class="grid">%s</div>' % docs_cards,
         "<h2>%s</h2>" % h_src,
         '<div class="card"><ul style="margin:0;font-size:14.5px">%s</ul></div>' % srcs,
     ])
@@ -940,10 +958,73 @@ document.getElementById('go').addEventListener('click', login);
     ])
 
 
+# ------------------------------------------------------------------ glossary
+def build_glossary(lang):
+    page, depth = "glossary/index.html", (1 if lang == "ar" else 2)
+    t = C.UI[lang]
+
+    groups_html = []
+    for gid, g_ar, g_en in G.GROUPS:
+        items = [x for x in G.TERMS if x[2] == gid]
+        if not items:
+            continue
+        cards = []
+        for en, ar, _g, ar_exp, en_exp, ar_ex, en_ex, src in items:
+            title = "%s <span style=\"color:var(--dim);font-weight:400\">— %s</span>" % (esc(en), esc(ar))
+            ex = ar_ex if lang == "ar" else en_ex
+            src_html = ""
+            if src:
+                src_html = ('<p class="src"><a href="%s" rel="noopener" target="_blank">%s</a></p>' % (src[1], esc(src[0])))
+            cards.append(
+                '<div class="term" data-term="%s">'
+                "<h3>%s</h3>"
+                "<p>%s</p>"
+                '<p class="ex"><strong>%s</strong> %s</p>%s</div>' % (
+                    esc((en + " " + ar + " " + ar_exp + " " + en_exp).lower()),
+                    title,
+                    esc(ar_exp if lang == "ar" else en_exp),
+                    "مثال:" if lang == "ar" else "Example:",
+                    esc(ex), src_html))
+        groups_html.append(
+            '<section data-glossgroup><h2>%s</h2>%s</section>'
+            % (esc(g_ar if lang == "ar" else g_en), "".join(cards)))
+
+    if lang == "ar":
+        h1 = "قاموس الأمن"
+        lead = ("المصطلح الإنجليزي هو اللي هتسمعه في الشغل والفيديوهات، والشرح بالعربي المصري في سطرين، "
+                "ومعاه مثال من حادثة حقيقية.")
+        ph = "دوّر على مصطلح… (ransomware، ثغرة، MFA)"
+        cnt = "مصطلح ظاهر"
+        empty = "مفيش مصطلح بالاسم ده."
+    else:
+        h1 = "Security glossary"
+        lead = ("The English term is what you will hear at work and in videos; the explanation is short and plain, "
+                "with a real example.")
+        ph = "Search a term… (ransomware, patch, MFA)"
+        cnt = "terms shown"
+        empty = "No term by that name."
+
+    body = "\n".join([
+        "<h1>%s</h1>" % h1,
+        '<p class="lead">%s</p>' % esc(lead),
+        '<div class="search"><div class="searchrow">'
+        '<input type="search" data-gsearch placeholder="%s" aria-label="%s">'
+        '<span class="count"><b data-gcount>%d</b> %s</span></div>'
+        '<p data-gempty style="display:none;color:var(--dim)">%s</p></div>'
+        % (esc(ph), esc(ph), len(G.TERMS), esc(cnt), esc(empty)),
+        "".join(groups_html),
+    ])
+    title = ("قاموس الأمن — كود وأمان" if lang == "ar" else "Security glossary — Kod wa Aman")
+    desc = ("قاموس مصطلحات الأمن بالعربي المصري، بمثال من حادثة حقيقية لكل مصطلح."
+            if lang == "ar" else
+            "Security terms explained plainly, each with a real example.")
+    return page_shell(lang, page, depth, "glossary", title, desc, body)
+
+
 def build_sitemap():
     pages = ["index.html", "learn/index.html", "lesson/linux-01/index.html", "challenges/index.html",
              "challenges/hidden-message/index.html", "challenges/open-door/index.html",
-             "challenges/log-trace/index.html", "lab/index.html", "world/index.html",
+             "challenges/log-trace/index.html", "lab/index.html", "world/index.html", "glossary/index.html",
              "community/index.html", "about/index.html"]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -993,6 +1074,7 @@ def main():
         pages.append((pre + "challenges/open-door/app.html", build_app(lang)))
         pages.append((pre + "lab/index.html", build_lab(lang)))
         pages.append((pre + "world/index.html", build_world(lang)))
+        pages.append((pre + "glossary/index.html", build_glossary(lang)))
         pages.append((pre + "community/index.html", build_community(lang)))
         pages.append((pre + "about/index.html", build_about(lang)))
 

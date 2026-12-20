@@ -91,6 +91,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/world/index.html"/>
   </url>
   <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/glossary/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/glossary/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/glossary/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/glossary/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/glossary/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/glossary/index.html"/>
+  </url>
+  <url>
     <loc>https://gamal215.github.io/kod-wa-aman/community/index.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/community/index.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/community/index.html"/>

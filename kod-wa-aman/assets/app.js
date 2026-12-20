@@ -116,6 +116,31 @@
     });
   }
 
+
+  /* ---- glossary filter ---- */
+  function initGlossary(){
+    var box = document.querySelector('[data-gsearch]');
+    if (!box) return;
+    var terms = Array.prototype.slice.call(document.querySelectorAll('[data-term]'));
+    var count = document.querySelector('[data-gcount]');
+    var empty = document.querySelector('[data-gempty]');
+    box.addEventListener('input', function(){
+      var q = box.value.trim().toLowerCase();
+      var shown = 0;
+      terms.forEach(function(el){
+        var hit = !q || (el.getAttribute('data-term') || '').indexOf(q) !== -1;
+        el.classList.toggle('hide', !hit);
+        if (hit) shown++;
+      });
+      document.querySelectorAll('[data-glossgroup]').forEach(function(g){
+        var any = g.querySelectorAll('[data-term]:not(.hide)').length;
+        g.style.display = any ? '' : 'none';
+      });
+      if (count) count.textContent = String(shown);
+      if (empty) empty.style.display = shown ? 'none' : '';
+    });
+  }
+
   /* ---- copy buttons on code blocks ---- */
   function initCopy(){
     document.querySelectorAll('pre > code').forEach(function(code){
@@ -188,6 +213,6 @@
   });
 
   document.addEventListener('DOMContentLoaded', function(){
-    paint(); initSearch(); initCopy(); initLangHint();
+    paint(); initSearch(); initGlossary(); initCopy(); initLangHint();
   });
 })();

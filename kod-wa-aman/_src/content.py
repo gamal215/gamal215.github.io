@@ -17,6 +17,7 @@ NAV = [
     ("challenges", "challenges/index.html"),
     ("lab", "lab/index.html"),
     ("world", "world/index.html"),
+    ("glossary", "glossary/index.html"),
     ("community", "community/index.html"),
     ("about", "about/index.html"),
 ]
@@ -31,6 +32,7 @@ UI = {
         "nav_challenges": "التحديات",
         "nav_lab": "المختبر",
         "nav_world": "عالم الأمن",
+        "nav_glossary": "القاموس",
         "nav_community": "المنتدى",
         "nav_about": "عن",
         "skip": "تخطَّ إلى المحتوى",
@@ -77,6 +79,7 @@ UI = {
         "nav_challenges": "Challenges",
         "nav_lab": "Lab",
         "nav_world": "Security world",
+        "nav_glossary": "Glossary",
         "nav_community": "Community",
         "nav_about": "About",
         "skip": "Skip to content",

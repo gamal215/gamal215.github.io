@@ -238,6 +238,14 @@ READY = {
     (1, 6): "bash-01",
     (1, 7): "bash-02",
     (1, 8): "backup",
+    (2, 0): "tcpip",
+    (2, 1): "dns",
+    (2, 2): "http-tls",
+    (2, 3): "firewall",
+    (2, 4): "wifi",
+    (2, 5): "auth",
+    (2, 6): "phishing",
+    (2, 7): "gpg",
 }
 
 CHALLENGES = [

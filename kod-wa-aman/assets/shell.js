@@ -285,6 +285,10 @@
     },
     ip: function (args) {
       var n = FS._net || {};
+      if (args[0] === 'route' || args[0] === 'r') {
+        if (!n.route) return out(T.usage + 'ip route', 'err');
+        return out(n.route);
+      }
       if (!n.addr) return out(T.usage + 'ip a', 'err');
       out('2: ' + (n.iface || 'enp0s3') + ': <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500');
       out('    link/ether 08:00:27:' + (n.mac || 'a1:b2:c3'));
@@ -504,6 +508,95 @@
       return;
     }
     out(T.usage + 'apt update | upgrade | install | remove | show | list', 'err');
+  };
+
+
+  COMMANDS.dig = function (args) {
+    var names = FS._dns || {};
+    var host = args.filter(function (a) { return a.charAt(0) !== '+' && a.charAt(0) !== '@'; })[0];
+    if (!host) return out(T.usage + 'dig <name>', 'err');
+    var rec = names[host];
+    var short = args.indexOf('+short') !== -1;
+    if (!rec) return out(';; status: NXDOMAIN');
+    if (short) return out(rec.ip);
+    out(';; ->>HEADER<<- opcode: QUERY, status: NOERROR');
+    out('');
+    out(';; ANSWER SECTION:');
+    out(host + '.\t\t' + (rec.ttl || 300) + '\tIN\t' + (rec.type || 'A') + '\t' + rec.ip);
+  };
+
+  COMMANDS.ufw = function (args) {
+    var f = FS._ufw;
+    if (!f) return out(T.usage + 'sudo ufw status', 'err');
+    if (args[0] !== 'status') return out(T.usage + 'sudo ufw status', 'err');
+    out('Status: active');
+    out('');
+    out('To                         Action      From');
+    out('--                         ------      ----');
+    f.forEach(function (r) {
+      out(padEnd(r.to, 27) + padEnd(r.action, 12) + r.from);
+    });
+  };
+
+  COMMANDS.nmcli = function (args) {
+    var w = FS._wifi;
+    if (!w) return out(T.usage + 'nmcli device wifi list', 'err');
+    if (args[0] !== 'device' || args[1] !== 'wifi' || args[2] !== 'list') {
+      return out(T.usage + 'nmcli device wifi list', 'err');
+    }
+    out('IN-USE  BSSID              SSID            MODE   CHAN  RATE     SIGNAL  SECURITY');
+    w.forEach(function (r) {
+      out(padEnd(r.inuse || '', 8) + padEnd(r.bssid, 19) + padEnd(r.ssid, 16) + 'Infra  ' + pad(r.chan, 3) + '   ' + padEnd(r.rate || '130 Mbit/s', 9) + pad(r.signal, 5) + '  ' + r.security);
+    });
+  };
+
+  COMMANDS.passwd = function (args) {
+    var list = FS._passwd || [];
+    if (!list.length) return out(T.usage + 'sudo passwd -S <user>', 'err');
+    var only = args.indexOf('-S') !== -1;
+    var who = args.filter(function (a) { return a.charAt(0) !== '-'; })[0];
+    if (!only) return out(T.usage + 'sudo passwd -S <user>', 'err');
+    if (!who) {
+      list.forEach(function (r) { out(r.user + ' ' + r.status + ' ' + r.date + ' ' + r.days + ' ' + r.warn + ' ' + r.max); });
+      return;
+    }
+    var hit = list.filter(function (r) { return r.user === who; })[0];
+    if (!hit) return out('passwd: user \'' + who + '\' does not exist', 'err');
+    out(hit.user + ' ' + hit.status + ' ' + hit.date + ' ' + hit.days + ' ' + hit.warn + ' ' + hit.max);
+  };
+
+  COMMANDS.gpg = function (args) {
+    var sigs = FS._gpg || {};
+    var f = args[args.length - 1];
+    if (args[0] !== '--verify' || !f) return out(T.usage + 'gpg --verify <file>', 'err');
+    var rec = sigs[f];
+    if (!rec) return out('gpg: no valid OpenPGP data found.', 'err');
+    if (rec.good) {
+      out('gpg: Signature made Sun 20 Dec 2026 09:00:00 EET');
+      out('gpg:                using EDDSA key ' + (rec.key || 'ABCD1234EF567890'));
+      out('gpg: Good signature from "' + rec.from + '" [ultimate]');
+    } else {
+      out('gpg: Signature made Sun 20 Dec 2026 09:00:00 EET');
+      out('gpg: BAD signature from "' + rec.from + '" [unknown]');
+    }
+  };
+
+
+  COMMANDS.sudo = function (args) {
+    if (!args.length) return out(T.usage + 'sudo <command>', 'err');
+    var inner = args[0];
+    if (inner === '-l') {
+      out('User ' + user + ' may run the following commands:');
+      out('    (ALL : ALL) ALL');
+      return;
+    }
+    if (!COMMANDS[inner]) return out(T.nocommand + inner, 'err');
+    COMMANDS[inner](args.slice(1), stdinLines);
+  };
+
+
+  COMMANDS.id = function () {
+    out('uid=1000(' + user + ') gid=1000(' + user + ') groups=1000(' + user + '),27(sudo)');
   };
 
   Object.keys(EXTRA).forEach(function (k) { if (EXTRA[k]) COMMANDS[k] = EXTRA[k]; });

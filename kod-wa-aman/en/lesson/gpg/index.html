@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encryption and GPG: signing and checking — Kod wa Aman</title>
+<meta name="description" content="Tell encryption from signing.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/en/lesson/gpg/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/gpg/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/gpg/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/gpg/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Encryption and GPG: signing and checking — Kod wa Aman">
+<meta property="og:description" content="Tell encryption from signing.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/en/lesson/gpg/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../../en/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>Kod wa Aman</span></a>
+<a class="lang" href="../../../lesson/gpg/index.html" hreflang="ar" lang="ar">العربية</a>
+<nav class="main" aria-label="Home"><a href="../../../en/index.html">Home</a><a href="../../../en/learn/index.html" class="on">Path</a><a href="../../../en/challenges/index.html">Challenges</a><a href="../../../en/lab/index.html">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/glossary/index.html">Glossary</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../../en/learn/index.html">→ Path</a></p>
+<h1>Encryption and GPG: signing and checking</h1>
+<div class="lessonmeta"><span class="badge ready">Level 2 · lesson 22</span><span class="badge">⏱ 14–16 min</span></div>
+<div class="objectives"><h2>What you take from this lesson</h2><ul><li>Tell encryption from signing.</li><li>Check a file's signature with &lt;code&gt;gpg --verify&lt;/code&gt;.</li><li>Understand why a signature beats a password when you hand out files.</li></ul></div>
+<h2>Encryption is not signing</h2>
+<p><strong>Encryption</strong> hides content: nobody but the holder can read it. <strong>Signing</strong> hides nothing; it proves who wrote the file and that it did not change. Both use the same kind of keys, and they do different jobs.</p>
+<pre><code>gpg --verify note.txt
+gpg --verify bad.txt</code></pre>
+<p>The first returns <code>Good signature</code>. The second <code>BAD signature</code>: the file changed after it was signed. A signature is tied to the exact content, and one changed character breaks it.</p>
+<h2>Where you use it</h2>
+<p>Any file you download and trust: an ISO, a package, an update. The site publishes a signature file and you check it after downloading. That is the difference between downloading something and knowing what you downloaded.</p>
+<pre><code>gpg --verify note.txt.sig \
+  note.txt</code></pre>
+<div class="rule"><p style="margin:0"><code>Good signature</code> means the file matches the signature; it does not mean the signer is someone you trust. You have to know whose key it is first.</p></div>
+<table><tr><th>Command</th><th>What it does</th></tr><tr><td><code>gpg --verify file</code></td><td>check the signature</td></tr><tr><td><code>Good signature</code></td><td>the file matches</td></tr><tr><td><code>BAD signature</code></td><td>the file changed</td></tr></table>
+<h2>Exercise</h2>
+<div class="rule"><p style="margin:0">Two signed files are in your folder. One signature is good and one is broken. Type <code>check</code> and the name of the file with the good signature.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="One more step" data-done-label="That is all the help">Need a hand?</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code>ls</code></li><li class="is-hidden"><code>gpg --verify note.txt</code></li><li class="is-hidden"><code>gpg --verify bad.txt</code></li><li class="is-hidden"><code>check</code> and the filename</li></ol><p class="hintnote" data-help-note hidden>You look stuck, so here is the first step.</p></div>
+<div class="term" id="kod-term" data-user="learner"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"learner": {"type": "dir", "children": {"note.txt": {"type": "file", "content": "التوقيع ده سليم.\n", "perm": "-rw-r--r--"}, "note.txt.sig": {"type": "file", "content": "-----BEGIN PGP SIGNATURE-----\nAAAA\n-----END PGP SIGNATURE-----\n", "perm": "-rw-r--r--"}, "bad.txt": {"type": "file", "content": "الملف ده اتغيّر بعد التوقيع.\n", "perm": "-rw-r--r--"}, "bad.txt.sig": {"type": "file", "content": "-----BEGIN PGP SIGNATURE-----\nBBBB\n-----END PGP SIGNATURE-----\n", "perm": "-rw-r--r--"}}}}}}, "_gpg": {"note.txt": {"good": true, "from": "Kod Training Key <train@kod.local>", "key": "EDDSA key 4F2A9C1B77E0D345"}, "bad.txt": {"good": false, "from": "Kod Training Key <train@kod.local>"}}, "_check": "59700155e034d16d95b0e6916ee23373f40422648201778db4b19ad28398ca6f"}</script>
+<p style="color:var(--dim);font-size:14px">No command here leaves the browser. The system is entirely simulated.</p>
+<div class="lessonnav"><a class="btn ghost small" href="../../../en/learn/index.html">Previous lesson</a></div>
+</main>
+<footer class="site"><div class="links"><a href="../../../en/learn/index.html">Path</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></div><div>© Gamal Ayman 2026 — everything here is educational and defensive. No target but your own lab.</div><div style="margin-top:6px;font-size:13px">Completely free · no sign-up · no ads</div></footer>
+<script src="../../../assets/app.js" defer></script>
+<script src="../../../assets/shell.js" defer></script>
+</body>
+</html>

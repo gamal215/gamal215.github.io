@@ -18,6 +18,7 @@ import world as W
 import glossary as G
 import lessons as LS
 import lessons2 as LS2
+import lessons3 as LS3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.dirname(HERE)          # .../kod-wa-aman
@@ -928,6 +929,9 @@ def build_app(lang):
         '<html lang="%s" dir="%s"><head><meta charset="utf-8">' % (la, dr),
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
         "<title>%s</title>" % esc(title),
+        '<meta name="description" content="%s">' % esc("صفحة تسجيل دخول فيها ثغرة مقصودة، جوّه تحدي الباب المفتوح. محاكاة تعليمية." if lang == "ar" else "A login page with a deliberate flaw, inside the open-door challenge. A teaching simulation."),
+        '<meta name="robots" content="noindex">',
+        '<link rel="canonical" href="%s">' % abs_url("challenges/open-door/app.html", lang),
         '<link rel="stylesheet" href="%s">' % css,
         '<link rel="icon" href="%s">' % FAVICON,
         "</head><body>",
@@ -1326,6 +1330,7 @@ def fs_grep(user):
 
 FS_TREES = {"vm": fs_vm, "terminal": fs_terminal, "users": fs_users, "packages": fs_packages, "grep": fs_grep}
 FS_TREES.update(LS2.TREES2)
+FS_TREES.update(LS3.TREES3)
 
 
 def build_lesson_ex(lang, L):
@@ -1393,24 +1398,27 @@ def build_lesson_ex(lang, L):
     return page_shell(lang, page, depth, "learn", title, T["objectives"][0], body, extra_scripts=js)
 
 
-def build_sitemap():
-    pages = ["index.html", "learn/index.html", "lesson/linux-01/index.html", "lesson/vm/index.html", "lesson/terminal/index.html", "lesson/users/index.html", "lesson/packages/index.html", "lesson/grep/index.html", "challenges/index.html",
-             "challenges/hidden-message/index.html", "challenges/open-door/index.html",
-             "challenges/log-trace/index.html", "lab/index.html", "lab/shell/index.html", "lab/shell/search/index.html", "world/index.html", "glossary/index.html",
-             "community/index.html", "about/index.html"]
+def build_sitemap(pages):
+    """pages: the (path, html) list the build just wrote, so nothing is missed."""
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for p in pages:
+    seen = set()
+    for path, _html in pages:
+        if not path.endswith(".html") or path in seen or path.endswith("app.html"):
+            continue
+        seen.add(path)
+        if path.startswith("en/"):
+            continue
         out.append("  <url>")
-        out.append("    <loc>%s</loc>" % abs_url(p, "ar"))
-        out.append('    <xhtml:link rel="alternate" hreflang="en" href="%s"/>' % abs_url(p, "en"))
-        out.append('    <xhtml:link rel="alternate" hreflang="ar" href="%s"/>' % abs_url(p, "ar"))
+        out.append("    <loc>%s</loc>" % abs_url(path, "ar"))
+        out.append('    <xhtml:link rel="alternate" hreflang="en" href="%s"/>' % abs_url(path, "en"))
+        out.append('    <xhtml:link rel="alternate" hreflang="ar" href="%s"/>' % abs_url(path, "ar"))
         out.append("  </url>")
         out.append("  <url>")
-        out.append("    <loc>%s</loc>" % abs_url(p, "en"))
-        out.append('    <xhtml:link rel="alternate" hreflang="ar" href="%s"/>' % abs_url(p, "ar"))
-        out.append('    <xhtml:link rel="alternate" hreflang="en" href="%s"/>' % abs_url(p, "en"))
+        out.append("    <loc>%s</loc>" % abs_url(path, "en"))
+        out.append('    <xhtml:link rel="alternate" hreflang="ar" href="%s"/>' % abs_url(path, "ar"))
+        out.append('    <xhtml:link rel="alternate" hreflang="en" href="%s"/>' % abs_url(path, "en"))
         out.append("  </url>")
     out.append("</urlset>")
     return "\n".join(out) + "\n"
@@ -1440,7 +1448,7 @@ def main():
         pages.append((pre + "index.html", build_home(lang)))
         pages.append((pre + "learn/index.html", build_learn(lang)))
         pages.append((pre + "lesson/linux-01/index.html", build_lesson(lang)))
-        for L in LS.LESSONS + LS2.LESSONS2:
+        for L in LS.LESSONS + LS2.LESSONS2 + LS3.LESSONS3:
             pages.append((pre + "lesson/%s/index.html" % L["slug"], build_lesson_ex(lang, L)))
         pages.append((pre + "challenges/index.html", build_challenges(lang)))
         for c in C.CHALLENGES:
@@ -1456,7 +1464,7 @@ def main():
 
     for path, text in pages:
         write(path, text)
-    write("sitemap.xml", build_sitemap())
+    write("sitemap.xml", build_sitemap(pages))
     write("robots.txt", build_robots())
     print("wrote %d pages" % len(pages))
 

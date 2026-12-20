@@ -49,6 +49,8 @@
   @media(min-width:620px){.mini{grid-template-columns:1fr 1fr}}
   .mini label.fld{margin:0}
   .note2{font-size:.85rem;color:var(--mut);line-height:1.8;margin:10px 0 0}
+  .howto{font-size:.95rem;color:var(--ink);font-weight:600;margin:0 0 10px;line-height:1.7}
+  .hintline{font-size:.78rem;color:var(--mut);margin:8px 0 0;line-height:1.7}
   @media print{.stage,.chips,.row2{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://gamal215.github.io/tools/scenes.html#app","name":"مناظر سينمائية بالكود","url":"https://gamal215.github.io/tools/scenes.html","description":"مولّد مناظر سينمائية عربية في المتصفح: صحراء وقت الغروب، النيل، ليل بنجوم، ومدينة قديمة، بكاميرا بتتحرك وموسيقى بتتولد لحظيًا. تنزيل WebM أو لقطة PNG.","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"أي متصفح حديث","browserRequirements":"يشتغل من غير تسجيل ومن غير إنترنت","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"جمال أيمن"},"isPartOf":{"@type":"WebSite","name":"أدوات جمال","url":"https://gamal215.github.io/tools/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"المشهد مش بيتحرك عندي، أعمل إيه؟","acceptedAnswer":{"@type":"Answer","text":"لو ظهرت لك رسالة إن المتصفح مش مشغّل WebGL، يبقى الرسم بالكارت مقفول في المتصفح ده. جرّب تحديث المتصفح، أو افتح الصفحة في كروم أو فايرفوكس. ولو المشهد شغال بس بطيء، شوف العدّاد تحت: لما الرقم يفضل تحت ٢٢، الصفحة بتنزّل الدقة لوحدها."}},{"@type":"Question","name":"الفيديو مش بينزل عندي، ليه؟","acceptedAnswer":{"@type":"Answer","text":"التسجيل محتاج متصفح حديث بيدعم MediaRecorder، وكروم أسلم حاجة. كمان لازم تسيب الصفحة مفتوحة وقدامها طول مدة التسجيل، لأن التسجيل بيتم جوه المتصفح نفسه، وأول ما تخرج من الصفحة بيتوقف."}},{"@type":"Question","name":"الموسيقى بتتسجّل مع الفيديو؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، لو شغّلتها قبل ما تدوس «سجّل فيديو» بتتسجّل مع الصورة في نفس الملف. ولو سجّلت من غير موسيقى، الفيديو بينزل صامت."}},{"@type":"Question","name":"ينفع أستخدم المشهد في يوتيوب أو في المونتاج؟","acceptedAnswer":{"@type":"Answer","text":"صيغة WebM بتتفتح على يوتيوب وفي معظم برامج المونتاج. ولو برنامجك رفضها، حوّلها لـ MP4 بأي محوّل، أو استخدم اللقطة PNG لو عايز صورة ثابتة بس."}},{"@type":"Question","name":"الأداة بتاخد من النت حاجة؟","acceptedAnswer":{"@type":"Answer","text":"لأ. مفيش صور ولا فيديو ولا ملف صوت بيتحمّل، والصفحة كلها بتشتغل من غير إنترنت بعد ما تفتحها أول مرة."}}]}]}</script>
@@ -73,6 +75,7 @@
   </section>
 
   <section class="panel" style="padding:14px">
+    <p class="howto">اختار منظر، نزّل صورة جاهزة للريلز أو البوست</p>
     <div class="stage" id="stage">
       <canvas id="cv" width="960" height="540" aria-label="مشهد متحرك"></canvas>
       <div class="badge" id="badge">صحراء وقت الغروب</div>
@@ -98,6 +101,7 @@
       <button class="btn ghost small" id="btnLite" aria-pressed="false">وضع خفيف</button>
       <span class="pill" id="fps">—</span>
     </div>
+    <p class="hintline">الصورة العمودية سايبة مساحة غامقة تحت، دي مكان الكابشن في الريلز والستوري.</p>
 
     <div class="mini" style="margin-top:14px">
       <label class="fld"><span>سرعة حركة الكاميرا: <b id="spdVal">عادية</b></span>

@@ -37,7 +37,7 @@ BRAND_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width
              '<path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg>')
 
 DESC = {
-    "ar": "دورة لينكس وكالي بالعربي، مجانية، من الصفر — مع مختبر آمن وتحديات قانونية.",
+    "ar": "دورة لينكس وكالي بالعربية، مجانية، من الصفر — مع مختبر آمن وتحديات قانونية.",
     "en": "A free, from-scratch Linux and Kali course in Arabic and English, with a safe lab and legal challenges.",
 }
 
@@ -336,10 +336,10 @@ def build_home(lang):
           '"provider":{"@type":"Person","name":"Gamal Ayman","url":"https://gamal215.github.io/"},'
           '"isAccessibleForFree":true,"hasCourseInstance":{"@type":"CourseInstance",'
           '"courseMode":"online","courseWorkload":"PT12H"}}</script>'
-          % (esc("كود وأمان — لينكس وكالي بالعربي" if lang == "ar" else "Kod wa Aman — Linux and Kali"),
+          % (esc("كود وأمان — لينكس وكالي بالعربية" if lang == "ar" else "Kod wa Aman — Linux and Kali"),
              esc(DESC[lang])))
 
-    title = ("لينكس وكالي بالعربي — كود وأمان" if lang == "ar"
+    title = ("لينكس وكالي بالعربية — كود وأمان" if lang == "ar"
              else "Linux and Kali from zero — Kod wa Aman")
     return page_shell(lang, page, depth, "home", title, DESC[lang], body, extra_head=ld)
 

@@ -32,7 +32,8 @@
 <style>
   .stage{position:relative;margin:16px 0 0;border-radius:var(--radius);overflow:hidden;background:#05080a;border:1px solid var(--line)}
   .stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05080a}
-  .stage .badge{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:rgba(5,10,12,.55);color:#f3efe6;font-size:.75rem;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+  .stage .badge{position:absolute;inset-block-start:12px;inset-inline-start:12px;background:rgba(5,10,12,.62);color:#f7f3ea;font-size:.95rem;font-weight:600;letter-spacing:.2px;padding:6px 14px;border-radius:999px;backdrop-filter:blur(4px)}
+  @media (max-width:560px){.stage .badge{font-size:1rem;padding:7px 15px;inset-block-start:10px;inset-inline-start:10px}}
   .stage .rec{position:absolute;inset-block-start:10px;inset-inline-end:10px;background:rgba(150,30,20,.75);color:#fff;font-size:.75rem;padding:4px 10px;border-radius:999px;display:none}
   .stage .rec.on{display:block}
   .stage .hintcam{position:absolute;inset-block-end:8px;inset-inline-end:10px;color:rgba(255,255,255,.45);font-size:.7rem}

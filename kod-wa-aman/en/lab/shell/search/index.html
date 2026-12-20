@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the file — Kod wa Aman</title>
+<meta name="description" content="A terminal exercise in your browser with nothing to install: a simulated filesystem and real Linux commands.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/en/lab/shell/search/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lab/shell/search/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lab/shell/search/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lab/shell/search/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Find the file — Kod wa Aman">
+<meta property="og:description" content="A terminal exercise in your browser with nothing to install: a simulated filesystem and real Linux commands.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/en/lab/shell/search/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../../../en/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>Kod wa Aman</span></a>
+<a class="lang" href="../../../../lab/shell/search/index.html" hreflang="ar" lang="ar">العربية</a>
+<nav class="main" aria-label="Home"><a href="../../../../en/index.html">Home</a><a href="../../../../en/learn/index.html">Path</a><a href="../../../../en/challenges/index.html">Challenges</a><a href="../../../../en/lab/index.html" class="on">Lab</a><a href="../../../../en/world/index.html">Security world</a><a href="../../../../en/glossary/index.html">Glossary</a><a href="../../../../en/community/index.html">Community</a><a href="../../../../en/about/index.html">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../../../en/lab/index.html">→ Lab</a></p>
+<h1>Find the file</h1>
+<p class="lead">Same terminal, second exercise: you are not opening files one by one. You use <code>grep</code> to find one line inside a long file.</p>
+<div class="rule"><p style="margin:0"><strong>The exercise:</strong> a file inside <code>projects/scripts</code> has a line with <code>PASS=</code> and the value after it is the flag. Find it with <code>grep</code>, then type <code>check</code> and the flag.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="One more step" data-done-label="That is all the help">Need a hand?</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code>cd projects/scripts</code></li><li class="is-hidden"><code>ls</code> to see the files.</li><li class="is-hidden"><code>grep PASS deploy.log</code></li><li class="is-hidden">Type <code>check</code> followed by the flag.</li></ol><p class="hintnote" data-help-note hidden>You look stuck, so here is the first step.</p></div>
+<h2>Try it yourself</h2>
+<div class="term" id="kod-term" data-user="learner"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div>
+<script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"learner": {"type": "dir", "children": {"projects": {"type": "dir", "children": {"site-redesign": {"type": "dir", "children": {"notes.txt": {"type": "file", "content": "غيّرت الألوان والخطوط. الباقي زي ما هو."}, "todo.md": {"type": "file", "content": "- صوّر الصفحة الرئيسية\n- راجع الموبايل"}}}, "backup-2024": {"type": "dir", "children": {"readme.txt": {"type": "file", "content": "النسخة القديمة. متلمسهاش."}, "old.tar.gz": {"type": "file", "content": "(ملف مضغوط وهمي — مش محتاج تفتحه)"}}}, "invoices": {"type": "dir", "children": {"jan.txt": {"type": "file", "content": "فاتورة يناير — ٤٥٠ جنيه"}, "feb.txt": {"type": "file", "content": "فاتورة فبراير — ٤٥٠ جنيه"}}}, "scripts": {"type": "dir", "children": {"deploy.sh": {"type": "file", "content": "#!/bin/bash\nrsync -av . /var/www/site\necho done"}, "deploy.log": {"type": "file", "content": "2026-12-18 22:01:02 start deploy site-redesign\n2026-12-18 22:01:04 copying files\n2026-12-18 22:01:09 upload 118 files\n2026-12-18 22:01:11 cache cleared\n2026-12-18 22:02:00 deploy finished\n2026-12-19 09:12:40 start deploy invoices\n2026-12-19 09:12:41 copying files\n2026-12-19 09:12:44 warning: old token in config\n2026-12-19 09:13:02 deploy finished\n2026-12-19 18:30:11 start backup\n2026-12-19 18:30:19 backup written to backup-2024/old.tar.gz\n2026-12-20 07:00:01 cron: rotate logs\n2026-12-20 07:00:02 cron: done\n2026-12-20 11:44:10 start deploy scripts\n2026-12-20 11:44:12 PASS=KOD{found_by_grep}\n2026-12-20 11:44:13 deploy finished\n2026-12-20 11:45:00 cleanup"}}}}}}}}}, "etc": {"type": "dir", "children": {"passwd": {"type": "file", "content": "root:x:0:0:root:/root:/bin/bash\nlearner:x:1000:1000:learner:/home/learner:/bin/bash\n"}}}}, "_check": "903d848504d15ee3f5ea0c645a1331cedf41a85b45b644fa94501cc21fb31351"}</script>
+<p style="color:var(--dim);font-size:14px">No command here leaves the browser. The system is entirely simulated.</p>
+<p><a class="btn ghost small" href="../../../../en/lab/shell/index.html">First exercise: the hidden file</a></p>
+<h2>Stuck?</h2>
+<div class="card"><p style="margin:0">Type <code>help</code> for every command, and <code>man ls</code> when you forget one. The commands are deliberately simplified.</p></div>
+</main>
+<footer class="site"><div class="links"><a href="../../../../en/learn/index.html">Path</a><a href="../../../../en/world/index.html">Security world</a><a href="../../../../en/community/index.html">Community</a><a href="../../../../en/about/index.html">About</a></div><div>© Gamal Ayman 2026 — everything here is educational and defensive. No target but your own lab.</div><div style="margin-top:6px;font-size:13px">Completely free · no sign-up · no ads</div></footer>
+<script src="../../../../assets/app.js" defer></script>
+<script src="../../../../assets/shell.js" defer></script>
+</body>
+</html>

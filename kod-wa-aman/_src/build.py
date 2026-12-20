@@ -1084,41 +1084,114 @@ def fs_for(user):
     })
 
 
-def build_shell(lang):
-    page, depth = "lab/shell/index.html", (2 if lang == "ar" else 3)
-    t = C.UI[lang]
+SEARCH_LOG = "\n".join([
+    "2026-12-18 22:01:02 start deploy site-redesign",
+    "2026-12-18 22:01:04 copying files",
+    "2026-12-18 22:01:09 upload 118 files",
+    "2026-12-18 22:01:11 cache cleared",
+    "2026-12-18 22:02:00 deploy finished",
+    "2026-12-19 09:12:40 start deploy invoices",
+    "2026-12-19 09:12:41 copying files",
+    "2026-12-19 09:12:44 warning: old token in config",
+    "2026-12-19 09:13:02 deploy finished",
+    "2026-12-19 18:30:11 start backup",
+    "2026-12-19 18:30:19 backup written to backup-2024/old.tar.gz",
+    "2026-12-20 07:00:01 cron: rotate logs",
+    "2026-12-20 07:00:02 cron: done",
+    "2026-12-20 11:44:10 start deploy scripts",
+    "2026-12-20 11:44:12 PASS=KOD{found_by_grep}",
+    "2026-12-20 11:44:13 deploy finished",
+    "2026-12-20 11:45:00 cleanup",
+])
+
+
+def fs_search(user):
+    return _d({
+        "home": _d({
+            user: _d({
+                "projects": _d({
+                    "site-redesign": _d({
+                        "notes.txt": _f("غيّرت الألوان والخطوط. الباقي زي ما هو."),
+                        "todo.md": _f("- صوّر الصفحة الرئيسية\n- راجع الموبايل")}),
+                    "backup-2024": _d({
+                        "readme.txt": _f("النسخة القديمة. متلمسهاش."),
+                        "old.tar.gz": _f("(ملف مضغوط وهمي — مش محتاج تفتحه)")}),
+                    "invoices": _d({
+                        "jan.txt": _f("فاتورة يناير — ٤٥٠ جنيه"),
+                        "feb.txt": _f("فاتورة فبراير — ٤٥٠ جنيه")}),
+                    "scripts": _d({
+                        "deploy.sh": _f("#!/bin/bash\nrsync -av . /var/www/site\necho done"),
+                        "deploy.log": _f(SEARCH_LOG)}),
+                }),
+            }),
+        }),
+        "etc": _d({"passwd": _f("root:x:0:0:root:/root:/bin/bash\n" + user + ":x:1000:1000:" + user + ":/home/" + user + ":/bin/bash\n")}),
+    })
+
+
+EXERCISES = {
+    "hidden": {
+        "path": "lab/shell/index.html",
+        "fs": None,
+        "check": "0e4c4a4042101b245a414fbd0958cc75ca6e22d2e1bafa01f227218f79532cf3",
+        "ar": {
+            "h1": "الطرفية جوه التاب",
+            "lead": "تمرين طرفية حقيقي من غير تثبيت ولا سيرفر: نظام ملفات وهمي جوه المتصفح، والأوامر الحقيقية. كل حاجة على جهازك، مفيش شبكة.",
+            "mission": "<strong>التمرين:</strong> فيه ملف مخفي جوه مجلد المشروع القديم، فيه الـflag. المشروع في <code>projects/old</code>، والملفات اللي بتبدأ بنقطة مش بتظهر في <code>ls</code> لوحدها.",
+            "steps": ["اكتب <code>ls</code> وشوف فين انت.", "روح على المجلد: <code>cd projects/old</code>.",
+                      "شوف الملفات المخفية: <code>ls -a</code>.", "افتح الملف: <code>cat .todo</code>."],
+            "next": "التمرين التاني: دوّر على الملف",
+        },
+        "en": {
+            "h1": "A terminal in the tab",
+            "lead": "A real terminal exercise with nothing to install and no server: a fake filesystem inside your browser, with the actual commands. Everything is local; there is no network.",
+            "mission": "<strong>The exercise:</strong> a hidden file in the old project folder holds the flag. The project is in <code>projects/old</code>, and files starting with a dot do not show up in plain <code>ls</code>.",
+            "steps": ["Type <code>ls</code> to see where you are.", "Go to the folder: <code>cd projects/old</code>.",
+                      "Show hidden files: <code>ls -a</code>.", "Open the file: <code>cat .todo</code>."],
+            "next": "Second exercise: find the file",
+        },
+    },
+    "search": {
+        "path": "lab/shell/search/index.html",
+        "fs": "search",
+        "check": "903d848504d15ee3f5ea0c645a1331cedf41a85b45b644fa94501cc21fb31351",
+        "ar": {
+            "h1": "دوّر على الملف",
+            "lead": "نفس الطرفية، تمرين تاني: مش هتفتح الملفات واحد واحد. هتستخدم <code>grep</code> عشان تلاقي سطر واحد جوه ملف طويل.",
+            "mission": "<strong>التمرين:</strong> فيه ملف جوه <code>projects/scripts</code> فيه سطر فيه <code>PASS=</code> والقيمة اللي بعده هي الـflag. لاقيه بـ<code>grep</code>، وبعدها اكتب <code>check</code> والـflag جنبه.",
+            "steps": ["<code>cd projects/scripts</code>", "<code>ls</code> وشوف الملفات.",
+                      "<code>grep PASS deploy.log</code>", "اكتب <code>check</code> وبعدها الـflag اللي طلع."],
+            "next": "التمرين الأول: الملف المخفي",
+        },
+        "en": {
+            "h1": "Find the file",
+            "lead": "Same terminal, second exercise: you are not opening files one by one. You use <code>grep</code> to find one line inside a long file.",
+            "mission": "<strong>The exercise:</strong> a file inside <code>projects/scripts</code> has a line with <code>PASS=</code> and the value after it is the flag. Find it with <code>grep</code>, then type <code>check</code> and the flag.",
+            "steps": ["<code>cd projects/scripts</code>", "<code>ls</code> to see the files.",
+                      "<code>grep PASS deploy.log</code>", "Type <code>check</code> followed by the flag."],
+            "next": "First exercise: the hidden file",
+        },
+    },
+}
+
+
+def build_shell(lang, key="hidden"):
+    ex = EXERCISES[key]
+    page = ex["path"]
+    depth = page.count("/") + (0 if lang == "ar" else 1)
     user = "متدرب" if lang == "ar" else "learner"
-    fs_json = json.dumps(fs_for(user), ensure_ascii=False)
-    if lang == "ar":
-        h1 = "الطرفية جوه التاب"
-        lead = ("تمرين طرفية حقيقي من غير تثبيت ولا سيرفر: نظام ملفات وهمي جوه المتصفح، والأوامر الحقيقية. "
-                "كل حاجة على جهازك، مفيش شبكة.")
-        mission = ("<strong>التمرين:</strong> فيه ملف مخفي جوه مجلد المشروع القديم، فيه الـflag. "
-                   "المشروع في <code>projects/old</code>، والملفات اللي بتبدأ بنقطة مش بتظهر في <code>ls</code> لوحدها.")
-        steps = ["اكتب <code>ls</code> وشوف فين انت.", "روح على المجلد: <code>cd projects/old</code>.",
-                 "شوف الملفات المخفية: <code>ls -a</code>.", "افتح الملف: <code>cat .todo</code>."]
-        hint_h = "مش عارف تبدأ؟"
-        hint = "اكتب <code>help</code> لكل الأوامر، و<code>man ls</code> لو نسيت أمر. الأوامر هنا مبسّطة عمدًا."
-        term_h = "جرّب بنفسك"
-        back = "→ المختبر"
-    else:
-        h1 = "A terminal in the tab"
-        lead = ("A real terminal exercise with nothing to install and no server: a fake filesystem inside your browser, "
-                "with the actual commands. Everything is local; there is no network.")
-        mission = ("<strong>The exercise:</strong> a hidden file in the old project folder holds the flag. "
-                   "The project is in <code>projects/old</code>, and files starting with a dot do not show up in plain <code>ls</code>.")
-        steps = ["Type <code>ls</code> to see where you are.", "Go to the folder: <code>cd projects/old</code>.",
-                 "Show hidden files: <code>ls -a</code>.", "Open the file: <code>cat .todo</code>."]
-        hint_h = "Stuck?"
-        hint = "Type <code>help</code> for every command, and <code>man ls</code> when you forget one. The commands are deliberately simplified."
-        term_h = "Try it yourself"
-        back = "→ Lab"
+    data = fs_search(user) if ex["fs"] == "search" else fs_for(user)
+    data["_check"] = ex["check"]
+    fs_json = json.dumps(data, ensure_ascii=False)
+    T = ex[lang]
+    other = "search" if key == "hidden" else "hidden"
 
     body = "\n".join([
-        '<p style="margin-top:20px"><a href="%s">%s</a></p>' % (rel("lab/index.html", lang, depth), back),
-        "<h1>%s</h1>" % h1,
-        '<p class="lead">%s</p>' % lead,
-        '<div class="rule"><p style="margin:0">%s</p></div>' % mission,
+        '<p style="margin-top:20px"><a href="%s">%s</a></p>' % (rel("lab/index.html", lang, depth),
+                                                                "→ المختبر" if lang == "ar" else "→ Lab"),
+        "<h1>%s</h1>" % T["h1"],
+        '<p class="lead">%s</p>' % T["lead"],
+        '<div class="rule"><p style="margin:0">%s</p></div>' % T["mission"],
         '<div class="helpbox">'
         '<button class="btn ghost small" type="button" data-help-btn data-next-label="%s" data-done-label="%s">%s</button>'
         '<ol class="helpsteps" data-help-steps>%s</ol>'
@@ -1126,10 +1199,10 @@ def build_shell(lang):
             ("خطوة كمان" if lang == "ar" else "One more step"),
             ("دي كل المساعدة" if lang == "ar" else "That is all the help"),
             ("محتاج مساعدة؟" if lang == "ar" else "Need a hand?"),
-            "".join('<li class="is-hidden">%s</li>' % x for x in steps),
+            "".join('<li class="is-hidden">%s</li>' % x for x in T["steps"]),
             ("بان إنك محتاج مساعدة، ففتحتلك أول خطوة." if lang == "ar"
              else "You look stuck, so here is the first step.")),
-        "<h2>%s</h2>" % term_h,
+        "<h2>%s</h2>" % ("جرّب بنفسك" if lang == "ar" else "Try it yourself"),
         ('<div class="term" id="kod-term" data-user="%s"><div class="term-scroll"><div class="term-body" data-term-body></div>'
          '<div class="term-line"><span class="term-prompt" data-term-prompt></span> '
          '<input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" '
@@ -1138,10 +1211,15 @@ def build_shell(lang):
         '<p style="color:var(--dim);font-size:14px">%s</p>'
         % ("مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل." if lang == "ar"
            else "No command here leaves the browser. The system is entirely simulated."),
-        "<h2>%s</h2>" % hint_h,
-        '<div class="card"><p style="margin:0">%s</p></div>' % hint,
+        '<p><a class="btn ghost small" href="%s">%s</a></p>'
+        % (rel(EXERCISES[other]["path"], lang, depth), T["next"]),
+        "<h2>%s</h2>" % ("مش عارف تبدأ؟" if lang == "ar" else "Stuck?"),
+        '<div class="card"><p style="margin:0">%s</p></div>'
+        % ("اكتب <code>help</code> لكل الأوامر، و<code>man ls</code> لو نسيت أمر. الأوامر هنا مبسّطة عمدًا."
+           if lang == "ar" else
+           "Type <code>help</code> for every command, and <code>man ls</code> when you forget one. The commands are deliberately simplified."),
     ])
-    title = ("الطرفية جوه التاب — كود وأمان" if lang == "ar" else "A terminal in the tab — Kod wa Aman")
+    title = ("%s — كود وأمان" % T["h1"]) if lang == "ar" else ("%s — Kod wa Aman" % T["h1"])
     desc = ("تمرين طرفية في المتصفح من غير تثبيت: نظام ملفات وهمي وأوامر لينكس حقيقية."
             if lang == "ar" else
             "A terminal exercise in your browser with nothing to install: a simulated filesystem and real Linux commands.")
@@ -1152,7 +1230,7 @@ def build_shell(lang):
 def build_sitemap():
     pages = ["index.html", "learn/index.html", "lesson/linux-01/index.html", "challenges/index.html",
              "challenges/hidden-message/index.html", "challenges/open-door/index.html",
-             "challenges/log-trace/index.html", "lab/index.html", "lab/shell/index.html", "world/index.html", "glossary/index.html",
+             "challenges/log-trace/index.html", "lab/index.html", "lab/shell/index.html", "lab/shell/search/index.html", "world/index.html", "glossary/index.html",
              "community/index.html", "about/index.html"]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -1201,7 +1279,8 @@ def main():
             pages.append((pre + "challenges/%s/index.html" % c["slug"], build_challenge(lang, c)))
         pages.append((pre + "challenges/open-door/app.html", build_app(lang)))
         pages.append((pre + "lab/index.html", build_lab(lang)))
-        pages.append((pre + "lab/shell/index.html", build_shell(lang)))
+        pages.append((pre + "lab/shell/index.html", build_shell(lang, "hidden")))
+        pages.append((pre + "lab/shell/search/index.html", build_shell(lang, "search")))
         pages.append((pre + "world/index.html", build_world(lang)))
         pages.append((pre + "glossary/index.html", build_glossary(lang)))
         pages.append((pre + "community/index.html", build_community(lang)))

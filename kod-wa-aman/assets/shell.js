@@ -6,6 +6,7 @@
 
   var lang = document.documentElement.lang === 'en' ? 'en' : 'ar';
   var FS = JSON.parse(document.getElementById('kod-fs').textContent);
+  var ANSWER = FS._check || null;
   var T = {
     ar: {
       welcome: 'طرفية تدريب — كل حاجة هنا وهمية على جهازك، مفيش سيرفر ولا شبكة.',
@@ -16,7 +17,8 @@
       perm: 'مش مسموح.',
       nocommand: 'الأمر ده مش موجود في الطرفية التدريبية: ',
       usage: 'الاستخدام: ',
-      solved: '✅ لقيت الـflag. ده أول تمرين طرفية كامل جوه التاب.',
+      solved: '✅ صح. التمرين اتحل.',
+      wrong: 'الـflag مش صح. بص تاني، أو افتح المساعدة.',
       already: 'الـflag موجود في الملف اللي فتحته.'
     },
     en: {
@@ -29,7 +31,8 @@
       nocommand: 'That command is not in this training shell: ',
       usage: 'Usage: ',
       solved: '✅ You found the flag. That is a full terminal exercise inside the tab.',
-      already: 'The flag is in the file you just opened.'
+      already: 'The flag is in the file you just opened.',
+      wrong: 'Not the right flag. Look again, or open the help.'
     }
   }[lang];
 
@@ -86,11 +89,22 @@
 
   var COMMANDS = {
     help: function () {
-      out('pwd · ls [-a] [-l] · cd <dir> · cat <file> · grep <pattern> <file> · find <name> · head <file> · wc -l <file> · man <command> · whoami · echo · clear');
+      out('pwd · ls [-a] [-l] · cd <dir> · cat <file> · grep <pattern> <file> · find <name> · head <file> · wc -l <file> · man <command> · whoami · echo · clear · check <flag>');
       out(T.hint);
     },
     pwd: function () { out(pathOf(cwd)); },
     whoami: function () { out(user); },
+    check: function (args) {
+      var v = (args[0] || '').trim();
+      if (!ANSWER) return out(T.usage + 'check <flag>', 'err');
+      if (!v) return out(T.usage + 'check <flag>', 'err');
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (d) {
+        var hex = Array.prototype.map.call(new Uint8Array(d), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        if (hex === ANSWER) { out(T.solved, 'ok'); solved = true; }
+        else { out(T.wrong, 'err'); failed(); }
+        render();
+      });
+    },
     echo: function (args) { out(args.join(' ')); },
     clear: function () { lines = []; render(); },
     cd: function (args) {

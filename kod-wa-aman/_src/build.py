@@ -17,6 +17,7 @@ import content as C
 import world as W
 import glossary as G
 import lessons as LS
+import lessons2 as LS2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.dirname(HERE)          # .../kod-wa-aman
@@ -1285,7 +1286,7 @@ def fs_users(user):
 
 
 def fs_packages(user):
-    return _d({
+    tree = _d({
         "var": _d({"log": _d({"apt": _d({
             "history.log": _pf(
                 "Start-Date: 2026-12-18  06:12:01\n"
@@ -1300,6 +1301,16 @@ def fs_packages(user):
         "etc": _d({"apt": _d({"sources.list": _pf("deb http://archive.ubuntu.com/ubuntu noble main restricted")})}),
         "home": _d({user: _d({})}),
     })
+    tree["_pkgs"] = [
+        {"name": "openssh-client", "version": "9.6p1-3ubuntu13", "desc": "secure shell client"},
+        {"name": "openssh-server", "version": "9.6p1-3ubuntu13", "desc": "secure shell server"},
+        {"name": "curl", "version": "8.5.0-2ubuntu10", "desc": "command line tool for transferring data"},
+        {"name": "openssl", "version": "3.0.13-0ubuntu3", "desc": "Secure Sockets Layer toolkit"},
+        {"name": "vim", "version": "9.1.0016-1", "desc": "Vi IMproved - enhanced vi editor"},
+    ]
+    tree["_upgradable"] = ["curl/noble-updates 8.6.0-1 amd64 [upgradable from: 8.5.0-2ubuntu10]",
+                           "openssl/noble-updates 3.0.14-1 amd64 [upgradable from: 3.0.13-0ubuntu3]"]
+    return tree
 
 
 def fs_grep(user):
@@ -1314,6 +1325,7 @@ def fs_grep(user):
 
 
 FS_TREES = {"vm": fs_vm, "terminal": fs_terminal, "users": fs_users, "packages": fs_packages, "grep": fs_grep}
+FS_TREES.update(LS2.TREES2)
 
 
 def build_lesson_ex(lang, L):
@@ -1342,7 +1354,7 @@ def build_lesson_ex(lang, L):
             parts.append("<table><tr>%s</tr>%s</table>" % (head_row, rows))
 
     steps = "".join('<li class="is-hidden">%s</li>' % x for x in ex["steps"])
-    have_next = T.get("next_slug") in ("linux-01", "vm", "terminal", "users", "packages", "grep")
+    have_next = bool(T.get("next_slug")) and T.get("next_slug") in FS_TREES
     next_href = rel("lesson/%s/index.html" % T["next_slug"], lang, depth) if have_next else ""
 
     body = "\n".join([
@@ -1428,7 +1440,7 @@ def main():
         pages.append((pre + "index.html", build_home(lang)))
         pages.append((pre + "learn/index.html", build_learn(lang)))
         pages.append((pre + "lesson/linux-01/index.html", build_lesson(lang)))
-        for L in LS.LESSONS:
+        for L in LS.LESSONS + LS2.LESSONS2:
             pages.append((pre + "lesson/%s/index.html" % L["slug"], build_lesson_ex(lang, L)))
         pages.append((pre + "challenges/index.html", build_challenges(lang)))
         for c in C.CHALLENGES:

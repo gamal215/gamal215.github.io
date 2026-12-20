@@ -141,7 +141,7 @@ LEVELS = [
     {
         "num": "١", "num_en": "1",
         "title": "لينكس كل يوم", "title_en": "Linux every day",
-        "badge": "٨ حلقات × ١٠–١٤ د", "badge_en": "8 lessons · 10–14 min",
+        "badge": "٩ حلقات × ١٠–١٨ د", "badge_en": "9 lessons · 10–18 min",
         "desc": "الملفات والنصوص وgrep والأنابيب · العمليات وsystemd · الشبكة من الطرفية · الأقراص والتخزين · مفاتيح SSH والمستخدمين · السجلات · سكربتات bash (١) · سكربتات bash (٢) + سكربت نسخ احتياطي حقيقي.",
         "desc_en": "Files, text, grep and pipes · processes and systemd · the network from the terminal · disks and storage · SSH keys and users · logs · bash scripts (1) · bash scripts (2) plus a real backup script.",
         "outcome": "تدير جهاز لينكس وتكتب سكربت بيشتغل.",
@@ -155,7 +155,8 @@ LEVELS = [
             ("مفاتيح SSH والمستخدمين", "SSH keys and users", "١٢ د", "12 min", False),
             ("السجلات: أول أداة تحقيق", "Logs: your first investigation tool", "١٣ د", "13 min", False),
             ("سكربتات bash (١)", "bash scripts (1)", "١٤ د", "14 min", False),
-            ("سكربتات bash (٢) + سكربت نسخ احتياطي", "bash scripts (2) plus a backup script", "١٤ د", "14 min", False),
+            ("سكربتات bash (٢)", "bash scripts (2)", "١٤ د", "14 min", False),
+            ("سكربت النسخ الاحتياطي: tar وcron", "The backup script: tar and cron", "١٥–١٨ د", "15–18 min", False),
         ],
     },
     {
@@ -229,6 +230,14 @@ READY = {
     (0, 3): "users",
     (0, 4): "packages",
     (1, 0): "grep",
+    (1, 1): "processes",
+    (1, 2): "network",
+    (1, 3): "disks",
+    (1, 4): "ssh",
+    (1, 5): "logs",
+    (1, 6): "bash-01",
+    (1, 7): "bash-02",
+    (1, 8): "backup",
 }
 
 CHALLENGES = [

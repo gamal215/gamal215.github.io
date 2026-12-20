@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سكربت بياخد مدخلات: $1 مش $0 — كود وأمان</title>
+<meta name="description" content="تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/bash-02/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سكربت بياخد مدخلات: $1 مش $0 — كود وأمان">
+<meta property="og:description" content="تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
+<a class="lang" href="../../en/lesson/bash-02/index.html" hreflang="en" lang="en">English</a>
+<nav class="main" aria-label="الرئيسية"><a href="../../index.html">الرئيسية</a><a href="../../learn/index.html" class="on">المسار</a><a href="../../challenges/index.html">التحديات</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../glossary/index.html">القاموس</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
+<h1>سكربت بياخد مدخلات: $1 مش $0</h1>
+<div class="lessonmeta"><span class="badge ready">المستوى ١ · الحلقة ١٣</span><span class="badge">⏱ ١٢–١٥ دقيقة</span></div>
+<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.</li><li>تشغّل سكربتين وتشوف الفرق في النتيجة.</li><li>تعرف تلاحظ الناتج الغلط قبل ما يتحول لمشكلة.</li></ul></div>
+<h2>أشهر غلطة في أول سكربت</h2>
+<p><code>$0</code> اسم السكربت نفسه، و<code>$1</code> أول حاجة المستخدم بيدّيها. اللي بيكتب <code>$0</code> بدل <code>$1</code> بيلاقي السكربت بيحاول يقرا نفسه.</p>
+<pre><code>bash good.sh notes.txt
+bash bad.sh notes.txt</code></pre>
+<p>التاني هيطبع <code>bad.sh</code> بدل <code>notes.txt</code> — عدّ سطور السكربت نفسه. مفيش رسالة خطأ، وده اللي بيخلي الغلطة دي تعيش شهور.</p>
+<h2>اقرا الخطأ</h2>
+<p>بص على اسم الملف في ناتج <code>wc</code>. لو الاسم ده هو اسم السكربت، تبقى عارف إن المشكلة في <code>$0</code> مش في الملف اللي أنت عايزه.</p>
+<h2>شوف الفرق</h2>
+<pre><code>cat good.sh
+cat bad.sh</code></pre>
+<table><tr><th>المتغير</th><th>قيمته</th></tr><tr><td><code>$0</code></td><td>اسم السكربت</td></tr><tr><td><code>$1</code></td><td>أول مدخل</td></tr><tr><td><code>$2</code></td><td>تاني مدخل</td></tr><tr><td><code>$@</code></td><td>كل المدخلات</td></tr></table>
+<h2>التمرين</h2>
+<div class="rule"><p style="margin:0">فيه سكربتين: واحد شغّال وواحد غلط. شغّل الاتنين على <code>notes.txt</code>، واكتب <code>check</code> ورقم المتغير الغلط (من غير <code>$</code>).</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code>bash good.sh notes.txt</code></li><li class="is-hidden"><code>bash bad.sh notes.txt</code></li><li class="is-hidden">شوف اسم الملف في ناتج التاني</li><li class="is-hidden"><code>check</code> ورقم المتغير</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"notes.txt": {"type": "file", "content": "سطر واحد\nسطرين\nتلاتة\n", "perm": "-rw-r--r--"}, "good.sh": {"type": "file", "content": "#!/bin/bash\nfile=\"$1\"\nwc -l \"$file\"\n", "perm": "-rw-r--r--"}, "bad.sh": {"type": "file", "content": "#!/bin/bash\nfile=\"$0\"\nwc -l \"$file\"\n", "perm": "-rw-r--r--"}}}}}}, "_check": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"}</script>
+<p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
+<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/backup/index.html">الحلقة الجاية: سكربت الباك أب</a></div>
+</main>
+<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. مفيش أي هدف غير مختبرك.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · مفيش تسجيل · مفيش إعلانات</div></footer>
+<script src="../../assets/app.js" defer></script>
+<script src="../../assets/shell.js" defer></script>
+</body>
+</html>

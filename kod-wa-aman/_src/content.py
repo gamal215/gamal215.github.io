@@ -280,6 +280,15 @@ READY = {
     (4, 3): "mobile",
     (4, 4): "bec",
     (4, 5): "wifient",
+    (3, 8): "forensics",
+    (3, 9): "first60",
+    (3, 10): "detect",
+    (3, 11): "law",
+    (5, 0): "smallnet",
+    (5, 1): "webreview",
+    (5, 2): "ctf",
+    (5, 3): "jobs",
+    (5, 4): "plan30",
 }
 
 CHALLENGES = [

@@ -49,7 +49,7 @@
 <p><button class="btn ghost small" type="button" id="c-print">Print or save as PDF</button></p>
 <script>
 (function(){
-  var KEY='kod.progress.v1', LAB=24, LESSONS=36;
+  var KEY='kod.progress.v1', LAB=24, LESSONS=45;
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   var o=load();
   var doneLessons=Object.keys(o).filter(function(k){ return k.indexOf('lab:')!==0 && o[k]; }).length;

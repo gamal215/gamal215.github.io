@@ -24,11 +24,12 @@
     var total = 0, done = 0;
     document.querySelectorAll('[data-lesson]').forEach(function(el){
       var id = el.getAttribute('data-lesson');
-      total++;
+      var isReady = el.getAttribute('data-ready') !== '0';
+      if (isReady) total++;
       var on = !!o[id];
-      if (on) done++;
+      if (on && isReady) done++;
       el.classList.toggle('done', on);
-      var badge = el.querySelector('[data-state]');
+      var badge = isReady ? el.querySelector('[data-state]') : null;
       if (badge) {
         badge.textContent = on ? badge.getAttribute('data-done-label') : badge.getAttribute('data-todo-label');
         badge.className = 'badge ' + (on ? 'done' : (badge.getAttribute('data-todo-class') || 'soon'));
@@ -37,7 +38,7 @@
 
     document.querySelectorAll('[data-levelbar]').forEach(function(bar){
       var level = bar.getAttribute('data-levelbar');
-      var items = document.querySelectorAll('[data-lesson][data-level="' + level + '"]');
+      var items = document.querySelectorAll('[data-lesson][data-level="' + level + '"][data-ready="1"]');
       var t = items.length, d = 0;
       items.forEach(function(el){ if (o[el.getAttribute('data-lesson')]) d++; });
       var fill = bar.querySelector('.bar-fill');

@@ -194,7 +194,7 @@ TREES5 = {
 LESSONS5 = [
     # ---------------------------------------------------------------- 31
     {
-        "slug": "web-app", "num": "٣١", "num_en": "31", "level": "٤", "level_en": "4",
+        "slug": "web-app", "num": "٣٥", "num_en": "35", "level": "٤", "level_en": "4",
         "time": "١٦–١٨ دقيقة", "time_en": "16–18 min",
         "ar": {
             "title": "تأمين تطبيقات الويب: من المدخل إلى الصلاحية",
@@ -263,7 +263,7 @@ LESSONS5 = [
     },
     # ---------------------------------------------------------------- 32
     {
-        "slug": "cloud", "num": "٣٢", "num_en": "32", "level": "٤", "level_en": "4",
+        "slug": "cloud", "num": "٣٦", "num_en": "36", "level": "٤", "level_en": "4",
         "time": "١٤–١٦ دقيقة", "time_en": "14–16 min",
         "ar": {
             "title": "أمن السحابة: مفاتيح وملكية ومساحات",
@@ -328,7 +328,7 @@ LESSONS5 = [
     },
     # ---------------------------------------------------------------- 33
     {
-        "slug": "incident", "num": "٣٣", "num_en": "33", "level": "٤", "level_en": "4",
+        "slug": "incident", "num": "٣٧", "num_en": "37", "level": "٤", "level_en": "4",
         "time": "١٦–٢٠ دقيقة", "time_en": "16–20 min",
         "ar": {
             "title": "الاستجابة للحوادث: من الإنذار إلى الاحتواء",
@@ -407,7 +407,7 @@ LESSONS5 = [
     },
     # ---------------------------------------------------------------- 34
     {
-        "slug": "mobile", "num": "٣٤", "num_en": "34", "level": "٤", "level_en": "4",
+        "slug": "mobile", "num": "٣٨", "num_en": "38", "level": "٤", "level_en": "4",
         "time": "١٢–١٤ دقيقة", "time_en": "12–14 min",
         "ar": {
             "title": "أمن الموبايل: ما يعرفه التطبيق عنك",
@@ -466,7 +466,7 @@ LESSONS5 = [
     },
     # ---------------------------------------------------------------- 35
     {
-        "slug": "bec", "num": "٣٥", "num_en": "35", "level": "٤", "level_en": "4",
+        "slug": "bec", "num": "٣٩", "num_en": "39", "level": "٤", "level_en": "4",
         "time": "١٤–١٦ دقيقة", "time_en": "14–16 min",
         "ar": {
             "title": "الهندسة الاجتماعية المتقدمة: انتحال المدير والفاتورة",
@@ -531,7 +531,7 @@ LESSONS5 = [
     },
     # ---------------------------------------------------------------- 36
     {
-        "slug": "wifient", "num": "٣٦", "num_en": "36", "level": "٤", "level_en": "4",
+        "slug": "wifient", "num": "٤٠", "num_en": "40", "level": "٤", "level_en": "4",
         "time": "١٢–١٤ دقيقة", "time_en": "12–14 min",
         "ar": {
             "title": "أمن الواي فاي المؤسسي: 802.1X وشبكة الضيوف",
@@ -560,8 +560,8 @@ LESSONS5 = [
                 "steps": ["<code>cat wifi/baseline.txt</code>", "<code>cat wifi/scan.txt</code>", "الاسم الموجود في الفحص فقط", "<code>check</code> والاسم"],
                 "flag": "KOD-Corp-Free",
             },
-            "next": "",
-            "next_slug": "",
+            "next": "تأمين شبكة صغيرة من الصفر",
+            "next_slug": "smallnet",
         },
         "en": {
             "title": "Enterprise Wi-Fi: 802.1X and the guest network",
@@ -590,8 +590,8 @@ LESSONS5 = [
                 "steps": ["<code>cat wifi/baseline.txt</code>", "<code>cat wifi/scan.txt</code>", "The name only in the scan", "<code>check</code> and the name"],
                 "flag": "KOD-Corp-Free",
             },
-            "next": "",
-            "next_slug": "",
+            "next": "Securing a small network from scratch",
+            "next_slug": "smallnet",
         },
     },
 ]

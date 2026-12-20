@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital forensics: what survives an incident — Kod wa Aman</title>
+<meta name="description" content="Order evidence by how fast it disappears.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/en/lesson/forensics/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/forensics/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/forensics/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/forensics/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Digital forensics: what survives an incident — Kod wa Aman">
+<meta property="og:description" content="Order evidence by how fast it disappears.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/en/lesson/forensics/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../../en/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>Kod wa Aman</span></a>
+<a class="lang" href="../../../lesson/forensics/index.html" hreflang="ar" lang="ar">العربية</a>
+<nav class="main" aria-label="Home"><a href="../../../en/index.html">Home</a><a href="../../../en/learn/index.html" class="on">Path</a><a href="../../../en/challenges/index.html">Challenges</a><a href="../../../en/lab/index.html">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/glossary/index.html">Glossary</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../../en/learn/index.html">→ Path</a></p>
+<h1>Digital forensics: what survives an incident</h1>
+<div class="lessonmeta"><span class="badge ready">Level 3 · lesson 31</span><span class="badge">⏱ 16–18 min</span></div>
+<div class="objectives"><h2>What you take from this lesson</h2><ul><li>Order evidence by how fast it disappears.</li><li>Understand why you work on a copy, not the original.</li><li>Read timestamps and spot tampering.</li></ul></div>
+<h2>Evidence disappears quickly</h2>
+<p>Memory is lost on restart, temporary files get overwritten, and logs rotate after a few days. So the order of work is fixed: the fastest to vanish first, the slowest after.</p>
+<pre><code>cat case/files.txt</code></pre>
+<h2>Timestamps lie</h2>
+<p>A timestamp can be changed. A file modified before it was created is evidence of tampering, not of an innocent mistake. Timestamps are compared with each other, never trusted alone.</p>
+<p>Compare the <code dir='ltr' style='unicode-bidi:isolate'>created</code> column with <code dir='ltr' style='unicode-bidi:isolate'>modified</code>. A file modified before it was created is impossible in time, and that is where the question starts.</p>
+<div class="rule"><p style="margin:0">Take a hash of the disk before any work, and work on a copy. The hash lets whoever comes after you confirm the evidence did not change in your hands.</p></div>
+<table><tr><th>Evidence</th><th>How fast it vanishes</th></tr><tr><td>Memory</td><td>Lost on power off</td></tr><tr><td>Network state</td><td>Changes in minutes</td></tr><tr><td>Disk</td><td>Survives if not written to</td></tr></table>
+<h2>Exercise</h2>
+<div class="rule"><p style="margin:0">In <code dir='ltr' style='unicode-bidi:isolate'>case</code> there is a file list with timestamps. One file was modified before it was created. Find its name and type <code dir='ltr' style='unicode-bidi:isolate'>check</code> and the name.</p></div>
+
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="One more step" data-done-label="That is all the help">Hint</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat case/files.txt</code></li><li class="is-hidden">Compare <code dir='ltr' style='unicode-bidi:isolate'>created</code> with <code dir='ltr' style='unicode-bidi:isolate'>modified</code></li><li class="is-hidden">The file modified before it was created</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> and the name</li></ol><p class="hintnote" data-help-note hidden>You look stuck, so here is the first step.</p></div>
+<div class="term" id="kod-term" data-user="learner"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"learner": {"type": "dir", "children": {"case": {"type": "dir", "children": {"files.txt": {"type": "file", "content": "name          created            modified\nnotes.txt     2026-12-19 10:02   2026-12-19 10:02\ninvoice.pdf   2026-12-18 09:11   2026-12-19 03:47\nreport.docx   2026-12-19 12:00   2026-12-19 11:58\nphoto.jpg     2026-12-17 21:30   2026-12-17 21:30\n", "perm": "-rw-r--r--"}}}}}}}}, "_check": "0eb2ecf5593ce953b3a0ab34b8c7fea3809bb239e2ea27bd81b5ed40e4cbb6d1"}</script>
+
+<p style="color:var(--dim);font-size:14px">No command here leaves the browser. The system is entirely simulated.</p>
+<div class="lessonnav"><a class="btn ghost small" href="../../../en/learn/index.html">Previous lesson</a><a class="btn ghost small" href="../../../en/lesson/first60/index.html">Next lesson: The first 60 minutes</a></div>
+</main>
+<footer class="site"><div class="links"><a href="../../../en/learn/index.html">Path</a><a href="../../../en/lab/index.html">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a><a href="../../../en/certificate/index.html">Certificate</a></div><div>© Gamal Ayman 2026 — everything here is educational and defensive. No target but your own lab.</div><div style="margin-top:6px;font-size:13px">Completely free · no sign-up · no ads</div></footer>
+<script src="../../../assets/app.js" defer></script>
+<script src="../../../assets/shell.js" defer></script>
+</body>
+</html>

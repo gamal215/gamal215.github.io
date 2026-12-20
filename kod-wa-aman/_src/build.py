@@ -21,6 +21,7 @@ import lessons2 as LS2
 import lessons3 as LS3
 import lessons4 as LS4
 import lessons5 as LS5
+import lessons6 as LS6
 import lab as LABMOD
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -355,6 +356,7 @@ def build_learn(lang):
     n = 0
     for li, lvl in enumerate(C.LEVELS):
         rows = []
+        ready_n = sum(1 for _ei, _ep in enumerate(lvl["episodes"]) if C.READY.get((li, _ei)))
         for ei, ep in enumerate(lvl["episodes"]):
             n += 1
             lid = "l%d-%d" % (li, ei + 1)
@@ -374,10 +376,10 @@ def build_learn(lang):
                          'data-todo-class="soon">%s</span>'
                          % (t["done_label"], t["soon"], t["soon"]))
             rows.append(
-                '<li data-lesson="%s" data-level="%d" data-search-text="%s">'
+                '<li data-lesson="%s" data-level="%d" data-ready="%d" data-search-text="%s">'
                 '<span class="n" aria-hidden="true">%s</span>'
                 '<span class="t">%s<span class="meta"><span>⏱ %s</span>%s</span></span>'
-                "</li>" % (lid, li, esc(title + " " + lvl["title"] + " " + lvl["title_en"]), num, inner, esc(mins), state))
+                "</li>" % (lid, li, 1 if ready else 0, esc(title + " " + lvl["title"] + " " + lvl["title_en"]), num, inner, esc(mins), state))
 
         blocks.append(
             '<section data-levelblock>'
@@ -385,18 +387,20 @@ def build_learn(lang):
             '<span class="badge">%s</span><span class="badge">%s</span></div>'
             '<div class="progressline" data-levelbar="%d"><span>%s</span><div class="bar-track">'
             '<div class="bar-fill"></div></div><span data-count>0 / %d</span></div>'
-            '<p style="color:var(--dim);margin:6px 0 0">%s</p>'
+            '<p style="color:var(--dim);margin:6px 0 0">%s</p>%s'
             '<ul class="lessons">%s</ul></section>' % (
                 t["level_word"], lvl["num"] if lang == "ar" else lvl["num_en"],
                 esc(lvl["title"] if lang == "ar" else lvl["title_en"]),
                 lvl["badge"] if lang == "ar" else lvl["badge_en"],
                 t[lvl["diff"]],
-                li, t["progress"], len(lvl["episodes"]),
+                li, t["progress"], ready_n,
                 esc(lvl["desc"] if lang == "ar" else lvl["desc_en"]),
+                ('<p class="coming">%s</p>' % (("%d دروس قادمة" % (len(lvl["episodes"]) - ready_n)) if lang == "ar"
+                 else ("%d lessons coming" % (len(lvl["episodes"]) - ready_n)))) if len(lvl["episodes"]) - ready_n > 0 else "",
                 "".join(rows),
             ))
 
-    total = sum(len(l["episodes"]) for l in C.LEVELS)
+    total = sum(1 for li, l in enumerate(C.LEVELS) for ei, _e in enumerate(l["episodes"]) if C.READY.get((li, ei)))
     lead = ("سِر بالترتيب. المستويان ٠ و١ هما ما يجعل الناس يكملون — لا تتخطَّهما."
             if lang == "ar" else
             "Take it in order. Levels 0 and 1 are what make people finish — do not skip them.")
@@ -747,7 +751,7 @@ def build_certificate(lang):
     }
     js = """
 (function(){
-  var KEY='kod.progress.v1', LAB=24, LESSONS=36;
+  var KEY='kod.progress.v1', LAB=24, LESSONS=45;
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   var o=load();
   var doneLessons=Object.keys(o).filter(function(k){ return k.indexOf('lab:')!==0 && o[k]; }).length;
@@ -1515,6 +1519,7 @@ FS_TREES.update(LS2.TREES2)
 FS_TREES.update(LS3.TREES3)
 FS_TREES.update(LS4.TREES4)
 FS_TREES.update(LS5.TREES5)
+FS_TREES.update(LS6.TREES6)
 
 
 def build_lesson_ex(lang, L):
@@ -1698,7 +1703,7 @@ def main():
         pages.append((pre + "index.html", build_home(lang)))
         pages.append((pre + "learn/index.html", build_learn(lang)))
         pages.append((pre + "lesson/linux-01/index.html", build_lesson(lang)))
-        for L in LS.LESSONS + LS2.LESSONS2 + LS3.LESSONS3 + LS4.LESSONS4 + LS5.LESSONS5:
+        for L in LS.LESSONS + LS2.LESSONS2 + LS3.LESSONS3 + LS4.LESSONS4 + LS5.LESSONS5 + LS6.LESSONS6:
             pages.append((pre + "lesson/%s/index.html" % L["slug"], build_lesson_ex(lang, L)))
         pages.append((pre + "challenges/index.html", build_challenges(lang)))
         for c in C.CHALLENGES:

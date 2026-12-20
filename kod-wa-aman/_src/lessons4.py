@@ -540,8 +540,8 @@ LESSONS4 = [
                 "steps": ["<code>cat messages.txt</code>", "ابحث عن الرسالة التي تطلب كودًا", "اسم المرسل قبل النقطتين", "<code>check</code> والاسم"],
                 "flag": "IT-Helpdesk",
             },
-            "next": "",
-            "next_slug": "",
+            "next": "الأدلة الجنائية الرقمية",
+            "next_slug": "forensics",
         },
         "en": {
             "title": "Social engineering: the request that is not normal",
@@ -564,8 +564,8 @@ LESSONS4 = [
                 "steps": ["<code>cat messages.txt</code>", "Find the message asking for a code", "The sender name before the colon", "<code>check</code> and the name"],
                 "flag": "IT-Helpdesk",
             },
-            "next": "",
-            "next_slug": "",
+            "next": "Digital forensics",
+            "next_slug": "forensics",
         },
     },
 ]

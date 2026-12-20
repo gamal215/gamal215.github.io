@@ -294,6 +294,31 @@
     S.cues = cleanCues(cues || []);
     renderCues();
   }
+
+  function autoSplitLong(maxLen) {
+    var out = [];
+    S.cues.forEach(function (c) {
+      var t = String(c.t || '').trim();
+      if (t.length <= maxLen) { out.push({ s: c.s, e: c.e, t: t }); return; }
+      var words = t.split(/\s+/), cur = '', parts = [];
+      words.forEach(function (w) {
+        if ((cur + ' ' + w).trim().length > maxLen && cur) { parts.push(cur); cur = w; }
+        else cur = cur ? cur + ' ' + w : w;
+      });
+      if (cur) parts.push(cur);
+      var total = Math.max(0.6, c.e - c.s);
+      var sum = parts.reduce(function (a, p) { return a + p.length; }, 0) || 1;
+      var acc = c.s;
+      parts.forEach(function (p) {
+        var d = total * (p.length / sum);
+        out.push({ s: acc, e: acc + d, t: p });
+        acc += d;
+      });
+    });
+    S.cues = cleanCues(out);
+    renderCues();
+  }
+
   function shiftAll(d) {
     S.cues = S.cues.map(function (c) { return { s: Math.max(0, c.s + d), e: Math.max(0.3, c.e + d), t: c.t }; });
     renderCues();
@@ -388,6 +413,24 @@
     });
     $('cues').addEventListener('change', function (e) {
       if (e.target.classList.contains('st') || e.target.classList.contains('en')) renderCues();
+    });
+
+    $('btn-autosplit').addEventListener('click', function () {
+      if (!S.cues.length) return;
+      autoSplitLong(52);
+      setStatus('تم تقسيم الأسطر الطويلة. راجعهم.', 'ok');
+    });
+    $('btn-import').addEventListener('click', function () { $('importfile').click(); });
+    $('importfile').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      f.text().then(function (txt) {
+        var cues = parseVtt(txt);
+        if (!cues.length) { setStatus('مش لاقي كابشن في الملف ده.', 'err'); return; }
+        setCues(cues);
+        setStatus('تم استيراد ' + arNum(S.cues.length) + ' سطر.', 'ok');
+      }).catch(function () { setStatus('مش قادر أقرا الملف.', 'err'); });
+      e.target.value = '';
     });
 
     $('btn-shift-back').addEventListener('click', function () { shiftAll(-0.5); });

@@ -50,7 +50,7 @@ video#video{width:100%;border-radius:12px;background:#000;max-height:52vh;margin
 .opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .opt label{display:block;font-size:.86rem;color:var(--mut);margin-bottom:4px}
 .opt select,.opt input[type=range]{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
-#burnout{width:100%;margin-top:12px;border-radius:12px;background:#000}
+#burnout{width:auto;max-width:100%;max-height:58vh;margin-top:12px;border-radius:12px;background:#000}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:.8rem;color:var(--mut);margin-inline-start:6px;font-weight:400}
 </style>
 </head>
@@ -133,7 +133,10 @@ video#video{width:100%;border-radius:12px;background:#000;max-height:52vh;margin
     <div class="row">
       <button class="btn ghost small" id="btn-shift-back">قدّم الكل −٠٫٥ ث</button>
       <button class="btn ghost small" id="btn-shift-fwd">أخّر الكل +٠٫٥ ث</button>
+      <button class="btn ghost small" id="btn-autosplit">قسّم الأسطر الطويلة</button>
+      <button class="btn ghost small" id="btn-import">استورد SRT/VTT</button>
       <button class="btn ghost small" id="btn-clear">امسح كل الكابشن</button>
+      <input type="file" id="importfile" accept=".srt,.vtt,text/plain" hidden>
     </div>
     <p class="hint">زرار ⏱ بيحط بداية السطر على مكان الفيديو الحالي. و«قصّ» بيقسّم السطر لنصين، و«دمج» بيضمه للي بعده.</p>
   </section>

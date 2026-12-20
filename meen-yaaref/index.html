@@ -378,7 +378,7 @@ function renderHome() {
     var c = S.challenge;
     var wt = wallTarget();
     var wallBanner = (wt !== null && !c) ? '<div class="banner"><span class="banner-line">رقم الأسبوع في المتجر: <b>' + ar(wt) + '</b> من ' + ar(10) + '</span><span class="banner-sub">جيب أعلى منه وتطلع على حائط الشرف.</span></div>' : '';
-    var banner = wallBanner + (c ? '<div class="banner"><span class="banner-line">' + esc(c.name || 'صاحبك') + ' جاب <b>' + ar(c.score) + '</b> من ' + ar(10) + '</span><span class="banner-sub">هتلعب نفس الـ' + ar(10) + ' أسئلة. تقدر تغلبه؟</span></div>' : '';
+    var banner = wallBanner + (c ? '<div class="banner"><span class="banner-line">' + esc(c.name || 'صاحبك') + ' جاب <b>' + ar(c.score) + '</b> من ' + ar(10) + '</span><span class="banner-sub">هتلعب نفس الـ' + ar(10) + ' أسئلة. تقدر تغلبه؟</span></div>' : '');
     app.innerHTML =
         '<div class="mark" aria-hidden="true">؟</div>' +
         '<h1 class="title">مين يعرف؟</h1>' +

@@ -652,7 +652,7 @@ COMMUNITY = {
         ],
         "else_h": "وفي نفس الوقت",
         "else": [
-            ("الخريطة", "خريطة عالم الأمن: مين كان فين، وإيه اللي حصل، وإيه الدرس.", "world/index.html"),
+            ("الخريطة", "خريطة عالم الأمن: من كان فين، وما الذي جرى، وما الدرس.", "world/index.html"),
             ("المختبر", "جهّز بيئة آمنة على جهازك قبل أي تمرين.", "lab/index.html"),
             ("عن الموقع", "سياسة المحتوى، ومين ورا المشروع.", "about/index.html"),
         ],
@@ -963,9 +963,9 @@ def build_world(lang):
         lesson = r["lesson_ar"] if lang == "ar" else r["lesson_en"]
         srcs = " · ".join('<a href="%s" rel="noopener" target="_blank">%s</a>' % (u, esc(lbl)) for lbl, u in r["src"])
         lab_name = "الاسم" if lang == "ar" else "Name"
-        lab_what = "إيه اللي كان بيتباع" if lang == "ar" else "What was sold"
-        lab_who = "مين" if lang == "ar" else "Who"
-        lab_fate = "إيه اللي حصل" if lang == "ar" else "What happened"
+        lab_what = "ما الذي كان يُباع" if lang == "ar" else "What was sold"
+        lab_who = "من" if lang == "ar" else "Who"
+        lab_fate = "ما الذي جرى" if lang == "ar" else "What happened"
         lab_lesson = "الدرس" if lang == "ar" else "Lesson"
         rows.append(
             "<tr>"
@@ -982,7 +982,7 @@ def build_world(lang):
                 lab_lesson, esc(lesson),
             ))
 
-    heads = (("الاسم", "إيه اللي كان بيتباع", "مين", "إيه اللي حصل", "الدرس") if lang == "ar"
+    heads = (("الاسم", "ما الذي كان يُباع", "من", "ما الذي جرى", "الدرس") if lang == "ar"
              else ("Name", "What was sold", "Who", "What happened", "Lesson"))
     table = ('<div class="world"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
              % ("".join("<th>%s</th>" % h for h in heads), "".join(rows)))
@@ -1015,24 +1015,24 @@ def build_world(lang):
             esc(w_ar if lang == "ar" else w_en))
         for t_ar, t_en, w_ar, w_en, issuer, url in W.DOCS)
     h_docs = "المستندات الأصلية" if lang == "ar" else "The original documents"
-    docs_note = ("الوثيقة نفسها، مش مقال عنها. دي اللي بتتبني عليها الحلقة، ودي اللي بتمنع أي رقم إنه يبقى تخمين."
+    docs_note = ("الوثيقة نفسها، لا مقال عنها. عليها تُبنى الحلقة، وهي التي تمنع أي رقم من أن يصير تخمينًا."
                  if lang == "ar" else
                  "The document itself, not an article about it. This is what an episode gets built on, and what stops any number from being a guess.")
 
     if lang == "ar":
         h1 = "خريطة عالم الأمن"
-        lead = ("مين كان فين، وإيه اللي حصل له، وإيه اللي بيتعلمه منه اللي بيشتغل في المجال ده. "
-                "كل صف في الجدول وراه مصدر رسمي — إحنا بنقرا التقارير، مش الموقع نفسه.")
-        warn = ('<strong>خط أحمر:</strong> إحنا مش بنزور مواقع التسريبات ولا بنسجّل في أي منتدى، ومفيش أي رابط ليها هنا. '
-                "كل اللي في الصفحة دي جاي من تقارير رسمية وصحفية، وده اللي بيخليها دقيقة — المنتديات دي نفسها مليانة كلام متضارب ونصب.")
+        lead = ("أين كان كل منهم، وما الذي جرى له، وما الذي يتعلمه منه العامل في هذا المجال. "
+                "وخلف كل صف في الجدول مصدر رسمي — نحن نقرأ التقارير، لا الموقع نفسه.")
+        warn = ('<strong>خط أحمر:</strong> لا نزور مواقع التسريبات ولا نسجّل في أي منتدى، ولا رابط لها هنا. '
+                "وكل ما في هذه الصفحة من تقارير رسمية وصحفية، وهو ما يجعلها دقيقة — إذ تلك المنتديات نفسها مليئة بكلام متضارب ونصب.")
         h_table = "المنتديات والأسواق"
-        h_pat = "اللعبة كلها في ٦ سطور"
-        h_caught = "إيه اللي بيوقّعهم"
-        h_def = "اللي بيهمّك انت"
+        h_pat = "القصة كلها في 6 سطور"
+        h_caught = "ما الذي يوقعهم"
+        h_def = "ما يهمّك أنت"
         h_law = "القانون"
-        h_comm = "مجتمعات مفتوحة تستاهل المتابعة"
+        h_comm = "مجتمعات مفتوحة تستحق المتابعة"
         h_src = "المصادر"
-        comm_note = "كلها مجانية، ومفتوحة، ومش محتاجة دعوة."
+        comm_note = "كلها مجانية ومفتوحة ولا تحتاج دعوة."
     else:
         h1 = "Map of the security world"
         lead = ("Who was where, what happened to them, and what the people doing this work learn from it. "
@@ -1075,7 +1075,7 @@ def build_world(lang):
     ])
 
     title = ("خريطة عالم الأمن — كود وأمان" if lang == "ar" else "Map of the security world — Kod wa Aman")
-    desc = ("مين كان فين في عالم منتديات التسريب والأسواق المظلمة، وإيه اللي حصل لهم، وإيه الدرس."
+    desc = ("أين كان كل منهم في عالم منتديات التسريب والأسواق المظلمة، وما الذي جرى لهم، وما الدرس."
             if lang == "ar" else
             "Who was where in the world of leak forums and dark markets, what happened to them, and what it teaches.")
     return page_shell(lang, page, depth, "world", title, desc, body)
@@ -1195,11 +1195,11 @@ def build_glossary(lang):
 
     if lang == "ar":
         h1 = "قاموس الأمن"
-        lead = ("المصطلح الإنجليزي هو اللي هتسمعه في الشغل والفيديوهات، والشرح بالعربي المصري في سطرين، "
-                "ومعاه مثال من حادثة حقيقية.")
-        ph = "دوّر على مصطلح… (ransomware، ثغرة، MFA)"
+        lead = ("المصطلح الإنجليزي هو ما ستسمعه في العمل والفيديوهات، والشرح بعربية بسيطة في سطرين، "
+                "ومعه مثال من حادثة حقيقية.")
+        ph = "ابحث عن مصطلح… (ransomware، ثغرة، MFA)"
         cnt = "مصطلح ظاهر"
-        empty = "مفيش مصطلح بالاسم ده."
+        empty = "لا يوجد مصطلح بهذا الاسم."
     else:
         h1 = "Security glossary"
         lead = ("The English term is what you will hear at work and in videos; the explanation is short and plain, "

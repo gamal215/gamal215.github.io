@@ -430,4 +430,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/about/index.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/about/index.html"/>
   </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/certificate/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/certificate/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/certificate/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/certificate/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/certificate/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/certificate/index.html"/>
+  </url>
 </urlset>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شهادة إتمام — كود وأمان</title>
+<meta name="description" content="شهادة إتمام من موقع كود وأمان، تُولَّد على جهازك دون تسجيل.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/certificate/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/certificate/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/certificate/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/certificate/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="شهادة إتمام — كود وأمان">
+<meta property="og:description" content="شهادة إتمام من موقع كود وأمان، تُولَّد على جهازك دون تسجيل.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/certificate/index.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
+<a class="lang" href="../en/certificate/index.html" hreflang="en" lang="en">English</a>
+<nav class="main" aria-label="الرئيسية"><a href="../index.html">الرئيسية</a><a href="../learn/index.html">المسار</a><a href="../challenges/index.html">التحديات</a><a href="../lab/index.html">المختبر</a><a href="../world/index.html">عالم الأمن</a><a href="../glossary/index.html">القاموس</a><a href="../community/index.html">المنتدى</a><a href="../about/index.html">عن</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<h1>شهادة إتمام</h1>
+<p class="lead">الشهادة تُولَّد على جهازك من تقدّمك المحفوظ. لا حساب، ولا إرسال، ولا شيء يخرج من متصفحك.</p>
+<div class="labcard">
+<p><strong>الدروس المكتملة:</strong> <span id="c-lessons" dir="ltr" style="unicode-bidi:isolate">—</span></p>
+<p><strong>تمارين المختبر المحلولة:</strong> <span id="c-lab" dir="ltr" style="unicode-bidi:isolate">—</span></p>
+<p style="color:var(--dim);font-size:14px">تُفتح الشهادة بعد حل كل تمارين المختبر (٢٤ تمرينًا).</p>
+<p><label>اسمك كما تريد أن يظهر<br><input type="text" id="c-name" maxlength="60" autocomplete="off" style="max-width:320px"></label></p>
+<p><button class="btn" type="button" id="c-make" data-locked="لم تُفتح بعد">ولّد الشهادة</button></p>
+</div>
+<div id="cert" class="cert" hidden>
+<div class="cert-title">شهادة إتمام — كود وأمان</div>
+<div class="cert-given">تُمنح إلى</div>
+<div class="cert-name" id="c-to">—</div>
+<p class="cert-body" id="c-body" data-tpl="لإتمام %s درسًا و%s تمرينًا في مسار كود وأمان: من أساسيات لينكس إلى المختبر الأمني.">—</p>
+<p class="cert-date"><strong>التاريخ:</strong> <span id="c-date">—</span></p>
+<p class="cert-disc">شهادة إتمام من موقع كود وأمان. ليست اعتمادًا مهنيًا معتمدًا من أي جهة.</p>
+<p class="cert-sign">© جمال أيمن ٢٠٢٦ — كود وأمان</p>
+</div>
+<p><button class="btn ghost small" type="button" id="c-print">اطبع أو احفظ PDF</button></p>
+<script>
+(function(){
+  var KEY='kod.progress.v1', LAB=24, LESSONS=30;
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+  var o=load();
+  var doneLessons=Object.keys(o).filter(function(k){ return k.indexOf('lab:')!==0 && o[k]; }).length;
+  var doneLab=Object.keys(o).filter(function(k){ return k.indexOf('lab:')===0 && o[k]; }).length;
+  document.getElementById('c-lessons').textContent=doneLessons+' / '+LESSONS;
+  document.getElementById('c-lab').textContent=doneLab+' / '+LAB;
+  var btn=document.getElementById('c-make'), name=document.getElementById('c-name'), out=document.getElementById('cert');
+  var ok = doneLab>=LAB;
+  if(!ok){ btn.disabled=true; btn.textContent=btn.getAttribute('data-locked'); }
+  name.value = localStorage.getItem('kod.name.v1') || '';
+  btn.addEventListener('click', function(){
+    var n=(name.value||'').trim();
+    if(!n){ name.focus(); return; }
+    try{ localStorage.setItem('kod.name.v1', n); }catch(e){}
+    document.getElementById('c-to').textContent=n;
+    document.getElementById('c-body').textContent=document.getElementById('c-body').getAttribute('data-tpl')
+      .replace('%s', doneLessons).replace('%s', doneLab);
+    var d=new Date();
+    document.getElementById('c-date').textContent=d.toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'ar-EG',
+      {year:'numeric',month:'long',day:'numeric'});
+    out.hidden=false;
+    out.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('c-print').addEventListener('click', function(){ window.print(); });
+})();
+</script>
+</main>
+<footer class="site"><div class="links"><a href="../learn/index.html">المسار</a><a href="../lab/index.html">المختبر</a><a href="../world/index.html">عالم الأمن</a><a href="../community/index.html">المنتدى</a><a href="../about/index.html">عن</a><a href="../certificate/index.html">الشهادة</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

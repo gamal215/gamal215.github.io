@@ -532,6 +532,13 @@
   COMMANDS.ufw = function (args) {
     var f = FS._ufw;
     if (!f) return out(T.usage + 'sudo ufw status', 'err');
+    if (args[0] === 'delete') {
+      var port = args[args.length - 1];
+      var before = f.length;
+      FS._ufw = f.filter(function (r) { return r.to.indexOf(String(port)) === -1; });
+      if (FS._ufw.length === before) return out('Could not delete non-existent rule', 'err');
+      return out('Rule deleted');
+    }
     if (args[0] !== 'status') return out(T.usage + 'sudo ufw status', 'err');
     out('Status: active');
     out('');
@@ -831,6 +838,16 @@
     var n = labNode(t.path || '');
     if (t.type === 'perm') return !!(n && n.perm === (MODES[t.mode] || ('-' + modeString(t.mode))));
     if (t.type === 'exists') return !!n;
+    if (t.type === 'unit') {
+      var u = (FS._units || {})[t.name];
+      return !!(u && u.state === t.state);
+    }
+    if (t.type === 'ufw-gone') {
+      return !(FS._ufw || []).some(function (r) { return r.to.indexOf(String(t.port)) !== -1; });
+    }
+    if (t.type === 'ps-gone') {
+      return !(FS._ps || []).some(function (r) { return String(r.pid) === String(t.pid); });
+    }
     if (t.type === 'gone') return !n;
     if (t.type === 'contains') return !!(n && n.type === 'file' && n.content.indexOf(t.text) !== -1);
     if (t.type === 'lines') return !!(n && n.type === 'file' && n.content.replace(/\n$/, '').split('\n').length === t.count);

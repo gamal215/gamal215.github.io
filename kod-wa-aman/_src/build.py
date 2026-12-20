@@ -122,12 +122,14 @@ def header(lang, page, depth, active):
 
 def footer(lang, depth):
     links = ('<div class="links">'
-             '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a>'
-             "</div>") % (
+             '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a>'
+             '<a href="%s">%s</a></div>') % (
         rel("learn/index.html", lang, depth), ui(lang, "nav_learn"),
+        rel("lab/index.html", lang, depth), ui(lang, "nav_lab"),
         rel("world/index.html", lang, depth), ui(lang, "nav_world"),
         rel("community/index.html", lang, depth), ui(lang, "nav_community"),
         rel("about/index.html", lang, depth), ui(lang, "nav_about"),
+        rel("certificate/index.html", lang, depth), ui(lang, "nav_cert"),
     )
     return ('<footer class="site">%s<div>%s</div><div style="margin-top:6px;font-size:13px">%s</div></footer>'
             % (links, ui(lang, "footer"), ui(lang, "free")))
@@ -713,6 +715,91 @@ ABOUT = {
 
 
 
+
+def build_certificate(lang):
+    page, depth = "certificate/index.html", (1 if lang == "ar" else 2)
+    ar = lang == "ar"
+    T = {
+        "h1": "شهادة إتمام" if ar else "Certificate of completion",
+        "lead": ("الشهادة تُولَّد على جهازك من تقدّمك المحفوظ. لا حساب، ولا إرسال، ولا شيء يخرج من متصفحك."
+                 if ar else
+                 "The certificate is generated on your device from your saved progress. No account, nothing sent, nothing leaves your browser."),
+        "lessons": "الدروس المكتملة" if ar else "Lessons completed",
+        "exercises": "تمارين المختبر المحلولة" if ar else "Lab exercises solved",
+        "need": ("تُفتح الشهادة بعد حل كل تمارين المختبر (٢٤ تمرينًا)."
+                 if ar else "The certificate unlocks when every lab exercise is solved (24)."),
+        "name": "اسمك كما تريد أن يظهر" if ar else "Your name, as you want it shown",
+        "make": "ولّد الشهادة" if ar else "Generate the certificate",
+        "print": "اطبع أو احفظ PDF" if ar else "Print or save as PDF",
+        "title": "شهادة إتمام — كود وأمان" if ar else "Certificate of completion — Kod wa Aman",
+        "given": "تُمنح إلى" if ar else "Awarded to",
+        "body": ("لإتمام %s درسًا و%s تمرينًا في مسار كود وأمان: من أساسيات لينكس إلى المختبر الأمني."
+                 if ar else
+                 "for completing %s lessons and %s lab exercises on Kod wa Aman, from Linux basics to the security lab."),
+        "date": "التاريخ" if ar else "Date",
+        "disc": ("شهادة إتمام من موقع كود وأمان. ليست اعتمادًا مهنيًا معتمدًا من أي جهة."
+                 if ar else
+                 "A certificate of completion from the Kod wa Aman site. It is not a professional accreditation from any body."),
+        "locked": "لم تُفتح بعد" if ar else "Not unlocked yet",
+    }
+    js = """
+(function(){
+  var KEY='kod.progress.v1', LAB=24, LESSONS=30;
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+  var o=load();
+  var doneLessons=Object.keys(o).filter(function(k){ return k.indexOf('lab:')!==0 && o[k]; }).length;
+  var doneLab=Object.keys(o).filter(function(k){ return k.indexOf('lab:')===0 && o[k]; }).length;
+  document.getElementById('c-lessons').textContent=doneLessons+'\u00A0/\u00A0'+LESSONS;
+  document.getElementById('c-lab').textContent=doneLab+'\u00A0/\u00A0'+LAB;
+  var btn=document.getElementById('c-make'), name=document.getElementById('c-name'), out=document.getElementById('cert');
+  var ok = doneLab>=LAB;
+  if(!ok){ btn.disabled=true; btn.textContent=btn.getAttribute('data-locked'); }
+  name.value = localStorage.getItem('kod.name.v1') || '';
+  btn.addEventListener('click', function(){
+    var n=(name.value||'').trim();
+    if(!n){ name.focus(); return; }
+    try{ localStorage.setItem('kod.name.v1', n); }catch(e){}
+    document.getElementById('c-to').textContent=n;
+    document.getElementById('c-body').textContent=document.getElementById('c-body').getAttribute('data-tpl')
+      .replace('%s', doneLessons).replace('%s', doneLab);
+    var d=new Date();
+    document.getElementById('c-date').textContent=d.toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'ar-EG',
+      {year:'numeric',month:'long',day:'numeric'});
+    out.hidden=false;
+    out.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('c-print').addEventListener('click', function(){ window.print(); });
+})();
+"""
+    body = "\n".join([
+        "<h1>%s</h1>" % T["h1"],
+        '<p class="lead">%s</p>' % T["lead"],
+        '<div class="labcard">',
+        '<p><strong>%s:</strong> <span id="c-lessons" dir="ltr" style="unicode-bidi:isolate">—</span></p>' % T["lessons"],
+        '<p><strong>%s:</strong> <span id="c-lab" dir="ltr" style="unicode-bidi:isolate">—</span></p>' % T["exercises"],
+        '<p style="color:var(--dim);font-size:14px">%s</p>' % T["need"],
+        '<p><label>%s<br><input type="text" id="c-name" maxlength="60" autocomplete="off" style="max-width:320px"></label></p>' % T["name"],
+        '<p><button class="btn" type="button" id="c-make" data-locked="%s">%s</button></p>' % (T["locked"], T["make"]),
+        "</div>",
+        '<div id="cert" class="cert" hidden>',
+        '<div class="cert-title">%s</div>' % T["title"],
+        '<div class="cert-given">%s</div>' % T["given"],
+        '<div class="cert-name" id="c-to">—</div>',
+        '<p class="cert-body" id="c-body" data-tpl="%s">—</p>' % T["body"],
+        '<p class="cert-date"><strong>%s:</strong> <span id="c-date">—</span></p>' % T["date"],
+        '<p class="cert-disc">%s</p>' % T["disc"],
+        '<p class="cert-sign">© جمال أيمن ٢٠٢٦ — كود وأمان</p>' if ar else '<p class="cert-sign">© Gamal Ayman 2026 — Kod wa Aman</p>',
+        "</div>",
+        '<p><button class="btn ghost small" type="button" id="c-print">%s</button></p>' % T["print"],
+        "<script>%s</script>" % js,
+    ])
+    title = ("شهادة إتمام — كود وأمان" if ar else "Certificate — Kod wa Aman")
+    return page_shell(lang, page, depth, "certificate", title,
+                      "شهادة إتمام من موقع كود وأمان، تُولَّد على جهازك دون تسجيل." if ar else
+                      "A completion certificate from Kod wa Aman, generated on your device with no account.",
+                      body)
+
+
 def build_lab_graded(lang):
     """The graded lab: 3 levels, each exercise runs in the in-tab terminal."""
     page, depth = "lab/index.html", (1 if lang == "ar" else 2)
@@ -750,11 +837,11 @@ def build_lab_graded(lang):
 
     ui = {
         "task": "التمرين" if lang == "ar" else "Exercise",
-        "done": "اتحل" if lang == "ar" else "solved",
-        "todo": "لسه" if lang == "ar" else "to do",
-        "solved": "✅ صح. التمرين اتحل." if lang == "ar" else "✅ Correct. Exercise solved.",
-        "saved": "التقدم محفوظ على جهازك." if lang == "ar" else "Progress saved on your device.",
-        "welcome": ("اكتب الأمر هنا. التصحيح بيحصل لوحده لما تعمل اللي المهمة بتقوله."
+        "done": "تم الحل" if lang == "ar" else "solved",
+        "todo": "لم يُحل" if lang == "ar" else "to do",
+        "solved": "✅ صحيح. تم حل التمرين." if lang == "ar" else "✅ Correct. Exercise solved.",
+        "saved": "التقدّم محفوظ على جهازك." if lang == "ar" else "Progress saved on your device.",
+        "welcome": ("اكتب الأمر هنا. يتم التصحيح تلقائيًا بمجرد تنفيذ ما تطلبه المهمة."
                     if lang == "ar" else
                     "Type the command here. It is checked the moment you do what the task asks."),
     }
@@ -762,7 +849,7 @@ def build_lab_graded(lang):
 
     body = "\n".join([
         "<h1>%s</h1>" % ("المختبر: تمارين متدرجة" if lang == "ar" else "The lab: graded exercises"),
-        '<p class="lead">%s</p>' % ("٢٤ تمرين على ٣ مستويات، كلهم جوّه التاب: مفيش تثبيت، مفيش سيرفر، ومفيش شبكة. التقدم بيتحفظ على جهازك من غير تسجيل."
+        '<p class="lead">%s</p>' % ("٢٤ تمرينًا على ثلاثة مستويات، جميعها داخل المتصفح: بلا تثبيت، وبلا سيرفر، وبلا شبكة. يُحفظ التقدّم على جهازك دون تسجيل."
                                     if lang == "ar" else
                                     "24 exercises across 3 levels, all inside the tab: nothing to install, no server, no network. Progress is saved on your device with no account."),
         '<div class="labwrap">',
@@ -781,7 +868,7 @@ def build_lab_graded(lang):
          '<div class="term-line"><span class="term-prompt" data-term-prompt></span> '
          '<input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" '
          'spellcheck="false" aria-label="command" dir="ltr"></div></div></div>') % user,
-        '<p><button class="btn" type="button" id="lab-next" hidden>%s</button></p>' % ("التمرين اللي بعده →" if lang == "ar" else "Next exercise →"),
+        '<p><button class="btn" type="button" id="lab-next" hidden>%s</button></p>' % ("التمرين التالي ←" if lang == "ar" else "Next exercise →"),
         '</div>',
         '</div>',
         '<script type="application/json" id="kod-lab">%s</script>' % json.dumps(payload, ensure_ascii=False),
@@ -1559,6 +1646,7 @@ def main():
         pages.append((pre + "glossary/index.html", build_glossary(lang)))
         pages.append((pre + "community/index.html", build_community(lang)))
         pages.append((pre + "about/index.html", build_about(lang)))
+        pages.append((pre + "certificate/index.html", build_certificate(lang)))
 
     for path, text in pages:
         write(path, text)

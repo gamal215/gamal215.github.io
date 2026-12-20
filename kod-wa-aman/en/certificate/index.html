@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate — Kod wa Aman</title>
+<meta name="description" content="A completion certificate from Kod wa Aman, generated on your device with no account.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/en/certificate/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/certificate/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/certificate/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/certificate/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Certificate — Kod wa Aman">
+<meta property="og:description" content="A completion certificate from Kod wa Aman, generated on your device with no account.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/en/certificate/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../en/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>Kod wa Aman</span></a>
+<a class="lang" href="../../certificate/index.html" hreflang="ar" lang="ar">العربية</a>
+<nav class="main" aria-label="Home"><a href="../../en/index.html">Home</a><a href="../../en/learn/index.html">Path</a><a href="../../en/challenges/index.html">Challenges</a><a href="../../en/lab/index.html">Lab</a><a href="../../en/world/index.html">Security world</a><a href="../../en/glossary/index.html">Glossary</a><a href="../../en/community/index.html">Community</a><a href="../../en/about/index.html">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<h1>Certificate of completion</h1>
+<p class="lead">The certificate is generated on your device from your saved progress. No account, nothing sent, nothing leaves your browser.</p>
+<div class="labcard">
+<p><strong>Lessons completed:</strong> <span id="c-lessons" dir="ltr" style="unicode-bidi:isolate">—</span></p>
+<p><strong>Lab exercises solved:</strong> <span id="c-lab" dir="ltr" style="unicode-bidi:isolate">—</span></p>
+<p style="color:var(--dim);font-size:14px">The certificate unlocks when every lab exercise is solved (24).</p>
+<p><label>Your name, as you want it shown<br><input type="text" id="c-name" maxlength="60" autocomplete="off" style="max-width:320px"></label></p>
+<p><button class="btn" type="button" id="c-make" data-locked="Not unlocked yet">Generate the certificate</button></p>
+</div>
+<div id="cert" class="cert" hidden>
+<div class="cert-title">Certificate of completion — Kod wa Aman</div>
+<div class="cert-given">Awarded to</div>
+<div class="cert-name" id="c-to">—</div>
+<p class="cert-body" id="c-body" data-tpl="for completing %s lessons and %s lab exercises on Kod wa Aman, from Linux basics to the security lab.">—</p>
+<p class="cert-date"><strong>Date:</strong> <span id="c-date">—</span></p>
+<p class="cert-disc">A certificate of completion from the Kod wa Aman site. It is not a professional accreditation from any body.</p>
+<p class="cert-sign">© Gamal Ayman 2026 — Kod wa Aman</p>
+</div>
+<p><button class="btn ghost small" type="button" id="c-print">Print or save as PDF</button></p>
+<script>
+(function(){
+  var KEY='kod.progress.v1', LAB=24, LESSONS=30;
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+  var o=load();
+  var doneLessons=Object.keys(o).filter(function(k){ return k.indexOf('lab:')!==0 && o[k]; }).length;
+  var doneLab=Object.keys(o).filter(function(k){ return k.indexOf('lab:')===0 && o[k]; }).length;
+  document.getElementById('c-lessons').textContent=doneLessons+' / '+LESSONS;
+  document.getElementById('c-lab').textContent=doneLab+' / '+LAB;
+  var btn=document.getElementById('c-make'), name=document.getElementById('c-name'), out=document.getElementById('cert');
+  var ok = doneLab>=LAB;
+  if(!ok){ btn.disabled=true; btn.textContent=btn.getAttribute('data-locked'); }
+  name.value = localStorage.getItem('kod.name.v1') || '';
+  btn.addEventListener('click', function(){
+    var n=(name.value||'').trim();
+    if(!n){ name.focus(); return; }
+    try{ localStorage.setItem('kod.name.v1', n); }catch(e){}
+    document.getElementById('c-to').textContent=n;
+    document.getElementById('c-body').textContent=document.getElementById('c-body').getAttribute('data-tpl')
+      .replace('%s', doneLessons).replace('%s', doneLab);
+    var d=new Date();
+    document.getElementById('c-date').textContent=d.toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'ar-EG',
+      {year:'numeric',month:'long',day:'numeric'});
+    out.hidden=false;
+    out.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('c-print').addEventListener('click', function(){ window.print(); });
+})();
+</script>
+</main>
+<footer class="site"><div class="links"><a href="../../en/learn/index.html">Path</a><a href="../../en/lab/index.html">Lab</a><a href="../../en/world/index.html">Security world</a><a href="../../en/community/index.html">Community</a><a href="../../en/about/index.html">About</a><a href="../../en/certificate/index.html">Certificate</a></div><div>© Gamal Ayman 2026 — everything here is educational and defensive. No target but your own lab.</div><div style="margin-top:6px;font-size:13px">Completely free · no sign-up · no ads</div></footer>
+<script src="../../assets/app.js" defer></script>
+
+</body>
+</html>

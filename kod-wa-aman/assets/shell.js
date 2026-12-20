@@ -5,7 +5,8 @@
   if (!root) return;
 
   var lang = document.documentElement.lang === 'en' ? 'en' : 'ar';
-  var FS = JSON.parse(document.getElementById('kod-fs').textContent);
+  var fsEl = document.getElementById('kod-fs');
+  var FS = fsEl ? JSON.parse(fsEl.textContent) : { type: 'dir', children: {} };
   var ANSWER = FS._check || null;
   var T = {
     ar: {
@@ -410,7 +411,7 @@
     }
   };
 
-  var MODES = { '600': '-rw-------', '644': '-rw-r--r--', '700': '-rwx------', '755': '-rwxr-xr-x', '777': '-rwxrwxrwx' };
+  var MODES = { '600': '-rw-------', '640': '-rw-r-----', '644': '-rw-r--r--', '660': '-rw-rw----', '700': '-rwx------', '755': '-rwxr-xr-x', '777': '-rwxrwxrwx' };
 
   COMMANDS.chmod = function (args) {
     var mode = args[0], target = args[1];
@@ -651,6 +652,47 @@
     lines.forEach(function (l) { out(l); });
   };
 
+
+  COMMANDS.rm = function (args) {
+    var f = args.filter(function (a) { return a.charAt(0) !== '-'; })[0];
+    if (!f) return out(T.usage + 'rm <file>', 'err');
+    var parts = resolve(f);
+    var parent = node(parts.slice(0, -1));
+    var name = parts[parts.length - 1];
+    if (!parent || !parent.children || !parent.children[name]) return out(T.notfound + f, 'err');
+    if (parent.children[name].type === 'dir') return out('rm: cannot remove \'' + f + '\': Is a directory', 'err');
+    delete parent.children[name];
+  };
+
+  COMMANDS.mkdir = function (args) {
+    var f = args.filter(function (a) { return a.charAt(0) !== '-'; })[0];
+    if (!f) return out(T.usage + 'mkdir <dir>', 'err');
+    var parts = resolve(f);
+    var parent = node(parts.slice(0, -1));
+    var name = parts[parts.length - 1];
+    if (!parent || parent.type !== 'dir') return out('mkdir: cannot create directory \'' + f + '\': No such file or directory', 'err');
+    if (parent.children[name]) return out('mkdir: cannot create directory \'' + f + '\': File exists', 'err');
+    parent.children[name] = { type: 'dir', children: {} };
+  };
+
+  COMMANDS.sed = function (args) {
+    var inplace = args.indexOf('-i') !== -1;
+    var rest = args.filter(function (a) { return a.charAt(0) !== '-'; });
+    var expr = rest[0], f = rest[1];
+    if (!expr || !f) return out(T.usage + "sed -i 's/old/new/' <file>", 'err');
+    var m = expr.match(/^s\/(.*)\/(.*)\/(g?)$/);
+    if (!m) return out('sed: expression not supported here (use s/old/new/)', 'err');
+    var n = node(resolve(f));
+    if (!n || n.type !== 'file') return out(T.notfound + f, 'err');
+    var from = m[1], to = m[2];
+    var count = 0;
+    var next = n.content.split(from).join(to);
+    count = n.content.split(from).length - 1;
+    if (!count) return out('sed: no match found for: ' + from, 'err');
+    if (inplace) n.content = next;
+    else next.split('\n').forEach(function (l) { out(l); });
+  };
+
   Object.keys(EXTRA).forEach(function (k) { if (EXTRA[k]) COMMANDS[k] = EXTRA[k]; });
 
   var solved = false;
@@ -759,8 +801,123 @@
 
   root.querySelector('[data-term-body]').addEventListener('click', function () { input.focus(); });
 
-  out(T.welcome);
-  out(T.hint);
-  render();
-  input.focus();
+
+  /* ================= graded lab mode ================= */
+  var labRoot = document.getElementById('kod-lab');
+  var LAB = labRoot ? JSON.parse(labRoot.textContent) : null;
+  var labEx = null;
+  var labRan = [];
+
+  function labProgress() {
+    try { return JSON.parse(localStorage.getItem('kod.progress.v1') || '{}') || {}; } catch (e) { return {}; }
+  }
+
+  function labSave(id) {
+    var o = labProgress();
+    o['lab:' + id] = 1;
+    try { localStorage.setItem('kod.progress.v1', JSON.stringify(o)); } catch (e) {}
+  }
+
+  function labDone(id) { return !!labProgress()['lab:' + id]; }
+
+  function labNode(path) { return node(path.split('/').filter(function (x) { return x; })); }
+
+  function labTest(t) {
+    if (!t) return false;
+    if (t.type === 'ran') {
+      var re = new RegExp(t.match);
+      return labRan.some(function (c) { return re.test(c); });
+    }
+    var n = labNode(t.path || '');
+    if (t.type === 'perm') return !!(n && n.perm === (MODES[t.mode] || ('-' + modeString(t.mode))));
+    if (t.type === 'exists') return !!n;
+    if (t.type === 'gone') return !n;
+    if (t.type === 'contains') return !!(n && n.type === 'file' && n.content.indexOf(t.text) !== -1);
+    if (t.type === 'lines') return !!(n && n.type === 'file' && n.content.replace(/\n$/, '').split('\n').length === t.count);
+    return false;
+  }
+
+  function modeString(m) {
+    var map = { '600': 'rw-------', '644': 'rw-r--r--', '700': 'rwx------', '755': 'rwxr-xr-x', '777': 'rwxrwxrwx', '640': 'rw-r-----' };
+    return map[m] || '';
+  }
+
+  function labLoad(i) {
+    var ex = LAB.ex[i];
+    if (!ex) return;
+    labEx = ex;
+    labRan = [];
+    FS = JSON.parse(JSON.stringify(ex.fs));
+    cwd = ['home', user];
+    lines = [];
+    solved = false;
+    var box = document.getElementById('lab-mission');
+    if (box) {
+      box.innerHTML = '<strong>' + (LAB.ui.task) + ' ' + (i + 1) + ' / ' + LAB.ex.length + '</strong><br>' + ex.mission;
+    }
+    var title = document.getElementById('lab-title');
+    if (title) title.textContent = ex.title;
+    var hint = document.getElementById('lab-hint');
+    if (hint) { hint.textContent = ex.hint || ''; hint.hidden = true; }
+    var link = document.getElementById('lab-lesson');
+    if (link) {
+      if (ex.lesson) { link.href = ex.lesson; link.hidden = false; } else { link.hidden = true; }
+    }
+    var state = document.getElementById('lab-state');
+    if (state) {
+      if (labDone(ex.id)) { state.textContent = LAB.ui.done; state.className = 'badge done'; }
+      else { state.textContent = LAB.ui.todo; state.className = 'badge soon'; }
+    }
+    document.querySelectorAll('[data-lab-ex]').forEach(function (el) {
+      el.classList.toggle('is-current', el.getAttribute('data-lab-ex') === String(i));
+      el.classList.toggle('done', labDone(LAB.ex[parseInt(el.getAttribute('data-lab-ex'), 10)].id));
+    });
+    var next = document.getElementById('lab-next');
+    if (next) next.hidden = true;
+    out(LAB.ui.welcome);
+    render();
+    if (input) input.focus();
+  }
+
+  function labCheck() {
+    if (!labEx) return;
+    if (!labTest(labEx.test)) return;
+    if (!labDone(labEx.id)) {
+      labSave(labEx.id);
+      out(LAB.ui.solved, 'ok');
+      var state = document.getElementById('lab-state');
+      if (state) { state.textContent = LAB.ui.done; state.className = 'badge done'; }
+      var idx = LAB.ex.indexOf(labEx);
+      var el = document.querySelector('[data-lab-ex="' + idx + '"]');
+      if (el) el.classList.add('done');
+      var next = document.getElementById('lab-next');
+      if (next && LAB.ex[idx + 1]) { next.hidden = false; next.onclick = function () { labLoad(idx + 1); }; }
+      else if (next) { next.hidden = true; }
+      out(LAB.ui.saved);
+    }
+  }
+
+  if (LAB) {
+    var oldRun = run;
+    run = function (cmdline, quiet) {
+      oldRun(cmdline, quiet);
+      if (!quiet) { labRan.push(cmdline.trim()); labCheck(); }
+    };
+    document.querySelectorAll('[data-lab-ex]').forEach(function (el) {
+      el.addEventListener('click', function () { labLoad(parseInt(el.getAttribute('data-lab-ex'), 10)); });
+    });
+    var hb = document.getElementById('lab-hintbtn');
+    if (hb) hb.addEventListener('click', function () {
+      var h = document.getElementById('lab-hint');
+      if (h) h.hidden = !h.hidden;
+    });
+    var want = 0;
+    var h = (location.hash || '').replace('#', '');
+    if (h) {
+      LAB.ex.forEach(function (e, i) { if (e.id === h) want = i; });
+    }
+    labLoad(want);
+  }
+
+  if (!LAB) { out(T.welcome); out(T.hint); render(); input.focus(); } else { input.focus(); }
 })();

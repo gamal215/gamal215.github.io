@@ -33,16 +33,17 @@
 <div class="lessonmeta"><span class="badge ready">المستوى ٣ · الحلقة ٢٩</span><span class="badge">⏱ ١٤–١٦ دقيقة</span></div>
 <div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تقرا نشرة أمنية وتعرف منها النسخة المتأثرة.</li><li>تفهم يعني إيه «مصرّح» في الاختبار.</li><li>تعرف ترتيب الشغل: نشرة، نسخة، تحقق، إصلاح.</li></ul></div>
 <h2>قبل الأداة: النشرة</h2>
-<p>أي ثغرة ليها نشرة فيها رقم <code dir="ltr" style="unicode-bidi:isolate">CVE</code> والنسخ المتأثرة. قبل أي أداة، بتقرا النشرة: أنهي نسخة عندك؟ لو مش متأثرة، مفيش شغل.</p>
+<p>أي ثغرة ليها نشرة فيها رقم <code dir='ltr' style='unicode-bidi:isolate'>CVE</code> والنسخ المتأثرة. قبل أي أداة، بتقرا النشرة: أنهي نسخة عندك؟ لو مش متأثرة، مفيش شغل.</p>
 <pre><code>cat advisory.txt
 apache2 -v</code></pre>
-<p><code dir="ltr" style="unicode-bidi:isolate">CVE</code> رقم فريد عالمي. النشرة بتقولك النسخة اللي فيها المشكلة والنسخة اللي صلّحتها. ده اللي بيخلي الشغل هندسة مش تخمين.</p>
+<p><code dir='ltr' style='unicode-bidi:isolate'>CVE</code> رقم فريد عالمي. النشرة بتقولك النسخة اللي فيها المشكلة والنسخة اللي صلّحتها. ده اللي بيخلي الشغل هندسة مش تخمين.</p>
 <h2>«مصرّح» معناها مكتوب</h2>
 <p>الاختبار المصرّح معناه تصريح مكتوب من صاحب النظام، بيحدد النطاق والوقت. من غير الورقة دي، الشغل نفسه جريمة حتى لو مكنش فيه أي ضرر.</p>
 <div class="rule"><p style="margin:0">لو لقيت ثغرة على سيرفر مش بتاعك، الطريق الصح إنك تبلّغ صاحب السيرفر — مش إنك تجربها. ده اللي بيفرّق بين باحث ومخالف.</p></div>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">افتح النشرة الأمنية، واكتب <code dir="ltr" style="unicode-bidi:isolate">check</code> ورقم الـCVE اللي فيها.</p></div>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">cat advisory.txt</code></li><li class="is-hidden">دور على السطر اللي فيه <code dir="ltr" style="unicode-bidi:isolate">CVE-</code></li><li class="is-hidden">الرقم كامل</li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="rule"><p style="margin:0">افتح النشرة الأمنية، واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم الـCVE اللي فيها.</p></div>
+
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat advisory.txt</code></li><li class="is-hidden">دور على السطر اللي فيه <code dir='ltr' style='unicode-bidi:isolate'>CVE-</code></li><li class="is-hidden">الرقم كامل</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"advisory.txt": {"type": "file", "content": "APACHE HTTP SERVER 2.4.49 — PATH TRAVERSAL\nCVE-2021-41773\nA flaw in path normalisation lets a request escape the document root.\nAffected: 2.4.49 (2.4.50 fixed it, then CVE-2021-42013).\nFixed in: 2.4.51\n", "perm": "-rw-r--r--"}}}}}}, "_check": "67f6a65526f8bb7f7bae144764e6234923634642aa5df9c73dfef1e22742e755"}</script>
 <p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/social/index.html">الحلقة الجاية: الهندسة الاجتماعية</a></div>

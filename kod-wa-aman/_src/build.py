@@ -20,6 +20,7 @@ import lessons as LS
 import lessons2 as LS2
 import lessons3 as LS3
 import lessons4 as LS4
+import lab as LABMOD
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.dirname(HERE)          # .../kod-wa-aman
@@ -133,7 +134,7 @@ def footer(lang, depth):
 
 
 
-CODE_ISOLATE = '<code dir="ltr" style="unicode-bidi:isolate">'
+CODE_ISOLATE = "<code dir='ltr' style='unicode-bidi:isolate'>"
 
 
 def isolate_code(html):
@@ -711,6 +712,85 @@ ABOUT = {
 }
 
 
+
+def build_lab_graded(lang):
+    """The graded lab: 3 levels, each exercise runs in the in-tab terminal."""
+    page, depth = "lab/index.html", (1 if lang == "ar" else 2)
+    user = "متدرب" if lang == "ar" else "learner"
+    ex_list = []
+    items = []
+    for i, ex in enumerate(LABMOD.EXERCISES):
+        fs = ex["fs"](user)
+        entry = {
+            "id": ex["id"],
+            "title": ex["title_ar"] if lang == "ar" else ex["title_en"],
+            "mission": ex["mission_ar"] if lang == "ar" else ex["mission_en"],
+            "hint": ex["hint_ar"] if lang == "ar" else ex["hint_en"],
+            "fs": fs,
+            "test": json.loads(json.dumps(ex["test"]).replace("{user}", user)),
+        }
+        if ex.get("lesson"):
+            entry["lesson"] = rel("lesson/%s/index.html" % ex["lesson"], lang, depth)
+        ex_list.append(entry)
+        lvl = ex["level"]
+        items.append(
+            '<li><button type="button" class="labitem" data-lab-ex="%d">'
+            '<span class="labnum">%d</span><span class="labname">%s</span>'
+            '<span class="labtick" aria-hidden="true">✓</span></button></li>'
+            % (i, i + 1, esc(entry["title"])))
+
+    by_level = []
+    pos = 0
+    for lvl in (1, 2, 3):
+        count = sum(1 for e in LABMOD.EXERCISES if e["level"] == lvl)
+        chunk = items[pos:pos + count]
+        pos += count
+        name = LABMOD.LEVELS[lvl][0] if lang == "ar" else LABMOD.LEVELS[lvl][1]
+        by_level.append('<div class="lablevel"><h3>%s</h3><ol class="lablist">%s</ol></div>' % (esc(name), "".join(chunk)))
+
+    ui = {
+        "task": "التمرين" if lang == "ar" else "Exercise",
+        "done": "اتحل" if lang == "ar" else "solved",
+        "todo": "لسه" if lang == "ar" else "to do",
+        "solved": "✅ صح. التمرين اتحل." if lang == "ar" else "✅ Correct. Exercise solved.",
+        "saved": "التقدم محفوظ على جهازك." if lang == "ar" else "Progress saved on your device.",
+        "welcome": ("اكتب الأمر هنا. التصحيح بيحصل لوحده لما تعمل اللي المهمة بتقوله."
+                    if lang == "ar" else
+                    "Type the command here. It is checked the moment you do what the task asks."),
+    }
+    payload = {"ui": ui, "ex": ex_list}
+
+    body = "\n".join([
+        "<h1>%s</h1>" % ("المختبر: تمارين متدرجة" if lang == "ar" else "The lab: graded exercises"),
+        '<p class="lead">%s</p>' % ("٢٤ تمرين على ٣ مستويات، كلهم جوّه التاب: مفيش تثبيت، مفيش سيرفر، ومفيش شبكة. التقدم بيتحفظ على جهازك من غير تسجيل."
+                                    if lang == "ar" else
+                                    "24 exercises across 3 levels, all inside the tab: nothing to install, no server, no network. Progress is saved on your device with no account."),
+        '<div class="labwrap">',
+        '<aside class="labside">%s</aside>' % "".join(by_level),
+        '<div class="labmain">',
+        '<div class="labcard">',
+        '<div class="labhead"><h2 id="lab-title" style="margin:0">—</h2><span class="badge soon" id="lab-state">—</span></div>',
+        '<p id="lab-mission" class="labmission">—</p>',
+        ('<p><button class="btn ghost small" type="button" id="lab-hintbtn">%s</button>'
+         ' <a class="btn ghost small" id="lab-lesson" href="#" hidden>%s</a></p>'
+         '<p id="lab-hint" class="hintnote" hidden></p>') % (
+            ("تلميح" if lang == "ar" else "Hint"),
+            ("افتح الدرس" if lang == "ar" else "Open the lesson")),
+        '</div>',
+        ('<div class="term" id="kod-term" data-user="%s"><div class="term-scroll"><div class="term-body" data-term-body></div>'
+         '<div class="term-line"><span class="term-prompt" data-term-prompt></span> '
+         '<input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" '
+         'spellcheck="false" aria-label="command" dir="ltr"></div></div></div>') % user,
+        '<p><button class="btn" type="button" id="lab-next" hidden>%s</button></p>' % ("التمرين اللي بعده →" if lang == "ar" else "Next exercise →"),
+        '</div>',
+        '</div>',
+        '<script type="application/json" id="kod-lab">%s</script>' % json.dumps(payload, ensure_ascii=False),
+    ])
+    title = ("المختبر — كود وأمان" if lang == "ar" else "The lab — Kod wa Aman")
+    return page_shell(lang, page, depth, "lab", title, DESC[lang], body,
+                      extra_scripts='<script src="%s" defer></script>' % (("../" * depth) + "assets/shell.js"))
+
+
 def build_lab(lang):
     page, depth = "lab/index.html", (1 if lang == "ar" else 2)
     d = LAB[lang]
@@ -1218,7 +1298,7 @@ def build_shell(lang, key="hidden"):
         '<p class="hintnote" data-help-note hidden>%s</p></div>' % (
             ("خطوة كمان" if lang == "ar" else "One more step"),
             ("دي كل المساعدة" if lang == "ar" else "That is all the help"),
-            ("محتاج مساعدة؟" if lang == "ar" else "Need a hand?"),
+            ("تلميح" if lang == "ar" else "Hint"),
             "".join('<li class="is-hidden">%s</li>' % x for x in T["steps"]),
             ("بان إنك محتاج مساعدة، ففتحتلك أول خطوة." if lang == "ar"
              else "You look stuck, so here is the first step.")),
@@ -1372,6 +1452,10 @@ def build_lesson_ex(lang, L):
             parts.append("<table><tr>%s</tr>%s</table>" % (head_row, rows))
 
     steps = "".join('<li class="is-hidden">%s</li>' % x for x in ex["steps"])
+    lab_ex = next((e for e in LABMOD.EXERCISES if e.get("lesson") == slug), None)
+    lab_link = ('<p><a class="btn ghost small" href="%s">%s</a></p>'
+                % (rel("lab/index.html", lang, depth) + "#" + lab_ex["id"],
+                   "جرّبه في المختبر" if lang == "ar" else "Try it in the lab")) if lab_ex else ''
     have_next = bool(T.get("next_slug")) and T.get("next_slug") in FS_TREES
     next_href = rel("lesson/%s/index.html" % T["next_slug"], lang, depth) if have_next else ""
 
@@ -1387,13 +1471,14 @@ def build_lesson_ex(lang, L):
         "\n".join(parts),
         "<h2>%s</h2>" % ("التمرين" if lang == "ar" else "Exercise"),
         '<div class="rule"><p style="margin:0">%s</p></div>' % ex["mission"],
+        lab_link,
         '<div class="helpbox">'
         '<button class="btn ghost small" type="button" data-help-btn data-next-label="%s" data-done-label="%s">%s</button>'
         '<ol class="helpsteps" data-help-steps>%s</ol>'
         '<p class="hintnote" data-help-note hidden>%s</p></div>' % (
             ("خطوة كمان" if lang == "ar" else "One more step"),
             ("دي كل المساعدة" if lang == "ar" else "That is all the help"),
-            ("محتاج مساعدة؟" if lang == "ar" else "Need a hand?"),
+            ("تلميح" if lang == "ar" else "Hint"),
             steps,
             ("بان إنك محتاج مساعدة، ففتحتلك أول خطوة." if lang == "ar"
              else "You look stuck, so here is the first step.")),
@@ -1467,7 +1552,7 @@ def main():
         for c in C.CHALLENGES:
             pages.append((pre + "challenges/%s/index.html" % c["slug"], build_challenge(lang, c)))
         pages.append((pre + "challenges/open-door/app.html", build_app(lang)))
-        pages.append((pre + "lab/index.html", build_lab(lang)))
+        pages.append((pre + "lab/index.html", build_lab_graded(lang)))
         pages.append((pre + "lab/shell/index.html", build_shell(lang, "hidden")))
         pages.append((pre + "lab/shell/search/index.html", build_shell(lang, "search")))
         pages.append((pre + "world/index.html", build_world(lang)))

@@ -38,21 +38,22 @@
 ls
 ls -la</code></pre>
 <h2>المسار المطلق والنسبي</h2>
-<p>المسار المطلق بيبدأ من <code dir="ltr" style="unicode-bidi:isolate">/</code> زي <code dir="ltr" style="unicode-bidi:isolate">/var/log</code>. النسبي بيبدأ من اللي انت واقف فيه: <code dir="ltr" style="unicode-bidi:isolate">logs</code> أو <code dir="ltr" style="unicode-bidi:isolate">../etc</code>. و<code dir="ltr" style="unicode-bidi:isolate">~</code> معناها مجلد بيتك.</p>
+<p>المسار المطلق بيبدأ من <code dir='ltr' style='unicode-bidi:isolate'>/</code> زي <code dir='ltr' style='unicode-bidi:isolate'>/var/log</code>. النسبي بيبدأ من اللي انت واقف فيه: <code dir='ltr' style='unicode-bidi:isolate'>logs</code> أو <code dir='ltr' style='unicode-bidi:isolate'>../etc</code>. و<code dir='ltr' style='unicode-bidi:isolate'>~</code> معناها مجلد بيتك.</p>
 <pre><code>cd work
 cd ~
 cd ..
 cd -</code></pre>
 <h2>الملفات المخفية</h2>
-<p>أي ملف اسمه بيبدأ بنقطة مش بيظهر في <code dir="ltr" style="unicode-bidi:isolate">ls</code> لوحده — زي <code dir="ltr" style="unicode-bidi:isolate">.bashrc</code>. ده مش مخفي بمعنى «سري»، ده بس تنظيم: ملفات إعدادات مش عايزينها تزحم القايمة.</p>
+<p>أي ملف اسمه بيبدأ بنقطة مش بيظهر في <code dir='ltr' style='unicode-bidi:isolate'>ls</code> لوحده — زي <code dir='ltr' style='unicode-bidi:isolate'>.bashrc</code>. ده مش مخفي بمعنى «سري»، ده بس تنظيم: ملفات إعدادات مش عايزينها تزحم القايمة.</p>
 <h2>اقرا المخرجات</h2>
 <pre><code>ls -l
 file notes.txt
 wc -l notes.txt</code></pre>
 <div class="rule"><p style="margin:0">لو الأمر طلع «No such file or directory»، ده مش خطأ فيك — ده النظام بيقولك المسار مش موجود. راجع الحروف الكبيرة والصغيرة: لينكس بيفرّق بينهم.</p></div>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">فيه ملف في البيت اسمه <code dir="ltr" style="unicode-bidi:isolate">notes.txt</code> فيه مسار نسبي لمكان الـflag. امشي على المسار ده بأمر <code dir="ltr" style="unicode-bidi:isolate">cd</code>، افتح الملف اللي فيه، وبعدها اكتب <code dir="ltr" style="unicode-bidi:isolate">check</code> والـflag.</p></div>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">ls</code> و<code dir="ltr" style="unicode-bidi:isolate">cat notes.txt</code></li><li class="is-hidden">اقرا المسار اللي جوّاه</li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">cd</code> على المسار خطوة خطوة</li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">cat</code> الملف الأخير، وبعدها <code dir="ltr" style="unicode-bidi:isolate">check</code></li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="rule"><p style="margin:0">فيه ملف في البيت اسمه <code dir='ltr' style='unicode-bidi:isolate'>notes.txt</code> فيه مسار نسبي لمكان الـflag. امشي على المسار ده بأمر <code dir='ltr' style='unicode-bidi:isolate'>cd</code>، افتح الملف اللي فيه، وبعدها اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والـflag.</p></div>
+<p><a class="btn ghost small" href="../../lab/index.html#l1-pwd">جرّبه في المختبر</a></p>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ls</code> و<code dir='ltr' style='unicode-bidi:isolate'>cat notes.txt</code></li><li class="is-hidden">اقرا المسار اللي جوّاه</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cd</code> على المسار خطوة خطوة</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat</code> الملف الأخير، وبعدها <code dir='ltr' style='unicode-bidi:isolate'>check</code></li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"notes.txt": {"type": "file", "content": "المسار: work/2024/logs\n(المسار نسبي من هنا.)", "perm": "-rw-r--r--"}, "work": {"type": "dir", "children": {"2024": {"type": "dir", "children": {"logs": {"type": "dir", "children": {"flag.txt": {"type": "file", "content": "KOD{paths_are_places}", "perm": "-rw-r--r--"}}}}}}}}}}}}, "_check": "513f581f19829d6c96d344c4b3fcf2c25e59e2f9839c56ea1fffc22e6c23348e"}</script>
 <p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/users/index.html">الحلقة الجاية: المستخدمون والصلاحيات وsudo</a></div>

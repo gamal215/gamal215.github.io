@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HTTP وTLS: إزاي بتتأكد إنك بتكلم السيرفر الصح — كود وأمان</title>
-<meta name="description" content="تقرا رد السيرفر من غير ما تفتح الصفحة.">
+<title>HTTP وTLS: كيف تتأكد أنك تكلم السيرفر الصحيح — كود وأمان</title>
+<meta name="description" content="أن تقرأ رد السيرفر دون فتح الصفحة.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/http-tls/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/http-tls/index.html">
 <link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/http-tls/index.html">
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/http-tls/index.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HTTP وTLS: إزاي بتتأكد إنك بتكلم السيرفر الصح — كود وأمان">
-<meta property="og:description" content="تقرا رد السيرفر من غير ما تفتح الصفحة.">
+<meta property="og:title" content="HTTP وTLS: كيف تتأكد أنك تكلم السيرفر الصحيح — كود وأمان">
+<meta property="og:description" content="أن تقرأ رد السيرفر دون فتح الصفحة.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/http-tls/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -29,20 +29,20 @@
 </div></header>
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
-<h1>HTTP وTLS: إزاي بتتأكد إنك بتكلم السيرفر الصح</h1>
+<h1>HTTP وTLS: كيف تتأكد أنك تكلم السيرفر الصحيح</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 17</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تقرا رد السيرفر من غير ما تفتح الصفحة.</li><li>تفهم التحويل من HTTP لـHTTPS.</li><li>تعرف يعني إيه شهادة صالحة.</li></ul></div>
-<h2>اقرا الرد</h2>
-<p><code dir='ltr' style='unicode-bidi:isolate'>curl -I</code> بيطلب الهيدرز بس. سطر واحد بيقولك الحالة: <code dir='ltr' style='unicode-bidi:isolate'>200</code> تمام، <code dir='ltr' style='unicode-bidi:isolate'>301</code> اتنقل لمكان تاني، <code dir='ltr' style='unicode-bidi:isolate'>403</code> ممنوع، <code dir='ltr' style='unicode-bidi:isolate'>404</code> مش موجود.</p>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تقرأ رد السيرفر دون فتح الصفحة.</li><li>أن تفهم التحويل من HTTP إلى HTTPS.</li><li>أن تعرف معنى شهادة صالحة.</li></ul></div>
+<h2>اقرأ الرد</h2>
+<p><code dir='ltr' style='unicode-bidi:isolate'>curl -I</code> يطلب الهيدرز فقط. سطر واحد يخبرك بالحالة: <code dir='ltr' style='unicode-bidi:isolate'>200</code> سليم، <code dir='ltr' style='unicode-bidi:isolate'>301</code> انتقل إلى مكان آخر، <code dir='ltr' style='unicode-bidi:isolate'>403</code> ممنوع، <code dir='ltr' style='unicode-bidi:isolate'>404</code> غير موجود.</p>
 <pre><code>curl -I http://ubuntu.com
 curl -I https://ubuntu.com</code></pre>
-<p>الأول بيرجع <code dir='ltr' style='unicode-bidi:isolate'>301</code> و<code dir='ltr' style='unicode-bidi:isolate'>location</code> بيوديك على نسخة <code dir='ltr' style='unicode-bidi:isolate'>https</code>. التاني بيرجع <code dir='ltr' style='unicode-bidi:isolate'>200</code> ومعاه <code dir='ltr' style='unicode-bidi:isolate'>strict-transport-security</code>: السيرفر بيقول للمتصفح متكلمنيش غير بـHTTPS.</p>
+<p>الأول يعيد <code dir='ltr' style='unicode-bidi:isolate'>301</code> و<code dir='ltr' style='unicode-bidi:isolate'>location</code> يأخذك إلى نسخة <code dir='ltr' style='unicode-bidi:isolate'>https</code>. والثاني يعيد <code dir='ltr' style='unicode-bidi:isolate'>200</code> ومعه <code dir='ltr' style='unicode-bidi:isolate'>strict-transport-security</code>: السيرفر يقول للمتصفح ألا يكلمه إلا بـHTTPS.</p>
 <h2>الشهادة</h2>
-<p>في HTTPS، السيرفر بيقدّم شهادة موقّعة من جهة معروفة. المتصفح بيتأكد إن الشهادة للاسم اللي أنت رايحه، وإنها مش منتهية، وإنها موقّعة من جهة موثوقة. لو أي حاجة منهم غلط، بيوقفك.</p>
+<p>في HTTPS يقدّم السيرفر شهادة موقّعة من جهة معروفة. يتحقق المتصفح من أن الشهادة لهذا الاسم، وأنها غير منتهية، وأنها موقّعة من جهة موثوقة. وإن اختل شيء منها أوقفك.</p>
 <pre><code>curl -I http://kod.local</code></pre>
-<div class="rule"><p style="margin:0">سيرفر داخلي على HTTP وبيرجع <code dir='ltr' style='unicode-bidi:isolate'>200</code> معناه إن كل حاجة بتبعت عليه — باسوردات وجلسات — ماشية مكشوفة على الشبكة. حتى في شبكة البيت.</p></div>
+<div class="rule"><p style="margin:0">سيرفر داخلي على HTTP ويعيد <code dir='ltr' style='unicode-bidi:isolate'>200</code> معناها أن كل ما يُرسل إليه، كلمات مرور وجلسات، يمرّ مكشوفًا على الشبكة، حتى في شبكة المنزل.</p></div>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">اطلب هيدرز <code dir='ltr' style='unicode-bidi:isolate'>http://ubuntu.com</code>. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> وكود الحالة اللي رجع (الرقم بس).</p></div>
+<div class="rule"><p style="margin:0">اطلب هيدرز <code dir='ltr' style='unicode-bidi:isolate'>http://ubuntu.com</code>. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> وكود الحالة الذي رجع (الرقم فقط).</p></div>
 
 <div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>curl -I http://ubuntu.com</code></li><li class="is-hidden">أول سطر فيه كود الحالة</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_http": {"http://ubuntu.com": {"status": "301 Moved Permanently", "server": "nginx", "header": "location: https://ubuntu.com/"}, "https://ubuntu.com": {"status": "200 OK", "server": "nginx", "header": "strict-transport-security: max-age=31536000"}, "http://kod.local": {"status": "200 OK", "server": "Apache/2.4.58", "header": "content-length: 1043"}}, "_check": "c3ea99f86b2f8a74ef4145bb245155ff5f91cd856f287523481c15a1959d5fd1"}</script>

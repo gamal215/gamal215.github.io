@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TCP/IP عملي: عنوان وبوابة وطريق — كود وأمان</title>
-<meta name="description" content="تعرف عنوانك وقناع الشبكة.">
+<meta name="description" content="أن تعرف عنوانك وقناع الشبكة.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/tcpip/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/tcpip/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/tcpip/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TCP/IP عملي: عنوان وبوابة وطريق — كود وأمان">
-<meta property="og:description" content="تعرف عنوانك وقناع الشبكة.">
+<meta property="og:description" content="أن تعرف عنوانك وقناع الشبكة.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/tcpip/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,21 +31,21 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>TCP/IP عملي: عنوان وبوابة وطريق</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 15</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تعرف عنوانك وقناع الشبكة.</li><li>تلاقي البوابة اللي بيخرج منها الترافيك.</li><li>تفهم يعني إيه الشبكة اللي أنت جواها.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تعرف عنوانك وقناع الشبكة.</li><li>أن تجد البوابة التي يخرج منها الترافيك.</li><li>أن تفهم معنى الشبكة التي أنت داخلها.</li></ul></div>
 <h2>العنوان</h2>
-<p>كل جهاز في الشبكة ليه عنوان <code dir='ltr' style='unicode-bidi:isolate'>IP</code> وقناع (<code dir='ltr' style='unicode-bidi:isolate'>/24</code>). القناع بيقول لك أنهي جزء من العنوان هو الشبكة وأنهي جزء هو الجهاز.</p>
+<p>لكل جهاز في الشبكة عنوان <code dir='ltr' style='unicode-bidi:isolate'>IP</code> وقناع (<code dir='ltr' style='unicode-bidi:isolate'>/24</code>). القناع يخبرك أي جزء من العنوان هو الشبكة وأي جزء هو الجهاز.</p>
 <pre><code>ip a
 ip route</code></pre>
-<p><code dir='ltr' style='unicode-bidi:isolate'>192.168.56.10/24</code> معناها: الشبكة <code dir='ltr' style='unicode-bidi:isolate'>192.168.56.0</code>، وأنت الجهاز رقم <code dir='ltr' style='unicode-bidi:isolate'>10</code> فيها. أي جهاز في نفس الـ<code dir='ltr' style='unicode-bidi:isolate'>/24</code> بيوصلك مباشرة من غير بوابة.</p>
+<p><code dir='ltr' style='unicode-bidi:isolate'>192.168.56.10/24</code> معناها: الشبكة <code dir='ltr' style='unicode-bidi:isolate'>192.168.56.0</code>، وأنت الجهاز رقم <code dir='ltr' style='unicode-bidi:isolate'>10</code> فيها. أي جهاز في الـ<code dir='ltr' style='unicode-bidi:isolate'>/24</code> نفسه يصل إليك مباشرة دون بوابة.</p>
 <h2>البوابة</h2>
-<p><code dir='ltr' style='unicode-bidi:isolate'>ip route</code> بيوريك سطر <code dir='ltr' style='unicode-bidi:isolate'>default via …</code> — دي البوابة، يعني الجهاز اللي بياخد أي ترافيك رايح لشبكة تانية. لو البوابة غلط، النت كله يقف.</p>
+<p><code dir='ltr' style='unicode-bidi:isolate'>ip route</code> يعرض سطر <code dir='ltr' style='unicode-bidi:isolate'>default via …</code>، وهذه هي البوابة: الجهاز الذي يأخذ أي ترافيك متجه إلى شبكة أخرى. وإن كانت البوابة خاطئة توقف الإنترنت كله.</p>
 <pre><code>ping -c1 192.168.56.1</code></pre>
-<div class="rule"><p style="margin:0">أول حاجة تعملها لما النت يقطع: <code dir='ltr' style='unicode-bidi:isolate'>ping</code> للبوابة. لو ردّت يبقى مشكلتك في الشبكة اللي برّه، مش في جهازك.</p></div>
-<table><tr><th>الأمر</th><th>بيجاوب على سؤال</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ip a</code></td><td>عنواني إيه؟</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ip route</code></td><td>البوابة فين؟</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ping -c1 HOST</code></td><td>الطريق واصل؟</td></tr></table>
+<div class="rule"><p style="margin:0">أول ما تفعله حين ينقطع الإنترنت: <code dir='ltr' style='unicode-bidi:isolate'>ping</code> للبوابة. إن ردّت فالمشكلة في الشبكة الخارجية، لا في جهازك.</p></div>
+<table><tr><th>الأمر</th><th>يجيب عن سؤال</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ip a</code></td><td>ما عنواني؟</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ip route</code></td><td>أين البوابة؟</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ping -c1 HOST</code></td><td>هل الطريق موصول؟</td></tr></table>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">لاقي عنوان البوابة (default gateway) بتاعت الشبكة دي، واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والعنوان.</p></div>
+<div class="rule"><p style="margin:0">اعرف عنوان البوابة (default gateway) لهذه الشبكة، واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والعنوان.</p></div>
 
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ip route</code></li><li class="is-hidden">بص على السطر اللي بيبدأ بـ<code dir='ltr' style='unicode-bidi:isolate'>default via</code></li><li class="is-hidden">العنوان اللي بعد <code dir='ltr' style='unicode-bidi:isolate'>via</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والعنوان</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ip route</code></li><li class="is-hidden">انظر السطر الذي يبدأ بـ<code dir='ltr' style='unicode-bidi:isolate'>default via</code></li><li class="is-hidden">العنوان الذي بعد <code dir='ltr' style='unicode-bidi:isolate'>via</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والعنوان</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_net": {"iface": "enp0s3", "addr": "192.168.56.10/24", "mac": "a1:b2:c3", "route": "default via 192.168.56.1 dev enp0s3 proto dhcp metric 100\n192.168.56.0/24 dev enp0s3 proto kernel scope link src 192.168.56.10"}, "_hosts": {"192.168.56.1": "192.168.56.1"}, "_check": "972ee5f29defcf1ed7282d72c41c1d761f3eaa3b15088c878bd79ce4cd9b4a5c"}</script>
 <p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الدرس السابق</a><a class="btn ghost small" href="../../lesson/dns/index.html">الدرس التالي: DNS: ترجمة الأسماء</a></div>

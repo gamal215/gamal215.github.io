@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سكربت بياخد مدخلات: $1 مش $0 — كود وأمان</title>
-<meta name="description" content="تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.">
+<title>سكربت يأخذ مدخلات: $1 لا $0 — كود وأمان</title>
+<meta name="description" content="أن تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
 <link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/bash-02/index.html">
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="سكربت بياخد مدخلات: $1 مش $0 — كود وأمان">
-<meta property="og:description" content="تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.">
+<meta property="og:title" content="سكربت يأخذ مدخلات: $1 لا $0 — كود وأمان">
+<meta property="og:description" content="أن تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -29,27 +29,27 @@
 </div></header>
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
-<h1>سكربت بياخد مدخلات: $1 مش $0</h1>
+<h1>سكربت يأخذ مدخلات: $1 لا $0</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 1 · الدرس 13</span><span class="badge">⏱ 12–15 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.</li><li>تشغّل سكربتين وتشوف الفرق في النتيجة.</li><li>تعرف تلاحظ الناتج الغلط قبل ما يتحول لمشكلة.</li></ul></div>
-<h2>أشهر غلطة في أول سكربت</h2>
-<p><code dir='ltr' style='unicode-bidi:isolate'>$0</code> اسم السكربت نفسه، و<code dir='ltr' style='unicode-bidi:isolate'>$1</code> أول حاجة المستخدم بيدّيها. اللي بيكتب <code dir='ltr' style='unicode-bidi:isolate'>$0</code> بدل <code dir='ltr' style='unicode-bidi:isolate'>$1</code> بيلاقي السكربت بيحاول يقرا نفسه.</p>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.</li><li>أن تشغّل سكربتين وترى الفرق في النتيجة.</li><li>أن تلاحظ الناتج الخاطئ قبل أن يتحول إلى مشكلة.</li></ul></div>
+<h2>أشهر خطأ في أول سكربت</h2>
+<p><code dir='ltr' style='unicode-bidi:isolate'>$0</code> اسم السكربت نفسه، و<code dir='ltr' style='unicode-bidi:isolate'>$1</code> أول ما يعطيه المستخدم. من يكتب <code dir='ltr' style='unicode-bidi:isolate'>$0</code> بدل <code dir='ltr' style='unicode-bidi:isolate'>$1</code> يجد السكربت يحاول قراءة نفسه.</p>
 <pre><code>bash good.sh notes.txt
 bash bad.sh notes.txt</code></pre>
-<p>التاني هيطبع <code dir='ltr' style='unicode-bidi:isolate'>bad.sh</code> بدل <code dir='ltr' style='unicode-bidi:isolate'>notes.txt</code> — عدّ سطور السكربت نفسه. مفيش رسالة خطأ، وده اللي بيخلي الغلطة دي تعيش شهور.</p>
-<h2>اقرا الخطأ</h2>
-<p>بص على اسم الملف في ناتج <code dir='ltr' style='unicode-bidi:isolate'>wc</code>. لو الاسم ده هو اسم السكربت، تبقى عارف إن المشكلة في <code dir='ltr' style='unicode-bidi:isolate'>$0</code> مش في الملف اللي أنت عايزه.</p>
-<h2>شوف الفرق</h2>
+<p>الثاني يطبع <code dir='ltr' style='unicode-bidi:isolate'>bad.sh</code> بدل <code dir='ltr' style='unicode-bidi:isolate'>notes.txt</code>، أي يعدّ سطور السكربت نفسه. لا رسالة خطأ، وهذا ما يجعل هذا الخطأ يعيش شهورًا.</p>
+<h2>اقرأ الخطأ</h2>
+<p>انظر إلى اسم الملف في ناتج <code dir='ltr' style='unicode-bidi:isolate'>wc</code>. إن كان هذا الاسم اسم السكربت، فأنت تعرف أن المشكلة في <code dir='ltr' style='unicode-bidi:isolate'>$0</code> لا في الملف الذي تريده.</p>
+<h2>انظر الفرق</h2>
 <pre><code>cat good.sh
 cat bad.sh</code></pre>
-<table><tr><th>المتغير</th><th>قيمته</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>$0</code></td><td>اسم السكربت</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>$1</code></td><td>أول مدخل</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>$2</code></td><td>تاني مدخل</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>$@</code></td><td>كل المدخلات</td></tr></table>
+<table><tr><th>المتغير</th><th>قيمته</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>$0</code></td><td>اسم السكربت</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>$1</code></td><td>أول مدخل</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>$2</code></td><td>المدخل الثاني</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>$@</code></td><td>كل المدخلات</td></tr></table>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">فيه سكربتين: واحد شغّال وواحد غلط. شغّل الاتنين على <code dir='ltr' style='unicode-bidi:isolate'>notes.txt</code>، واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم المتغير الغلط (من غير <code dir='ltr' style='unicode-bidi:isolate'>$</code>).</p></div>
+<div class="rule"><p style="margin:0">سكربتان: واحد صحيح وواحد خاطئ. شغّل الاثنين على <code dir='ltr' style='unicode-bidi:isolate'>notes.txt</code>، واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم المتغير الخاطئ (دون <code dir='ltr' style='unicode-bidi:isolate'>$</code>).</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l2-sed">جرّبه في المختبر</a></p>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>bash good.sh notes.txt</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>bash bad.sh notes.txt</code></li><li class="is-hidden">شوف اسم الملف في ناتج التاني</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم المتغير</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>bash good.sh notes.txt</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>bash bad.sh notes.txt</code></li><li class="is-hidden">انظر اسم الملف في ناتج الثاني</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم المتغير</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"notes.txt": {"type": "file", "content": "سطر واحد\nسطرين\nتلاتة\n", "perm": "-rw-r--r--"}, "good.sh": {"type": "file", "content": "#!/bin/bash\nfile=\"$1\"\nwc -l \"$file\"\n", "perm": "-rw-r--r--"}, "bad.sh": {"type": "file", "content": "#!/bin/bash\nfile=\"$0\"\nwc -l \"$file\"\n", "perm": "-rw-r--r--"}}}}}}, "_check": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"}</script>
 <p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
-<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الدرس السابق</a><a class="btn ghost small" href="../../lesson/backup/index.html">الدرس التالي: سكربت الباك أب</a></div>
+<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الدرس السابق</a><a class="btn ghost small" href="../../lesson/backup/index.html">الدرس التالي: سكربت النسخ الاحتياطي</a></div>
 </main>
 <footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>التشفير وGPG: التوقيع والتأكد — كود وأمان</title>
-<meta name="description" content="تفرّق بين التشفير والتوقيع.">
+<title>التشفير وGPG: التوقيع والتحقق — كود وأمان</title>
+<meta name="description" content="أن تفرّق بين التشفير والتوقيع.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/gpg/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/gpg/index.html">
 <link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/gpg/index.html">
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/gpg/index.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="التشفير وGPG: التوقيع والتأكد — كود وأمان">
-<meta property="og:description" content="تفرّق بين التشفير والتوقيع.">
+<meta property="og:title" content="التشفير وGPG: التوقيع والتحقق — كود وأمان">
+<meta property="og:description" content="أن تفرّق بين التشفير والتوقيع.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/gpg/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -29,22 +29,22 @@
 </div></header>
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
-<h1>التشفير وGPG: التوقيع والتأكد</h1>
+<h1>التشفير وGPG: التوقيع والتحقق</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 22</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تفرّق بين التشفير والتوقيع.</li><li>تتحقق من توقيع ملف بـ&lt;code&gt;gpg --verify&lt;/code&gt;.</li><li>تعرف ليه التوقيع أهم من الباسورد في توزيع الملفات.</li></ul></div>
-<h2>التشفير مش توقيع</h2>
-<p><strong>التشفير</strong> بيخفي المحتوى: محدش يقراه غير صاحبه. <strong>التوقيع</strong> مش بيخفي حاجة، بس بيثبت مين كتبه وإن الملف ماتغيّرش. الاتنين بيستخدموا نفس نوع المفاتيح، ووظيفتهم مختلفة.</p>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تفرّق بين التشفير والتوقيع.</li><li>أن تتحقق من توقيع ملف بـ&lt;code&gt;gpg --verify&lt;/code&gt;.</li><li>أن تعرف لماذا التوقيع أهم من كلمة المرور في توزيع الملفات.</li></ul></div>
+<h2>التشفير ليس توقيعًا</h2>
+<p><strong>التشفير</strong> يخفي المحتوى: لا يقرأه إلا صاحبه. و<strong>التوقيع</strong> لا يخفي شيئًا، لكنه يثبت من كتبه وأن الملف لم يتغير. الاثنان يستخدمان نوع المفاتيح نفسه، ووظيفتهما مختلفة.</p>
 <pre><code>gpg --verify note.txt
 gpg --verify bad.txt</code></pre>
-<p>الأول بيرجع <code dir='ltr' style='unicode-bidi:isolate'>Good signature</code>. التاني <code dir='ltr' style='unicode-bidi:isolate'>BAD signature</code>: الملف اتغيّر بعد التوقيع. التوقيع مربوط بمحتوى الملف بالظبط، أي حرف بيتغير يكسر التوقيع.</p>
-<h2>فين بتستخدمه</h2>
-<p>أي ملف بتنزّله من النت وبتثق فيه: صورة ISO، حزمة برامج، تحديث. الموقع بينشر ملف توقيع، وأنت بتتحقق منه بعد التنزيل. ده الفرق بين «نزّلته» و«نزّلته ومتأكد إنه هو».</p>
+<p>الأول يعيد <code dir='ltr' style='unicode-bidi:isolate'>Good signature</code>. والثاني <code dir='ltr' style='unicode-bidi:isolate'>BAD signature</code>: تغيّر الملف بعد التوقيع. التوقيع مربوط بمحتوى الملف بالضبط، وأي حرف يتغير يكسر التوقيع.</p>
+<h2>أين تستخدمه</h2>
+<p>أي ملف تنزّله من الإنترنت وتثق فيه: صورة ISO، أو حزمة برامج، أو تحديث. ينشر الموقع ملف توقيع، وتتحقق منه بعد التنزيل. وهذا الفرق بين «نزّلته» و«نزّلته وتأكدت أنه هو».</p>
 <pre><code>gpg --verify note.txt.sig \
   note.txt</code></pre>
-<div class="rule"><p style="margin:0"><code dir='ltr' style='unicode-bidi:isolate'>Good signature</code> معناها إن الملف سليم ومطابق للتوقيع، بس مش معناها إن اللي وقّع شخص تثق فيه. لازم تعرف مين صاحب المفتاح الأول.</p></div>
-<table><tr><th>الأمر</th><th>بيعمل إيه</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>gpg --verify file</code></td><td>يتأكد من التوقيع</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>Good signature</code></td><td>الملف مطابق</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>BAD signature</code></td><td>الملف اتغيّر</td></tr></table>
+<div class="rule"><p style="margin:0"><code dir='ltr' style='unicode-bidi:isolate'>Good signature</code> معناها أن الملف سليم ومطابق للتوقيع، لا أن من وقّع شخص تثق فيه. عليك أن تعرف صاحب المفتاح أولًا.</p></div>
+<table><tr><th>الأمر</th><th>ما يفعله</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>gpg --verify file</code></td><td>يتحقق من التوقيع</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>Good signature</code></td><td>الملف مطابق</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>BAD signature</code></td><td>الملف تغيّر</td></tr></table>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">فيه ملفين متوقّعين في مجلدك. واحد توقيعه سليم وواحد مكسور. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> واسم الملف اللي توقيعه سليم.</p></div>
+<div class="rule"><p style="margin:0">ملفان موقّعان في مجلدك: أحدهما توقيعه سليم والآخر مكسور. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> واسم الملف الذي توقيعه سليم.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l3-verify">جرّبه في المختبر</a></p>
 <div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ls</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>gpg --verify note.txt</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>gpg --verify bad.txt</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> واسم الملف</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"note.txt": {"type": "file", "content": "التوقيع ده سليم.\n", "perm": "-rw-r--r--"}, "note.txt.sig": {"type": "file", "content": "-----BEGIN PGP SIGNATURE-----\nAAAA\n-----END PGP SIGNATURE-----\n", "perm": "-rw-r--r--"}, "bad.txt": {"type": "file", "content": "الملف ده اتغيّر بعد التوقيع.\n", "perm": "-rw-r--r--"}, "bad.txt.sig": {"type": "file", "content": "-----BEGIN PGP SIGNATURE-----\nBBBB\n-----END PGP SIGNATURE-----\n", "perm": "-rw-r--r--"}}}}}}, "_gpg": {"note.txt": {"good": true, "from": "Kod Training Key <train@kod.local>", "key": "EDDSA key 4F2A9C1B77E0D345"}, "bad.txt": {"good": false, "from": "Kod Training Key <train@kod.local>"}}, "_check": "59700155e034d16d95b0e6916ee23373f40422648201778db4b19ad28398ca6f"}</script>

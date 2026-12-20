@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تشريح إيميل تصيّد — كود وأمان</title>
-<meta name="description" content="تقرا هيدرز الإيميل الحقيقية.">
+<title>تشريح رسالة تصيّد — كود وأمان</title>
+<meta name="description" content="أن تقرأ هيدرز الرسالة الحقيقية.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/phishing/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/phishing/index.html">
 <link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/phishing/index.html">
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/phishing/index.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="تشريح إيميل تصيّد — كود وأمان">
-<meta property="og:description" content="تقرا هيدرز الإيميل الحقيقية.">
+<meta property="og:title" content="تشريح رسالة تصيّد — كود وأمان">
+<meta property="og:description" content="أن تقرأ هيدرز الرسالة الحقيقية.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/phishing/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -29,23 +29,23 @@
 </div></header>
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
-<h1>تشريح إيميل تصيّد</h1>
+<h1>تشريح رسالة تصيّد</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 21</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تقرا هيدرز الإيميل الحقيقية.</li><li>تلاقي الدومين اللي اللينك بيروح له فعلاً.</li><li>تعرف علامات التصيّد اللي مش بتتزوّر.</li></ul></div>
-<h2>الإيميل ملف نصي</h2>
-<p>كل إيميل هو نص عادي: هيدرز فوق، ومحتوى تحت. اللي بتشوفه في التطبيق جزء صغير من الملف. <code dir='ltr' style='unicode-bidi:isolate'>cat</code> بيوريك الحقيقة كلها.</p>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تقرأ هيدرز الرسالة الحقيقية.</li><li>أن تجد النطاق الذي يذهب إليه الرابط فعلًا.</li><li>أن تعرف علامات التصيّد التي لا تُزوَّر.</li></ul></div>
+<h2>الرسالة ملف نصي</h2>
+<p>كل رسالة نص عادي: هيدرز في الأعلى، ومحتوى في الأسفل. وما تراه في التطبيق جزء صغير من الملف. و<code dir='ltr' style='unicode-bidi:isolate'>cat</code> يعرض الحقيقة كلها.</p>
 <pre><code>cat mail.eml</code></pre>
-<p>بص على <code dir='ltr' style='unicode-bidi:isolate'>From</code> و<code dir='ltr' style='unicode-bidi:isolate'>Reply-To</code>: لو مختلفين، الرد بيوح لمكان تاني. وبص على <code dir='ltr' style='unicode-bidi:isolate'>Authentication-Results</code>: <code dir='ltr' style='unicode-bidi:isolate'>spf=fail</code> و<code dir='ltr' style='unicode-bidi:isolate'>dmarc=fail</code> معناهم إن السيرفر اللي بعت مش مسموح له يبعت باسم الدومين ده.</p>
-<h2>اللينك</h2>
-<p>النص اللي بيتعرض غير العنوان اللي هتفتحه. في الإيميل ده النص مكتوب <code dir='ltr' style='unicode-bidi:isolate'>ubuntu.com</code> والرابط الحقيقي دومين تاني خالص. المتصفح بيروح للعنوان مش للنص.</p>
+<p>انظر إلى <code dir='ltr' style='unicode-bidi:isolate'>From</code> و<code dir='ltr' style='unicode-bidi:isolate'>Reply-To</code>: إن اختلفا فالرد يذهب إلى مكان آخر. وانظر إلى <code dir='ltr' style='unicode-bidi:isolate'>Authentication-Results</code>: <code dir='ltr' style='unicode-bidi:isolate'>spf=fail</code> و<code dir='ltr' style='unicode-bidi:isolate'>dmarc=fail</code> معناها أن السيرفر الذي أرسل غير مسموح له بالإرسال باسم هذا النطاق.</p>
+<h2>الرابط</h2>
+<p>النص المعروض غير العنوان الذي ستفتحه. في هذه الرسالة النص مكتوب <code dir='ltr' style='unicode-bidi:isolate'>ubuntu.com</code> والرابط الحقيقي نطاق آخر تمامًا. والمتصفح يذهب إلى العنوان لا إلى النص.</p>
 <pre><code>grep http mail.eml
 grep -i "spf=" mail.eml
 grep -i "dmarc=" mail.eml</code></pre>
-<div class="rule"><p style="margin:0">قاعدة واحدة تكفي: متضغطش لينك في إيميل بيطلب منك تدخل بياناتك. افتح الموقع بنفسك من الشريط، أو من إشارة مرجعية. الإيميلات بتتزوّر، والشريط لأ.</p></div>
+<div class="rule"><p style="margin:0">قاعدة واحدة تكفي: لا تضغط رابطًا في رسالة تطلب منك إدخال بياناتك. افتح الموقع بنفسك من الشريط أو من إشارة مرجعية. الرسائل تُزوَّر، والشريط لا.</p></div>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">افتح الإيميل، ولاقي الدومين الحقيقي اللي اللينك بيودي له (اللي في العنوان مش في النص)، واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والدومين.</p></div>
+<div class="rule"><p style="margin:0">افتح الرسالة، واعرف النطاق الحقيقي الذي يذهب إليه الرابط (الذي في العنوان لا في النص)، واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والنطاق.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l3-sed-key">جرّبه في المختبر</a></p>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat mail.eml</code></li><li class="is-hidden">بص على السطر اللي فيه <code dir='ltr' style='unicode-bidi:isolate'>http</code></li><li class="is-hidden">الدومين اللي بعد <code dir='ltr' style='unicode-bidi:isolate'>http://</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والدومين</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat mail.eml</code></li><li class="is-hidden">انظر السطر الذي فيه <code dir='ltr' style='unicode-bidi:isolate'>http</code></li><li class="is-hidden">النطاق الذي بعد <code dir='ltr' style='unicode-bidi:isolate'>http://</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والنطاق</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"mail.eml": {"type": "file", "content": "From: \"Ubuntu Support\" <support@ubuntu-secure.example>\nReply-To: helpdesk@mail-relay.example\nTo: متدرب@kod.local\nSubject: تم إيقاف حسابك مؤقتًا — أكّد بياناتك\nDate: Sun, 20 Dec 2026 08:12:44 +0200\nAuthentication-Results: spf=fail; dkim=none; dmarc=fail\n\nحسابك هيتقفل خلال 24 ساعة.\nأكّد بياناتك من هنا: https://ubuntu.com\nالرابط الحقيقي في الكود: http://ubntu-secure.example/login\n", "perm": "-rw-r--r--"}}}}}}, "_check": "75d7c22ddc851c98e770a6de2804d630e3a86766b77c281acc5e028371e5ad12"}</script>
 <p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الدرس السابق</a><a class="btn ghost small" href="../../lesson/gpg/index.html">الدرس التالي: التشفير وGPG</a></div>

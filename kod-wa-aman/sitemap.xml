@@ -321,6 +321,66 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/social/index.html"/>
   </url>
   <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/web-app/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/web-app/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/web-app/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/web-app/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/web-app/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/web-app/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/cloud/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/cloud/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/cloud/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/cloud/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/cloud/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/cloud/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/incident/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/incident/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/incident/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/incident/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/incident/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/incident/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/mobile/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/mobile/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/mobile/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/mobile/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/mobile/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/mobile/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/bec/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/bec/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/bec/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/bec/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/bec/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/bec/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/wifient/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/wifient/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/wifient/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/wifient/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/wifient/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/wifient/index.html"/>
+  </url>
+  <url>
     <loc>https://gamal215.github.io/kod-wa-aman/challenges/index.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/challenges/index.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/challenges/index.html"/>

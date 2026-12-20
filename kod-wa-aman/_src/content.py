@@ -207,6 +207,24 @@ LEVELS = [
     },
     {
         "num": "٤", "num_en": "4",
+        "title": "الأمن في العمل", "title_en": "Security at work",
+        "badge": "٦ دروس × ١٢–٢٠ د", "badge_en": "6 lessons · 12–20 min",
+        "desc": "تأمين تطبيقات الويب · أمن السحابة · الاستجابة للحوادث · أمن الموبايل · انتحال المدير والفاتورة · الواي فاي المؤسسي.",
+        "desc_en": "Web application security · cloud security · incident response · mobile security · CEO fraud and invoices · enterprise Wi-Fi.",
+        "outcome": "تعرف كيف يبدو الأمن في شغل حقيقي، لا في درس.",
+        "outcome_en": "You know what security looks like at work, not in a lesson.",
+        "diff": "d_adv", "diff_en": "d_adv",
+        "episodes": [
+            ("تأمين تطبيقات الويب: من المدخل إلى الصلاحية", "Web application security: from input to permission", "١٦–١٨ د", "16–18 min", False),
+            ("أمن السحابة: مفاتيح وملكية ومساحات", "Cloud security: keys, ownership and buckets", "١٤–١٦ د", "14–16 min", False),
+            ("الاستجابة للحوادث: من الإنذار إلى الاحتواء", "Incident response: from alert to containment", "١٦–٢٠ د", "16–20 min", False),
+            ("أمن الموبايل: ما يعرفه التطبيق عنك", "Mobile security: what the app knows about you", "١٢–١٤ د", "12–14 min", False),
+            ("الهندسة الاجتماعية المتقدمة: انتحال المدير والفاتورة", "Advanced social engineering: CEO fraud and the invoice", "١٤–١٦ د", "14–16 min", False),
+            ("أمن الواي فاي المؤسسي: 802.1X وشبكة الضيوف", "Enterprise Wi-Fi: 802.1X and the guest network", "١٢–١٤ د", "12–14 min", False),
+        ],
+    },
+    {
+        "num": "٥", "num_en": "5",
         "title": "مشروع وتوظيف", "title_en": "Project and career",
         "badge": "٥ دروس × ١٢–٢٠ د", "badge_en": "5 lessons · 12–20 min",
         "desc": "تأمين شبكة صغيرة من الصفر · مراجعة أمنية لتطبيق ويب على مختبرنا · بناء بيئة CTF بنفسك · طريق العمل والشهادات · خطة ٣٠ يومًا.",
@@ -256,6 +274,12 @@ READY = {
     (3, 5): "owasp",
     (3, 6): "metasploit",
     (3, 7): "social",
+    (4, 0): "web-app",
+    (4, 1): "cloud",
+    (4, 2): "incident",
+    (4, 3): "mobile",
+    (4, 4): "bec",
+    (4, 5): "wifient",
 }
 
 CHALLENGES = [

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced social engineering: CEO fraud and the invoice — Kod wa Aman</title>
+<meta name="description" content="Tell a display name from the real address.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/en/lesson/bec/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/bec/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/bec/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/bec/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Advanced social engineering: CEO fraud and the invoice — Kod wa Aman">
+<meta property="og:description" content="Tell a display name from the real address.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/en/lesson/bec/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../../en/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>Kod wa Aman</span></a>
+<a class="lang" href="../../../lesson/bec/index.html" hreflang="ar" lang="ar">العربية</a>
+<nav class="main" aria-label="Home"><a href="../../../en/index.html">Home</a><a href="../../../en/learn/index.html" class="on">Path</a><a href="../../../en/challenges/index.html">Challenges</a><a href="../../../en/lab/index.html">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/glossary/index.html">Glossary</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../../en/learn/index.html">→ Path</a></p>
+<h1>Advanced social engineering: CEO fraud and the invoice</h1>
+<div class="lessonmeta"><span class="badge ready">Level 4 · lesson 35</span><span class="badge">⏱ 14–16 min</span></div>
+<div class="objectives"><h2>What you take from this lesson</h2><ul><li>Tell a display name from the real address.</li><li>Read &lt;code&gt;Reply-To&lt;/code&gt; and see where the reply will land.</li><li>Know the one verification step that holds.</li></ul></div>
+<h2>The request that looks ordinary</h2>
+<p>It is not a message asking for a password. It is a message from your manager asking to send a payment to a new account, with a convincing reason: "I am in a meeting, do not call." The request itself is the weapon.</p>
+<pre><code>cat mail/01-ceo.eml
+cat mail/03-internal.eml</code></pre>
+<p>Compare the two messages. In the first the display name is right and <code dir='ltr' style='unicode-bidi:isolate'>Reply-To</code> is another domain. The reply goes to the attacker, not the manager. That difference is hard to hide, because it sits in the header.</p>
+<h2>The verification rule</h2>
+<p>Any change to payment details is verified by a call to a number known in advance, never a number in the message. The call takes two minutes; the loss takes a week of review.</p>
+<table><tr><th>The signal</th><th>What it means</th></tr><tr><td>A different <code dir='ltr' style='unicode-bidi:isolate'>Reply-To</code></td><td>The reply goes elsewhere</td></tr><tr><td>Urgency and secrecy</td><td>Keeping you from verifying</td></tr><tr><td>A new account</td><td>The money does not come back</td></tr></table>
+<div class="rule"><p style="margin:0">Do not test the account and do not send a small amount to check. Verification is a call, not a transfer.</p></div>
+<h2>Exercise</h2>
+<div class="rule"><p style="margin:0">The <code dir='ltr' style='unicode-bidi:isolate'>mail</code> folder holds three messages. One is a forged payment request. Find the domain the reply will go to and type <code dir='ltr' style='unicode-bidi:isolate'>check</code> and the domain.</p></div>
+
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="One more step" data-done-label="That is all the help">Hint</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ls mail</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat mail/01-ceo.eml</code></li><li class="is-hidden">Look for <code dir='ltr' style='unicode-bidi:isolate'>Reply-To</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> and the domain</li></ol><p class="hintnote" data-help-note hidden>You look stuck, so here is the first step.</p></div>
+<div class="term" id="kod-term" data-user="learner"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"learner": {"type": "dir", "children": {"mail": {"type": "dir", "children": {"01-ceo.eml": {"type": "file", "content": "From: \"Kareem Adel\" <kareem@kod-payments.example>\nReply-To: billing@secure-pay-example.com\nTo: finance@kod-payments.example\nSubject: تحديث بيانات التحويل — عاجل\n\nمساء الخير،\nغيّرنا حساب الشركة. حوّل دفعة الموردين لهذا الأسبوع على الحساب الجديد المرفق،\nولا تتصل بي على الموبايل الآن، أنا في اجتماع.\n\nIBAN: EG38 0019 0005 0000 0000 6302 143\n", "perm": "-rw-r--r--"}, "02-news.eml": {"type": "file", "content": "From: Kod Weekly <news@kod-weekly.example>\nReply-To: news@kod-weekly.example\nSubject: عدد هذا الأسبوع\n\nثلاث مقالات عن لينكس، وتمرين واحد. لا شيء عاجل.\n", "perm": "-rw-r--r--"}, "03-internal.eml": {"type": "file", "content": "From: Nadia Fahmy <nadia@kod-payments.example>\nReply-To: nadia@kod-payments.example\nSubject: مراجعة فواتير الربع\n\nأرفقت قائمة الفواتير. مراجعتها تحتاج ساعة تقريبًا.\n", "perm": "-rw-r--r--"}}}}}}}}, "_check": "791dab45c29203e3a62eb93be6e9f174eb7db06bb71556f261c7d94ccb3dbccd"}</script>
+
+<p style="color:var(--dim);font-size:14px">No command here leaves the browser. The system is entirely simulated.</p>
+<div class="lessonnav"><a class="btn ghost small" href="../../../en/learn/index.html">Previous lesson</a><a class="btn ghost small" href="../../../en/lesson/wifient/index.html">Next lesson: Enterprise Wi-Fi</a></div>
+</main>
+<footer class="site"><div class="links"><a href="../../../en/learn/index.html">Path</a><a href="../../../en/lab/index.html">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a><a href="../../../en/certificate/index.html">Certificate</a></div><div>© Gamal Ayman 2026 — everything here is educational and defensive. No target but your own lab.</div><div style="margin-top:6px;font-size:13px">Completely free · no sign-up · no ads</div></footer>
+<script src="../../../assets/app.js" defer></script>
+<script src="../../../assets/shell.js" defer></script>
+</body>
+</html>

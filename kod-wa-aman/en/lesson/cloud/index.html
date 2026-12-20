@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud security: keys, ownership and buckets — Kod wa Aman</title>
+<meta name="description" content="Read an access policy and see who is allowed.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/en/lesson/cloud/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/cloud/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/cloud/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/cloud/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cloud security: keys, ownership and buckets — Kod wa Aman">
+<meta property="og:description" content="Read an access policy and see who is allowed.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/en/lesson/cloud/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../../en/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>Kod wa Aman</span></a>
+<a class="lang" href="../../../lesson/cloud/index.html" hreflang="ar" lang="ar">العربية</a>
+<nav class="main" aria-label="Home"><a href="../../../en/index.html">Home</a><a href="../../../en/learn/index.html" class="on">Path</a><a href="../../../en/challenges/index.html">Challenges</a><a href="../../../en/lab/index.html">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/glossary/index.html">Glossary</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../../en/learn/index.html">→ Path</a></p>
+<h1>Cloud security: keys, ownership and buckets</h1>
+<div class="lessonmeta"><span class="badge ready">Level 4 · lesson 32</span><span class="badge">⏱ 14–16 min</span></div>
+<div class="objectives"><h2>What you take from this lesson</h2><ul><li>Read an access policy and see who is allowed.</li><li>Tell a key in a config file from a key in an environment variable.</li><li>Close a world-readable bucket before search engines find it.</li></ul></div>
+<h2>Three mistakes, every week</h2>
+<p>Most cloud incidents are not clever attacks. Three mistakes repeat: a storage bucket open to the world, a key written into a file inside the repository, and an account with more permission than it needs.</p>
+<h2>Read the policy</h2>
+<p>In an access policy, <code dir='ltr' style='unicode-bidi:isolate'>principal</code> is who is allowed and <code dir='ltr' style='unicode-bidi:isolate'>action</code> is what they may do. A <code dir='ltr' style='unicode-bidi:isolate'>"*"</code> in <code dir='ltr' style='unicode-bidi:isolate'>principal</code> means everyone, including people with no account of yours.</p>
+<pre><code>cat deploy/policy.json
+cat deploy/config.yml</code></pre>
+<p>A key written into <code dir='ltr' style='unicode-bidi:isolate'>config.yml</code> travels with the file into the repository, into backups, and onto every machine that worked on the project. The fix: an environment variable, or a secrets service, and a key that is rotated.</p>
+<table><tr><th>The mistake</th><th>The effect</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>principal: "*"</code></td><td>Anyone can read the content</td></tr><tr><td>A key in the repository</td><td>The key is in every copy of the project</td></tr><tr><td>A service account with full rights</td><td>One mistake opens everything</td></tr></table>
+<div class="rule"><p style="margin:0">If a key leaks, rotate first, then remove it from the repository. Deleting alone is not enough: the key is in the history and in every copy taken.</p></div>
+<h2>Exercise</h2>
+<div class="rule"><p style="margin:0">In <code dir='ltr' style='unicode-bidi:isolate'>deploy</code> there is an access policy for three buckets. One bucket is open to the whole world. Find its name and type <code dir='ltr' style='unicode-bidi:isolate'>check</code> and the name.</p></div>
+
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="One more step" data-done-label="That is all the help">Hint</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat deploy/policy.json</code></li><li class="is-hidden">Look for <code dir='ltr' style='unicode-bidi:isolate'>"*"</code> in <code dir='ltr' style='unicode-bidi:isolate'>principal</code></li><li class="is-hidden">The bucket name on that line</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> and the name</li></ol><p class="hintnote" data-help-note hidden>You look stuck, so here is the first step.</p></div>
+<div class="term" id="kod-term" data-user="learner"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"learner": {"type": "dir", "children": {"deploy": {"type": "dir", "children": {"policy.json": {"type": "file", "content": "{\"bucket\": \"kod-assets\",  \"principal\": \"arn:aws:iam::417:user/ci\",    \"action\": \"s3:GetObject\"}\n{\"bucket\": \"kod-backups\", \"principal\": \"*\",                           \"action\": \"s3:GetObject\"}\n{\"bucket\": \"kod-logs\",    \"principal\": \"arn:aws:iam::417:user/audit\", \"action\": \"s3:PutObject\"}\n", "perm": "-rw-r--r--"}, "config.yml": {"type": "file", "content": "region: eu-south-1\nbucket: kod-assets\naccess_key: AKIAIOSFODNN7EXAMPLE\nnote: المفتاح للقراءة فقط.\n", "perm": "-rw-r--r--"}}}}}}}}, "_check": "051551283cc28383c17ab8101b6aa650d1457d0bc2e2ff64e2a2596cae28e6e6"}</script>
+
+<p style="color:var(--dim);font-size:14px">No command here leaves the browser. The system is entirely simulated.</p>
+<div class="lessonnav"><a class="btn ghost small" href="../../../en/learn/index.html">Previous lesson</a><a class="btn ghost small" href="../../../en/lesson/incident/index.html">Next lesson: Incident response</a></div>
+</main>
+<footer class="site"><div class="links"><a href="../../../en/learn/index.html">Path</a><a href="../../../en/lab/index.html">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a><a href="../../../en/certificate/index.html">Certificate</a></div><div>© Gamal Ayman 2026 — everything here is educational and defensive. No target but your own lab.</div><div style="margin-top:6px;font-size:13px">Completely free · no sign-up · no ads</div></footer>
+<script src="../../../assets/app.js" defer></script>
+<script src="../../../assets/shell.js" defer></script>
+</body>
+</html>

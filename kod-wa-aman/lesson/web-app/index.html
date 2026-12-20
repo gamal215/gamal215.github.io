@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تأمين تطبيقات الويب: من المدخل إلى الصلاحية — كود وأمان</title>
+<meta name="description" content="تفرّق بين خطأ في المدخل وخطأ في الصلاحية.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/web-app/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/web-app/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/web-app/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/web-app/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تأمين تطبيقات الويب: من المدخل إلى الصلاحية — كود وأمان">
+<meta property="og:description" content="تفرّق بين خطأ في المدخل وخطأ في الصلاحية.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/web-app/index.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
+<a class="lang" href="../../en/lesson/web-app/index.html" hreflang="en" lang="en">English</a>
+<nav class="main" aria-label="الرئيسية"><a href="../../index.html">الرئيسية</a><a href="../../learn/index.html" class="on">المسار</a><a href="../../challenges/index.html">التحديات</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../glossary/index.html">القاموس</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
+<h1>تأمين تطبيقات الويب: من المدخل إلى الصلاحية</h1>
+<div class="lessonmeta"><span class="badge ready">المستوى 4 · الدرس 31</span><span class="badge">⏱ 16–18 دقيقة</span></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تفرّق بين خطأ في المدخل وخطأ في الصلاحية.</li><li>تقرأ سجل طلبات وتستخرج منه ما حدث فعلًا.</li><li>تعرف الإصلاح الذي يمنع التكرار، لا الذي يخفي العرض.</li></ul></div>
+<h2>ثلاثة أبواب لا باب واحد</h2>
+<p>التطبيق الويب يُخترق من ثلاثة أبواب: مدخل يُفسَّر كأمر، أو جلسة يمكن سرقتها، أو صلاحية لا تُفحص. الباب الثالث هو الأكثر شيوعًا في الشغل اليومي، لأنه لا يظهر في أي فحص آلي.</p>
+<h2>IDOR: رقم في الرابط</h2>
+<p>تطبيق يقرأ الفاتورة من الرقم الذي في الرابط. إن لم يسأل السيرفر «هل هذه الفاتورة لهذا المستخدم؟» فكل من غيّر الرقم قرأ فاتورة غيره. لا ثغرة في الكود، بل فحص ناقص.</p>
+<pre><code>cat access.log
+cat invoices.txt</code></pre>
+<p>قارن الطلبات بملف الملكية. الطلب الذي أعاد <code dir='ltr' style='unicode-bidi:isolate'>200</code> لفاتورة ليست له هو الدليل. والطلب الذي أعاد <code dir='ltr' style='unicode-bidi:isolate'>403</code> يعني أن الفحص موجود لكنه غير مكتمل.</p>
+<h2>الإصلاح</h2>
+<p>الفحص يكون على السيرفر، في كل طلب، على المورد نفسه: هل هذا المستخدم يملك هذا السجل؟ إخفاء الرقم من الواجهة لا يصلح شيئًا، لأن الرقم يُخمَّن.</p>
+<table><tr><th>الخطأ</th><th>الإصلاح</th></tr><tr><td>رقم في الرابط دون فحص</td><td>فحص الملكية على السيرفر</td></tr><tr><td>رسالة خطأ مفصّلة</td><td>رسالة عامة وسجل داخلي</td></tr><tr><td>جلسة بلا انتهاء</td><td>مدة قصيرة وإبطال عند الخروج</td></tr></table>
+<div class="rule"><p style="margin:0">قاعدة تُقال في المراجعات: لا تثق بأي رقم يأتي من المستخدم، ولو كان مخفيًا في الصفحة.</p></div>
+<h2>التمرين</h2>
+<div class="rule"><p style="margin:0">في مجلدك سجل طلبات وملف ملكية الفواتير. طلب واحد لمستخدم عادي وصل إلى فاتورة ليست له. اعرف رقم الفاتورة واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم.</p></div>
+
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ls</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat invoices.txt</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>grep samir access.log</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم الفاتورة</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
+<div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"access.log": {"type": "file", "content": "09:10:02 user=samir GET /invoice?id=1001 status=200\n09:10:44 user=samir GET /invoice?id=1002 status=200\n09:11:10 user=samir GET /invoice?id=1003 status=200\n09:12:31 user=samir GET /invoice?id=2077 status=200\n09:12:58 user=samir GET /invoice?id=2078 status=403\n09:13:20 user=layla GET /invoice?id=2077 status=200\n", "perm": "-rw-r--r--"}, "invoices.txt": {"type": "file", "content": "1001 samir\n1002 samir\n1003 samir\n2077 layla\n2078 layla\n", "perm": "-rw-r--r--"}}}}}}, "_check": "2747827914badb5812593d43520b0bd181b165a3a798051652c22b3e8841873f"}</script>
+
+<p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
+<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الدرس السابق</a><a class="btn ghost small" href="../../lesson/cloud/index.html">الدرس التالي: أمن السحابة</a></div>
+</main>
+<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
+<script src="../../assets/app.js" defer></script>
+<script src="../../assets/shell.js" defer></script>
+</body>
+</html>

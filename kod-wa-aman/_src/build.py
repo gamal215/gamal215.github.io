@@ -20,6 +20,7 @@ import lessons as LS
 import lessons2 as LS2
 import lessons3 as LS3
 import lessons4 as LS4
+import lessons5 as LS5
 import lab as LABMOD
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -184,6 +185,8 @@ def lessons_json(lang, depth):
 def build_home(lang):
     page, depth = "index.html", (0 if lang == "ar" else 1)
     t = C.UI[lang]
+    n_ready = len(C.READY)
+    n_levels = len(C.LEVELS)
     levels = []
     for lvl in C.LEVELS:
         levels.append(
@@ -220,11 +223,11 @@ def build_home(lang):
         hero = """
 <section class="hero">
   <h1>لينكس وكالي بالعربية، من الصفر — مجانًا.</h1>
-  <p class="lead">٣٨ درسًا على خمسة مستويات، كتبناها ولم ننقلها. مع مختبر آمن على جهازك،
+  <p class="lead">%s درسًا على %s مستويات، كتبناها ولم ننقلها. مع مختبر آمن على جهازك،
   وتحديات قانونية على بيئتنا، وخريطة للمشهد العالمي الذي يُتحدَّث عنه.</p>
   <div class="stats">
-    <div class="stat"><b>٣٨</b>درسًا</div>
-    <div class="stat"><b>٥</b>مستويات</div>
+    <div class="stat"><b>%s</b>درسًا</div>
+    <div class="stat"><b>%s</b>مستويات</div>
     <div class="stat"><b>٣</b>تحديات عملية</div>
     <div class="stat"><b>٢</b>لغة: عربي وإنجليزي</div>
   </div>
@@ -237,7 +240,7 @@ def build_home(lang):
     <strong>قبل أي شيء:</strong> كل ما هنا تعليمي ودفاعي. تجربة أي شبكة أو جهاز لا تملكه
     جريمة في القانون المصري وفي كل مكان. جرّب على مختبرك فقط.
   </div>
-</section>"""
+</section>""" % (n_ready, n_levels, n_ready, n_levels)
         continue_card = ('<div class="card" data-continue data-continue-label="أكمل من هنا" '
                          'data-continue-note="يُحفظ التقدّم على جهازك فقط. بلا تسجيل وبلا بريد إلكتروني." '
                          'data-open-label="افتح الدرس"></div>')
@@ -263,11 +266,11 @@ def build_home(lang):
         hero = """
 <section class="hero">
   <h1>Linux and Kali, from zero — free.</h1>
-  <p class="lead">38 lessons across five levels, written by us rather than copied. A safe lab on your own machine,
+  <p class="lead">%s lessons across %s levels, written by us rather than copied. A safe lab on your own machine,
   legal challenges on our own environment, and a map of the world everyone keeps talking about.</p>
   <div class="stats">
-    <div class="stat"><b>38</b>lessons</div>
-    <div class="stat"><b>5</b>levels</div>
+    <div class="stat"><b>%s</b>lessons</div>
+    <div class="stat"><b>%s</b>levels</div>
     <div class="stat"><b>3</b>hands-on challenges</div>
     <div class="stat"><b>2</b>languages: Arabic and English</div>
   </div>
@@ -280,7 +283,7 @@ def build_home(lang):
     <strong>Before anything else:</strong> everything here is educational and defensive. Testing any network or
     device that is not yours is a crime in Egypt and almost everywhere else. Test your own lab, nothing else.
   </div>
-</section>"""
+</section>""" % (n_ready, n_levels, n_ready, n_levels)
         continue_card = ('<div class="card" data-continue data-continue-label="Continue here" '
                          'data-continue-note="Progress is saved on your device only. No sign-up, no email." '
                          'data-open-label="Open lesson"></div>')
@@ -744,7 +747,7 @@ def build_certificate(lang):
     }
     js = """
 (function(){
-  var KEY='kod.progress.v1', LAB=24, LESSONS=30;
+  var KEY='kod.progress.v1', LAB=24, LESSONS=36;
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   var o=load();
   var doneLessons=Object.keys(o).filter(function(k){ return k.indexOf('lab:')!==0 && o[k]; }).length;
@@ -1511,6 +1514,7 @@ FS_TREES = {"vm": fs_vm, "terminal": fs_terminal, "users": fs_users, "packages":
 FS_TREES.update(LS2.TREES2)
 FS_TREES.update(LS3.TREES3)
 FS_TREES.update(LS4.TREES4)
+FS_TREES.update(LS5.TREES5)
 
 
 def build_lesson_ex(lang, L):
@@ -1543,6 +1547,56 @@ def build_lesson_ex(lang, L):
     lab_link = ('<p><a class="btn ghost small" href="%s">%s</a></p>'
                 % (rel("lab/index.html", lang, depth) + "#" + lab_ex["id"],
                    "جرّبه في المختبر" if lang == "ar" else "Try it in the lab")) if lab_ex else ''
+    wr = ex.get("write")
+    write_html, write_js = "", ""
+    if wr:
+        ok_msg = ("تم. التقرير مقبول، وسُجّل الدرس كمكتمل." if lang == "ar"
+                  else "Done. The report is accepted and the lesson is marked complete.")
+        bad_msg = ("لم يكتمل بعد: جملتان على الأقل، وخمسة عشر كلمة، وذكر الوقت وكلمة «احتواء»." if lang == "ar"
+                   else "Not yet: at least two sentences, fifteen words, and the time and the word containment.")
+        write_html = (
+            '<div class="card" data-writebox data-slug="%s" data-req="%s" data-ok="%s" data-bad="%s">'
+            '<h2 style="margin-top:0">%s</h2>'
+            '<p>%s</p>'
+            '<textarea data-writearea rows="4" dir="%s" style="width:100%%;background:#0d1117;color:#e6edf3;'
+            'border:1px solid #30363d;border-radius:8px;padding:10px;font:inherit;box-sizing:border-box"></textarea>'
+            '<p style="margin:10px 0 0"><button class="btn small" type="button" data-writecheck>%s</button></p>'
+            '<p data-writeresult style="margin:8px 0 0"></p>'
+            '<p style="color:var(--dim);font-size:14px;margin:8px 0 0">%s</p>'
+            '</div>'
+        ) % (slug, esc(",".join(wr.get("require", []))), ok_msg, bad_msg,
+             ("تقريرك" if lang == "ar" else "Your report"), wr["prompt"],
+             "rtl" if lang == "ar" else "ltr",
+             ("تحقق من التقرير" if lang == "ar" else "Check the report"), esc(wr["hint"]))
+        write_js = """
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var box=document.querySelector('[data-writebox]'); if(!box) return;
+  var btn=box.querySelector('[data-writecheck]'), ta=box.querySelector('[data-writearea]'),
+      out=box.querySelector('[data-writeresult]');
+  btn.addEventListener('click', function(){
+    var v=(ta.value||'').trim();
+    var NL=String.fromCharCode(10), QM=String.fromCharCode(1567);
+    var flat=v.split(NL).join('. ');
+    var sents=flat.split(new RegExp('[.!?' + QM + ']')).filter(function(x){ return x.trim().length>2; }).length;
+    var words=v.split(/\s+/).filter(Boolean).length;
+    var need=(box.getAttribute('data-req')||'').split(',').filter(Boolean);
+    var low=v.toLowerCase();
+    var missing=need.filter(function(t){ return low.indexOf(t.toLowerCase())===-1; });
+    if(sents>=2 && words>=15 && missing.length===0){
+      out.innerHTML='<span style="color:#4ec97a">'+box.getAttribute('data-ok')+'</span>';
+      try{
+        var o=JSON.parse(localStorage.getItem('kod.progress.v1')||'{}')||{};
+        o[box.getAttribute('data-slug')]=1;
+        localStorage.setItem('kod.progress.v1', JSON.stringify(o));
+      }catch(e){}
+    } else {
+      out.innerHTML='<span style="color:#ff6b6b">'+box.getAttribute('data-bad')+'</span>';
+    }
+  });
+});
+</script>"""
+
     have_next = bool(T.get("next_slug")) and T.get("next_slug") in FS_TREES
     next_href = rel("lesson/%s/index.html" % T["next_slug"], lang, depth) if have_next else ""
 
@@ -1570,6 +1624,7 @@ def build_lesson_ex(lang, L):
             ("يبدو أنك تحتاج مساعدة، فهذه أول خطوة." if lang == "ar"
              else "You look stuck, so here is the first step.")),
         term_markup(user, FS_TREES[slug](user), ex["flag"]),
+        write_html,
         '<p style="color:var(--dim);font-size:14px">%s</p>'
         % ("لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل." if lang == "ar"
            else "No command here leaves the browser. The system is entirely simulated."),
@@ -1579,7 +1634,7 @@ def build_lesson_ex(lang, L):
             ('<a class="btn ghost small" href="%s">%s: %s</a>' % (next_href, C.UI[lang]["next_lesson"], esc(T["next"]))) if next_href else ""),
     ])
     title = ("%s — كود وأمان" % T["title"]) if lang == "ar" else ("%s — Kod wa Aman" % T["title"])
-    js = '<script src="%s" defer></script>' % (("../" * depth) + "assets/shell.js")
+    js = '<script src="%s" defer></script>' % (("../" * depth) + "assets/shell.js") + write_js
     return page_shell(lang, page, depth, "learn", title, T["objectives"][0], body, extra_scripts=js)
 
 
@@ -1643,7 +1698,7 @@ def main():
         pages.append((pre + "index.html", build_home(lang)))
         pages.append((pre + "learn/index.html", build_learn(lang)))
         pages.append((pre + "lesson/linux-01/index.html", build_lesson(lang)))
-        for L in LS.LESSONS + LS2.LESSONS2 + LS3.LESSONS3 + LS4.LESSONS4:
+        for L in LS.LESSONS + LS2.LESSONS2 + LS3.LESSONS3 + LS4.LESSONS4 + LS5.LESSONS5:
             pages.append((pre + "lesson/%s/index.html" % L["slug"], build_lesson_ex(lang, L)))
         pages.append((pre + "challenges/index.html", build_challenges(lang)))
         for c in C.CHALLENGES:

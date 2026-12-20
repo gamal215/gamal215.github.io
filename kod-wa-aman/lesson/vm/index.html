@@ -37,16 +37,16 @@
 <h2>١) نزّل الصورة وتأكد من بصمتها</h2>
 <p>نزّل نسخة Ubuntu Desktop LTS من الصفحة الرسمية. بعد التنزيل، الموقع بيدي بصمة <code>SHA256</code>؛ لو الملف اتحمّل ناقص أو اتغيّر، البصمة مش هتطابق. الحساب ده بياخد ثانية:</p>
 <pre><code>cd ~/Downloads
-sha256sum ubuntu-24.04-desktop-amd64.iso</code></pre>
+sha256sum *.iso</code></pre>
 <p>قارن الناتج بالبصمة اللي على موقع أوبنتو حرف بحرف. لو مختلفين، امسح الملف ونزّله تاني — متفتحوش.</p>
 <h2>٢) اعمل الجهاز الوهمي</h2>
 <ol><li>نزّل VirtualBox وثبّته.</li><li>New → الاسم Ubuntu → النوع Linux → الإصدار Ubuntu (64-bit).</li><li>الذاكرة ٤ جيجا، والقرص ٢٥ جيجا (ديناميكي).</li><li>Settings → Storage → اختار ملف الـISO في الـCD.</li><li>Settings → Network → <strong>Host-only Adapter</strong>. دي اللي بتعزل الجهاز عن شبكتك الحقيقية.</li></ol>
 <h2>٣) أول snapshot</h2>
 <p>بعد ما التثبيت يخلص، اقفل الجهاز وخد snapshot اسمه <code>clean-install</code>. من اللحظة دي، أي تجربة خربت حاجة، بترجّع في ثانية.</p>
 <h2>٤) اتأكد إنك جوّه</h2>
-<pre><code>lsb_release -a   # أنهي إصدار أوبنتو
-uname -r         # إصدار النواة
-df -h /          # مساحة القرص</code></pre>
+<pre><code>lsb_release -a
+uname -r
+df -h /</code></pre>
 <div class="rule"><p style="margin:0">الملف اللي نزّلته لو بصمته غلط، متفتحوش خالص — حتى في جهاز وهمي. الملف المعدّل ممكن يستغل ثغرة في برنامج الضغط أو في الـISO نفسه.</p></div>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">جوّه الطرفية فيه مجلد <code>Downloads</code> فيه ملفين: <code>ubuntu.iso</code> و<code>ubuntu.iso.part</code>، وجنبهم ملف <code>SHA256SUMS</code> فيه البصمة الصح. اعرف أنهي ملف بصمته مطابقة، وبعدها اكتب <code>check</code> والاسم الصح.</p></div>

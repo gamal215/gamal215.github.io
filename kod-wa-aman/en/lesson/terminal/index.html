@@ -34,21 +34,21 @@
 <div class="objectives"><h2>What you take from this lesson</h2><ul><li>Know where you are with one command, and move with absolute and relative paths.</li><li>Tell a hidden file from an ordinary one, and read a file's details.</li><li>Read command output instead of memorising commands.</li></ul></div>
 <h2>The terminal is a place</h2>
 <p>The terminal shows you one folder at a time: the <strong>current directory</strong>. Every command you type runs from inside it. The first thing to do, always: find out where you are.</p>
-<pre><code>pwd          # print working directory
-ls           # what is here
-ls -la       # everything, with details</code></pre>
+<pre><code>pwd
+ls
+ls -la</code></pre>
 <h2>Absolute and relative paths</h2>
 <p>An absolute path starts at <code>/</code>, like <code>/var/log</code>. A relative path starts where you stand: <code>logs</code> or <code>../etc</code>. And <code>~</code> means your home folder.</p>
-<pre><code>cd /var/log   # absolute
-cd ~          # home
-cd ..         # one level up
-cd -          # the last folder you were in</code></pre>
+<pre><code>cd /var/log
+cd ~
+cd ..
+cd -</code></pre>
 <h2>Hidden files</h2>
 <p>A file whose name starts with a dot does not show in plain <code>ls</code>, like <code>.bashrc</code>. That is not secrecy, it is tidiness: configuration files you do not want cluttering the list.</p>
 <h2>Read the output</h2>
-<pre><code>ls -l            # permissions, size, date
-file notes.txt   # what kind of file
-wc -l notes.txt  # how many lines</code></pre>
+<pre><code>ls -l
+file notes.txt
+wc -l notes.txt</code></pre>
 <div class="rule"><p style="margin:0">“No such file or directory” is not your mistake — the system is telling you the path does not exist. Check upper and lower case: Linux treats them as different.</p></div>
 <h2>Exercise</h2>
 <div class="rule"><p style="margin:0">There is a <code>notes.txt</code> in your home folder holding a relative path to the flag. Follow it with <code>cd</code>, open the file you find, then type <code>check</code> and the flag.</p></div>

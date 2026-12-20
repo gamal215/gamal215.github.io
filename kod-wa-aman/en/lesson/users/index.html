@@ -34,24 +34,19 @@
 <div class="objectives"><h2>What you take from this lesson</h2><ul><li>Read a permission string like &lt;code&gt;-rw-r--r--&lt;/code&gt; without memorising it.</li><li>Know why 777 is dangerous, and what &lt;code&gt;chmod&lt;/code&gt; actually changes.</li><li>Use &lt;code&gt;sudo&lt;/code&gt; with limits, and stop treating it as a magic password.</li></ul></div>
 <h2>Every file answers three questions</h2>
 <p>Who owns it? Who is in its group? Everyone else? And each of those three has three permissions: <strong>read r</strong>, <strong>write w</strong>, <strong>execute x</strong>. That is why the permission string repeats three letters three times.</p>
-<pre><code>ls -l
--rw-r--r--  1 learner learner  420  notes.txt
-#  ^^^        owner   group    everyone else
-#  -rw-  read and write for the owner
-#      r--  read only for the group
-#         r--  read only for everyone else</code></pre>
+<pre><code>ls -l notes.txt</code></pre>
 <h2>The numbers</h2>
 <table><tr><th>Number</th><th>Meaning</th></tr><tr><td>4</td><td>read r</td></tr><tr><td>2</td><td>write w</td></tr><tr><td>1</td><td>execute x</td></tr><tr><td>7</td><td>4+2+1 = everything</td></tr><tr><td>6</td><td>4+2 = read and write</td></tr><tr><td>5</td><td>4+1 = read and execute</td></tr></table>
 <h2>chmod in one line</h2>
-<pre><code>chmod 600 id_rsa     # owner reads and writes only — right for an SSH key
-chmod 755 backup.sh  # owner writes, everyone reads and runs
-chmod 777 public/    # anyone can write — this is a hazard</code></pre>
+<pre><code>chmod 600 id_rsa
+chmod 755 backup.sh
+chmod 777 public/</code></pre>
 <h2>Why 777 is not generosity</h2>
 <p>A file anyone can write is a file any compromised process can drop a line into, then wait for someone to run it. Permissions are not decoration: they are the smallest firewall you own.</p>
 <h2>sudo</h2>
-<pre><code>id                 # who you are, and your groups
-sudo -l            # what you are allowed to run
-sudo apt update    # run one command as root</code></pre>
+<pre><code>id
+sudo -l
+sudo apt update</code></pre>
 <div class="rule"><p style="margin:0">If <code>sudo</code> asks for a password, the system is checking it is you. On a shared machine that protects you — which is why your account must never be passwordless.</p></div>
 <h2>Exercise</h2>
 <div class="rule"><p style="margin:0">Inside <code>/srv/share</code> there are three files, and one of them is writable by anyone on the machine. Find it from <code>ls -l</code>, open it, then type <code>check</code> and the flag.</p></div>

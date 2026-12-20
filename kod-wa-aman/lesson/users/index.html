@@ -34,24 +34,19 @@
 <div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تقرا سطر صلاحيات زي &lt;code&gt;-rw-r--r--&lt;/code&gt; من غير حفظ.</li><li>تعرف ليه 777 خطر، وإيه اللي بيتغير بالظبط في &lt;code&gt;chmod&lt;/code&gt;.</li><li>تستخدم &lt;code&gt;sudo&lt;/code&gt; بحدود، وتفهم إنه مش «كلمة سر سحرية».</li></ul></div>
 <h2>كل ملف ليه تلات سؤالات</h2>
 <p>مين المالك؟ مين في مجموعته؟ والباقي؟ وكل واحد فيهم ليه تلات صلاحيات: <strong>قراية r</strong> و<strong>كتابة w</strong> و<strong>تنفيذ x</strong>. عشان كده شكل الصلاحيات تلات حروف متكررة تلات مرات.</p>
-<pre><code>ls -l
--rw-r--r--  1 متدرب متدرب  420  notes.txt
-#  ^^^        مالك  مجموعة   الباقي
-#  -rw-  قراية وكتابة للمالك
-#      r--  قراية بس للمجموعة
-#         r--  قراية بس للباقي</code></pre>
+<pre><code>ls -l notes.txt</code></pre>
 <h2>الأرقام</h2>
 <table><tr><th>الرقم</th><th>معناه</th></tr><tr><td>4</td><td>قراية r</td></tr><tr><td>2</td><td>كتابة w</td></tr><tr><td>1</td><td>تنفيذ x</td></tr><tr><td>7</td><td>4+2+1 = كل حاجة</td></tr><tr><td>6</td><td>4+2 = قراية وكتابة</td></tr><tr><td>5</td><td>4+1 = قراية وتنفيذ</td></tr></table>
 <h2>chmod في سطر</h2>
-<pre><code>chmod 600 id_rsa     # المالك بس يقرا ويكتب — ده الصح لمفتاح SSH
-chmod 755 backup.sh  # المالك يكتب، والكل يقرا وينفّذ
-chmod 777 public/    # أي حد يكتب — ده خطر</code></pre>
+<pre><code>chmod 600 id_rsa
+chmod 755 backup.sh
+chmod 777 public/</code></pre>
 <h2>ليه 777 مش كرم</h2>
 <p>الملف اللي أي حد يقدر يكتب فيه، أي عملية اتخربت على الجهاز تقدر تحط فيه سطر، وبعدين تستنى حد يشغّله. الصلاحيات مش رفاهية — دي أصغر جدار ناري عندك.</p>
 <h2>sudo</h2>
-<pre><code>id                 # انت مين وأنت في أنهي مجموعات
-sudo -l            # إيه المسموح لك بيه
-sudo apt update    # تشغيل أمر بصلاحية root</code></pre>
+<pre><code>id
+sudo -l
+sudo apt update</code></pre>
 <div class="rule"><p style="margin:0">لو <code>sudo</code> بيطلب كلمة سر، ده النظام بيتأكد إنك انت. لو حد تاني قاعد على نفس الجهاز، <code>sudo</code> بيحمي منه — عشان كده مينفعش تخلّي حسابك بلا كلمة سر.</p></div>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">جوّه <code>/srv/share</code> فيه تلات ملفات، وواحد منهم أي حد على الجهاز يقدر يكتب فيه. لاقيه من <code>ls -l</code>، افتحه، وبعدها اكتب <code>check</code> والـflag.</p></div>

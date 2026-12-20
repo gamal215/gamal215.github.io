@@ -37,16 +37,16 @@
 <h2>1) Download the image and check it</h2>
 <p>Download Ubuntu Desktop LTS from the official site. The site publishes a <code>SHA256</code> checksum; if the file downloaded badly or was tampered with, the checksum will not match. The check takes a second:</p>
 <pre><code>cd ~/Downloads
-sha256sum ubuntu-24.04-desktop-amd64.iso</code></pre>
+sha256sum *.iso</code></pre>
 <p>Compare the output with the checksum on Ubuntu's site, character by character. If they differ, delete the file and download again. Do not open it.</p>
 <h2>2) Create the virtual machine</h2>
 <ol><li>Download and install VirtualBox.</li><li>New → name Ubuntu → type Linux → version Ubuntu (64-bit).</li><li>4 GB of memory and a 25 GB dynamically allocated disk.</li><li>Settings → Storage → attach the ISO to the optical drive.</li><li>Settings → Network → <strong>Host-only Adapter</strong>. This keeps the machine off your real network.</li></ol>
 <h2>3) The first snapshot</h2>
 <p>When the install finishes, shut the machine down and take a snapshot called <code>clean-install</code>. From then on, any experiment that breaks something is one second away from being undone.</p>
 <h2>4) Confirm where you are</h2>
-<pre><code>lsb_release -a   # which Ubuntu release
-uname -r         # kernel version
-df -h /          # disk space</code></pre>
+<pre><code>lsb_release -a
+uname -r
+df -h /</code></pre>
 <div class="rule"><p style="margin:0">If the checksum does not match, do not open the file — even inside a virtual machine. A modified image can exploit a flaw in the archive tool or the ISO parser.</p></div>
 <h2>Exercise</h2>
 <div class="rule"><p style="margin:0">Inside the terminal there is a <code>Downloads</code> folder holding <code>ubuntu.iso</code> and <code>ubuntu.iso.part</code>, plus a <code>SHA256SUMS</code> file with the real checksum. Work out which file matches, then type <code>check</code> and the right name.</p></div>

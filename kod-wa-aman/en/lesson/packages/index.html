@@ -35,15 +35,15 @@
 <h2>update is not upgrade</h2>
 <p><code>apt update</code> reads the package lists from the servers and refreshes the <strong>list</strong>. <code>apt upgrade</code> is what actually installs the updates. One tells you what is available; the other installs it.</p>
 <pre><code>sudo apt update
-apt list --upgradable   # what has an update
+apt list --upgradable
 sudo apt upgrade</code></pre>
 <h2>Install and remove</h2>
 <pre><code>sudo apt install curl
 curl --version
 sudo apt remove curl</code></pre>
 <h2>What is installed</h2>
-<pre><code>dpkg -l | grep openssh   # installed packages matching openssh
-apt show openssh-client  # package details</code></pre>
+<pre><code>dpkg -l | grep openssh
+apt show openssh-client</code></pre>
 <h2>The log</h2>
 <p>Every apt action is written to <code>/var/log/apt/history.log</code>. It is the first place to look when a package breaks or disappears.</p>
 <div class="rule"><p style="margin:0">A package that stays “held back” has an update that will not install on its own, usually over a dependency conflict. Do not force it with <code>--force</code> before you read why.</p></div>

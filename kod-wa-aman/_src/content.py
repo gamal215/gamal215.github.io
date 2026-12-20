@@ -315,7 +315,7 @@ LESSON1 = {
             ]),
             ("h2", "جرّب دلوقتي"),
             ("p", "لو عندك لينكس أو WSL، اكتب الأوامر دي واحد واحد وشوف النتيجة:"),
-            ("pre", "whoami      # انت مين\nuname -a    # إيه نظامك ونواة إيه\nuptime      # النظام شغّال من امتى\ndf -h       # المساحة فاضلة قد إيه\nfree -h     # الذاكرة"),
+            ("pre", "whoami\nuname -a\nuptime\ndf -h\nfree -h"),
             ("h2", "التمرين"),
             ("exercise", [
                 "اكتب الأمر <code>whoami</code> — إيه اللي طلع؟ وليه مش <code>root</code>؟",
@@ -358,7 +358,7 @@ LESSON1 = {
             ]),
             ("h2", "Try it now"),
             ("p", "If you have Linux or WSL, type these one at a time and read the output:"),
-            ("pre", "whoami      # who am I\nuname -a    # what system and kernel is this\nuptime      # how long has it been up\ndf -h       # how much disk is left\nfree -h     # memory"),
+            ("pre", "whoami\nuname -a\nuptime\ndf -h\nfree -h"),
             ("h2", "Exercise"),
             ("exercise", [
                 "Run <code>whoami</code>. What came back, and why is it not <code>root</code>?",

@@ -34,21 +34,26 @@
 <div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تلاقي سطر واحد جوه ملف فيه ألف سطر، من غير ما تفتحه كله.</li><li>تعدّ وتفلتر وتجمّع بأوامر قصيرة متوصّلة.</li><li>تعرف إمتى الأنبوب &lt;code&gt;|&lt;/code&gt; أحسن من ملف وسيط.</li></ul></div>
 <h2>grep: أداة التحقيق الأولى</h2>
 <p>كل حاجة على لينكس نص: سجلات، إعدادات، كود. <code>grep</code> بيدوّر على نمط جوه النص وبيطبع السطور اللي فيها.</p>
-<pre><code>grep Failed /var/log/auth.log      # السطور اللي فيها Failed
-grep -i failed /var/log/auth.log   # من غير ما تفرّق بين حروف كبيرة وصغيرة
-grep -c Failed /var/log/auth.log   # عدد السطور
-grep -v Accepted /var/log/auth.log # السطور اللي مفيهاش Accepted</code></pre>
+<pre><code>cd /var/log
+grep Failed auth.log
+grep -i failed auth.log
+grep -c Failed auth.log
+grep -v Accepted auth.log</code></pre>
 <h2>الأنبوب |</h2>
 <p>الأنبوب بياخد مخرجات أمر ويحطها مدخل لأمر تاني، من غير ملف في النص. ده اللي بيخلّي أوامر صغيرة تعمل شغل كبير.</p>
-<pre><code>grep Failed /var/log/auth.log | wc -l        # عدد المحاولات الفاشلة
-grep Failed /var/log/auth.log | sort | uniq -c  # كل IP اتكرر كام مرة
-last | head                                       # آخر تسجيلات الدخول</code></pre>
+<pre><code>grep Failed auth.log | wc -l
+grep Failed auth.log \
+  | sort | uniq -c
+last | head</code></pre>
 <h2>أوامر صغيرة تستاهل تحفظها</h2>
 <table><tr><th>الأمر</th><th>بيعمل إيه</th></tr><tr><td>wc -l</td><td>يعدّ السطور</td></tr><tr><td>sort</td><td>يرتّب</td></tr><tr><td>uniq -c</td><td>يجمّع المتكرر ويعدّه</td></tr><tr><td>head / tail</td><td>أول أو آخر عشر سطور</td></tr><tr><td>cut -d: -f1</td><td>ياخد أول عمود قبل النقطتين</td></tr></table>
 <h2>أول سؤال في أي حادثة</h2>
 <p>«مين حاول يدخل، وكام مرة؟» الجواب على السؤال ده في سطرين:</p>
-<pre><code>grep -c 'Failed password' /var/log/auth.log
-grep 'Failed password' /var/log/auth.log | awk '{print $NF}' | sort | uniq -c | sort -rn</code></pre>
+<pre><code>grep -c Failed auth.log
+grep Failed auth.log \
+  | awk '{print $NF}' \
+  | sort | uniq -c \
+  | sort -rn</code></pre>
 <div class="rule"><p style="margin:0">السجلات بتتلف وتتقص (<code>logrotate</code>)، فمفيش سجل بيرجع للبداية. لو بتبني تحقيق، انسخ الملفات قبل ما تتمسح.</p></div>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">جوّه <code>/var/log/auth.log</code> فيه محاولات دخول فاشلة من عناوين كتير. اعرف <strong>عدد</strong> المحاولات الفاشلة لعنوان <code>203.0.113.77</code> بالظبط، وبعدها اكتب <code>check</code> والرقم.</p></div>

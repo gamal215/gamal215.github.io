@@ -35,15 +35,15 @@
 <h2>update مش upgrade</h2>
 <p><code>apt update</code> بيقرا قايمة البرامج من السيرفرات ويحدّث <strong>القايمة</strong> بس. <code>apt upgrade</code> هو اللي بينزّل التحديثات فعلاً. واحد بيقولك إيه المتاح، والتاني بيثبّته.</p>
 <pre><code>sudo apt update
-apt list --upgradable   # إيه اللي ليه تحديث
+apt list --upgradable
 sudo apt upgrade</code></pre>
 <h2>تثبيت وشيل</h2>
 <pre><code>sudo apt install curl
 curl --version
 sudo apt remove curl</code></pre>
 <h2>مين مثبّت إيه</h2>
-<pre><code>dpkg -l | grep openssh   # البرامج المثبتة اللي اسمها فيه openssh
-apt show openssh-client  # تفاصيل حزمة</code></pre>
+<pre><code>dpkg -l | grep openssh
+apt show openssh-client</code></pre>
 <h2>السجل</h2>
 <p>كل عملية apt بتتكتب في <code>/var/log/apt/history.log</code>. ده أول مكان تبص فيه لو حزمة اتكسرت أو اتشالت من غير ما تعرف.</p>
 <div class="rule"><p style="margin:0">الحزمة اللي بتفضل «held back» معناها إن فيها تحديث بس مش هيتثبّت لوحده، عادةً عشان تعارض مع حزمة تانية. متجبرهاش بـ<code>--force</code> قبل ما تقرا السبب.</p></div>

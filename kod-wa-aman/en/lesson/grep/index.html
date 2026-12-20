@@ -34,21 +34,26 @@
 <div class="objectives"><h2>What you take from this lesson</h2><ul><li>Find one line inside a thousand-line file without opening the whole file.</li><li>Count, filter and group with short chained commands.</li><li>Know when a pipe &lt;code&gt;|&lt;/code&gt; beats a temporary file.</li></ul></div>
 <h2>grep: your first investigation tool</h2>
 <p>Almost everything on Linux is text: logs, config, code. <code>grep</code> searches text for a pattern and prints the lines that match.</p>
-<pre><code>grep Failed /var/log/auth.log      # lines containing Failed
-grep -i failed /var/log/auth.log   # ignore case
-grep -c Failed /var/log/auth.log   # count matching lines
-grep -v Accepted /var/log/auth.log # lines without Accepted</code></pre>
+<pre><code>cd /var/log
+grep Failed auth.log
+grep -i failed auth.log
+grep -c Failed auth.log
+grep -v Accepted auth.log</code></pre>
 <h2>The pipe |</h2>
 <p>A pipe takes one command's output and hands it to the next as input, with no file in between. It is what lets small commands do large work.</p>
-<pre><code>grep Failed /var/log/auth.log | wc -l        # how many failed attempts
-grep Failed /var/log/auth.log | sort | uniq -c  # how often each IP repeats
-last | head                                       # recent logins</code></pre>
+<pre><code>grep Failed auth.log | wc -l
+grep Failed auth.log \
+  | sort | uniq -c
+last | head</code></pre>
 <h2>Small commands worth keeping</h2>
 <table><tr><th>Command</th><th>What it does</th></tr><tr><td>wc -l</td><td>counts lines</td></tr><tr><td>sort</td><td>sorts</td></tr><tr><td>uniq -c</td><td>groups repeats and counts them</td></tr><tr><td>head / tail</td><td>first or last ten lines</td></tr><tr><td>cut -d: -f1</td><td>takes the first colon-separated column</td></tr></table>
 <h2>The first question of any incident</h2>
 <p>“Who tried to get in, and how many times?” The answer is two lines away:</p>
-<pre><code>grep -c 'Failed password' /var/log/auth.log
-grep 'Failed password' /var/log/auth.log | awk '{print $NF}' | sort | uniq -c | sort -rn</code></pre>
+<pre><code>grep -c Failed auth.log
+grep Failed auth.log \
+  | awk '{print $NF}' \
+  | sort | uniq -c \
+  | sort -rn</code></pre>
 <div class="rule"><p style="margin:0">Logs rotate and get truncated (<code>logrotate</code>), so no log reaches back to the beginning. If you are investigating, copy the files before they are deleted.</p></div>
 <h2>Exercise</h2>
 <div class="rule"><p style="margin:0">Inside <code>/var/log/auth.log</code> there are failed login attempts from many addresses. Find the exact <strong>number</strong> of failed attempts from <code>203.0.113.77</code>, then type <code>check</code> and the number.</p></div>

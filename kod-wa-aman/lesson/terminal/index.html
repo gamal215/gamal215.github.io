@@ -34,21 +34,21 @@
 <div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تعرف انت فين بأمر واحد، وتتنقل بالمسارات المطلقة والنسبية.</li><li>تفرّق بين الملف المخفي والعادي، وتشوف تفاصيل أي ملف.</li><li>تقرا مخرجات الأوامر بدل ما تحفظها.</li></ul></div>
 <h2>الطرفية مش scary — هي مكان</h2>
 <p>الطرفية بتوريك مجلد واحد في المرة، اسمه <strong>المجلد الحالي</strong>. كل أمر بتكتبه بيشتغل من جوه المجلد ده. أول حاجة تعملها دايمًا: تعرف انت فين.</p>
-<pre><code>pwd          # print working directory
-ls           # إيه اللي هنا
-ls -la       # كل حاجة، بتفاصيل</code></pre>
+<pre><code>pwd
+ls
+ls -la</code></pre>
 <h2>المسار المطلق والنسبي</h2>
 <p>المسار المطلق بيبدأ من <code>/</code> زي <code>/var/log</code>. النسبي بيبدأ من اللي انت واقف فيه: <code>logs</code> أو <code>../etc</code>. و<code>~</code> معناها مجلد بيتك.</p>
-<pre><code>cd /var/log   # مطلق
-cd ~          # للبيت
-cd ..         # مجلد فوق
-cd -          # آخر مجلد كنت فيه</code></pre>
+<pre><code>cd /var/log
+cd ~
+cd ..
+cd -</code></pre>
 <h2>الملفات المخفية</h2>
 <p>أي ملف اسمه بيبدأ بنقطة مش بيظهر في <code>ls</code> لوحده — زي <code>.bashrc</code>. ده مش مخفي بمعنى «سري»، ده بس تنظيم: ملفات إعدادات مش عايزينها تزحم القايمة.</p>
 <h2>اقرا المخرجات</h2>
-<pre><code>ls -l        # الصلاحيات والحجم والتاريخ
-file notes.txt   # نوع الملف
-wc -l notes.txt  # عدد السطور</code></pre>
+<pre><code>ls -l
+file notes.txt
+wc -l notes.txt</code></pre>
 <div class="rule"><p style="margin:0">لو الأمر طلع «No such file or directory»، ده مش خطأ فيك — ده النظام بيقولك المسار مش موجود. راجع الحروف الكبيرة والصغيرة: لينكس بيفرّق بينهم.</p></div>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">فيه ملف في البيت اسمه <code>notes.txt</code> فيه مسار نسبي لمكان الـflag. امشي على المسار ده بأمر <code>cd</code>، افتح الملف اللي فيه، وبعدها اكتب <code>check</code> والـflag.</p></div>

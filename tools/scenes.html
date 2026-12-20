@@ -981,6 +981,8 @@
     else slow = 0;
   }, 1000);
 
+  var badgeEl = document.getElementById('badge');
+
   function draw(ts) {
     var dt = last ? Math.min((ts - last) / 1000, 0.1) : 0.016;
     last = ts;
@@ -1009,6 +1011,7 @@
 
     var p = program(state.scene);
     if (!p) { requestAnimationFrame(draw); return; }
+    if (badgeEl && badgeEl.textContent !== NAMES[state.scene]) badgeEl.textContent = NAMES[state.scene];
     gl.useProgram(p);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     var loc = gl.getAttribLocation(p, 'a_pos');
@@ -1427,6 +1430,7 @@
     if (btnLite) { btnLite.setAttribute('aria-pressed', 'true'); btnLite.textContent = 'وضع خفيف: شغال'; }
   }
   if (q.get('still')) {
+    S.state.auto = false;
     S.state.speed = 0;
     S.state.nextCut = 1e9;
     S.state.nextScene = 1e9;

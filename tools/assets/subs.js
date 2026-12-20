@@ -199,7 +199,7 @@
 
   /* ============ الحالة ============ */
   var S = { file: null, dur: 0, cues: [], mode: 'server', busy: false, url: null };
-  var API = 'https://subs-gamal.workers.dev/transcribe'; /* بيتغيّر بعد النشر */
+  var API = 'https://satar-api.pages.dev/transcribe'; /* خدمة التفريغ — Cloudflare Pages + Workers AI */
 
   function setStatus(msg, kind) {
     var el = $('status');
@@ -544,14 +544,15 @@
   }
 
   function segmentsFrom(json) {
+    if (json && json.segments && json.segments.length) {
+      var out = json.segments.map(function (s) {
+        return { s: Number(s.start) || 0, e: Number(s.end) || (Number(s.start) + 1.5), t: String(s.text || '').trim() };
+      }).filter(function (c) { return c.t; });
+      if (out.length) return out;
+    }
     if (json && json.vtt) {
       var c = parseVtt(json.vtt);
       if (c.length) return c;
-    }
-    if (json && json.segments && json.segments.length) {
-      return json.segments.map(function (s) {
-        return { s: Number(s.start) || 0, e: Number(s.end) || (Number(s.start) + 1.5), t: String(s.text || '').trim() };
-      }).filter(function (c) { return c.t; });
     }
     if (json && json.text) return [{ s: 0, e: 3, t: String(json.text).trim() }];
     return [];
@@ -599,6 +600,7 @@
       busy(false);
       if (!cues.length) { setStatus('مفيش كلام اتعرّف عليه. جرّب ملف فيه صوت أوضح.', 'err'); setProgress(null); return; }
       setCues(cues);
+      if (S.cues.some(function (c) { return c.t.length > 58; })) autoSplitLong(52);
       setProgress(1);
       var secs = Math.round((Date.now() - t0) / 1000);
       setStatus('خلصنا: ' + arNum(S.cues.length) + ' سطر في ' + arNum(secs) + ' ثانية. راجع الأسطر تحت.', 'ok');
@@ -857,7 +859,7 @@
     if ((b = $('btn-burn'))) b.addEventListener('click', burn);
     /* بنشوف السيرفر شغال ولا لأ من غير ما نزعّج المستخدم */
     if (API) {
-      fetch(API.replace(/\/transcribe$/, '/'), { method: 'GET' })
+      fetch(API, { method: 'GET' })
         .then(function (r) { return r.ok; })
         .then(function (ok) { if (!ok) markServerDown(); })
         .catch(function () { markServerDown(); });

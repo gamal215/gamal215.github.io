@@ -126,7 +126,7 @@ LEVELS = [
     {
         "num": "٠", "num_en": "0",
         "title": "التأسيس", "title_en": "Foundations",
-        "badge": "٥ حلقات × ١٠–١٢ د", "badge_en": "5 lessons · 10–12 min",
+        "badge": "٥ دروس × ١٠–١٢ د", "badge_en": "5 lessons · 10–12 min",
         "desc": "ما هو لينكس ولماذا تعمل به كل السيرفرات · تنزيل أوبنتو على جهاز وهمي · الطرفية للمرة الأولى · المستخدمون والصلاحيات وsudo · إدارة الحزم والتحديث.",
         "desc_en": "What Linux is and why every server runs it · Ubuntu in a virtual machine · your first terminal · users, permissions and sudo · packages and updates.",
         "outcome": "تتنقّل وتعمل على لينكس دون خوف.",
@@ -143,7 +143,7 @@ LEVELS = [
     {
         "num": "١", "num_en": "1",
         "title": "لينكس كل يوم", "title_en": "Linux every day",
-        "badge": "٩ حلقات × ١٠–١٨ د", "badge_en": "9 lessons · 10–18 min",
+        "badge": "٩ دروس × ١٠–١٨ د", "badge_en": "9 lessons · 10–18 min",
         "desc": "الملفات والنصوص وgrep والأنابيب · العمليات وsystemd · الشبكة من الطرفية · الأقراص والتخزين · مفاتيح SSH والمستخدمين · السجلات · سكربتات bash (١) · سكربتات bash (٢) + سكربت نسخ احتياطي حقيقي.",
         "desc_en": "Files, text, grep and pipes · processes and systemd · the network from the terminal · disks and storage · SSH keys and users · logs · bash scripts (1) · bash scripts (2) plus a real backup script.",
         "outcome": "تدير جهاز لينكس وتكتب سكربتًا يعمل.",
@@ -164,7 +164,7 @@ LEVELS = [
     {
         "num": "٢", "num_en": "2",
         "title": "الشبكات والأمان الأساسي", "title_en": "Networking and core security",
-        "badge": "٨ حلقات × ١٢–١٦ د", "badge_en": "8 lessons · 12–16 min",
+        "badge": "٨ دروس × ١٢–١٦ د", "badge_en": "8 lessons · 12–16 min",
         "desc": "TCP/IP عمليًا · DNS وهجمات التصيّد عليه · HTTP وTLS والشهادات · الجدار الناري · الواي فاي وWPA2 وحماية شبكتك · كلمات السر والمصادقة و2FA · تشريح رسالة تصيّد حقيقية · التشفير وGPG.",
         "desc_en": "Practical TCP/IP · DNS and attacks on it · HTTP, TLS and certificates · firewalls · Wi-Fi, WPA2 and protecting your own network · passwords, authentication and 2FA · anatomy of a real phishing email · encryption and GPG.",
         "outcome": "تفهم الشبكة التي أنت داخلها وتحميها.",
@@ -184,7 +184,7 @@ LEVELS = [
     {
         "num": "٣", "num_en": "3",
         "title": "كالي في مختبر آمن", "title_en": "Kali in a safe lab",
-        "badge": "١٢ حلقة × ١٢–١٨ د", "badge_en": "12 lessons · 12–18 min",
+        "badge": "١٢ درسًا × ١٢–١٨ د", "badge_en": "12 lessons · 12–18 min",
         "desc": "ما هو كالي وما ليس هو · بناء مختبر آمن على جهازك · OSINT عن نفسك · nmap وقراءة النتائج · Wireshark على شبكتك · OWASP Top 10 على DVWA · Metasploit للاختبار المصرّح به · الهندسة الاجتماعية · الأدلة الجنائية الرقمية · أول ٦٠ دقيقة في الاستجابة · الدفاع والسجلات · القانون والأخلاق.",
         "desc_en": "What Kali is and is not · building a safe lab on your own machine · OSINT on yourself · nmap and reading the output · Wireshark on your own network · OWASP Top 10 on DVWA · Metasploit for authorised testing · social engineering · forensics · the first 60 minutes of incident response · defence and logs · law and ethics.",
         "outcome": "تعرف الأدوات من الداخل، وتعرف حدودك القانونية بدقة.",
@@ -208,7 +208,7 @@ LEVELS = [
     {
         "num": "٤", "num_en": "4",
         "title": "مشروع وتوظيف", "title_en": "Project and career",
-        "badge": "٥ حلقات × ١٢–٢٠ د", "badge_en": "5 lessons · 12–20 min",
+        "badge": "٥ دروس × ١٢–٢٠ د", "badge_en": "5 lessons · 12–20 min",
         "desc": "تأمين شبكة صغيرة من الصفر · مراجعة أمنية لتطبيق ويب على مختبرنا · بناء بيئة CTF بنفسك · طريق العمل والشهادات · خطة ٣٠ يومًا.",
         "desc_en": "Securing a small network from scratch · a security review of a web app on our own lab · build your own CTF · the job and certification route · a 30-day plan.",
         "outcome": "مشروع حقيقي بين يديك وخطة واضحة.",

@@ -220,10 +220,10 @@ def build_home(lang):
         hero = """
 <section class="hero">
   <h1>لينكس وكالي بالعربية، من الصفر — مجانًا.</h1>
-  <p class="lead">٣٨ حلقة على خمسة مستويات، كتبناها ولم ننقلها. مع مختبر آمن على جهازك،
+  <p class="lead">٣٨ درسًا على خمسة مستويات، كتبناها ولم ننقلها. مع مختبر آمن على جهازك،
   وتحديات قانونية على بيئتنا، وخريطة للمشهد العالمي الذي يُتحدَّث عنه.</p>
   <div class="stats">
-    <div class="stat"><b>٣٨</b>حلقة</div>
+    <div class="stat"><b>٣٨</b>درسًا</div>
     <div class="stat"><b>٥</b>مستويات</div>
     <div class="stat"><b>٣</b>تحديات عملية</div>
     <div class="stat"><b>٢</b>لغة: عربي وإنجليزي</div>
@@ -1015,7 +1015,7 @@ def build_world(lang):
             esc(w_ar if lang == "ar" else w_en))
         for t_ar, t_en, w_ar, w_en, issuer, url in W.DOCS)
     h_docs = "المستندات الأصلية" if lang == "ar" else "The original documents"
-    docs_note = ("الوثيقة نفسها، لا مقال عنها. عليها تُبنى الحلقة، وهي التي تمنع أي رقم من أن يصير تخمينًا."
+    docs_note = ("الوثيقة نفسها، لا مقال عنها. عليها يُبنى الدرس، وهي التي تمنع أي رقم من أن يصير تخمينًا."
                  if lang == "ar" else
                  "The document itself, not an article about it. This is what an episode gets built on, and what stops any number from being a guess.")
 

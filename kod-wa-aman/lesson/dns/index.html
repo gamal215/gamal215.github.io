@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DNS: ترجمة الأسماء — كود وأمان</title>
-<meta name="description" content="أن ترى سيرفر DNS الذي يستخدمه جهازك.">
+<meta name="description" content="ترى سيرفر DNS الذي يستخدمه جهازك.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/dns/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/dns/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/dns/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DNS: ترجمة الأسماء — كود وأمان">
-<meta property="og:description" content="أن ترى سيرفر DNS الذي يستخدمه جهازك.">
+<meta property="og:description" content="ترى سيرفر DNS الذي يستخدمه جهازك.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/dns/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,7 +31,7 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>DNS: ترجمة الأسماء</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 16</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن ترى سيرفر DNS الذي يستخدمه جهازك.</li><li>أن تترجم اسمًا إلى عنوان بـ&lt;code&gt;dig&lt;/code&gt;.</li><li>أن تفهم لماذا DNS أسهل مكان للتضليل.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>ترى سيرفر DNS الذي يستخدمه جهازك.</li><li>تترجم اسمًا إلى عنوان بـ&lt;code&gt;dig&lt;/code&gt;.</li><li>تفهم لماذا DNS أسهل مكان للتضليل.</li></ul></div>
 <h2>من يترجم</h2>
 <p>أنت تكتب اسمًا، والجهاز يحتاج عنوانًا. الذي يترجم هو سيرفر DNS، والجهاز يعرف عنوانه من <code dir='ltr' style='unicode-bidi:isolate'>/etc/resolv.conf</code>.</p>
 <pre><code>cat /etc/resolv.conf
@@ -41,7 +41,7 @@ dig ubuntu.com +short</code></pre>
 <p>إن استطاع أحد تغيير رد DNS فسيوجّهك إلى سيرفر يشبه الأصلي تمامًا. العنوان في الشريط سيكون صحيحًا، والسيرفر سيرفره. لذلك يهم HTTPS والشهادات: تُثبت أنك تكلم السيرفر الصحيح حتى لو تُرجم الاسم خطأً.</p>
 <pre><code>dig example.com
 dig kod.local</code></pre>
-<div class="rule"><p style="margin:0"><code dir='ltr' style='unicode-bidi:isolate'>NXDOMAIN</code> معناها أن الاسم غير موجود أصلًا. وإن صار اسم كنت تصل إليه أمس <code dir='ltr' style='unicode-bidi:isolate'>NXDOMAIN</code>، فهذه علامة على أن شيئًا تغيّر في DNS لا في جهازك.</p></div>
+<div class="rule"><p style="margin:0"><code dir='ltr' style='unicode-bidi:isolate'>NXDOMAIN</code> أي أن الاسم غير موجود أصلًا. وإن صار اسم كنت تصل إليه أمس <code dir='ltr' style='unicode-bidi:isolate'>NXDOMAIN</code>، فهذه علامة على أن شيئًا تغيّر في DNS لا في جهازك.</p></div>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">اعرف عنوان <code dir='ltr' style='unicode-bidi:isolate'>ubuntu.com</code> من DNS، واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والعنوان.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l3-dig">جرّبه في المختبر</a></p>

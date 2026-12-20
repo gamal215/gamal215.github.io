@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سكربت يأخذ مدخلات: $1 لا $0 — كود وأمان</title>
-<meta name="description" content="أن تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.">
+<meta name="description" content="تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="سكربت يأخذ مدخلات: $1 لا $0 — كود وأمان">
-<meta property="og:description" content="أن تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.">
+<meta property="og:description" content="تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/bash-02/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,7 +31,7 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>سكربت يأخذ مدخلات: $1 لا $0</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 1 · الدرس 13</span><span class="badge">⏱ 12–15 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.</li><li>أن تشغّل سكربتين وترى الفرق في النتيجة.</li><li>أن تلاحظ الناتج الخاطئ قبل أن يتحول إلى مشكلة.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تفرّق بين &lt;code&gt;$0&lt;/code&gt; و&lt;code&gt;$1&lt;/code&gt;.</li><li>تشغّل سكربتين وترى الفرق في النتيجة.</li><li>تلاحظ الناتج الخاطئ قبل أن يتحول إلى مشكلة.</li></ul></div>
 <h2>أشهر خطأ في أول سكربت</h2>
 <p><code dir='ltr' style='unicode-bidi:isolate'>$0</code> اسم السكربت نفسه، و<code dir='ltr' style='unicode-bidi:isolate'>$1</code> أول ما يعطيه المستخدم. من يكتب <code dir='ltr' style='unicode-bidi:isolate'>$0</code> بدل <code dir='ltr' style='unicode-bidi:isolate'>$1</code> يجد السكربت يحاول قراءة نفسه.</p>
 <pre><code>bash good.sh notes.txt

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HTTP وTLS: كيف تتأكد أنك تكلم السيرفر الصحيح — كود وأمان</title>
-<meta name="description" content="أن تقرأ رد السيرفر دون فتح الصفحة.">
+<meta name="description" content="تقرأ رد السيرفر دون فتح الصفحة.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/http-tls/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/http-tls/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/http-tls/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HTTP وTLS: كيف تتأكد أنك تكلم السيرفر الصحيح — كود وأمان">
-<meta property="og:description" content="أن تقرأ رد السيرفر دون فتح الصفحة.">
+<meta property="og:description" content="تقرأ رد السيرفر دون فتح الصفحة.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/http-tls/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,7 +31,7 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>HTTP وTLS: كيف تتأكد أنك تكلم السيرفر الصحيح</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 17</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تقرأ رد السيرفر دون فتح الصفحة.</li><li>أن تفهم التحويل من HTTP إلى HTTPS.</li><li>أن تعرف معنى شهادة صالحة.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تقرأ رد السيرفر دون فتح الصفحة.</li><li>تفهم التحويل من HTTP إلى HTTPS.</li><li>تعرف معنى شهادة صالحة.</li></ul></div>
 <h2>اقرأ الرد</h2>
 <p><code dir='ltr' style='unicode-bidi:isolate'>curl -I</code> يطلب الهيدرز فقط. سطر واحد يخبرك بالحالة: <code dir='ltr' style='unicode-bidi:isolate'>200</code> سليم، <code dir='ltr' style='unicode-bidi:isolate'>301</code> انتقل إلى مكان آخر، <code dir='ltr' style='unicode-bidi:isolate'>403</code> ممنوع، <code dir='ltr' style='unicode-bidi:isolate'>404</code> غير موجود.</p>
 <pre><code>curl -I http://ubuntu.com
@@ -40,7 +40,7 @@ curl -I https://ubuntu.com</code></pre>
 <h2>الشهادة</h2>
 <p>في HTTPS يقدّم السيرفر شهادة موقّعة من جهة معروفة. يتحقق المتصفح من أن الشهادة لهذا الاسم، وأنها غير منتهية، وأنها موقّعة من جهة موثوقة. وإن اختل شيء منها أوقفك.</p>
 <pre><code>curl -I http://kod.local</code></pre>
-<div class="rule"><p style="margin:0">سيرفر داخلي على HTTP ويعيد <code dir='ltr' style='unicode-bidi:isolate'>200</code> معناها أن كل ما يُرسل إليه، كلمات مرور وجلسات، يمرّ مكشوفًا على الشبكة، حتى في شبكة المنزل.</p></div>
+<div class="rule"><p style="margin:0">سيرفر داخلي على HTTP ويعيد <code dir='ltr' style='unicode-bidi:isolate'>200</code> أي أن كل ما يُرسل إليه، كلمات مرور وجلسات، يمرّ مكشوفًا على الشبكة، حتى في شبكة المنزل.</p></div>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">اطلب هيدرز <code dir='ltr' style='unicode-bidi:isolate'>http://ubuntu.com</code>. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> وكود الحالة الذي رجع (الرقم فقط).</p></div>
 

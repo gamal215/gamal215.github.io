@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تشريح رسالة تصيّد — كود وأمان</title>
-<meta name="description" content="أن تقرأ هيدرز الرسالة الحقيقية.">
+<meta name="description" content="تقرأ هيدرز الرسالة الحقيقية.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/phishing/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/phishing/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/phishing/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="تشريح رسالة تصيّد — كود وأمان">
-<meta property="og:description" content="أن تقرأ هيدرز الرسالة الحقيقية.">
+<meta property="og:description" content="تقرأ هيدرز الرسالة الحقيقية.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/phishing/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,11 +31,11 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>تشريح رسالة تصيّد</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 21</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تقرأ هيدرز الرسالة الحقيقية.</li><li>أن تجد النطاق الذي يذهب إليه الرابط فعلًا.</li><li>أن تعرف علامات التصيّد التي لا تُزوَّر.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تقرأ هيدرز الرسالة الحقيقية.</li><li>تجد النطاق الذي يذهب إليه الرابط فعلًا.</li><li>تعرف علامات التصيّد التي لا تُزوَّر.</li></ul></div>
 <h2>الرسالة ملف نصي</h2>
 <p>كل رسالة نص عادي: هيدرز في الأعلى، ومحتوى في الأسفل. وما تراه في التطبيق جزء صغير من الملف. و<code dir='ltr' style='unicode-bidi:isolate'>cat</code> يعرض الحقيقة كلها.</p>
 <pre><code>cat mail.eml</code></pre>
-<p>انظر إلى <code dir='ltr' style='unicode-bidi:isolate'>From</code> و<code dir='ltr' style='unicode-bidi:isolate'>Reply-To</code>: إن اختلفا فالرد يذهب إلى مكان آخر. وانظر إلى <code dir='ltr' style='unicode-bidi:isolate'>Authentication-Results</code>: <code dir='ltr' style='unicode-bidi:isolate'>spf=fail</code> و<code dir='ltr' style='unicode-bidi:isolate'>dmarc=fail</code> معناها أن السيرفر الذي أرسل غير مسموح له بالإرسال باسم هذا النطاق.</p>
+<p>انظر إلى <code dir='ltr' style='unicode-bidi:isolate'>From</code> و<code dir='ltr' style='unicode-bidi:isolate'>Reply-To</code>: إن اختلفا فالرد يذهب إلى مكان آخر. وانظر إلى <code dir='ltr' style='unicode-bidi:isolate'>Authentication-Results</code>: <code dir='ltr' style='unicode-bidi:isolate'>spf=fail</code> و<code dir='ltr' style='unicode-bidi:isolate'>dmarc=fail</code> أي أن السيرفر الذي أرسل غير مسموح له بالإرسال باسم هذا النطاق.</p>
 <h2>الرابط</h2>
 <p>النص المعروض غير العنوان الذي ستفتحه. في هذه الرسالة النص مكتوب <code dir='ltr' style='unicode-bidi:isolate'>ubuntu.com</code> والرابط الحقيقي نطاق آخر تمامًا. والمتصفح يذهب إلى العنوان لا إلى النص.</p>
 <pre><code>grep http mail.eml

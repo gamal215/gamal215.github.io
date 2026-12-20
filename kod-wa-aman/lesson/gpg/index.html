@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>التشفير وGPG: التوقيع والتحقق — كود وأمان</title>
-<meta name="description" content="أن تفرّق بين التشفير والتوقيع.">
+<meta name="description" content="تفرّق بين التشفير والتوقيع.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/gpg/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/gpg/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/gpg/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="التشفير وGPG: التوقيع والتحقق — كود وأمان">
-<meta property="og:description" content="أن تفرّق بين التشفير والتوقيع.">
+<meta property="og:description" content="تفرّق بين التشفير والتوقيع.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/gpg/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,7 +31,7 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>التشفير وGPG: التوقيع والتحقق</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 22</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تفرّق بين التشفير والتوقيع.</li><li>أن تتحقق من توقيع ملف بـ&lt;code&gt;gpg --verify&lt;/code&gt;.</li><li>أن تعرف لماذا التوقيع أهم من كلمة المرور في توزيع الملفات.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تفرّق بين التشفير والتوقيع.</li><li>تتحقق من توقيع ملف بـ&lt;code&gt;gpg --verify&lt;/code&gt;.</li><li>تعرف لماذا التوقيع أهم من كلمة المرور في توزيع الملفات.</li></ul></div>
 <h2>التشفير ليس توقيعًا</h2>
 <p><strong>التشفير</strong> يخفي المحتوى: لا يقرأه إلا صاحبه. و<strong>التوقيع</strong> لا يخفي شيئًا، لكنه يثبت من كتبه وأن الملف لم يتغير. الاثنان يستخدمان نوع المفاتيح نفسه، ووظيفتهما مختلفة.</p>
 <pre><code>gpg --verify note.txt
@@ -41,7 +41,7 @@ gpg --verify bad.txt</code></pre>
 <p>أي ملف تنزّله من الإنترنت وتثق فيه: صورة ISO، أو حزمة برامج، أو تحديث. ينشر الموقع ملف توقيع، وتتحقق منه بعد التنزيل. وهذا الفرق بين «نزّلته» و«نزّلته وتأكدت أنه هو».</p>
 <pre><code>gpg --verify note.txt.sig \
   note.txt</code></pre>
-<div class="rule"><p style="margin:0"><code dir='ltr' style='unicode-bidi:isolate'>Good signature</code> معناها أن الملف سليم ومطابق للتوقيع، لا أن من وقّع شخص تثق فيه. عليك أن تعرف صاحب المفتاح أولًا.</p></div>
+<div class="rule"><p style="margin:0"><code dir='ltr' style='unicode-bidi:isolate'>Good signature</code> أي أن الملف سليم ومطابق للتوقيع، لا أن من وقّع شخص تثق فيه. عليك أن تعرف صاحب المفتاح أولًا.</p></div>
 <table><tr><th>الأمر</th><th>ما يفعله</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>gpg --verify file</code></td><td>يتحقق من التوقيع</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>Good signature</code></td><td>الملف مطابق</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>BAD signature</code></td><td>الملف تغيّر</td></tr></table>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">ملفان موقّعان في مجلدك: أحدهما توقيعه سليم والآخر مكسور. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> واسم الملف الذي توقيعه سليم.</p></div>

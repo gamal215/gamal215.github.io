@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>nmap وقراءة النتائج — كود وأمان</title>
-<meta name="description" content="أن تفحص جهازًا في مختبرك وتقرأ النتيجة.">
+<meta name="description" content="تفحص جهازًا في مختبرك وتقرأ النتيجة.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/nmap/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/nmap/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/nmap/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="nmap وقراءة النتائج — كود وأمان">
-<meta property="og:description" content="أن تفحص جهازًا في مختبرك وتقرأ النتيجة.">
+<meta property="og:description" content="تفحص جهازًا في مختبرك وتقرأ النتيجة.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/nmap/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,7 +31,7 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>nmap وقراءة النتائج</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 3 · الدرس 26</span><span class="badge">⏱ 16–18 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تفحص جهازًا في مختبرك وتقرأ النتيجة.</li><li>أن تفرّق بين open وfiltered.</li><li>أن تعرف أي منفذ مفتوح لا يجب أن يكون مفتوحًا.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تفحص جهازًا في مختبرك وتقرأ النتيجة.</li><li>تفرّق بين open وfiltered.</li><li>تعرف أي منفذ مفتوح لا يجب أن يكون مفتوحًا.</li></ul></div>
 <h2>الفحص على جهازك</h2>
 <p><code dir='ltr' style='unicode-bidi:isolate'>nmap</code> يرسل حزمًا ويقرأ الردود. النتيجة ليست «الجهاز ضعيف»؛ النتيجة قائمة منافذ وحالتها، وأنت من يقرر أيها مشكلة.</p>
 <pre><code>nmap 192.168.56.20</code></pre>
@@ -39,7 +39,7 @@
 <h2>المنفذ الذي لا يجب أن يكون</h2>
 <p>22 للـSSH و80 للويب متوقعان. <code dir='ltr' style='unicode-bidi:isolate'>8080</code> على سيرفر داخلي غير متوقع: إما تطبيق قديم نُسي، وإما باب خلفي. كلاهما يستحق سؤالًا.</p>
 <div class="rule"><p style="margin:0">الفحص دون إذن مكتوب جريمة في القانون المصري، حتى دون أي ضرر. اختبر جهازك أو جهازًا مكتوبًا لك عليه، فقط.</p></div>
-<table><tr><th>الحالة</th><th>معناها</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>open</code></td><td>أحد يسمع</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>closed</code></td><td>لا خدمة</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>filtered</code></td><td>مخفي بجدار ناري</td></tr></table>
+<table><tr><th>الحالة</th><th>تعني</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>open</code></td><td>أحد يسمع</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>closed</code></td><td>لا خدمة</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>filtered</code></td><td>مخفي بجدار ناري</td></tr></table>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">افحص <code dir='ltr' style='unicode-bidi:isolate'>192.168.56.20</code>. فيه منفذ مفتوح على خدمة غير متوقعة على هذا السيرفر. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم المنفذ.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l3-nmap">جرّبه في المختبر</a></p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الجدار الناري: ufw — كود وأمان</title>
-<meta name="description" content="أن ترى قواعد الجدار الناري الحالية.">
+<meta name="description" content="ترى قواعد الجدار الناري الحالية.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/firewall/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/firewall/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/firewall/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="الجدار الناري: ufw — كود وأمان">
-<meta property="og:description" content="أن ترى قواعد الجدار الناري الحالية.">
+<meta property="og:description" content="ترى قواعد الجدار الناري الحالية.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/firewall/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,18 +31,18 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>الجدار الناري: ufw</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 18</span><span class="badge">⏱ 12–14 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن ترى قواعد الجدار الناري الحالية.</li><li>أن تفهم الفرق بين منفذ للعالم ومنفذ لمكان محدد.</li><li>أن تجد المنفذ الذي لا يجب أن يكون مفتوحًا.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>ترى قواعد الجدار الناري الحالية.</li><li>تفهم الفرق بين منفذ للعالم ومنفذ لمكان محدد.</li><li>تجد المنفذ الذي لا يجب أن يكون مفتوحًا.</li></ul></div>
 <h2>قاعدة واحدة تكفي</h2>
 <p><code dir='ltr' style='unicode-bidi:isolate'>ufw</code> واجهة بسيطة على iptables. الفكرة: كل شيء مغلق، وتفتح ما تحتاجه فقط.</p>
 <pre><code>sudo ufw status
 sudo ufw default deny</code></pre>
-<p><code dir='ltr' style='unicode-bidi:isolate'>default deny incoming</code> معناها أن كل ما يأتي من الخارج مرفوض إلا ما سُمح به. وهذا هو الوضع الصحيح لأي جهاز.</p>
-<h2>Anywhere معناها كل شيء</h2>
-<p><code dir='ltr' style='unicode-bidi:isolate'>ALLOW</code> من <code dir='ltr' style='unicode-bidi:isolate'>Anywhere</code> معناها أن المنفذ مفتوح للعالم كله. وإن كان منفذ قاعدة بيانات فأنت تضع القاعدة على الإنترنت.</p>
+<p><code dir='ltr' style='unicode-bidi:isolate'>default deny incoming</code> أي أن كل ما يأتي من الخارج مرفوض إلا ما سُمح به. وهذا هو الوضع الصحيح لأي جهاز.</p>
+<h2>Anywhere تعني كل شيء</h2>
+<p><code dir='ltr' style='unicode-bidi:isolate'>ALLOW</code> من <code dir='ltr' style='unicode-bidi:isolate'>Anywhere</code> أي أن المنفذ مفتوح للعالم كله. وإن كان منفذ قاعدة بيانات فأنت تضع القاعدة على الإنترنت.</p>
 <pre><code>sudo ufw allow 443
 sudo ufw delete allow 3306</code></pre>
 <div class="rule"><p style="margin:0">قاعدة بيانات أو لوحة تحكم يجب أن تُفتح لمكان واحد فقط: <code dir='ltr' style='unicode-bidi:isolate'>ufw allow from 192.168.56.0/24 to any port 3306</code>. وإن كانت مفتوحة من <code dir='ltr' style='unicode-bidi:isolate'>Anywhere</code> فسيراها أي فاحص على الإنترنت في دقائق.</p></div>
-<table><tr><th>القاعدة</th><th>معناها</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ALLOW … Anywhere</code></td><td>مفتوح للعالم</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ALLOW … 192.168.56.0/24</code></td><td>مفتوح للشبكة الداخلية فقط</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>DENY … Anywhere</code></td><td>مغلق</td></tr></table>
+<table><tr><th>القاعدة</th><th>تعني</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ALLOW … Anywhere</code></td><td>مفتوح للعالم</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ALLOW … 192.168.56.0/24</code></td><td>مفتوح للشبكة الداخلية فقط</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>DENY … Anywhere</code></td><td>مغلق</td></tr></table>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">انظر إلى قواعد الجدار الناري. منفذ واحد مفتوح للعالم كله ولا يجب أن يكون كذلك. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم المنفذ.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l2-ufw">جرّبه في المختبر</a></p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TCP/IP عملي: عنوان وبوابة وطريق — كود وأمان</title>
-<meta name="description" content="أن تعرف عنوانك وقناع الشبكة.">
+<meta name="description" content="تعرف عنوانك وقناع الشبكة.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/tcpip/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/tcpip/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/tcpip/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TCP/IP عملي: عنوان وبوابة وطريق — كود وأمان">
-<meta property="og:description" content="أن تعرف عنوانك وقناع الشبكة.">
+<meta property="og:description" content="تعرف عنوانك وقناع الشبكة.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/tcpip/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,12 +31,12 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>TCP/IP عملي: عنوان وبوابة وطريق</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 15</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تعرف عنوانك وقناع الشبكة.</li><li>أن تجد البوابة التي يخرج منها الترافيك.</li><li>أن تفهم معنى الشبكة التي أنت داخلها.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تعرف عنوانك وقناع الشبكة.</li><li>تجد البوابة التي يخرج منها الترافيك.</li><li>تفهم معنى الشبكة التي أنت داخلها.</li></ul></div>
 <h2>العنوان</h2>
 <p>لكل جهاز في الشبكة عنوان <code dir='ltr' style='unicode-bidi:isolate'>IP</code> وقناع (<code dir='ltr' style='unicode-bidi:isolate'>/24</code>). القناع يخبرك أي جزء من العنوان هو الشبكة وأي جزء هو الجهاز.</p>
 <pre><code>ip a
 ip route</code></pre>
-<p><code dir='ltr' style='unicode-bidi:isolate'>192.168.56.10/24</code> معناها: الشبكة <code dir='ltr' style='unicode-bidi:isolate'>192.168.56.0</code>، وأنت الجهاز رقم <code dir='ltr' style='unicode-bidi:isolate'>10</code> فيها. أي جهاز في الـ<code dir='ltr' style='unicode-bidi:isolate'>/24</code> نفسه يصل إليك مباشرة دون بوابة.</p>
+<p><code dir='ltr' style='unicode-bidi:isolate'>192.168.56.10/24</code> تعني: الشبكة <code dir='ltr' style='unicode-bidi:isolate'>192.168.56.0</code>، وأنت الجهاز رقم <code dir='ltr' style='unicode-bidi:isolate'>10</code> فيها. أي جهاز في الـ<code dir='ltr' style='unicode-bidi:isolate'>/24</code> نفسه يصل إليك مباشرة دون بوابة.</p>
 <h2>البوابة</h2>
 <p><code dir='ltr' style='unicode-bidi:isolate'>ip route</code> يعرض سطر <code dir='ltr' style='unicode-bidi:isolate'>default via …</code>، وهذه هي البوابة: الجهاز الذي يأخذ أي ترافيك متجه إلى شبكة أخرى. وإن كانت البوابة خاطئة توقف الإنترنت كله.</p>
 <pre><code>ping -c1 192.168.56.1</code></pre>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سكربت النسخ الاحتياطي: tar وcron — كود وأمان</title>
-<meta name="description" content="أن تنشئ أرشيفًا مضغوطًا من مجلد كامل.">
+<meta name="description" content="تنشئ أرشيفًا مضغوطًا من مجلد كامل.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/backup/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/backup/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/backup/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="سكربت النسخ الاحتياطي: tar وcron — كود وأمان">
-<meta property="og:description" content="أن تنشئ أرشيفًا مضغوطًا من مجلد كامل.">
+<meta property="og:description" content="تنشئ أرشيفًا مضغوطًا من مجلد كامل.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/backup/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,17 +31,17 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>سكربت النسخ الاحتياطي: tar وcron</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 1 · الدرس 14</span><span class="badge">⏱ 15–18 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تنشئ أرشيفًا مضغوطًا من مجلد كامل.</li><li>أن ترى جدول cron الذي يشغّل السكربتات وحدها.</li><li>أن تجد الـjob الخاطئ قبل أن يوقف الجهاز.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تنشئ أرشيفًا مضغوطًا من مجلد كامل.</li><li>ترى جدول cron الذي يشغّل السكربتات وحدها.</li><li>تجد الـjob الخاطئ قبل أن يوقف الجهاز.</li></ul></div>
 <h2>الأرشيف</h2>
 <p><code dir='ltr' style='unicode-bidi:isolate'>tar -czf</code> يجمع مجلدًا في ملف واحد مضغوط. <code dir='ltr' style='unicode-bidi:isolate'>c</code> إنشاء، و<code dir='ltr' style='unicode-bidi:isolate'>z</code> ضغط، و<code dir='ltr' style='unicode-bidi:isolate'>f</code> اسم الملف.</p>
 <pre><code>tar -czf work.tar.gz work
 tar -tzf work.tar.gz</code></pre>
 <p><code dir='ltr' style='unicode-bidi:isolate'>-tzf</code> يقرأ الأرشيف دون فكّه، وبه تتأكد أن النسخة فيها الملفات فعلًا.</p>
 <h2>cron: السكربت الذي يعمل وحده</h2>
-<p><code dir='ltr' style='unicode-bidi:isolate'>crontab -l</code> يعرض جدول المهام. الخانات الخمس معناها: دقيقة، ساعة، يوم الشهر، الشهر، يوم الأسبوع. بعدها الأمر.</p>
+<p><code dir='ltr' style='unicode-bidi:isolate'>crontab -l</code> يعرض جدول المهام. الخانات الخمس تعني: دقيقة، ساعة، يوم الشهر، الشهر، يوم الأسبوع. بعدها الأمر.</p>
 <pre><code>crontab -l</code></pre>
-<table><tr><th>الخانة</th><th>معناها</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>0 3 * * *</code></td><td>الساعة 3 صباحًا كل يوم</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>* * * * *</code></td><td>كل دقيقة</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>30 4 * * 0</code></td><td>4:30 صباح الأحد</td></tr></table>
-<div class="rule"><p style="margin:0"><code dir='ltr' style='unicode-bidi:isolate'>* * * * *</code> لنسخة احتياطية معناها نسخة كل دقيقة: القرص يمتلئ والجهاز يبقى مشغولًا. هذا أشهر خطأ في cron.</p></div>
+<table><tr><th>الخانة</th><th>تعني</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>0 3 * * *</code></td><td>الساعة 3 صباحًا كل يوم</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>* * * * *</code></td><td>كل دقيقة</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>30 4 * * 0</code></td><td>4:30 صباح الأحد</td></tr></table>
+<div class="rule"><p style="margin:0"><code dir='ltr' style='unicode-bidi:isolate'>* * * * *</code> لنسخة احتياطية تعني نسخة كل دقيقة: القرص يمتلئ والجهاز يبقى مشغولًا. هذا أشهر خطأ في cron.</p></div>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">انظر إلى جدول cron وإلى <code dir='ltr' style='unicode-bidi:isolate'>backup.sh</code>. فيه job واحد سيعمل كل دقيقة ويملأ القرص. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> واسم السكربت الذي يشغّله (بالامتداد).</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l2-cron">جرّبه في المختبر</a></p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كلمات السر والمصادقة: 2FA — كود وأمان</title>
-<meta name="description" content="أن ترى حالة كلمة المرور لكل مستخدم.">
+<meta name="description" content="ترى حالة كلمة المرور لكل مستخدم.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/auth/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/auth/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/auth/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="كلمات السر والمصادقة: 2FA — كود وأمان">
-<meta property="og:description" content="أن ترى حالة كلمة المرور لكل مستخدم.">
+<meta property="og:description" content="ترى حالة كلمة المرور لكل مستخدم.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/auth/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,17 +31,17 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>كلمات السر والمصادقة: 2FA</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 20</span><span class="badge">⏱ 12–14 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن ترى حالة كلمة المرور لكل مستخدم.</li><li>أن تعرف الفرق بين حساب مقفل وحساب بلا كلمة مرور.</li><li>أن تفهم لماذا يغيّر 2FA المعادلة.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>ترى حالة كلمة المرور لكل مستخدم.</li><li>تعرف الفرق بين حساب مقفل وحساب بلا كلمة مرور.</li><li>تفهم لماذا يغيّر 2FA المعادلة.</li></ul></div>
 <h2>حالة الحسابات</h2>
 <p><code dir='ltr' style='unicode-bidi:isolate'>sudo passwd -S</code> يعرض حالة كلمة المرور لكل مستخدم. الحرف الثاني هو المهم: <code dir='ltr' style='unicode-bidi:isolate'>P</code> فيه كلمة مرور، <code dir='ltr' style='unicode-bidi:isolate'>L</code> مقفل، <code dir='ltr' style='unicode-bidi:isolate'>NP</code> لا كلمة مرور أصلًا.</p>
 <pre><code>sudo passwd -S</code></pre>
-<p>حساب <code dir='ltr' style='unicode-bidi:isolate'>NP</code> معناها أن أي شخص يستطيع الدخول دون كلمة مرور. وحساب <code dir='ltr' style='unicode-bidi:isolate'>L</code> مقفل: لا يدخل حتى لو كانت كلمة المرور صحيحة. ووجود الاثنين في جهاز واحد مشكلة.</p>
+<p>حساب <code dir='ltr' style='unicode-bidi:isolate'>NP</code> أي أن أي شخص يستطيع الدخول دون كلمة مرور. وحساب <code dir='ltr' style='unicode-bidi:isolate'>L</code> مقفل: لا يدخل حتى لو كانت كلمة المرور صحيحة. ووجود الاثنين في جهاز واحد مشكلة.</p>
 <h2>2FA</h2>
-<p>كلمة المرور وحدها تُسرق وتُخمَّن. والعامل الثاني (كود من تطبيق أو مفتاح) معناها أن كلمة المرور المسروقة وحدها لا تكفي. هذا الفرق بين «سُرق حسابي» و«حاولوا فلم يستطيعوا».</p>
+<p>كلمة المرور وحدها تُسرق وتُخمَّن. والعامل الثاني (كود من تطبيق أو مفتاح) أي أن كلمة المرور المسروقة وحدها لا تكفي. هذا الفرق بين «سُرق حسابي» و«حاولوا فلم يستطيعوا».</p>
 <pre><code>sudo passwd -S guest
 sudo passwd -l guest</code></pre>
 <div class="rule"><p style="margin:0"><code dir='ltr' style='unicode-bidi:isolate'>passwd -l</code> يقفل الحساب دون حذفه. وهذا ما تفعله مع حساب خدمة لا يُستخدم، أو حساب قديم نُسي.</p></div>
-<table><tr><th>الحالة</th><th>معناها</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>P</code></td><td>فيه كلمة مرور</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>L</code></td><td>مقفل</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>NP</code></td><td>لا كلمة مرور — خطر</td></tr></table>
+<table><tr><th>الحالة</th><th>تعني</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>P</code></td><td>فيه كلمة مرور</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>L</code></td><td>مقفل</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>NP</code></td><td>لا كلمة مرور — خطر</td></tr></table>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">انظر إلى حالة الحسابات. حساب واحد لا كلمة مرور له أصلًا. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> واسم المستخدم.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l3-audit">جرّبه في المختبر</a></p>

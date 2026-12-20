@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أول سكربت: متغيرات ومدخلات — كود وأمان</title>
-<meta name="description" content="أن تكتب سكربت bash صغيرًا وتشغّله.">
+<meta name="description" content="تكتب سكربت bash صغيرًا وتشغّله.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-01/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-01/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/bash-01/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="أول سكربت: متغيرات ومدخلات — كود وأمان">
-<meta property="og:description" content="أن تكتب سكربت bash صغيرًا وتشغّله.">
+<meta property="og:description" content="تكتب سكربت bash صغيرًا وتشغّله.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/bash-01/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -31,14 +31,14 @@
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>أول سكربت: متغيرات ومدخلات</h1>
 <div class="lessonmeta"><span class="badge ready">المستوى 1 · الدرس 12</span><span class="badge">⏱ 12–15 دقيقة</span></div>
-<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تكتب سكربت bash صغيرًا وتشغّله.</li><li>أن تفهم المتغير و&lt;code&gt;$1&lt;/code&gt;.</li><li>أن تعرف لماذا السكربت أفضل من كتابة الأوامر كل مرة.</li></ul></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تكتب سكربت bash صغيرًا وتشغّله.</li><li>تفهم المتغير و&lt;code&gt;$1&lt;/code&gt;.</li><li>تعرف لماذا السكربت أفضل من كتابة الأوامر كل مرة.</li></ul></div>
 <h2>السكربت ملف أوامر</h2>
 <p>السكربت ملف فيه أوامر تُنفَّذ بالترتيب. بدل أن تكتب خمسة أوامر كل يوم، تكتبها مرة وتشغّل الملف.</p>
 <pre><code>cat count.sh
 bash count.sh notes.txt</code></pre>
 <p>أول سطر <code dir='ltr' style='unicode-bidi:isolate'>#!/bin/bash</code> يقول للنظام بأي مفسّر يعمل. إن نسيته، فقد يشغّل النظام السكربت بـ sh بدل bash فتفشل أوامر كثيرة.</p>
 <h2>المتغيرات</h2>
-<p>المتغير اسم يحمل قيمة: <code dir='ltr' style='unicode-bidi:isolate'>file="$1"</code> معناها خذ أول ما كتبه المستخدم بعد اسم السكربت. <code dir='ltr' style='unicode-bidi:isolate'>$1</code> أول مدخل، و<code dir='ltr' style='unicode-bidi:isolate'>$2</code> الثاني، وهكذا.</p>
+<p>المتغير اسم يحمل قيمة: <code dir='ltr' style='unicode-bidi:isolate'>file="$1"</code> تعني خذ أول ما كتبه المستخدم بعد اسم السكربت. <code dir='ltr' style='unicode-bidi:isolate'>$1</code> أول مدخل، و<code dir='ltr' style='unicode-bidi:isolate'>$2</code> الثاني، وهكذا.</p>
 <pre><code>file="$1"
 wc -l "$file"</code></pre>
 <div class="rule"><p style="margin:0">ضع المتغير دائمًا بين علامتي تنصيص: <code dir='ltr' style='unicode-bidi:isolate'>"$file"</code>. بدونها، أي مسافة في اسم الملف تكسر الأمر وتقسمه إلى اثنين.</p></div>

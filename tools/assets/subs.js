@@ -250,6 +250,11 @@
     $('finfo').innerHTML = '<b>' + (file.name || 'ملف') + '</b> — ' + (window.AD && AD.fmtSize ? AD.fmtSize(file.size) : Math.round(file.size / 1024) + ' ك.ب');
     setStatus('');
     setProgress(null);
+    var restored = restoreSaved();
+    if (restored) setStatus('رجّعت ' + arNum(restored) + ' سطر كانوا محفوظين من قبل على نفس الملف.', 'ok');
+    if (file.size > 150 * 1024 * 1024) {
+      setStatus('الملف كبير (' + (window.AD && AD.fmtSize ? AD.fmtSize(file.size) : '') + '). لو التليفون اتعب، استخرج الصوت بس وارفعه.', 'err');
+    }
   }
 
   /* ============ رسم جدول الكابشن ============ */
@@ -287,6 +292,7 @@
     });
     box.appendChild(frag);
     $('cuecount').textContent = arNum(S.cues.length) + ' سطر';
+    if (typeof scheduleSave === 'function') scheduleSave();
   }
 
   /* ============ تعديلات على الكابشن ============ */
@@ -465,6 +471,35 @@
     $('btn-srt').addEventListener('click', function () { downloadCues('srt'); });
     $('btn-vtt').addEventListener('click', function () { downloadCues('vtt'); });
     $('btn-txt').addEventListener('click', function () { downloadCues('txt'); });
+  }
+
+  /* ============ حفظ تلقائي (لو التاب اتقفل بالغلط) ============ */
+  function saveKey() {
+    if (!S.file) return '';
+    return 'adsubs:' + S.file.name + ':' + S.file.size;
+  }
+  var saveTimer = null;
+  function scheduleSave() {
+    if (!S.file) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        if (!S.cues.length) { localStorage.removeItem(saveKey()); return; }
+        localStorage.setItem(saveKey(), JSON.stringify(S.cues.slice(0, 4000)));
+      } catch (e) {}
+    }, 900);
+  }
+  function restoreSaved() {
+    if (!S.file) return 0;
+    try {
+      var raw = localStorage.getItem(saveKey());
+      if (!raw) return 0;
+      var cues = JSON.parse(raw);
+      if (!cues || !cues.length) return 0;
+      S.cues = cleanCues(cues);
+      renderCues();
+      return S.cues.length;
+    } catch (e) { return 0; }
   }
 
   function baseName() {
@@ -801,6 +836,18 @@
   }
 
   /* ============ التشغيل ============ */
+  function markServerDown() {
+    var b = $('btn-go-server');
+    if (b) { b.disabled = true; b.textContent = 'السيرفر مش متاح دلوقتي'; }
+    var pane = $('pane-server');
+    if (pane && !pane.querySelector('.warnbox')) {
+      var n = document.createElement('div');
+      n.className = 'warnbox';
+      n.textContent = 'التفريغ التلقائي من السيرفر مش متاح دلوقتي. استخدم «تلقائي — على الجهاز» أو الصق النص.';
+      pane.appendChild(n);
+    }
+  }
+
   function init() {
     wire();
     renderCues();
@@ -808,12 +855,12 @@
     if ((b = $('btn-go-server'))) b.addEventListener('click', transcribeServer);
     if ((b = $('btn-go-local'))) b.addEventListener('click', transcribeLocal);
     if ((b = $('btn-burn'))) b.addEventListener('click', burn);
-    /* اختبار سريع للسيرفر */
+    /* بنشوف السيرفر شغال ولا لأ من غير ما نزعّج المستخدم */
     if (API) {
       fetch(API.replace(/\/transcribe$/, '/'), { method: 'GET' })
         .then(function (r) { return r.ok; })
-        .then(function (ok) { if (!ok) setStatus('السيرفر مش متاح دلوقتي — المسار «على الجهاز» شغال.', 'err'); })
-        .catch(function () { setStatus('السيرفر مش متاح دلوقتي — المسار «على الجهاز» شغال.', 'err'); });
+        .then(function (ok) { if (!ok) markServerDown(); })
+        .catch(function () { markServerDown(); });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

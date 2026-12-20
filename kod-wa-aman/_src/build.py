@@ -1348,8 +1348,10 @@ def build_lesson_ex(lang, L):
     body = "\n".join([
         '<p style="margin-top:20px"><a href="%s">%s</a></p>' % (rel("learn/index.html", lang, depth), C.UI[lang]["back_path"]),
         "<h1>%s</h1>" % esc(T["title"]),
-        '<div class="lessonmeta"><span class="badge ready">%s %s</span><span class="badge">⏱ %s</span></div>'
-        % (C.UI[lang]["level_word"], L["num"] if lang == "ar" else L["num_en"], esc(L["time"] if lang == "ar" else L["time_en"])),
+        '<div class="lessonmeta"><span class="badge ready">%s %s · %s %s</span><span class="badge">⏱ %s</span></div>'
+        % (C.UI[lang]["level_word"], L["level"] if lang == "ar" else L["level_en"],
+           "الحلقة" if lang == "ar" else "lesson", L["num"] if lang == "ar" else L["num_en"],
+           esc(L["time"] if lang == "ar" else L["time_en"])),
         '<div class="objectives"><h2>%s</h2><ul>%s</ul></div>'
         % ("هتطلع من الحلقة إيه" if lang == "ar" else "What you take from this lesson", objs),
         "\n".join(parts),

@@ -7,6 +7,7 @@
 Output is plain HTML/CSS/JS, no build step at runtime, no dependencies.
 """
 import html
+import json
 import os
 import sys
 
@@ -299,6 +300,14 @@ def build_home(lang):
         '<div class="grid">%s</div>' % "".join(ch),
         "<h2>%s</h2>" % sec_start,
         '<div class="card">%s</div>' % start_card,
+        '<div class="card"><h3 style="margin-top:0">%s</h3><p style="margin:6px 0 10px">%s</p>'
+        '<a class="btn small" href="%s">%s</a></div>'
+        % (("أو جرّب من غير ما تثبت حاجة" if lang == "ar" else "Or try it with nothing installed"),
+           ("الطرفية جوه التاب: نظام ملفات وهمي وأوامر حقيقية، وأول تمرين فيه flag."
+            if lang == "ar" else
+            "The terminal in the tab: a simulated filesystem, real commands, and a first exercise with a flag."),
+           rel("lab/shell/index.html", lang, depth),
+           ("افتح الطرفية" if lang == "ar" else "Open the terminal")),
         faq,
         lessons_json(lang, depth),
     ])
@@ -698,6 +707,14 @@ def build_lab(lang):
         '<div class="rule ok">%s</div>' % d["rule"],
         "<h2>%s</h2>" % d["weak_h"],
         "<p>%s</p>" % esc(d["weak"]),
+        '<div class="card"><h3 style="margin-top:0">%s</h3><p style="margin:6px 0 10px">%s</p>'
+        '<a class="btn small" href="%s">%s</a></div>'
+        % (("مش عايز تثبت حاجة دلوقتي؟" if lang == "ar" else "Not ready to install anything?"),
+           ("جرّب الطرفية جوه التاب: نظام ملفات وهمي وأوامر لينكس حقيقية، من غير تثبيت ولا سيرفر."
+            if lang == "ar" else
+            "Try the terminal in the tab: a simulated filesystem and real Linux commands, with nothing to install and no server."),
+           rel("lab/shell/index.html", lang, depth),
+           ("افتح الطرفية" if lang == "ar" else "Open the terminal")),
         '<p><a class="btn ghost small" href="%s">%s</a></p>'
         % (rel("challenges/index.html", lang, depth), C.UI[lang]["nav_challenges"]),
     ])
@@ -1021,10 +1038,110 @@ def build_glossary(lang):
     return page_shell(lang, page, depth, "glossary", title, desc, body)
 
 
+# ------------------------------------------------------------------ shell demo
+def _f(text):
+    return {"type": "file", "content": text}
+
+
+def _d(children):
+    return {"type": "dir", "children": children}
+
+
+FS = _d({
+    "home": _d({
+        "student": _d({
+            "notes.txt": _f(
+                "ملاحظاتي السريعة:\n"
+                "- المشروع القديم لسه في projects/old.\n"
+                "- مش كل الملفات بتظهر لوحدها.\n"
+                "- لو نسيت أمر، man بيفكّرك."),
+            "projects": _d({
+                "readme.txt": _f(
+                    "backup.sh بيشتغل كل يوم ٢ بالليل.\n"
+                    "لو غيّرت مسار النسخ، غيّره هنا كمان."),
+                "backup.sh": _f(
+                    "#!/bin/bash\n"
+                    "tar -czf /home/student/backup.tgz /home/student/projects\n"
+                    'echo "done"'),
+                "old": _d({
+                    ".todo": _f(
+                        "TODO: أشيل السكربت القديم ده.\n"
+                        "KOD{first_shell}\n")}),
+            }),
+        }),
+    }),
+    "etc": _d({
+        "passwd": _f(
+            "root:x:0:0:root:/root:/bin/bash\n"
+            "student:x:1000:1000:student:/home/student:/bin/bash\n")}),
+    "var": _d({
+        "log": _d({
+            "auth.log": _f(
+                "Dec 20 01:01:11 sshd[1123]: Accepted password for student from 203.0.113.11\n"
+                "Dec 20 01:02:02 sshd[1124]: Failed password for root from 203.0.113.77\n"
+                "Dec 20 01:02:09 sshd[1125]: Failed password for admin from 203.0.113.77\n")})}),
+})
+
+
+def build_shell(lang):
+    page, depth = "lab/shell/index.html", (2 if lang == "ar" else 3)
+    t = C.UI[lang]
+    fs_json = json.dumps(FS, ensure_ascii=False)
+    if lang == "ar":
+        h1 = "الطرفية جوه التاب"
+        lead = ("تمرين طرفية حقيقي من غير تثبيت ولا سيرفر: نظام ملفات وهمي جوه المتصفح، والأوامر الحقيقية. "
+                "كل حاجة على جهازك، مفيش شبكة.")
+        mission = ("<strong>التمرين:</strong> فيه ملف مخفي جوه مجلد المشروع القديم، فيه الـflag. "
+                   "المشروع في <code>projects/old</code>، والملفات اللي بتبدأ بنقطة مش بتظهر في <code>ls</code> لوحدها.")
+        steps = ["اكتب <code>ls</code> وشوف فين انت.", "روح على المجلد: <code>cd projects/old</code>.",
+                 "شوف الملفات المخفية: <code>ls -a</code>.", "افتح الملف: <code>cat .todo</code>."]
+        hint_h = "مش عارف تبدأ؟"
+        hint = "اكتب <code>help</code> لكل الأوامر، و<code>man ls</code> لو نسيت أمر. الأوامر هنا مبسّطة عمدًا."
+        term_h = "الطرفية"
+        back = "→ المختبر"
+    else:
+        h1 = "A terminal in the tab"
+        lead = ("A real terminal exercise with nothing to install and no server: a fake filesystem inside your browser, "
+                "with the actual commands. Everything is local; there is no network.")
+        mission = ("<strong>The exercise:</strong> a hidden file in the old project folder holds the flag. "
+                   "The project is in <code>projects/old</code>, and files starting with a dot do not show up in plain <code>ls</code>.")
+        steps = ["Type <code>ls</code> to see where you are.", "Go to the folder: <code>cd projects/old</code>.",
+                 "Show hidden files: <code>ls -a</code>.", "Open the file: <code>cat .todo</code>."]
+        hint_h = "Stuck?"
+        hint = "Type <code>help</code> for every command, and <code>man ls</code> when you forget one. The commands are deliberately simplified."
+        term_h = "The terminal"
+        back = "→ Lab"
+
+    body = "\n".join([
+        '<p style="margin-top:20px"><a href="%s">%s</a></p>' % (rel("lab/index.html", lang, depth), back),
+        "<h1>%s</h1>" % h1,
+        '<p class="lead">%s</p>' % lead,
+        '<div class="rule"><p style="margin:0">%s</p></div>' % mission,
+        '<div class="card"><ol style="margin:0">%s</ol></div>' % "".join("<li>%s</li>" % x for x in steps),
+        "<h2>%s</h2>" % term_h,
+        '<div class="term" id="kod-term"><div class="term-scroll"><div class="term-body" data-term-body></div>'
+        '<div class="term-line"><span class="term-prompt" data-term-prompt></span> '
+        '<input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" '
+        'spellcheck="false" aria-label="command" dir="ltr"></div></div></div>',
+        '<script type="application/json" id="kod-fs">%s</script>' % fs_json,
+        '<p style="color:var(--dim);font-size:14px">%s</p>'
+        % ("مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل." if lang == "ar"
+           else "No command here leaves the browser. The system is entirely simulated."),
+        "<h2>%s</h2>" % hint_h,
+        '<div class="card"><p style="margin:0">%s</p></div>' % hint,
+    ])
+    title = ("الطرفية جوه التاب — كود وأمان" if lang == "ar" else "A terminal in the tab — Kod wa Aman")
+    desc = ("تمرين طرفية في المتصفح من غير تثبيت: نظام ملفات وهمي وأوامر لينكس حقيقية."
+            if lang == "ar" else
+            "A terminal exercise in your browser with nothing to install: a simulated filesystem and real Linux commands.")
+    js = '<script src="%s" defer></script>' % (("../" * depth) + "assets/shell.js")
+    return page_shell(lang, page, depth, "lab", title, desc, body, extra_scripts=js)
+
+
 def build_sitemap():
     pages = ["index.html", "learn/index.html", "lesson/linux-01/index.html", "challenges/index.html",
              "challenges/hidden-message/index.html", "challenges/open-door/index.html",
-             "challenges/log-trace/index.html", "lab/index.html", "world/index.html", "glossary/index.html",
+             "challenges/log-trace/index.html", "lab/index.html", "lab/shell/index.html", "world/index.html", "glossary/index.html",
              "community/index.html", "about/index.html"]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -1073,6 +1190,7 @@ def main():
             pages.append((pre + "challenges/%s/index.html" % c["slug"], build_challenge(lang, c)))
         pages.append((pre + "challenges/open-door/app.html", build_app(lang)))
         pages.append((pre + "lab/index.html", build_lab(lang)))
+        pages.append((pre + "lab/shell/index.html", build_shell(lang)))
         pages.append((pre + "world/index.html", build_world(lang)))
         pages.append((pre + "glossary/index.html", build_glossary(lang)))
         pages.append((pre + "community/index.html", build_community(lang)))

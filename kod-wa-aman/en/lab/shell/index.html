@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A terminal in the tab — Kod wa Aman</title>
+<meta name="description" content="A terminal exercise in your browser with nothing to install: a simulated filesystem and real Linux commands.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/en/lab/shell/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lab/shell/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lab/shell/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lab/shell/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A terminal in the tab — Kod wa Aman">
+<meta property="og:description" content="A terminal exercise in your browser with nothing to install: a simulated filesystem and real Linux commands.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/en/lab/shell/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../../en/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>Kod wa Aman</span></a>
+<a class="lang" href="../../../lab/shell/index.html" hreflang="ar" lang="ar">العربية</a>
+<nav class="main" aria-label="Home"><a href="../../../en/index.html">Home</a><a href="../../../en/learn/index.html">Path</a><a href="../../../en/challenges/index.html">Challenges</a><a href="../../../en/lab/index.html" class="on">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/glossary/index.html">Glossary</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../../en/lab/index.html">→ Lab</a></p>
+<h1>A terminal in the tab</h1>
+<p class="lead">A real terminal exercise with nothing to install and no server: a fake filesystem inside your browser, with the actual commands. Everything is local; there is no network.</p>
+<div class="rule"><p style="margin:0"><strong>The exercise:</strong> a hidden file in the old project folder holds the flag. The project is in <code>projects/old</code>, and files starting with a dot do not show up in plain <code>ls</code>.</p></div>
+<div class="card"><ol style="margin:0"><li>Type <code>ls</code> to see where you are.</li><li>Go to the folder: <code>cd projects/old</code>.</li><li>Show hidden files: <code>ls -a</code>.</li><li>Open the file: <code>cat .todo</code>.</li></ol></div>
+<h2>The terminal</h2>
+<div class="term" id="kod-term"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div>
+<script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"student": {"type": "dir", "children": {"notes.txt": {"type": "file", "content": "ملاحظاتي السريعة:\n- المشروع القديم لسه في projects/old.\n- مش كل الملفات بتظهر لوحدها.\n- لو نسيت أمر، man بيفكّرك."}, "projects": {"type": "dir", "children": {"readme.txt": {"type": "file", "content": "backup.sh بيشتغل كل يوم ٢ بالليل.\nلو غيّرت مسار النسخ، غيّره هنا كمان."}, "backup.sh": {"type": "file", "content": "#!/bin/bash\ntar -czf /home/student/backup.tgz /home/student/projects\necho \"done\""}, "old": {"type": "dir", "children": {".todo": {"type": "file", "content": "TODO: أشيل السكربت القديم ده.\nKOD{first_shell}\n"}}}}}}}}}, "etc": {"type": "dir", "children": {"passwd": {"type": "file", "content": "root:x:0:0:root:/root:/bin/bash\nstudent:x:1000:1000:student:/home/student:/bin/bash\n"}}}, "var": {"type": "dir", "children": {"log": {"type": "dir", "children": {"auth.log": {"type": "file", "content": "Dec 20 01:01:11 sshd[1123]: Accepted password for student from 203.0.113.11\nDec 20 01:02:02 sshd[1124]: Failed password for root from 203.0.113.77\nDec 20 01:02:09 sshd[1125]: Failed password for admin from 203.0.113.77\n"}}}}}}}</script>
+<p style="color:var(--dim);font-size:14px">No command here leaves the browser. The system is entirely simulated.</p>
+<h2>Stuck?</h2>
+<div class="card"><p style="margin:0">Type <code>help</code> for every command, and <code>man ls</code> when you forget one. The commands are deliberately simplified.</p></div>
+</main>
+<footer class="site"><div class="links"><a href="../../../en/learn/index.html">Path</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></div><div>© Gamal Ayman 2026 — everything here is educational and defensive. No target but your own lab.</div><div style="margin-top:6px;font-size:13px">Completely free · no sign-up · no ads</div></footer>
+<script src="../../../assets/app.js" defer></script>
+<script src="../../../assets/shell.js" defer></script>
+</body>
+</html>

@@ -174,3 +174,18 @@ footer.site .links a:hover{color:var(--txt)}
 .term .ex{color:var(--dim);font-size:15px}
 .term .ex strong{color:var(--acc)}
 .term.hide{display:none}
+
+/* in-tab terminal */
+.term{background:#080b0f;border:1px solid var(--line);border-radius:12px;margin:12px 0;
+  font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:14px}
+.term-scroll{max-height:56vh;overflow:auto;padding:12px 14px}
+.term-body{white-space:pre-wrap;word-break:break-word;line-height:1.65;unicode-bidi:plaintext}
+.term .line{color:#cfe0ee;unicode-bidi:plaintext}
+.term .line.cmd{color:#9aa9ba}
+.term .line.err{color:#ff8a8a}
+.term .line.ok{color:#6fe39a}
+.term-line{display:flex;gap:8px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.term-prompt{color:var(--acc);white-space:nowrap}
+.term-input{flex:1;min-width:120px;background:transparent;border:0;outline:0;color:#e8eef6;
+  font:inherit;padding:2px 0;caret-color:var(--acc2)}
+.term-input:focus-visible{outline:1px dashed var(--line);outline-offset:2px}

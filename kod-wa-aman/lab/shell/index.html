@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الطرفية جوه التاب — كود وأمان</title>
+<meta name="description" content="تمرين طرفية في المتصفح من غير تثبيت: نظام ملفات وهمي وأوامر لينكس حقيقية.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lab/shell/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lab/shell/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lab/shell/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lab/shell/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الطرفية جوه التاب — كود وأمان">
+<meta property="og:description" content="تمرين طرفية في المتصفح من غير تثبيت: نظام ملفات وهمي وأوامر لينكس حقيقية.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lab/shell/index.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
+<a class="lang" href="../../en/lab/shell/index.html" hreflang="en" lang="en">English</a>
+<nav class="main" aria-label="الرئيسية"><a href="../../index.html">الرئيسية</a><a href="../../learn/index.html">المسار</a><a href="../../challenges/index.html">التحديات</a><a href="../../lab/index.html" class="on">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../glossary/index.html">القاموس</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../lab/index.html">→ المختبر</a></p>
+<h1>الطرفية جوه التاب</h1>
+<p class="lead">تمرين طرفية حقيقي من غير تثبيت ولا سيرفر: نظام ملفات وهمي جوه المتصفح، والأوامر الحقيقية. كل حاجة على جهازك، مفيش شبكة.</p>
+<div class="rule"><p style="margin:0"><strong>التمرين:</strong> فيه ملف مخفي جوه مجلد المشروع القديم، فيه الـflag. المشروع في <code>projects/old</code>، والملفات اللي بتبدأ بنقطة مش بتظهر في <code>ls</code> لوحدها.</p></div>
+<div class="card"><ol style="margin:0"><li>اكتب <code>ls</code> وشوف فين انت.</li><li>روح على المجلد: <code>cd projects/old</code>.</li><li>شوف الملفات المخفية: <code>ls -a</code>.</li><li>افتح الملف: <code>cat .todo</code>.</li></ol></div>
+<h2>الطرفية</h2>
+<div class="term" id="kod-term"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div>
+<script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"student": {"type": "dir", "children": {"notes.txt": {"type": "file", "content": "ملاحظاتي السريعة:\n- المشروع القديم لسه في projects/old.\n- مش كل الملفات بتظهر لوحدها.\n- لو نسيت أمر، man بيفكّرك."}, "projects": {"type": "dir", "children": {"readme.txt": {"type": "file", "content": "backup.sh بيشتغل كل يوم ٢ بالليل.\nلو غيّرت مسار النسخ، غيّره هنا كمان."}, "backup.sh": {"type": "file", "content": "#!/bin/bash\ntar -czf /home/student/backup.tgz /home/student/projects\necho \"done\""}, "old": {"type": "dir", "children": {".todo": {"type": "file", "content": "TODO: أشيل السكربت القديم ده.\nKOD{first_shell}\n"}}}}}}}}}, "etc": {"type": "dir", "children": {"passwd": {"type": "file", "content": "root:x:0:0:root:/root:/bin/bash\nstudent:x:1000:1000:student:/home/student:/bin/bash\n"}}}, "var": {"type": "dir", "children": {"log": {"type": "dir", "children": {"auth.log": {"type": "file", "content": "Dec 20 01:01:11 sshd[1123]: Accepted password for student from 203.0.113.11\nDec 20 01:02:02 sshd[1124]: Failed password for root from 203.0.113.77\nDec 20 01:02:09 sshd[1125]: Failed password for admin from 203.0.113.77\n"}}}}}}}</script>
+<p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
+<h2>مش عارف تبدأ؟</h2>
+<div class="card"><p style="margin:0">اكتب <code>help</code> لكل الأوامر، و<code>man ls</code> لو نسيت أمر. الأوامر هنا مبسّطة عمدًا.</p></div>
+</main>
+<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. مفيش أي هدف غير مختبرك.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · مفيش تسجيل · مفيش إعلانات</div></footer>
+<script src="../../assets/app.js" defer></script>
+<script src="../../assets/shell.js" defer></script>
+</body>
+</html>

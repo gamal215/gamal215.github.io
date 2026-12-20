@@ -188,6 +188,7 @@ def build_home(lang):
     t = C.UI[lang]
     n_ready = len(C.READY)
     n_levels = len(C.LEVELS)
+    of_word = "من" if lang == "ar" else "of"
     levels = []
     for lvl in C.LEVELS:
         levels.append(
@@ -352,6 +353,7 @@ def build_home(lang):
 def build_learn(lang):
     page, depth = "learn/index.html", (1 if lang == "ar" else 2)
     t = C.UI[lang]
+    of_word = "من" if lang == "ar" else "of"
     blocks = []
     n = 0
     for li, lvl in enumerate(C.LEVELS):
@@ -385,15 +387,15 @@ def build_learn(lang):
             '<section data-levelblock>'
             '<div class="lvlhead"><h2>%s %s — %s</h2>'
             '<span class="badge">%s</span><span class="badge">%s</span></div>'
-            '<div class="progressline" data-levelbar="%d"><span>%s</span><div class="bar-track">'
-            '<div class="bar-fill"></div></div><span data-count>0 / %d</span></div>'
+            '<div class="progressline" data-levelbar="%d" data-of="%s"><span>%s</span><div class="bar-track">'
+            '<div class="bar-fill"></div></div><span data-count>0 %s %d</span></div>'
             '<p style="color:var(--dim);margin:6px 0 0">%s</p>%s'
             '<ul class="lessons">%s</ul></section>' % (
                 t["level_word"], lvl["num"] if lang == "ar" else lvl["num_en"],
                 esc(lvl["title"] if lang == "ar" else lvl["title_en"]),
                 lvl["badge"] if lang == "ar" else lvl["badge_en"],
                 t[lvl["diff"]],
-                li, t["progress"], ready_n,
+                li, of_word, t["progress"], of_word, ready_n,
                 esc(lvl["desc"] if lang == "ar" else lvl["desc_en"]),
                 ('<p class="coming">%s</p>' % (("%d دروس قادمة" % (len(lvl["episodes"]) - ready_n)) if lang == "ar"
                  else ("%d lessons coming" % (len(lvl["episodes"]) - ready_n)))) if len(lvl["episodes"]) - ready_n > 0 else "",
@@ -408,11 +410,11 @@ def build_learn(lang):
     body = "\n".join([
         "<h1>%s</h1>" % ("مسار التعلّم" if lang == "ar" else "The learning path"),
         '<p class="lead">%s</p>' % lead,
-        '<div class="card"><div class="progressline" data-totalbar><strong>%s</strong>'
+        '<div class="card"><div class="progressline" data-totalbar data-of="%s"><strong>%s</strong>'
         '<div class="bar-track"><div class="bar-fill"></div></div>'
-        "<span data-count>0 / %d</span></div>"
+        "<span data-count>0 %s %d</span></div>"
         '<p style="margin:6px 0 0;color:var(--dim);font-size:14px">%s</p></div>'
-        % (t["progress"], total, esc(t["continue_note"])),
+        % (of_word, t["progress"], of_word, total, esc(t["continue_note"])),
         '<div class="search"><div class="searchrow">'
         '<input type="search" data-search placeholder="%s" aria-label="%s">'
         '<span class="count"><b data-searchcount>%d</b> %s</span></div>'

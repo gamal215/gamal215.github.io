@@ -44,7 +44,7 @@
       var fill = bar.querySelector('.bar-fill');
       var label = bar.querySelector('[data-count]');
       if (fill) fill.style.width = (t ? Math.round(d * 100 / t) : 0) + '%';
-      if (label) label.textContent = d + ' / ' + t;
+      if (label) label.textContent = d + ' ' + (bar.getAttribute('data-of') || '/') + ' ' + t;
     });
 
     var all = document.querySelector('[data-totalbar]');
@@ -52,7 +52,7 @@
       var fill = all.querySelector('.bar-fill');
       var label = all.querySelector('[data-count]');
       if (fill) fill.style.width = (total ? Math.round(done * 100 / total) : 0) + '%';
-      if (label) label.textContent = done + ' / ' + total;
+      if (label) label.textContent = done + ' ' + (all.getAttribute('data-of') || '/') + ' ' + total;
     }
 
     /* lesson page toggle */

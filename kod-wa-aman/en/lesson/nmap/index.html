@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nmap and reading the results — Kod wa Aman</title>
+<meta name="description" content="Scan a machine in your lab and read the result.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/en/lesson/nmap/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/nmap/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/nmap/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/nmap/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="nmap and reading the results — Kod wa Aman">
+<meta property="og:description" content="Scan a machine in your lab and read the result.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/en/lesson/nmap/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../../en/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>Kod wa Aman</span></a>
+<a class="lang" href="../../../lesson/nmap/index.html" hreflang="ar" lang="ar">العربية</a>
+<nav class="main" aria-label="Home"><a href="../../../en/index.html">Home</a><a href="../../../en/learn/index.html" class="on">Path</a><a href="../../../en/challenges/index.html">Challenges</a><a href="../../../en/lab/index.html">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/glossary/index.html">Glossary</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../../en/learn/index.html">→ Path</a></p>
+<h1>nmap and reading the results</h1>
+<div class="lessonmeta"><span class="badge ready">Level 3 · lesson 26</span><span class="badge">⏱ 16–18 min</span></div>
+<div class="objectives"><h2>What you take from this lesson</h2><ul><li>Scan a machine in your lab and read the result.</li><li>Tell open from filtered.</li><li>Know which open port should not be open.</li></ul></div>
+<h2>Scanning your own machine</h2>
+<p><code dir="ltr" style="unicode-bidi:isolate">nmap</code> sends packets and reads the answers. The result is not "this machine is weak": it is a list of ports and states, and you decide which one is a problem.</p>
+<pre><code>nmap 192.168.56.20</code></pre>
+<p><code dir="ltr" style="unicode-bidi:isolate">open</code> means something is listening. <code dir="ltr" style="unicode-bidi:isolate">closed</code> means the machine answered and said nothing is there. <code dir="ltr" style="unicode-bidi:isolate">filtered</code> means something swallowed the answer (a firewall), which is information too.</p>
+<h2>The port that should not be there</h2>
+<p>22 for SSH and 80 for the web are expected. <code dir="ltr" style="unicode-bidi:isolate">8080</code> on an internal server is not: either an old app nobody remembers, or a back door. Both deserve a question.</p>
+<div class="rule"><p style="margin:0">Scanning without written permission is an offence under Egyptian law even with no damage. Test your own machine, or one you have permission for, and nothing else.</p></div>
+<table><tr><th>State</th><th>Meaning</th></tr><tr><td><code dir="ltr" style="unicode-bidi:isolate">open</code></td><td>something is listening</td></tr><tr><td><code dir="ltr" style="unicode-bidi:isolate">closed</code></td><td>no service</td></tr><tr><td><code dir="ltr" style="unicode-bidi:isolate">filtered</code></td><td>hidden by a firewall</td></tr></table>
+<h2>Exercise</h2>
+<div class="rule"><p style="margin:0">Scan <code dir="ltr" style="unicode-bidi:isolate">192.168.56.20</code>. One open port is a service you would not expect on that server. Type <code dir="ltr" style="unicode-bidi:isolate">check</code> and the port number.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="One more step" data-done-label="That is all the help">Need a hand?</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">nmap 192.168.56.20</code></li><li class="is-hidden">Look at the <code dir="ltr" style="unicode-bidi:isolate">open</code> ports</li><li class="is-hidden">The one that is not 22</li><li class="is-hidden"><code dir="ltr" style="unicode-bidi:isolate">check</code> and the port number</li></ol><p class="hintnote" data-help-note hidden>You look stuck, so here is the first step.</p></div>
+<div class="term" id="kod-term" data-user="learner"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"learner": {"type": "dir", "children": {}}}}}, "_nmap": {"192.168.56.20": [{"port": "22/tcp", "state": "open", "service": "ssh"}, {"port": "8080/tcp", "state": "open", "service": "http-proxy"}, {"port": "3306/tcp", "state": "filtered", "service": "mysql"}]}, "_check": "6c237681e70921603a306be9a1a5d9833fce5c1e268f52b1650970eaad0dce21"}</script>
+<p style="color:var(--dim);font-size:14px">No command here leaves the browser. The system is entirely simulated.</p>
+<div class="lessonnav"><a class="btn ghost small" href="../../../en/learn/index.html">Previous lesson</a><a class="btn ghost small" href="../../../en/lesson/wireshark/index.html">Next lesson: Wireshark on your network</a></div>
+</main>
+<footer class="site"><div class="links"><a href="../../../en/learn/index.html">Path</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></div><div>© Gamal Ayman 2026 — everything here is educational and defensive. No target but your own lab.</div><div style="margin-top:6px;font-size:13px">Completely free · no sign-up · no ads</div></footer>
+<script src="../../../assets/app.js" defer></script>
+<script src="../../../assets/shell.js" defer></script>
+</body>
+</html>

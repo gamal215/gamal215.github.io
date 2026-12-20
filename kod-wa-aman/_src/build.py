@@ -19,6 +19,7 @@ import glossary as G
 import lessons as LS
 import lessons2 as LS2
 import lessons3 as LS3
+import lessons4 as LS4
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.dirname(HERE)          # .../kod-wa-aman
@@ -1342,6 +1343,7 @@ def fs_grep(user):
 FS_TREES = {"vm": fs_vm, "terminal": fs_terminal, "users": fs_users, "packages": fs_packages, "grep": fs_grep}
 FS_TREES.update(LS2.TREES2)
 FS_TREES.update(LS3.TREES3)
+FS_TREES.update(LS4.TREES4)
 
 
 def build_lesson_ex(lang, L):
@@ -1459,7 +1461,7 @@ def main():
         pages.append((pre + "index.html", build_home(lang)))
         pages.append((pre + "learn/index.html", build_learn(lang)))
         pages.append((pre + "lesson/linux-01/index.html", build_lesson(lang)))
-        for L in LS.LESSONS + LS2.LESSONS2 + LS3.LESSONS3:
+        for L in LS.LESSONS + LS2.LESSONS2 + LS3.LESSONS3 + LS4.LESSONS4:
             pages.append((pre + "lesson/%s/index.html" % L["slug"], build_lesson_ex(lang, L)))
         pages.append((pre + "challenges/index.html", build_challenges(lang)))
         for c in C.CHALLENGES:

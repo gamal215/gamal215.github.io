@@ -246,6 +246,14 @@ READY = {
     (2, 5): "auth",
     (2, 6): "phishing",
     (2, 7): "gpg",
+    (3, 0): "kali",
+    (3, 1): "lab",
+    (3, 2): "osint",
+    (3, 3): "nmap",
+    (3, 4): "wireshark",
+    (3, 5): "owasp",
+    (3, 6): "metasploit",
+    (3, 7): "social",
 }
 
 CHALLENGES = [

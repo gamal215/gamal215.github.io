@@ -401,7 +401,8 @@
     curl: function (args) {
       var url = args.filter(function (a) { return a.charAt(0) !== '-'; })[0];
       if (!url) return out(T.usage + 'curl -I <url>', 'err');
-      var h = (FS._http || {})[url];
+      var key = url.indexOf('://') === -1 ? 'http://' + url : url;
+      var h = (FS._http || {})[key];
       out('HTTP/1.1 ' + (h ? h.status : '200 OK'));
       out('server: ' + (h ? h.server : 'nginx'));
       out('content-type: text/html; charset=UTF-8');
@@ -513,16 +514,18 @@
 
   COMMANDS.dig = function (args) {
     var names = FS._dns || {};
-    var host = args.filter(function (a) { return a.charAt(0) !== '+' && a.charAt(0) !== '@'; })[0];
+    var host = args.filter(function (a) { return a.charAt(0) !== '+' && a.charAt(0) !== '@' && a.charAt(0) !== '-'; })[0];
     if (!host) return out(T.usage + 'dig <name>', 'err');
-    var rec = names[host];
+    var reverse = args.indexOf('-x') !== -1;
+    var rec = names[(reverse ? 'PTR:' : '') + host];
     var short = args.indexOf('+short') !== -1;
     if (!rec) return out(';; status: NXDOMAIN');
     if (short) return out(rec.ip);
     out(';; ->>HEADER<<- opcode: QUERY, status: NOERROR');
     out('');
     out(';; ANSWER SECTION:');
-    out(host + '.\t\t' + (rec.ttl || 300) + '\tIN\t' + (rec.type || 'A') + '\t' + rec.ip);
+    if (reverse) out(host + '.in-addr.arpa.\t' + (rec.ttl || 300) + '\tIN\tPTR\t' + rec.ip + '.');
+    else out(host + '.\t\t' + (rec.ttl || 300) + '\tIN\t' + (rec.type || 'A') + '\t' + rec.ip);
   };
 
   COMMANDS.ufw = function (args) {
@@ -597,6 +600,55 @@
 
   COMMANDS.id = function () {
     out('uid=1000(' + user + ') gid=1000(' + user + ') groups=1000(' + user + '),27(sudo)');
+  };
+
+
+  COMMANDS.which = function (args) {
+    var have = FS._bin || [];
+    var name = args[0];
+    if (!name) return out(T.usage + 'which <command>', 'err');
+    if (have.indexOf(name) === -1) return out('');
+    out('/usr/bin/' + name);
+  };
+
+  COMMANDS.nmap = function (args) {
+    var hosts = FS._nmap || {};
+    var flags = args.filter(function (a) { return a.charAt(0) === '-'; });
+    var target = args.filter(function (a) { return a.charAt(0) !== '-'; })[0];
+    if (!target) return out(T.usage + 'nmap <target>', 'err');
+    if (flags.indexOf('-sn') !== -1) {
+      out('Nmap scan report for 192.168.56.1');
+      out('Host is up (0.0021s latency).');
+      var me = (FS._net || {}).addr;
+      if (me) {
+        out('Nmap scan report for ' + me.split('/')[0]);
+        out('Host is up (0.00042s latency).');
+      }
+      Object.keys(hosts).forEach(function (h) {
+        out('Nmap scan report for ' + h);
+        out('Host is up (0.0013s latency).');
+      });
+      out('Nmap done: ' + (Object.keys(hosts).length + ((FS._net || {}).addr ? 2 : 1)) + ' IP addresses (all up) scanned in 1.42 seconds');
+      return;
+    }
+    var rec = hosts[target];
+    if (!rec) {
+      out('Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn');
+      return;
+    }
+    out('Nmap scan report for ' + target);
+    out('Host is up (0.0014s latency).');
+    out('Not shown: 996 closed tcp ports (reset)');
+    out('PORT     STATE SERVICE');
+    rec.forEach(function (p) {
+      out(padEnd(p.port, 9) + padEnd(p.state, 9) + p.service);
+    });
+  };
+
+  COMMANDS.tcpdump = function (args) {
+    var lines = FS._pcap || [];
+    if (!lines.length) return out(T.usage + 'tcpdump -r <file>', 'err');
+    lines.forEach(function (l) { out(l); });
   };
 
   Object.keys(EXTRA).forEach(function (k) { if (EXTRA[k]) COMMANDS[k] = EXTRA[k]; });

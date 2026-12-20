@@ -50,11 +50,13 @@
   }
   function resolve(arg) {
     if (!arg) return cwd.slice();
+    var isHome = arg === '~' || arg.indexOf('~/') === 0;
+    if (isHome) arg = arg.slice(1) || '/';
     var parts;
-    if (arg === '~') parts = ['home', user];
+    if (isHome) parts = ['home', user];
     else if (arg.charAt(0) === '/') parts = [];
     else parts = cwd.slice();
-    var seg = (arg === '~' ? [] : arg.split('/'));
+    var seg = arg.split('/');
     for (var i = 0; i < seg.length; i++) {
       var s = seg[i];
       if (!s || s === '.') continue;
@@ -109,10 +111,16 @@
     clear: function () { lines = []; render(); },
     cd: function (args) {
       var target = args[0] || '~';
+      if (target === '-') {
+        if (!prevCwd) return out(T.notfound + '-', 'err');
+        var back = cwd.slice(); cwd = prevCwd; prevCwd = back;
+        return out(pathOf(cwd));
+      }
       var p = resolve(target);
       var n = node(p);
       if (!n) return out(T.notfound + target, 'err');
       if (n.type !== 'dir') return out(T.notdir + target, 'err');
+      if (pathOf(p) !== pathOf(cwd)) prevCwd = cwd.slice();
       cwd = p;
     },
     ls: function (args) {
@@ -149,12 +157,14 @@
     },
     sha256sum: function (args) {
       if (!args[0]) return out(T.usage + 'sha256sum <file>', 'err');
-      var n = node(resolve(args[0]));
-      if (!n || n.type !== 'file') return out(T.notfound + args[0], 'err');
-      crypto.subtle.digest('SHA-256', new TextEncoder().encode(n.content)).then(function (d) {
-        var hex = Array.prototype.map.call(new Uint8Array(d), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-        out(hex + '  ' + args[0]);
-        render();
+      args.forEach(function (f) {
+        var n = node(resolve(f));
+        if (!n || n.type !== 'file') return out(T.notfound + f, 'err');
+        crypto.subtle.digest('SHA-256', new TextEncoder().encode(n.content)).then(function (d) {
+          var hex = Array.prototype.map.call(new Uint8Array(d), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+          out(hex + '  ' + f);
+          render();
+        });
       });
     },
     grep: function (args) {
@@ -208,6 +218,7 @@
   };
 
   var solved = false;
+  var prevCwd = null;
 
   var fails = 0;
 
@@ -216,8 +227,28 @@
     if (fails === 3 || (fails > 3 && (fails - 3) % 2 === 0)) revealStep(true);
   }
 
+  function expand(parts) {
+    var res = [];
+    parts.forEach(function (p) {
+      if (p.indexOf('*') === -1 && p.indexOf('?') === -1) { res.push(p); return; }
+      var slash = p.lastIndexOf('/');
+      var dirPart = slash >= 0 ? (p.slice(0, slash) || '/') : '';
+      var pat = slash >= 0 ? p.slice(slash + 1) : p;
+      var d = node(resolve(dirPart || '.'));
+      if (!d || !d.children) { res.push(p); return; }
+      var rx = new RegExp('^' + pat.replace(/[.+^${}()|[\]\\]/g, '\\$&')
+        .replace(/\*/g, '.*').replace(/\?/g, '.') + '$');
+      var hits = Object.keys(d.children).filter(function (n) {
+        return n.charAt(0) !== '.' && rx.test(n);
+      }).sort();
+      if (!hits.length) { res.push(p); return; }
+      hits.forEach(function (n) { res.push(dirPart ? dirPart.replace(/\/$/, '') + '/' + n : n); });
+    });
+    return res;
+  }
+
   function run(cmdline) {
-    var parts = cmdline.trim().split(/\s+/);
+    var parts = expand(cmdline.trim().split(/\s+/));
     var cmd = parts.shift();
     if (!cmd) return;
     out(user + '@kod:$ ' + cmdline, 'cmd');

@@ -6,6 +6,7 @@
 
 Output is plain HTML/CSS/JS, no build step at runtime, no dependencies.
 """
+import hashlib
 import html
 import json
 import os
@@ -15,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content as C
 import world as W
 import glossary as G
+import lessons as LS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.dirname(HERE)          # .../kod-wa-aman
@@ -155,8 +157,8 @@ def lessons_json(lang, depth):
             items.append({
                 "id": lid,
                 "title": ep[0] if lang == "ar" else ep[1],
-                "href": rel("lesson/linux-01/index.html", lang, depth) if ep[4] else "",
-                "ready": 1 if ep[4] else 0,
+                "href": rel("lesson/%s/index.html" % C.READY[(li, ei)], lang, depth) if (li, ei) in C.READY else "",
+                "ready": 1 if (li, ei) in C.READY else 0,
             })
     return '<script type="application/json" id="kod-lessons">%s</script>' % json.dumps(items, ensure_ascii=False)
 
@@ -338,10 +340,11 @@ def build_learn(lang):
             lid = "l%d-%d" % (li, ei + 1)
             title = ep[0] if lang == "ar" else ep[1]
             mins = ep[2] if lang == "ar" else ep[3]
-            ready = ep[4]
+            slug = C.READY.get((li, ei))
+            ready = bool(slug)
             num = ("%d" % n)
             if ready:
-                inner = ('<a href="%s">%s</a>' % (rel("lesson/linux-01/index.html", lang, depth), esc(title)))
+                inner = ('<a href="%s">%s</a>' % (rel("lesson/%s/index.html" % slug, lang, depth), esc(title)))
                 state = ('<span class="badge ready" data-state data-done-label="%s" data-todo-label="%s" '
                          'data-todo-class="ready">%s</span>'
                          % (t["done_label"], t["ready"], t["ready"]))
@@ -1227,8 +1230,157 @@ def build_shell(lang, key="hidden"):
     return page_shell(lang, page, depth, "lab", title, desc, body, extra_scripts=js)
 
 
+# ------------------------------------------------------------------ in-tab terminal (shared)
+def term_markup(user, data, check=None):
+    payload = dict(data)
+    if check:
+        c = check.strip()
+        if len(c) == 64 and all(ch in "0123456789abcdef" for ch in c):
+            payload["_check"] = c
+        else:
+            payload["_check"] = hashlib.sha256(c.encode("utf-8")).hexdigest()
+    fs_json = json.dumps(payload, ensure_ascii=False)
+    return ("".join([
+        ('<div class="term" id="kod-term" data-user="%s"><div class="term-scroll"><div class="term-body" data-term-body></div>'
+         '<div class="term-line"><span class="term-prompt" data-term-prompt></span> '
+         '<input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" '
+         'spellcheck="false" aria-label="command" dir="ltr"></div></div></div>') % user,
+        '<script type="application/json" id="kod-fs">%s</script>' % fs_json,
+    ]))
+
+
+def _pf(text, perm="-rw-r--r--"):
+    return {"type": "file", "content": text, "perm": perm}
+
+
+def fs_vm(user):
+    return _d({
+        "home": _d({user: _d({
+            "Downloads": _d({
+                "SHA256SUMS": _pf("4e2c8a3d1f0b9a7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c  ubuntu-24.04-desktop-amd64.iso\n"),
+                "ubuntu.iso": _pf("ISO-DATA ubuntu-24.04-desktop-amd64"),
+                "ubuntu.iso.part": _pf("ISO-DATA ubuntu-24.04-desktop-amd64-truncated"),
+            }),
+        })})})
+
+
+def fs_terminal(user):
+    return _d({
+        "home": _d({user: _d({
+            "notes.txt": _pf("المسار: work/2024/logs\n(المسار نسبي من هنا.)"),
+            "work": _d({"2024": _d({"logs": _d({
+                "flag.txt": _pf("KOD{paths_are_places}")})})}),
+        })})})
+
+
+def fs_users(user):
+    return _d({
+        "srv": _d({"share": _d({
+            "public.txt": _pf("ملاحظات الفريق. مفيش حاجة سرية هنا.", "-rw-r--r--"),
+            "report.txt": _pf("تقرير الشهر. للقراية بس.", "-rw-r-----"),
+            "notes.txt": _pf("KOD{world_writable}", "-rwxrwxrwx"),
+        })}),
+        "home": _d({user: _d({})}),
+    })
+
+
+def fs_packages(user):
+    return _d({
+        "var": _d({"log": _d({"apt": _d({
+            "history.log": _pf(
+                "Start-Date: 2026-12-18  06:12:01\n"
+                "Commandline: apt upgrade\n"
+                "Upgrade: curl:amd64 (8.5.0, 8.6.0)\n"
+                "End-Date: 2026-12-18  06:12:44\n\n"
+                "Start-Date: 2026-12-19  06:12:02\n"
+                "Commandline: apt upgrade\n"
+                "Upgrade: openssl:amd64 (3.0.13, 3.0.14)\n"
+                "Note: openssl held back, kept at 3.0.13 (dependency conflict)\n"
+                "End-Date: 2026-12-19  06:12:31\n")})})}),
+        "etc": _d({"apt": _d({"sources.list": _pf("deb http://archive.ubuntu.com/ubuntu noble main restricted")})}),
+        "home": _d({user: _d({})}),
+    })
+
+
+def fs_grep(user):
+    lines = ["Dec 20 01:01:11 sshd[1123]: Accepted password for " + user + " from 203.0.113.11"]
+    for i in range(7):
+        lines.append("Dec 20 01:0%d:%02d sshd[%d]: Failed password for root from 203.0.113.77" % (2 + (i % 3), 10 + i, 1200 + i))
+    for i in range(4):
+        lines.append("Dec 20 02:1%d:00 sshd[%d]: Failed password for admin from 198.51.100.%d" % (i, 1300 + i, 20 + i))
+    lines.append("Dec 20 03:00:00 sshd[1400]: Accepted password for " + user + " from 203.0.113.11")
+    return _d({"var": _d({"log": _d({"auth.log": _pf("\n".join(lines) + "\n")})}),
+               "home": _d({user: _d({})})})
+
+
+FS_TREES = {"vm": fs_vm, "terminal": fs_terminal, "users": fs_users, "packages": fs_packages, "grep": fs_grep}
+
+
+def build_lesson_ex(lang, L):
+    slug = L["slug"]
+    page, depth = "lesson/%s/index.html" % slug, (2 if lang == "ar" else 3)
+    user = "متدرب" if lang == "ar" else "learner"
+    T = L[lang]
+    ex = T["exercise"]
+
+    objs = "".join("<li>%s</li>" % esc(o) for o in T["objectives"])
+    parts = []
+    for kind, val in T["sections"]:
+        if kind == "pre":
+            parts.append("<pre><code>%s</code></pre>" % val)
+        elif kind == "p":
+            parts.append("<p>%s</p>" % val)
+        elif kind == "h2":
+            parts.append("<h2>%s</h2>" % val)
+        elif kind == "note":
+            parts.append('<div class="rule"><p style="margin:0">%s</p></div>' % val)
+        elif kind == "ol":
+            parts.append("<ol>%s</ol>" % "".join("<li>%s</li>" % i for i in val))
+        elif kind == "table":
+            head_row = "".join("<th>%s</th>" % esc(c) for c in val[0])
+            rows = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % c for c in r) for r in val[1:])
+            parts.append("<table><tr>%s</tr>%s</table>" % (head_row, rows))
+
+    steps = "".join('<li class="is-hidden">%s</li>' % x for x in ex["steps"])
+    have_next = T.get("next_slug") in ("linux-01", "vm", "terminal", "users", "packages", "grep")
+    next_href = rel("lesson/%s/index.html" % T["next_slug"], lang, depth) if have_next else ""
+
+    body = "\n".join([
+        '<p style="margin-top:20px"><a href="%s">%s</a></p>' % (rel("learn/index.html", lang, depth), C.UI[lang]["back_path"]),
+        "<h1>%s</h1>" % esc(T["title"]),
+        '<div class="lessonmeta"><span class="badge ready">%s %s</span><span class="badge">⏱ %s</span></div>'
+        % (C.UI[lang]["level_word"], L["num"] if lang == "ar" else L["num_en"], esc(L["time"] if lang == "ar" else L["time_en"])),
+        '<div class="objectives"><h2>%s</h2><ul>%s</ul></div>'
+        % ("هتطلع من الحلقة إيه" if lang == "ar" else "What you take from this lesson", objs),
+        "\n".join(parts),
+        "<h2>%s</h2>" % ("التمرين" if lang == "ar" else "Exercise"),
+        '<div class="rule"><p style="margin:0">%s</p></div>' % ex["mission"],
+        '<div class="helpbox">'
+        '<button class="btn ghost small" type="button" data-help-btn data-next-label="%s" data-done-label="%s">%s</button>'
+        '<ol class="helpsteps" data-help-steps>%s</ol>'
+        '<p class="hintnote" data-help-note hidden>%s</p></div>' % (
+            ("خطوة كمان" if lang == "ar" else "One more step"),
+            ("دي كل المساعدة" if lang == "ar" else "That is all the help"),
+            ("محتاج مساعدة؟" if lang == "ar" else "Need a hand?"),
+            steps,
+            ("بان إنك محتاج مساعدة، ففتحتلك أول خطوة." if lang == "ar"
+             else "You look stuck, so here is the first step.")),
+        term_markup(user, FS_TREES[slug](user), ex["flag"]),
+        '<p style="color:var(--dim);font-size:14px">%s</p>'
+        % ("مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل." if lang == "ar"
+           else "No command here leaves the browser. The system is entirely simulated."),
+        '<div class="lessonnav">'
+        '<a class="btn ghost small" href="%s">%s</a>%s</div>' % (
+            rel("learn/index.html", lang, depth), C.UI[lang]["prev_lesson"],
+            ('<a class="btn ghost small" href="%s">%s: %s</a>' % (next_href, C.UI[lang]["next_lesson"], esc(T["next"]))) if next_href else ""),
+    ])
+    title = ("%s — كود وأمان" % T["title"]) if lang == "ar" else ("%s — Kod wa Aman" % T["title"])
+    js = '<script src="%s" defer></script>' % (("../" * depth) + "assets/shell.js")
+    return page_shell(lang, page, depth, "learn", title, T["objectives"][0], body, extra_scripts=js)
+
+
 def build_sitemap():
-    pages = ["index.html", "learn/index.html", "lesson/linux-01/index.html", "challenges/index.html",
+    pages = ["index.html", "learn/index.html", "lesson/linux-01/index.html", "lesson/vm/index.html", "lesson/terminal/index.html", "lesson/users/index.html", "lesson/packages/index.html", "lesson/grep/index.html", "challenges/index.html",
              "challenges/hidden-message/index.html", "challenges/open-door/index.html",
              "challenges/log-trace/index.html", "lab/index.html", "lab/shell/index.html", "lab/shell/search/index.html", "world/index.html", "glossary/index.html",
              "community/index.html", "about/index.html"]
@@ -1274,6 +1426,8 @@ def main():
         pages.append((pre + "index.html", build_home(lang)))
         pages.append((pre + "learn/index.html", build_learn(lang)))
         pages.append((pre + "lesson/linux-01/index.html", build_lesson(lang)))
+        for L in LS.LESSONS:
+            pages.append((pre + "lesson/%s/index.html" % L["slug"], build_lesson_ex(lang, L)))
         pages.append((pre + "challenges/index.html", build_challenges(lang)))
         for c in C.CHALLENGES:
             pages.append((pre + "challenges/%s/index.html" % c["slug"], build_challenge(lang, c)))

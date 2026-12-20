@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الملفات والنصوص: grep والأنابيب — كود وأمان</title>
+<meta name="description" content="تلاقي سطر واحد جوه ملف فيه ألف سطر، من غير ما تفتحه كله.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/grep/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الملفات والنصوص: grep والأنابيب — كود وأمان">
+<meta property="og:description" content="تلاقي سطر واحد جوه ملف فيه ألف سطر، من غير ما تفتحه كله.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
+<a class="lang" href="../../en/lesson/grep/index.html" hreflang="en" lang="en">English</a>
+<nav class="main" aria-label="الرئيسية"><a href="../../index.html">الرئيسية</a><a href="../../learn/index.html" class="on">المسار</a><a href="../../challenges/index.html">التحديات</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../glossary/index.html">القاموس</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
+<h1>الملفات والنصوص: grep والأنابيب</h1>
+<div class="lessonmeta"><span class="badge ready">المستوى ٦</span><span class="badge">⏱ ١٤ دقيقة</span></div>
+<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تلاقي سطر واحد جوه ملف فيه ألف سطر، من غير ما تفتحه كله.</li><li>تعدّ وتفلتر وتجمّع بأوامر قصيرة متوصّلة.</li><li>تعرف إمتى الأنبوب &lt;code&gt;|&lt;/code&gt; أحسن من ملف وسيط.</li></ul></div>
+<h2>grep: أداة التحقيق الأولى</h2>
+<p>كل حاجة على لينكس نص: سجلات، إعدادات، كود. <code>grep</code> بيدوّر على نمط جوه النص وبيطبع السطور اللي فيها.</p>
+<pre><code>grep Failed /var/log/auth.log      # السطور اللي فيها Failed
+grep -i failed /var/log/auth.log   # من غير ما تفرّق بين حروف كبيرة وصغيرة
+grep -c Failed /var/log/auth.log   # عدد السطور
+grep -v Accepted /var/log/auth.log # السطور اللي مفيهاش Accepted</code></pre>
+<h2>الأنبوب |</h2>
+<p>الأنبوب بياخد مخرجات أمر ويحطها مدخل لأمر تاني، من غير ملف في النص. ده اللي بيخلّي أوامر صغيرة تعمل شغل كبير.</p>
+<pre><code>grep Failed /var/log/auth.log | wc -l        # عدد المحاولات الفاشلة
+grep Failed /var/log/auth.log | sort | uniq -c  # كل IP اتكرر كام مرة
+last | head                                       # آخر تسجيلات الدخول</code></pre>
+<h2>أوامر صغيرة تستاهل تحفظها</h2>
+<table><tr><th>الأمر</th><th>بيعمل إيه</th></tr><tr><td>wc -l</td><td>يعدّ السطور</td></tr><tr><td>sort</td><td>يرتّب</td></tr><tr><td>uniq -c</td><td>يجمّع المتكرر ويعدّه</td></tr><tr><td>head / tail</td><td>أول أو آخر عشر سطور</td></tr><tr><td>cut -d: -f1</td><td>ياخد أول عمود قبل النقطتين</td></tr></table>
+<h2>أول سؤال في أي حادثة</h2>
+<p>«مين حاول يدخل، وكام مرة؟» الجواب على السؤال ده في سطرين:</p>
+<pre><code>grep -c 'Failed password' /var/log/auth.log
+grep 'Failed password' /var/log/auth.log | awk '{print $NF}' | sort | uniq -c | sort -rn</code></pre>
+<div class="rule"><p style="margin:0">السجلات بتتلف وتتقص (<code>logrotate</code>)، فمفيش سجل بيرجع للبداية. لو بتبني تحقيق، انسخ الملفات قبل ما تتمسح.</p></div>
+<h2>التمرين</h2>
+<div class="rule"><p style="margin:0">جوّه <code>/var/log/auth.log</code> فيه محاولات دخول فاشلة من عناوين كتير. اعرف <strong>عدد</strong> المحاولات الفاشلة لعنوان <code>203.0.113.77</code> بالظبط، وبعدها اكتب <code>check</code> والرقم.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">محتاج مساعدة؟</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code>grep 203.0.113.77 /var/log/auth.log</code></li><li class="is-hidden">استخدم <code>grep -c</code> مع كلمة Failed</li><li class="is-hidden">الرقم هو الجواب</li><li class="is-hidden"><code>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"var": {"type": "dir", "children": {"log": {"type": "dir", "children": {"auth.log": {"type": "file", "content": "Dec 20 01:01:11 sshd[1123]: Accepted password for متدرب from 203.0.113.11\nDec 20 01:02:10 sshd[1200]: Failed password for root from 203.0.113.77\nDec 20 01:03:11 sshd[1201]: Failed password for root from 203.0.113.77\nDec 20 01:04:12 sshd[1202]: Failed password for root from 203.0.113.77\nDec 20 01:02:13 sshd[1203]: Failed password for root from 203.0.113.77\nDec 20 01:03:14 sshd[1204]: Failed password for root from 203.0.113.77\nDec 20 01:04:15 sshd[1205]: Failed password for root from 203.0.113.77\nDec 20 01:02:16 sshd[1206]: Failed password for root from 203.0.113.77\nDec 20 02:10:00 sshd[1300]: Failed password for admin from 198.51.100.20\nDec 20 02:11:00 sshd[1301]: Failed password for admin from 198.51.100.21\nDec 20 02:12:00 sshd[1302]: Failed password for admin from 198.51.100.22\nDec 20 02:13:00 sshd[1303]: Failed password for admin from 198.51.100.23\nDec 20 03:00:00 sshd[1400]: Accepted password for متدرب from 203.0.113.11\n", "perm": "-rw-r--r--"}}}}}, "home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_check": "9365b4ebac27c657cf8ab2cfb4b4457b18a81485a63539b89bd374578ed40807"}</script>
+<p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
+<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a></div>
+</main>
+<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. مفيش أي هدف غير مختبرك.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · مفيش تسجيل · مفيش إعلانات</div></footer>
+<script src="../../assets/app.js" defer></script>
+<script src="../../assets/shell.js" defer></script>
+</body>
+</html>

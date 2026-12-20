@@ -31,6 +31,56 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/linux-01/index.html"/>
   </url>
   <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/vm/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/vm/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/vm/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/vm/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/vm/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/vm/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/terminal/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/terminal/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/terminal/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/terminal/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/terminal/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/terminal/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/users/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/users/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/users/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/users/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/users/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/users/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/packages/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/packages/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/packages/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/packages/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/packages/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/packages/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/grep/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html"/>
+  </url>
+  <url>
+    <loc>https://gamal215.github.io/kod-wa-aman/en/lesson/grep/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/grep/index.html"/>
+  </url>
+  <url>
     <loc>https://gamal215.github.io/kod-wa-aman/challenges/index.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/challenges/index.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/challenges/index.html"/>

@@ -221,6 +221,16 @@ LEVELS = [
     },
 ]
 
+# (level index, episode index) -> lesson slug, for episodes that have a page
+READY = {
+    (0, 0): "linux-01",
+    (0, 1): "vm",
+    (0, 2): "terminal",
+    (0, 3): "users",
+    (0, 4): "packages",
+    (1, 0): "grep",
+}
+
 CHALLENGES = [
     {
         "slug": "hidden-message", "tag": "forensics",

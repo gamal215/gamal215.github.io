@@ -82,14 +82,14 @@
     return names.map(function (x) {
       var c = n.children[x];
       var size = c.type === 'file' ? String(c.content.length) : '4096';
-      var perm = c.type === 'dir' ? 'drwxr-xr-x' : '-rw-r--r--';
+      var perm = c.perm || (c.type === 'dir' ? 'drwxr-xr-x' : '-rw-r--r--');
       return perm + '  student  student  ' + size.padStart(5) + '  ' + x;
     });
   }
 
   var COMMANDS = {
     help: function () {
-      out('pwd · ls [-a] [-l] · cd <dir> · cat <file> · grep <pattern> <file> · find <name> · head <file> · wc -l <file> · man <command> · whoami · echo · clear · check <flag>');
+      out('pwd · ls [-a] [-l] · cd <dir> · cat <file> · grep [-c] <pattern> <file> · find <name> · head <file> · wc -l <file> · sha256sum <file> · man <command> · whoami · echo · clear · check <flag>');
       out(T.hint);
     },
     pwd: function () { out(pathOf(cwd)); },
@@ -147,12 +147,25 @@
       if (!n || n.type !== 'file') return out(T.notfound + f, 'err');
       out(String(n.content.split('\n').length) + '  ' + f);
     },
+    sha256sum: function (args) {
+      if (!args[0]) return out(T.usage + 'sha256sum <file>', 'err');
+      var n = node(resolve(args[0]));
+      if (!n || n.type !== 'file') return out(T.notfound + args[0], 'err');
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(n.content)).then(function (d) {
+        var hex = Array.prototype.map.call(new Uint8Array(d), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        out(hex + '  ' + args[0]);
+        render();
+      });
+    },
     grep: function (args) {
-      if (args.length < 2) return out(T.usage + 'grep <pattern> <file>', 'err');
+      var countOnly = args.indexOf('-c') !== -1;
+      args = args.filter(function (a) { return a.charAt(0) !== '-'; });
+      if (args.length < 2) return out(T.usage + 'grep [-c] <pattern> <file>', 'err');
       var pat = args[0], f = args[1];
       var n = node(resolve(f));
       if (!n || n.type !== 'file') return out(T.notfound + f, 'err');
       var hits = n.content.split('\n').filter(function (l) { return l.indexOf(pat) !== -1; });
+      if (countOnly) return out(String(hits.length));
       if (!hits.length) return out('');
       hits.forEach(function (l) { out(l); });
     },

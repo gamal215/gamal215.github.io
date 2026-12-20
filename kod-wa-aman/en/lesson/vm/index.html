@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installing Ubuntu in a virtual machine — Kod wa Aman</title>
+<meta name="description" content="Download an Ubuntu image and verify its checksum before you open it.">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/en/lesson/vm/index.html">
+<link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/vm/index.html">
+<link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/vm/index.html">
+<link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/vm/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Installing Ubuntu in a virtual machine — Kod wa Aman">
+<meta property="og:description" content="Download an Ubuntu image and verify its checksum before you open it.">
+<meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/en/lesson/vm/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="bar">
+<a class="brand" href="../../../en/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>Kod wa Aman</span></a>
+<a class="lang" href="../../../lesson/vm/index.html" hreflang="ar" lang="ar">العربية</a>
+<nav class="main" aria-label="Home"><a href="../../../en/index.html">Home</a><a href="../../../en/learn/index.html" class="on">Path</a><a href="../../../en/challenges/index.html">Challenges</a><a href="../../../en/lab/index.html">Lab</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/glossary/index.html">Glossary</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<p style="margin-top:20px"><a href="../../../en/learn/index.html">→ Path</a></p>
+<h1>Installing Ubuntu in a virtual machine</h1>
+<div class="lessonmeta"><span class="badge ready">Level 2</span><span class="badge">⏱ 10–12 min</span></div>
+<div class="objectives"><h2>What you take from this lesson</h2><ul><li>Download an Ubuntu image and verify its checksum before you open it.</li><li>Create a virtual machine in VirtualBox on an isolated network.</li><li>Take a snapshot, and roll back when something breaks.</li></ul></div>
+<h2>Why a virtual machine and not a normal install</h2>
+<p>A virtual machine is a file on your computer. If you break something inside it, you delete it and build another in minutes, with no risk to your real system. It is where every exercise in this path happens.</p>
+<h2>1) Download the image and check it</h2>
+<p>Download Ubuntu Desktop LTS from the official site. The site publishes a <code>SHA256</code> checksum; if the file downloaded badly or was tampered with, the checksum will not match. The check takes a second:</p>
+<pre><code>cd ~/Downloads
+sha256sum ubuntu-24.04-desktop-amd64.iso</code></pre>
+<p>Compare the output with the checksum on Ubuntu's site, character by character. If they differ, delete the file and download again. Do not open it.</p>
+<h2>2) Create the virtual machine</h2>
+<ol><li>Download and install VirtualBox.</li><li>New → name Ubuntu → type Linux → version Ubuntu (64-bit).</li><li>4 GB of memory and a 25 GB dynamically allocated disk.</li><li>Settings → Storage → attach the ISO to the optical drive.</li><li>Settings → Network → <strong>Host-only Adapter</strong>. This keeps the machine off your real network.</li></ol>
+<h2>3) The first snapshot</h2>
+<p>When the install finishes, shut the machine down and take a snapshot called <code>clean-install</code>. From then on, any experiment that breaks something is one second away from being undone.</p>
+<h2>4) Confirm where you are</h2>
+<pre><code>lsb_release -a   # which Ubuntu release
+uname -r         # kernel version
+df -h /          # disk space</code></pre>
+<div class="rule"><p style="margin:0">If the checksum does not match, do not open the file — even inside a virtual machine. A modified image can exploit a flaw in the archive tool or the ISO parser.</p></div>
+<h2>Exercise</h2>
+<div class="rule"><p style="margin:0">Inside the terminal there is a <code>Downloads</code> folder holding <code>ubuntu.iso</code> and <code>ubuntu.iso.part</code>, plus a <code>SHA256SUMS</code> file with the real checksum. Work out which file matches, then type <code>check</code> and the right name.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="One more step" data-done-label="That is all the help">Need a hand?</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code>cd Downloads</code></li><li class="is-hidden"><code>ls</code></li><li class="is-hidden"><code>cat SHA256SUMS</code></li><li class="is-hidden"><code>sha256sum ubuntu.iso</code></li><li class="is-hidden">Compare, then <code>check ubuntu.iso</code></li></ol><p class="hintnote" data-help-note hidden>You look stuck, so here is the first step.</p></div>
+<div class="term" id="kod-term" data-user="learner"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"learner": {"type": "dir", "children": {"Downloads": {"type": "dir", "children": {"SHA256SUMS": {"type": "file", "content": "4e2c8a3d1f0b9a7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c  ubuntu-24.04-desktop-amd64.iso\n", "perm": "-rw-r--r--"}, "ubuntu.iso": {"type": "file", "content": "ISO-DATA ubuntu-24.04-desktop-amd64", "perm": "-rw-r--r--"}, "ubuntu.iso.part": {"type": "file", "content": "ISO-DATA ubuntu-24.04-desktop-amd64-truncated", "perm": "-rw-r--r--"}}}}}}}}, "_check": "9f251818c3e988124f81eb62717e01661ce9bf88ac226e04633213c494160d21"}</script>
+<p style="color:var(--dim);font-size:14px">No command here leaves the browser. The system is entirely simulated.</p>
+<div class="lessonnav"><a class="btn ghost small" href="../../../en/learn/index.html">Previous lesson</a><a class="btn ghost small" href="../../../en/lesson/terminal/index.html">Next lesson: Your first terminal: paths and core commands</a></div>
+</main>
+<footer class="site"><div class="links"><a href="../../../en/learn/index.html">Path</a><a href="../../../en/world/index.html">Security world</a><a href="../../../en/community/index.html">Community</a><a href="../../../en/about/index.html">About</a></div><div>© Gamal Ayman 2026 — everything here is educational and defensive. No target but your own lab.</div><div style="margin-top:6px;font-size:13px">Completely free · no sign-up · no ads</div></footer>
+<script src="../../../assets/app.js" defer></script>
+<script src="../../../assets/shell.js" defer></script>
+</body>
+</html>

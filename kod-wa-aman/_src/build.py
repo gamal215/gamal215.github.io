@@ -1396,7 +1396,7 @@ def build_shell(lang, key="hidden"):
          'spellcheck="false" aria-label="command" dir="ltr"></div></div></div>') % user,
         '<script type="application/json" id="kod-fs">%s</script>' % fs_json,
         '<p style="color:var(--dim);font-size:14px">%s</p>'
-        % ("مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل." if lang == "ar"
+        % ("لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل." if lang == "ar"
            else "No command here leaves the browser. The system is entirely simulated."),
         '<p><a class="btn ghost small" href="%s">%s</a></p>'
         % (rel(EXERCISES[other]["path"], lang, depth), T["next"]),
@@ -1571,7 +1571,7 @@ def build_lesson_ex(lang, L):
              else "You look stuck, so here is the first step.")),
         term_markup(user, FS_TREES[slug](user), ex["flag"]),
         '<p style="color:var(--dim);font-size:14px">%s</p>'
-        % ("مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل." if lang == "ar"
+        % ("لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل." if lang == "ar"
            else "No command here leaves the browser. The system is entirely simulated."),
         '<div class="lessonnav">'
         '<a class="btn ghost small" href="%s">%s</a>%s</div>' % (
@@ -1613,7 +1613,17 @@ def build_robots():
     return "User-agent: *\nAllow: /\nDisallow: /kod-wa-aman/_src/\nSitemap: %ssitemap.xml\n" % BASE
 
 
+AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def normalize_digits(text):
+    """Latin digits everywhere on the site: it is a technical site with ports,
+    versions and command output, so one numeral system, not two."""
+    return text.translate(AR_DIGITS)
+
+
 def write(path, text):
+    text = normalize_digits(text)
     full = os.path.join(SITE_DIR, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إدارة الحزم والتحديث — كود وأمان</title>
-<meta name="description" content="تفرّق بين &lt;code&gt;update&lt;/code&gt; و&lt;code&gt;upgrade&lt;/code&gt; — فرق بيوقّع ناس كتير.">
+<meta name="description" content="تفرّق بين &lt;code&gt;update&lt;/code&gt; و&lt;code&gt;upgrade&lt;/code&gt; — فرق يوقع كثيرين.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/packages/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/packages/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/packages/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="إدارة الحزم والتحديث — كود وأمان">
-<meta property="og:description" content="تفرّق بين &lt;code&gt;update&lt;/code&gt; و&lt;code&gt;upgrade&lt;/code&gt; — فرق بيوقّع ناس كتير.">
+<meta property="og:description" content="تفرّق بين &lt;code&gt;update&lt;/code&gt; و&lt;code&gt;upgrade&lt;/code&gt; — فرق يوقع كثيرين.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/packages/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -30,32 +30,32 @@
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>إدارة الحزم والتحديث</h1>
-<div class="lessonmeta"><span class="badge ready">المستوى ٠ · الحلقة ٥</span><span class="badge">⏱ ١٠ دقايق</span></div>
-<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تفرّق بين &lt;code&gt;update&lt;/code&gt; و&lt;code&gt;upgrade&lt;/code&gt; — فرق بيوقّع ناس كتير.</li><li>تثبّت برنامج وتشيله وتشوف إصداره.</li><li>تقرا سجل التحديثات وتعرف إيه اللي اتأجّل وليه.</li></ul></div>
-<h2>update مش upgrade</h2>
-<p><code dir='ltr' style='unicode-bidi:isolate'>apt update</code> بيقرا قايمة البرامج من السيرفرات ويحدّث <strong>القايمة</strong> بس. <code dir='ltr' style='unicode-bidi:isolate'>apt upgrade</code> هو اللي بينزّل التحديثات فعلاً. واحد بيقولك إيه المتاح، والتاني بيثبّته.</p>
+<div class="lessonmeta"><span class="badge ready">المستوى 0 · الحلقة 5</span><span class="badge">⏱ 10 دقايق</span></div>
+<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تفرّق بين &lt;code&gt;update&lt;/code&gt; و&lt;code&gt;upgrade&lt;/code&gt; — فرق يوقع كثيرين.</li><li>تثبّت برنامجًا وتحذفه وتعرض إصداره.</li><li>تقرأ سجل التحديثات وتعرف ما تأجّل ولماذا.</li></ul></div>
+<h2>update ليس upgrade</h2>
+<p><code dir='ltr' style='unicode-bidi:isolate'>apt update</code> يقرأ قائمة البرامج من السيرفرات ويحدّث <strong>القائمة</strong> فقط. أما <code dir='ltr' style='unicode-bidi:isolate'>apt upgrade</code> فهو الذي ينزّل التحديثات فعلًا: الأول يخبرك بما هو متاح، والثاني يثبّته.</p>
 <pre><code>sudo apt update
 apt list --upgradable
 sudo apt upgrade</code></pre>
-<h2>تثبيت وشيل</h2>
+<h2>التثبيت والحذف</h2>
 <pre><code>sudo apt install curl
 curl --version
 sudo apt remove curl</code></pre>
-<h2>مين مثبّت إيه</h2>
+<h2>ما المثبَّت على الجهاز</h2>
 <pre><code>dpkg -l | grep openssh
 apt show openssh-client</code></pre>
 <h2>السجل</h2>
-<p>كل عملية apt بتتكتب في <code dir='ltr' style='unicode-bidi:isolate'>/var/log/apt/history.log</code>. ده أول مكان تبص فيه لو حزمة اتكسرت أو اتشالت من غير ما تعرف.</p>
-<div class="rule"><p style="margin:0">الحزمة اللي بتفضل «held back» معناها إن فيها تحديث بس مش هيتثبّت لوحده، عادةً عشان تعارض مع حزمة تانية. متجبرهاش بـ<code dir='ltr' style='unicode-bidi:isolate'>--force</code> قبل ما تقرا السبب.</p></div>
+<p>كل عملية apt تُكتب في <code dir='ltr' style='unicode-bidi:isolate'>/var/log/apt/history.log</code>. وهو أول موضع تنظر فيه إن تعطّلت حزمة أو حُذفت دون أن تعرف.</p>
+<div class="rule"><p style="margin:0">الحزمة التي تبقى «held back» فيها تحديث لكنه لا يُثبَّت تلقائيًا، غالبًا لتعارض مع حزمة أخرى. لا تُجبرها بـ<code dir='ltr' style='unicode-bidi:isolate'>--force</code> قبل قراءة السبب.</p></div>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">فيه سجل تحديثات في <code dir='ltr' style='unicode-bidi:isolate'>/var/log/apt/history.log</code>، وفيه حزمة واحدة اتأجل تحديثها. لاقي اسمها بـ<code dir='ltr' style='unicode-bidi:isolate'>grep</code>، وبعدها اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والاسم.</p></div>
+<div class="rule"><p style="margin:0">في <code dir='ltr' style='unicode-bidi:isolate'>/var/log/apt/history.log</code> سجل تحديثات، وفيه حزمة واحدة تأجّل تحديثها. اعثر على اسمها بـ<code dir='ltr' style='unicode-bidi:isolate'>grep</code>، ثم اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والاسم.</p></div>
 
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cd /var/log/apt</code> وبعدها <code dir='ltr' style='unicode-bidi:isolate'>grep -i held history.log</code></li><li class="is-hidden">خد اسم الحزمة زي ما هو مكتوب</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والاسم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cd /var/log/apt</code> ثم <code dir='ltr' style='unicode-bidi:isolate'>grep -i held history.log</code></li><li class="is-hidden">خُذ اسم الحزمة كما هو مكتوب</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والاسم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"var": {"type": "dir", "children": {"log": {"type": "dir", "children": {"apt": {"type": "dir", "children": {"history.log": {"type": "file", "content": "Start-Date: 2026-12-18  06:12:01\nCommandline: apt upgrade\nUpgrade: curl:amd64 (8.5.0, 8.6.0)\nEnd-Date: 2026-12-18  06:12:44\n\nStart-Date: 2026-12-19  06:12:02\nCommandline: apt upgrade\nUpgrade: openssl:amd64 (3.0.13, 3.0.14)\nNote: openssl held back, kept at 3.0.13 (dependency conflict)\nEnd-Date: 2026-12-19  06:12:31\n", "perm": "-rw-r--r--"}}}}}}}, "etc": {"type": "dir", "children": {"apt": {"type": "dir", "children": {"sources.list": {"type": "file", "content": "deb http://archive.ubuntu.com/ubuntu noble main restricted", "perm": "-rw-r--r--"}}}}}, "home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_pkgs": [{"name": "openssh-client", "version": "9.6p1-3ubuntu13", "desc": "secure shell client"}, {"name": "openssh-server", "version": "9.6p1-3ubuntu13", "desc": "secure shell server"}, {"name": "curl", "version": "8.5.0-2ubuntu10", "desc": "command line tool for transferring data"}, {"name": "openssl", "version": "3.0.13-0ubuntu3", "desc": "Secure Sockets Layer toolkit"}, {"name": "vim", "version": "9.1.0016-1", "desc": "Vi IMproved - enhanced vi editor"}], "_upgradable": ["curl/noble-updates 8.6.0-1 amd64 [upgradable from: 8.5.0-2ubuntu10]", "openssl/noble-updates 3.0.14-1 amd64 [upgradable from: 3.0.13-0ubuntu3]"], "_check": "41ffca929b95c49690ab8815d1d1a134a5bcdd86bde407c0f46b90eabf556b05"}</script>
-<p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
+<p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/grep/index.html">الحلقة الجاية: الملفات والنصوص: grep والأنابيب</a></div>
 </main>
-<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
+<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>
 <script src="../../assets/shell.js" defer></script>
 </body>

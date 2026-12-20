@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الطرفية أول مرة: المسارات والأوامر الأساسية — كود وأمان</title>
-<meta name="description" content="تعرف انت فين بأمر واحد، وتتنقل بالمسارات المطلقة والنسبية.">
+<title>الطرفية للمرة الأولى: المسارات والأوامر الأساسية — كود وأمان</title>
+<meta name="description" content="تعرف موضعك بأمر واحد، وتتنقّل بالمسارات المطلقة والنسبية.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/terminal/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/terminal/index.html">
 <link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/terminal/index.html">
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/terminal/index.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="الطرفية أول مرة: المسارات والأوامر الأساسية — كود وأمان">
-<meta property="og:description" content="تعرف انت فين بأمر واحد، وتتنقل بالمسارات المطلقة والنسبية.">
+<meta property="og:title" content="الطرفية للمرة الأولى: المسارات والأوامر الأساسية — كود وأمان">
+<meta property="og:description" content="تعرف موضعك بأمر واحد، وتتنقّل بالمسارات المطلقة والنسبية.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/terminal/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -29,36 +29,36 @@
 </div></header>
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
-<h1>الطرفية أول مرة: المسارات والأوامر الأساسية</h1>
-<div class="lessonmeta"><span class="badge ready">المستوى ٠ · الحلقة ٣</span><span class="badge">⏱ ١٢ دقيقة</span></div>
-<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تعرف انت فين بأمر واحد، وتتنقل بالمسارات المطلقة والنسبية.</li><li>تفرّق بين الملف المخفي والعادي، وتشوف تفاصيل أي ملف.</li><li>تقرا مخرجات الأوامر بدل ما تحفظها.</li></ul></div>
-<h2>الطرفية مش scary — هي مكان</h2>
-<p>الطرفية بتوريك مجلد واحد في المرة، اسمه <strong>المجلد الحالي</strong>. كل أمر بتكتبه بيشتغل من جوه المجلد ده. أول حاجة تعملها دايمًا: تعرف انت فين.</p>
+<h1>الطرفية للمرة الأولى: المسارات والأوامر الأساسية</h1>
+<div class="lessonmeta"><span class="badge ready">المستوى 0 · الحلقة 3</span><span class="badge">⏱ 12 دقيقة</span></div>
+<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تعرف موضعك بأمر واحد، وتتنقّل بالمسارات المطلقة والنسبية.</li><li>تفرّق بين الملف المخفي والعادي، وتعرض تفاصيل أي ملف.</li><li>تقرأ مخرجات الأوامر بدلًا من حفظها.</li></ul></div>
+<h2>الطرفية مكان، وليست شيئًا مخيفًا</h2>
+<p>تعرض الطرفية مجلدًا واحدًا في المرة، هو <strong>المجلد الحالي</strong>. وكل أمر تكتبه يعمل من داخله. وأول ما تفعله دائمًا: تعرف موضعك.</p>
 <pre><code>pwd
 ls
 ls -la</code></pre>
 <h2>المسار المطلق والنسبي</h2>
-<p>المسار المطلق بيبدأ من <code dir='ltr' style='unicode-bidi:isolate'>/</code> زي <code dir='ltr' style='unicode-bidi:isolate'>/var/log</code>. النسبي بيبدأ من اللي انت واقف فيه: <code dir='ltr' style='unicode-bidi:isolate'>logs</code> أو <code dir='ltr' style='unicode-bidi:isolate'>../etc</code>. و<code dir='ltr' style='unicode-bidi:isolate'>~</code> معناها مجلد بيتك.</p>
+<p>المسار المطلق يبدأ من <code dir='ltr' style='unicode-bidi:isolate'>/</code> مثل <code dir='ltr' style='unicode-bidi:isolate'>/var/log</code>. والنسبي يبدأ من موضعك الحالي: <code dir='ltr' style='unicode-bidi:isolate'>logs</code> أو <code dir='ltr' style='unicode-bidi:isolate'>../etc</code>. و<code dir='ltr' style='unicode-bidi:isolate'>~</code> تعني مجلدك الرئيسي.</p>
 <pre><code>cd work
 cd ~
 cd ..
 cd -</code></pre>
 <h2>الملفات المخفية</h2>
-<p>أي ملف اسمه بيبدأ بنقطة مش بيظهر في <code dir='ltr' style='unicode-bidi:isolate'>ls</code> لوحده — زي <code dir='ltr' style='unicode-bidi:isolate'>.bashrc</code>. ده مش مخفي بمعنى «سري»، ده بس تنظيم: ملفات إعدادات مش عايزينها تزحم القايمة.</p>
-<h2>اقرا المخرجات</h2>
+<p>أي ملف يبدأ اسمه بنقطة لا يظهر في <code dir='ltr' style='unicode-bidi:isolate'>ls</code> وحده، مثل <code dir='ltr' style='unicode-bidi:isolate'>.bashrc</code>. وليس مخفيًا بمعنى «سري»، بل تنظيمًا: ملفات إعداد لا نريدها أن تزدحم بها القائمة.</p>
+<h2>اقرأ المخرجات</h2>
 <pre><code>ls -l
 file notes.txt
 wc -l notes.txt</code></pre>
-<div class="rule"><p style="margin:0">لو الأمر طلع «No such file or directory»، ده مش خطأ فيك — ده النظام بيقولك المسار مش موجود. راجع الحروف الكبيرة والصغيرة: لينكس بيفرّق بينهم.</p></div>
+<div class="rule"><p style="margin:0">إن ظهرت «No such file or directory» فليس خطأ منك، بل النظام يخبرك أن المسار غير موجود. راجع الحروف الكبيرة والصغيرة: لينكس يفرّق بينها.</p></div>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">فيه ملف في البيت اسمه <code dir='ltr' style='unicode-bidi:isolate'>notes.txt</code> فيه مسار نسبي لمكان الـflag. امشي على المسار ده بأمر <code dir='ltr' style='unicode-bidi:isolate'>cd</code>، افتح الملف اللي فيه، وبعدها اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والـflag.</p></div>
+<div class="rule"><p style="margin:0">في مجلدك الرئيسي ملف اسمه <code dir='ltr' style='unicode-bidi:isolate'>notes.txt</code> يحمل مسارًا نسبيًا إلى موضع الـflag. اتّبع المسار بأمر <code dir='ltr' style='unicode-bidi:isolate'>cd</code>، وافتح الملف الذي ينتهي إليه، ثم اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والـflag.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l1-pwd">جرّبه في المختبر</a></p>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ls</code> و<code dir='ltr' style='unicode-bidi:isolate'>cat notes.txt</code></li><li class="is-hidden">اقرا المسار اللي جوّاه</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cd</code> على المسار خطوة خطوة</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat</code> الملف الأخير، وبعدها <code dir='ltr' style='unicode-bidi:isolate'>check</code></li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ls</code> و<code dir='ltr' style='unicode-bidi:isolate'>cat notes.txt</code></li><li class="is-hidden">اقرأ المسار الذي فيه</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cd</code> على المسار خطوة بخطوة</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat</code> الملف الأخير، ثم <code dir='ltr' style='unicode-bidi:isolate'>check</code></li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"notes.txt": {"type": "file", "content": "المسار: work/2024/logs\n(المسار نسبي من هنا.)", "perm": "-rw-r--r--"}, "work": {"type": "dir", "children": {"2024": {"type": "dir", "children": {"logs": {"type": "dir", "children": {"flag.txt": {"type": "file", "content": "KOD{paths_are_places}", "perm": "-rw-r--r--"}}}}}}}}}}}}, "_check": "513f581f19829d6c96d344c4b3fcf2c25e59e2f9839c56ea1fffc22e6c23348e"}</script>
-<p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
+<p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/users/index.html">الحلقة الجاية: المستخدمون والصلاحيات وsudo</a></div>
 </main>
-<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
+<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>
 <script src="../../assets/shell.js" defer></script>
 </body>

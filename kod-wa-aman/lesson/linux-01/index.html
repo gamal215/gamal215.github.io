@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>إيه هو لينكس وليه السيرفرات كلها بيه — كود وأمان</title>
-<meta name="description" content="تفرّق بين النواة والنظام والتوزيعة من غير حفظ.">
+<title>ما هو لينكس ولماذا تعمل به كل السيرفرات — كود وأمان</title>
+<meta name="description" content="تفرّق بين النواة والنظام والتوزيعة دون حفظ.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/linux-01/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/linux-01/index.html">
 <link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/linux-01/index.html">
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/linux-01/index.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="إيه هو لينكس وليه السيرفرات كلها بيه — كود وأمان">
-<meta property="og:description" content="تفرّق بين النواة والنظام والتوزيعة من غير حفظ.">
+<meta property="og:title" content="ما هو لينكس ولماذا تعمل به كل السيرفرات — كود وأمان">
+<meta property="og:description" content="تفرّق بين النواة والنظام والتوزيعة دون حفظ.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/linux-01/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -29,31 +29,31 @@
 </div></header>
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
-<h1>إيه هو لينكس وليه السيرفرات كلها بيه</h1>
-<div class="lessonmeta"><span class="badge ready">المستوى ٠ · الحلقة ١</span><span class="badge">⏱ ١٠–١٢ دقيقة</span></div>
-<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تفرّق بين النواة والنظام والتوزيعة من غير حفظ.</li><li>تعرف ليه السيرفرات بتختار لينكس، وإيه اللي ده معناه لك.</li><li>تشغّل ٥ أوامر على أي لينكس وتفهم اللي طالع منها.</li></ul></div>
-<div class="card" style="text-align:center;color:var(--dim)">مكان الفيديو — بيتحط هنا لما الحلقة تتنشر.</div>
+<h1>ما هو لينكس ولماذا تعمل به كل السيرفرات</h1>
+<div class="lessonmeta"><span class="badge ready">المستوى 0 · الحلقة 1</span><span class="badge">⏱ 10–12 دقيقة</span></div>
+<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تفرّق بين النواة والنظام والتوزيعة دون حفظ.</li><li>تعرف لماذا تختار السيرفرات لينكس، وما معنى ذلك لك.</li><li>تشغّل خمسة أوامر على أي لينكس وتفهم ما يظهر منها.</li></ul></div>
+<div class="card" style="text-align:center;color:var(--dim)">مكان الفيديو — يوضع هنا عند نشر الحلقة.</div>
 <h2>الخلاصة في سطرين</h2>
-<p>لينكس مش برنامج واحد، ده <strong>نظام تشغيل</strong> مبني على نواة اسمها Linux، ومعاه أدوات مفتوحة المصدر. أكتر من ٩٠٪ من السيرفرات اللي بتشغّل النت بتشتغل بيه، وكل أندرويد في الدنيا جوّاه نواة لينكس.</p>
-<h2>ليه كل السيرفرات بيه</h2>
-<ol><li><strong>مجاني ومفتوح.</strong> مفيش ترخيص تدفعه على كل سيرفر.</li><li><strong>بيشتغل على أي حاجة.</strong> من راوتر صغير لسيرفر ضخم.</li><li><strong>ثابت من غير ما تقفله.</strong> السيرفر بيشتغل شهور من غير إعادة تشغيل.</li><li><strong>الطرفية.</strong> كل حاجة بتتعمل بأمر مكتوب، فبتتكرر وتتأتمت.</li></ol>
-<h2>كلام هتسمعه كتير</h2>
-<table><tr><th>الكلمة</th><th>معناها ببساطة</th></tr><tr><td>Kernel</td><td>قلب النظام: بيكلّم العتاد ويوزّع الذاكرة والعمليات.</td></tr><tr><td>Distro</td><td>توزيعة: لينكس + أدوات + طريقة تثبيت. زي أوبنتو وكالي.</td></tr><tr><td>Shell</td><td>البرنامج اللي بتكتب فيه الأوامر (bash مثلًا).</td></tr><tr><td>Terminal</td><td>الشاشة اللي جواها بتكلّم الـshell.</td></tr><tr><td>Root</td><td>المستخدم الأعلى صلاحية في النظام.</td></tr></table>
-<h2>جرّب دلوقتي</h2>
-<p>لو عندك لينكس أو WSL، اكتب الأوامر دي واحد واحد وشوف النتيجة:</p>
+<p>لينكس ليس برنامجًا واحدًا، بل <strong>نظام تشغيل</strong> مبني على نواة اسمها Linux، ومعه أدوات مفتوحة المصدر. أكثر من 90٪ من السيرفرات التي تشغّل الإنترنت تعمل به، وفي كل جهاز أندرويد نواة لينكس.</p>
+<h2>لماذا تعمل به كل السيرفرات</h2>
+<ol><li><strong>مجاني ومفتوح.</strong> لا ترخيص تدفعه على كل سيرفر.</li><li><strong>يعمل على أي شيء.</strong> من راوتر صغير إلى سيرفر ضخم.</li><li><strong>ثابت دون إيقاف.</strong> السيرفر يعمل شهورًا دون إعادة تشغيل.</li><li><strong>الطرفية.</strong> كل شيء بأمر مكتوب، فيتكرر ويُؤتمت.</li></ol>
+<h2>كلمات ستسمعها كثيرًا</h2>
+<table><tr><th>الكلمة</th><th>معناها باختصار</th></tr><tr><td>Kernel</td><td>قلب النظام: يخاطب العتاد ويوزّع الذاكرة والعمليات.</td></tr><tr><td>Distro</td><td>توزيعة: لينكس + أدوات + طريقة تثبيت، مثل أوبنتو وكالي.</td></tr><tr><td>Shell</td><td>البرنامج الذي تكتب فيه الأوامر (bash مثلًا).</td></tr><tr><td>Terminal</td><td>الشاشة التي تخاطب الـshell من خلالها.</td></tr><tr><td>Root</td><td>المستخدم الأعلى صلاحية في النظام.</td></tr></table>
+<h2>جرّب الآن</h2>
+<p>إن كان لديك لينكس أو WSL، اكتب هذه الأوامر واحدًا واحدًا وانظر إلى النتيجة:</p>
 <pre><code>whoami
 uname -a
 uptime
 df -h
 free -h</code></pre>
 <h2>التمرين</h2>
-<div class="card"><ol style="margin:0"><li>اكتب الأمر <code dir='ltr' style='unicode-bidi:isolate'>whoami</code> — إيه اللي طلع؟ وليه مش <code dir='ltr' style='unicode-bidi:isolate'>root</code>؟</li><li>اكتب <code dir='ltr' style='unicode-bidi:isolate'>uptime</code> — الجهاز شغّال من كام يوم؟</li><li>اكتب <code dir='ltr' style='unicode-bidi:isolate'>df -h</code> — أنهي قسم (partition) فيه مساحة أقل، وليه ده مهم؟</li></ol></div>
-<h2>الحلقة الجاية</h2>
+<div class="card"><ol style="margin:0"><li>اكتب الأمر <code dir='ltr' style='unicode-bidi:isolate'>whoami</code> — ما الذي ظهر؟ ولماذا ليس <code dir='ltr' style='unicode-bidi:isolate'>root</code>؟</li><li>اكتب <code dir='ltr' style='unicode-bidi:isolate'>uptime</code> — منذ كم يوم يعمل الجهاز؟</li><li>اكتب <code dir='ltr' style='unicode-bidi:isolate'>df -h</code> — أي قسم (partition) مساحته أقل، ولماذا يهم ذلك؟</li></ol></div>
+<h2>الحلقة التالية</h2>
 <p>تنزيل أوبنتو على جهاز وهمي — أول خطوة عملية.</p>
-<div class="donebtn"><button class="btn" type="button" data-donebtn="l0-1" aria-pressed="false" data-off-label="علّم إنك خلصت الحلقة" data-on-label="خلصتها ✓ (دوس تاني لو عايز تشيلها)">علّم إنك خلصت الحلقة</button><span style="color:var(--dim);font-size:14px">التقدّم بيتحفظ على جهازك انت بس. مفيش تسجيل ومفيش إيميل.</span></div>
+<div class="donebtn"><button class="btn" type="button" data-donebtn="l0-1" aria-pressed="false" data-off-label="علّم الحلقة كمكتملة" data-on-label="أنجزتها ✓ (اضغط مرة أخرى للإلغاء)">علّم الحلقة كمكتملة</button><span style="color:var(--dim);font-size:14px">يُحفظ التقدّم على جهازك فقط. بلا تسجيل وبلا بريد إلكتروني.</span></div>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small is-disabled" href="#" aria-disabled="true">الحلقة الجاية</a></div>
 </main>
-<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
+<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>
 
 </body>

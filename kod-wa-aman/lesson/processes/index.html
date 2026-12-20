@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>العمليات: مين شغّال، وإزاي توقفه — كود وأمان</title>
-<meta name="description" content="تشوف كل اللي شغّال على الجهاز، وتلاقي العملية اللي بتاكل المعالج.">
+<meta name="description" content="ترى كل ما يعمل على الجهاز، وتعثر على العملية التي تستهلك المعالج.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/processes/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/processes/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/processes/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="العمليات: مين شغّال، وإزاي توقفه — كود وأمان">
-<meta property="og:description" content="تشوف كل اللي شغّال على الجهاز، وتلاقي العملية اللي بتاكل المعالج.">
+<meta property="og:description" content="ترى كل ما يعمل على الجهاز، وتعثر على العملية التي تستهلك المعالج.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/processes/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -30,33 +30,33 @@
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>العمليات: مين شغّال، وإزاي توقفه</h1>
-<div class="lessonmeta"><span class="badge ready">المستوى ١ · الحلقة ٧</span><span class="badge">⏱ ١٢–١٤ دقيقة</span></div>
-<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تشوف كل اللي شغّال على الجهاز، وتلاقي العملية اللي بتاكل المعالج.</li><li>تعرف الـPID وتستخدمه في kill.</li><li>تشوف خدمة systemd وتوقفها وتشغّلها.</li></ul></div>
+<div class="lessonmeta"><span class="badge ready">المستوى 1 · الحلقة 7</span><span class="badge">⏱ 12–14 دقيقة</span></div>
+<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>ترى كل ما يعمل على الجهاز، وتعثر على العملية التي تستهلك المعالج.</li><li>تعرف الـPID وتستخدمه في kill.</li><li>ترى خدمة systemd وتوقفها وتشغّلها.</li></ul></div>
 <h2>كل حاجة شغالة اسمها عملية</h2>
-<p>أي برنامج بيشتغل على لينكس بيبقى <strong>عملية</strong> ليها رقم اسمه <code dir='ltr' style='unicode-bidi:isolate'>PID</code>. الرقم ده هو اللي بتستخدمه عشان توقفها أو تتابعها.</p>
+<p>أي برنامج يعمل على لينكس يصبح <strong>عملية</strong> لها رقم اسمه <code dir='ltr' style='unicode-bidi:isolate'>PID</code>. وهذا الرقم هو ما تستخدمه لإيقافها أو متابعتها.</p>
 <pre><code>ps
 ps aux</code></pre>
 <p><code dir='ltr' style='unicode-bidi:isolate'>ps</code> لوحده بيوريك عملياتك في الطرفية دي. <code dir='ltr' style='unicode-bidi:isolate'>ps aux</code> بيوريك كل حاجة على الجهاز: صاحبها، والـPID، ونسبة المعالج، ونسبة الذاكرة، والأمر.</p>
-<h2>العملية اللي بتاكل الجهاز</h2>
-<p>لو الجهاز بقى تقيل، أول حاجة تبص عليها هي عمود <code dir='ltr' style='unicode-bidi:isolate'>%CPU</code>. عملية واحدة بـ ٩٨٪ معناها إن فيه حاجة بتشغّل المعالج كله — تعدين عملات، أو سكربت وقع في لوب.</p>
+<h2>العملية التي تستهلك الجهاز</h2>
+<p>إذا صار الجهاز بطيئًا، فأول ما تنظر إليه هو عمود <code dir='ltr' style='unicode-bidi:isolate'>%CPU</code>. عملية واحدة بـ 98٪ تعني أن شيئًا يشغّل المعالج كله: تعدين عملات، أو سكربت وقع في حلقة.</p>
 <pre><code>ps aux
 kill 4417</code></pre>
-<div class="rule"><p style="margin:0">قبل ما تقتل أي عملية، اتأكد إنها مش حاجة محتاجها. <code dir='ltr' style='unicode-bidi:isolate'>kill</code> بتبعت إشارة إغلاق نظيفة؛ العملية بتاخد وقتها وتقفل ملفاتها. لو مش راضية، فيه <code dir='ltr' style='unicode-bidi:isolate'>kill -9</code> — بس دي بتقطعها من غير ما تقفل حاجة.</p></div>
+<div class="rule"><p style="margin:0">قبل إيقاف أي عملية تأكّد أنها ليست شيئًا تحتاجه. <code dir='ltr' style='unicode-bidi:isolate'>kill</code> ترسل إشارة إغلاق نظيفة، فتأخذ العملية وقتها وتغلق ملفاتها. وإن رفضت، فثمة <code dir='ltr' style='unicode-bidi:isolate'>kill -9</code>، لكنها تقطعها دون إغلاق شيء.</p></div>
 <h2>الخدمات: systemd</h2>
-<p>الخدمات اللي بتقوم مع الجهاز وبتفضل شغالة (ssh، nginx، cron) مش بتتشغّل بإيدك — systemd هو اللي بيديرها.</p>
+<p>الخدمات التي تقوم مع الجهاز وتبقى عاملة (ssh، nginx، cron) لا تشغّلها بيدك، بل systemd هو الذي يديرها.</p>
 <pre><code>systemctl status ssh
 systemctl restart ssh</code></pre>
-<p><code dir='ltr' style='unicode-bidi:isolate'>status</code> بيقولك شغالة ولا واقفة ومن امتى. <code dir='ltr' style='unicode-bidi:isolate'>restart</code> بيقفلها ويشغّلها تاني — ده اللي بتعمله بعد ما تعدّل إعدادات خدمة.</p>
+<p><code dir='ltr' style='unicode-bidi:isolate'>status</code> يخبرك أهي عاملة أم متوقفة ومنذ متى. و<code dir='ltr' style='unicode-bidi:isolate'>restart</code> يغلقها ويشغّلها من جديد، وهو ما تفعله بعد تعديل إعدادات خدمة.</p>
 <table><tr><th>الأمر</th><th>بيعمل إيه</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ps aux</code></td><td>كل العمليات وتفاصيلها</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>kill PID</code></td><td>يقفل عملية بالرقم</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>systemctl status X</code></td><td>حالة خدمة</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>systemctl restart X</code></td><td>يعيد تشغيل خدمة</td></tr></table>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">فيه عملية واحدة على الجهاز ماشية بـ ٩٨٪ من المعالج. لاقي رقمها (<code dir='ltr' style='unicode-bidi:isolate'>PID</code>)، وبعدها اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم.</p></div>
+<div class="rule"><p style="margin:0">فيه عملية واحدة على الجهاز ماشية بـ 98٪ من المعالج. لاقي رقمها (<code dir='ltr' style='unicode-bidi:isolate'>PID</code>)، وبعدها اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l2-ps">جرّبه في المختبر</a></p>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ps aux</code></li><li class="is-hidden">بص على عمود <code dir='ltr' style='unicode-bidi:isolate'>%CPU</code></li><li class="is-hidden">الرقم اللي جنبها هو الـPID</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ps aux</code></li><li class="is-hidden">انظر إلى عمود <code dir='ltr' style='unicode-bidi:isolate'>%CPU</code></li><li class="is-hidden">الرقم المجاور لها هو الـPID</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_ps": [{"user": "root", "pid": 1, "cpu": "0.0", "mem": "0.1", "cmd": "/sbin/init"}, {"user": "root", "pid": 812, "cpu": "0.2", "mem": "0.4", "cmd": "sshd: /usr/sbin/sshd"}, {"user": "متدرب", "pid": 1042, "cpu": "0.0", "mem": "0.2", "cmd": "-bash"}, {"user": "متدرب", "pid": 2210, "cpu": "0.1", "mem": "0.9", "cmd": "python3 sync.py"}, {"user": "متدرب", "pid": 4417, "cpu": "98.4", "mem": "72.1", "cmd": "miner --pool x"}, {"user": "متدرب", "pid": 4501, "cpu": "0.0", "mem": "0.1", "cmd": "less notes.txt"}], "_units": {"ssh": {"desc": "OpenBSD Secure Shell server", "state": "running", "since": "Sun 2026-12-20 09:14:02 EET", "pid": 812}, "cron": {"desc": "Regular background program processing daemon", "state": "running", "since": "Sun 2026-12-20 09:14:01 EET", "pid": 640}, "nginx": {"desc": "A high performance web server", "state": "stopped"}}, "_check": "392e98bd37203b489ec2d73030efddd156949035a1dffede8c328ad3e9a69c22"}</script>
-<p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
+<p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/network/index.html">الحلقة الجاية: الشبكة من الطرفية</a></div>
 </main>
-<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
+<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>
 <script src="../../assets/shell.js" defer></script>
 </body>

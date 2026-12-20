@@ -30,29 +30,29 @@
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>الشبكة من الطرفية</h1>
-<div class="lessonmeta"><span class="badge ready">المستوى ١ · الحلقة ٨</span><span class="badge">⏱ ١٢–١٤ دقيقة</span></div>
-<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تعرف عنوان جهازك وبوابته.</li><li>تشوف البورتات المفتوحة ومين سامع عليها.</li><li>تتأكد إن جهاز تاني رد عليك ولا لأ.</li></ul></div>
+<div class="lessonmeta"><span class="badge ready">المستوى 1 · الحلقة 8</span><span class="badge">⏱ 12–14 دقيقة</span></div>
+<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تعرف عنوان جهازك وبوابته.</li><li>ترى المنافذ المفتوحة ومن يستمع عليها.</li><li>تتأكد إن جهاز تاني رد عليك ولا لأ.</li></ul></div>
 <h2>عنوانك</h2>
 <p>أول سؤال في أي مشكلة شبكة: إيه عنواني؟ <code dir='ltr' style='unicode-bidi:isolate'>ip a</code> بيعرض كروت الشبكة وعناوينها.</p>
 <pre><code>ip a
 ping -c1 ubuntu.com</code></pre>
-<p><code dir='ltr' style='unicode-bidi:isolate'>ping -c1</code> بيبعت حزمة واحدة ويرجع. لو رجع <code dir='ltr' style='unicode-bidi:isolate'>64 bytes from …</code> يبقى الطريق سليم؛ لو <code dir='ltr' style='unicode-bidi:isolate'>Name or service not known</code> يبقى مشكلة DNS؛ لو مفيش رد خالص يبقى الطريق نفسه مقفول.</p>
+<p><code dir='ltr' style='unicode-bidi:isolate'>ping -c1</code> يرسل حزمة واحدة ويعود. فإن رجع <code dir='ltr' style='unicode-bidi:isolate'>64 bytes from …</code> فالمسار سليم؛ وإن رجع <code dir='ltr' style='unicode-bidi:isolate'>Name or service not known</code> فالمشكلة في DNS؛ وإن لم يعد رد فالمسار نفسه مغلق.</p>
 <h2>البورتات المفتوحة</h2>
-<p>كل خدمة بتسمع على بورت: ssh على ٢٢، الويب على ٨٠ و٤٤٣. <code dir='ltr' style='unicode-bidi:isolate'>ss -tulpn</code> بيوريك كل بورت مفتوح ومين صاحبه.</p>
+<p>كل خدمة بتسمع على بورت: ssh على 22، الويب على 80 و443. <code dir='ltr' style='unicode-bidi:isolate'>ss -tulpn</code> بيوريك كل بورت مفتوح ومين صاحبه.</p>
 <pre><code>ss -tulpn</code></pre>
-<div class="rule"><p style="margin:0">البورت اللي مش عارفه ده أول حاجة تشك فيها. لو لقيت بورت مفتوح على <code dir='ltr' style='unicode-bidi:isolate'>0.0.0.0</code> ومش عارف مين فتحه، اتعامل معاه كأنه اختراق لحد ما تتأكد من العكس.</p></div>
+<div class="rule"><p style="margin:0">المنفذ الذي لا تعرفه هو أول ما تشك فيه. وإن وجدت منفذًا مفتوحًا على <code dir='ltr' style='unicode-bidi:isolate'>0.0.0.0</code> ولا تعرف من فتحه، فتعامل معه كاختراق حتى تثبت العكس.</p></div>
 <h2>الفرق بين 127.0.0.1 و 0.0.0.0</h2>
-<p><code dir='ltr' style='unicode-bidi:isolate'>127.0.0.1</code> معناها الجهاز نفسه بس — محدش من برّه يوصله. <code dir='ltr' style='unicode-bidi:isolate'>0.0.0.0</code> معناها كل الشبكات — أي حد يقدر يحاول. خدمة المفروض تبقى محلية ومفتوحة على <code dir='ltr' style='unicode-bidi:isolate'>0.0.0.0</code> دي غلطة إعداد شائعة.</p>
+<p><code dir='ltr' style='unicode-bidi:isolate'>127.0.0.1</code> تعني الجهاز نفسه فقط، فلا يصل إليه أحد من الخارج. و<code dir='ltr' style='unicode-bidi:isolate'>0.0.0.0</code> تعني كل الشبكات، فأي أحد يستطيع المحاولة. وخدمة يُفترض أن تبقى محلية وهي مفتوحة على <code dir='ltr' style='unicode-bidi:isolate'>0.0.0.0</code> خطأ إعداد شائع.</p>
 <table><tr><th>الأمر</th><th>بيوريك إيه</th></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ip a</code></td><td>عناوينك</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ping -c1 HOST</code></td><td>الطريق واصل ولا لأ</td></tr><tr><td><code dir='ltr' style='unicode-bidi:isolate'>ss -tulpn</code></td><td>البورتات المفتوحة</td></tr></table>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">فيه بورت واحد مفتوح على كل الشبكات (<code dir='ltr' style='unicode-bidi:isolate'>0.0.0.0</code>) ومش بتاع ssh ولا CUPS. لاقيه واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم البورت.</p></div>
+<div class="rule"><p style="margin:0">هناك منفذ واحد مفتوح على كل الشبكات (<code dir='ltr' style='unicode-bidi:isolate'>0.0.0.0</code>) وليس لـssh ولا لـCUPS. اعثره واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم المنفذ.</p></div>
 
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ss -tulpn</code></li><li class="is-hidden">بص على عمود Local Address</li><li class="is-hidden">اللي على 0.0.0.0 ومش 22</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم البورت</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ss -tulpn</code></li><li class="is-hidden">انظر إلى عمود Local Address</li><li class="is-hidden">الذي على 0.0.0.0 وليس 22</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم البورت</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_net": {"iface": "enp0s3", "addr": "192.168.56.10/24", "mac": "a1:b2:c3", "ports": [{"proto": "tcp", "state": "LISTEN", "addr": "0.0.0.0:22", "proc": "users:((\"sshd\",pid=812))"}, {"proto": "tcp", "state": "LISTEN", "addr": "127.0.0.1:631", "proc": "users:((\"cupsd\",pid=690))"}, {"proto": "tcp", "state": "LISTEN", "addr": "0.0.0.0:4444", "proc": "users:((\"nc\",pid=2311))"}, {"proto": "udp", "state": "UNCONN", "addr": "0.0.0.0:68", "proc": "users:((\"dhclient\",pid=455))"}]}, "_hosts": {"ubuntu.com": "185.125.190.39", "example.com": "93.184.216.34"}, "_check": "79f06f8fde333461739f220090a23cb2a79f6d714bee100d0e4b4af249294619"}</script>
-<p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
+<p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/disks/index.html">الحلقة الجاية: الأقراص والمساحة</a></div>
 </main>
-<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
+<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>
 <script src="../../assets/shell.js" defer></script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الملفات والنصوص: grep والأنابيب — كود وأمان</title>
-<meta name="description" content="تلاقي سطر واحد جوه ملف فيه ألف سطر، من غير ما تفتحه كله.">
+<meta name="description" content="تعثر على سطر واحد في ملف من ألف سطر، دون فتحه كله.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="الملفات والنصوص: grep والأنابيب — كود وأمان">
-<meta property="og:description" content="تلاقي سطر واحد جوه ملف فيه ألف سطر، من غير ما تفتحه كله.">
+<meta property="og:description" content="تعثر على سطر واحد في ملف من ألف سطر، دون فتحه كله.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/grep/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -30,40 +30,40 @@
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>الملفات والنصوص: grep والأنابيب</h1>
-<div class="lessonmeta"><span class="badge ready">المستوى ١ · الحلقة ٦</span><span class="badge">⏱ ١٤ دقيقة</span></div>
-<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تلاقي سطر واحد جوه ملف فيه ألف سطر، من غير ما تفتحه كله.</li><li>تعدّ وتفلتر وتجمّع بأوامر قصيرة متوصّلة.</li><li>تعرف إمتى الأنبوب &lt;code&gt;|&lt;/code&gt; أحسن من ملف وسيط.</li></ul></div>
+<div class="lessonmeta"><span class="badge ready">المستوى 1 · الحلقة 6</span><span class="badge">⏱ 14 دقيقة</span></div>
+<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تعثر على سطر واحد في ملف من ألف سطر، دون فتحه كله.</li><li>تعدّ وتفلتر وتجمّع بأوامر قصيرة متصلة.</li><li>تعرف متى يكون الأنبوب &lt;code&gt;|&lt;/code&gt; أفضل من ملف وسيط.</li></ul></div>
 <h2>grep: أداة التحقيق الأولى</h2>
-<p>كل حاجة على لينكس نص: سجلات، إعدادات، كود. <code dir='ltr' style='unicode-bidi:isolate'>grep</code> بيدوّر على نمط جوه النص وبيطبع السطور اللي فيها.</p>
+<p>كل شيء على لينكس نص: سجلات، وإعدادات، وشيفرة. <code dir='ltr' style='unicode-bidi:isolate'>grep</code> يبحث عن نمط داخل النص ويطبع السطور التي تحويه.</p>
 <pre><code>cd /var/log
 grep Failed auth.log
 grep -i failed auth.log
 grep -c Failed auth.log
 grep -v Accepted auth.log</code></pre>
 <h2>الأنبوب |</h2>
-<p>الأنبوب بياخد مخرجات أمر ويحطها مدخل لأمر تاني، من غير ملف في النص. ده اللي بيخلّي أوامر صغيرة تعمل شغل كبير.</p>
+<p>الأنبوب يأخذ مخرجات أمر ويضعها مدخلًا لأمر آخر، دون ملف وسيط. وهو ما يجعل أوامر صغيرة تؤدي عملًا كبيرًا.</p>
 <pre><code>grep Failed auth.log | wc -l
 grep Failed auth.log \
   | sort | uniq -c
 last | head</code></pre>
-<h2>أوامر صغيرة تستاهل تحفظها</h2>
-<table><tr><th>الأمر</th><th>بيعمل إيه</th></tr><tr><td>wc -l</td><td>يعدّ السطور</td></tr><tr><td>sort</td><td>يرتّب</td></tr><tr><td>uniq -c</td><td>يجمّع المتكرر ويعدّه</td></tr><tr><td>head / tail</td><td>أول أو آخر عشر سطور</td></tr><tr><td>cut -d: -f1</td><td>ياخد أول عمود قبل النقطتين</td></tr></table>
+<h2>أوامر صغيرة تستحق الحفظ</h2>
+<table><tr><th>الأمر</th><th>ما يفعله</th></tr><tr><td>wc -l</td><td>يعدّ السطور</td></tr><tr><td>sort</td><td>يرتّب</td></tr><tr><td>uniq -c</td><td>يجمع المتكرر ويعدّه</td></tr><tr><td>head / tail</td><td>أول أو آخر عشرة سطور</td></tr><tr><td>cut -d: -f1</td><td>يأخذ أول عمود قبل النقطتين</td></tr></table>
 <h2>أول سؤال في أي حادثة</h2>
-<p>«مين حاول يدخل، وكام مرة؟» الجواب على السؤال ده في سطرين:</p>
+<p>«من حاول الدخول، وكم مرة؟» جواب هذا السؤال في سطرين:</p>
 <pre><code>grep -c Failed auth.log
 grep Failed auth.log \
   | awk '{print $NF}' \
   | sort | uniq -c \
   | sort -rn</code></pre>
-<div class="rule"><p style="margin:0">السجلات بتتلف وتتقص (<code dir='ltr' style='unicode-bidi:isolate'>logrotate</code>)، فمفيش سجل بيرجع للبداية. لو بتبني تحقيق، انسخ الملفات قبل ما تتمسح.</p></div>
+<div class="rule"><p style="margin:0">تُدار السجلات وتُقصّ (<code dir='ltr' style='unicode-bidi:isolate'>logrotate</code>)، فلا سجل يعود إلى البداية. وإن كنت تبني تحقيقًا، فانسخ الملفات قبل حذفها.</p></div>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">جوّه <code dir='ltr' style='unicode-bidi:isolate'>/var/log/auth.log</code> فيه محاولات دخول فاشلة من عناوين كتير. اعرف <strong>عدد</strong> المحاولات الفاشلة لعنوان <code dir='ltr' style='unicode-bidi:isolate'>203.0.113.77</code> بالظبط، وبعدها اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم.</p></div>
+<div class="rule"><p style="margin:0">داخل <code dir='ltr' style='unicode-bidi:isolate'>/var/log/auth.log</code> محاولات دخول فاشلة من عناوين كثيرة. اعرف <strong>عدد</strong> المحاولات الفاشلة للعنوان <code dir='ltr' style='unicode-bidi:isolate'>203.0.113.77</code> بدقة، ثم اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l1-grep">جرّبه في المختبر</a></p>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cd /var/log</code> وبعدها <code dir='ltr' style='unicode-bidi:isolate'>grep 203.0.113.77 auth.log</code></li><li class="is-hidden">استخدم <code dir='ltr' style='unicode-bidi:isolate'>grep -c</code> مع كلمة Failed</li><li class="is-hidden">الرقم هو الجواب</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cd /var/log</code> ثم <code dir='ltr' style='unicode-bidi:isolate'>grep 203.0.113.77 auth.log</code></li><li class="is-hidden">استخدم <code dir='ltr' style='unicode-bidi:isolate'>grep -c</code> مع كلمة Failed</li><li class="is-hidden">الرقم هو الجواب</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"var": {"type": "dir", "children": {"log": {"type": "dir", "children": {"auth.log": {"type": "file", "content": "Dec 20 01:01:11 sshd[1123]: Accepted password for متدرب from 203.0.113.11\nDec 20 01:02:10 sshd[1200]: Failed password for root from 203.0.113.77\nDec 20 01:03:11 sshd[1201]: Failed password for root from 203.0.113.77\nDec 20 01:04:12 sshd[1202]: Failed password for root from 203.0.113.77\nDec 20 01:02:13 sshd[1203]: Failed password for root from 203.0.113.77\nDec 20 01:03:14 sshd[1204]: Failed password for root from 203.0.113.77\nDec 20 01:04:15 sshd[1205]: Failed password for root from 203.0.113.77\nDec 20 01:02:16 sshd[1206]: Failed password for root from 203.0.113.77\nDec 20 02:10:00 sshd[1300]: Failed password for admin from 198.51.100.20\nDec 20 02:11:00 sshd[1301]: Failed password for admin from 198.51.100.21\nDec 20 02:12:00 sshd[1302]: Failed password for admin from 198.51.100.22\nDec 20 02:13:00 sshd[1303]: Failed password for admin from 198.51.100.23\nDec 20 03:00:00 sshd[1400]: Accepted password for متدرب from 203.0.113.11\n", "perm": "-rw-r--r--"}}}}}, "home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_check": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"}</script>
-<p style="color:var(--dim);font-size:14px">مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل.</p>
+<p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
 <div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/processes/index.html">الحلقة الجاية: العمليات وsystemd</a></div>
 </main>
-<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
+<footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>
 <script src="../../assets/shell.js" defer></script>
 </body>

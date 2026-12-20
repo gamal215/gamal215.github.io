@@ -61,9 +61,9 @@ p{margin:10px 0}
 .rule.ok{border-color:var(--ok);background:#0f1a12}
 code,kbd{background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:1px 6px;
   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;direction:ltr;display:inline-block}
-pre{position:relative;background:#0b0f14;border:1px solid var(--line);border-radius:11px;padding:13px 14px;
+pre{position:relative;background:#0b0f14;border:1px solid var(--line);border-radius:11px;padding:13px 14px;padding-inline-end:44px;
   overflow-x:auto;direction:ltr;text-align:left}
-pre code{background:none;border:0;padding:0;display:block;line-height:1.7}
+pre code{background:none;border:0;padding:0;display:block;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;text-indent:-1.4em;padding-inline-start:1.4em}
 .copy{position:absolute;top:8px;inset-inline-end:8px;font:600 12px/1 inherit;background:var(--panel2);
   color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:6px 9px;cursor:pointer;font-family:inherit}
 .copy:hover{color:var(--txt);border-color:var(--acc)}

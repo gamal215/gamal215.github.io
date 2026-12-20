@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مين يعرف؟ — تحدي الدقيقتين</title>
+<meta name="description" content="تحدي عربي في المتصفح: ١٠ أسئلة في دقيقتين، نتيجة من ١٠، ولينك تحدّي لصاحبك على واتساب. من غير تسجيل ولا تحميل.">
+<meta name="theme-color" content="#c24a22">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gamal215.github.io/meen-yaaref/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مين يعرف؟">
+<meta property="og:title" content="مين يعرف؟ — تحدي الدقيقتين">
+<meta property="og:description" content="١٠ أسئلة في دقيقتين. جيب نتيجتك وابعت اللينك لصاحبك يشوف يقدر يغلبك ولا لأ.">
+<meta property="og:url" content="https://gamal215.github.io/meen-yaaref/">
+<meta property="og:image" content="https://gamal215.github.io/meen-yaaref/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c24a22'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23fff'%3E%D8%9F%3C/text%3E%3C/svg%3E">
+<style>
+html, body { margin: 0; padding: 0; }
+body {
+    background: #f4ecdd;
+    color: #2b1a0e;
+    font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+.wrap { max-width: 600px; margin: 0 auto; padding: 12px; }
+.app {
+    background: linear-gradient(180deg, #fff8ec 0%, #fbeacf 100%);
+    border: 1px solid #ebd3ac;
+    border-radius: 20px;
+    padding: 18px 16px 14px;
+    min-height: 320px;
+}
+.foot { text-align: center; font-size: 13px; color: #6b5340; margin: 14px 0 6px; }
+
+.mark {
+    width: 74px; height: 74px; margin: 4px auto 12px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 40px; font-weight: 800; color: #fff;
+    background: radial-gradient(circle at 32% 26%, #f2b44b, #c24a22 78%);
+    box-shadow: 0 10px 20px rgba(194, 74, 34, .28), inset 0 -3px 0 rgba(0, 0, 0, .12);
+}
+h1.title { font-size: 44px; font-weight: 800; line-height: 1.1; text-align: center; margin: 0; letter-spacing: -.5px; }
+.tag { text-align: center; color: #9e3816; font-weight: 700; font-size: 18px; margin: 6px 0 16px; }
+.banner { display: grid; gap: 4px; text-align: center; background: #fff1d8; border: 1px dashed #d79a3f; border-radius: 14px; padding: 12px; margin-bottom: 16px; }
+.banner-line { font-size: 19px; font-weight: 700; }
+.banner-line b { color: #c24a22; font-size: 24px; }
+.banner-sub { font-size: 15px; color: #6b5340; }
+
+.btn {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 58px; border-radius: 16px; border: 0; font: inherit; font-size: 21px;
+    font-weight: 800; text-decoration: none; cursor: pointer; padding: 0 16px;
+}
+.btn-main {
+    background: linear-gradient(180deg, #d2571f, #b03c14); color: #fff;
+    box-shadow: 0 10px 20px rgba(176, 60, 20, .28), inset 0 -3px 0 rgba(0, 0, 0, .16);
+}
+.btn-main:active { transform: translateY(1px); }
+.btn-soft {
+    background: #fff9ee; color: #9e3816; border: 1.5px solid #d79a3f; font-size: 17px; min-height: 52px;
+}
+
+.rules { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; margin: 16px 0 12px; }
+.rules li { flex: 1 1 0; min-width: 0; text-align: center; background: #fffdf6; border: 1px solid #ebd3ac; border-radius: 12px; padding: 10px 6px; font-size: 14px; color: #6b5340; font-weight: 600; }
+.rules b { display: block; font-size: 24px; color: #c24a22; }
+.hint { text-align: center; font-size: 14px; color: #6b5340; margin: 0 0 8px; line-height: 1.6; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 700; color: #6b5340; }
+.clock { font-size: 21px; font-weight: 800; color: #2b1a0e; font-variant-numeric: tabular-nums; }
+.bar { height: 6px; border-radius: 99px; background: #efd9b6; overflow: hidden; margin: 8px 0 5px; }
+.bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #e9a93c, #c24a22); }
+.qbar { height: 4px; border-radius: 99px; background: #f3e4cb; overflow: hidden; margin-bottom: 14px; }
+.qbar > i { display: block; height: 100%; background: #8fa96a; }
+.qbar > i.low { background: #a8322a; }
+
+.question { font-size: 25px; font-weight: 800; line-height: 1.55; margin: 0 0 14px; text-align: right; }
+.options { display: grid; gap: 10px; }
+.opt {
+    display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 58px;
+    padding: 12px 14px; border-radius: 14px; border: 1.5px solid #e7d2ac; background: #fffdf6;
+    font: inherit; font-size: 18px; font-weight: 600; color: #2b1a0e; text-align: right; cursor: pointer;
+    transition: transform .06s ease, background .15s ease, border-color .15s ease;
+}
+.opt:active { transform: scale(.99); }
+.letter { flex: 0 0 32px; height: 32px; border-radius: 9px; background: #f6e3c2; color: #8a5a2b; display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+.opt-text { flex: 1; text-align: right; }
+.opt.right { background: #e8f3e6; border-color: #3f7a4e; }
+.opt.right .letter { background: #3f7a4e; color: #fff; }
+.opt.wrong { background: #fbeae7; border-color: #a8322a; }
+.opt.wrong .letter { background: #a8322a; color: #fff; }
+.fb { min-height: 24px; margin: 10px 0 0; text-align: center; font-size: 15px; font-weight: 700; color: #6b5340; }
+
+.score { display: flex; align-items: baseline; justify-content: center; gap: 10px; }
+.score-num { font-size: 76px; font-weight: 800; line-height: 1; color: #c24a22; }
+.score.high .score-num { color: #3f7a4e; }
+.score.low .score-num { color: #8a5a2b; }
+.score-of { font-size: 22px; font-weight: 700; color: #6b5340; }
+.band { text-align: center; font-size: 18px; font-weight: 700; margin: 6px 0 16px; }
+
+.versus { display: grid; gap: 4px; text-align: center; background: #fff1d8; border: 1px solid #ebd3ac; border-radius: 14px; padding: 12px; margin-bottom: 16px; }
+.versus-title { font-size: 21px; font-weight: 800; color: #9e3816; }
+.versus-line { font-size: 16px; font-weight: 600; color: #6b5340; }
+
+.share { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 18px; }
+.share > * { min-width: 0; max-width: 100%; }
+.name-label { font-size: 14px; font-weight: 600; color: #6b5340; }
+.name { width: 100%; min-height: 48px; border-radius: 12px; border: 1.5px solid #e7d2ac; background: #fffdf6; padding: 0 14px; font: inherit; font-size: 17px; color: #2b1a0e; }
+.share-hint { margin: 0; text-align: center; font-size: 14px; color: #6b5340; }
+.store { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; border: 1.5px solid #d79a3f; background: #fff9ee; color: #9e3816; font-weight: 800; text-decoration: none; margin-bottom: 10px; }
+.again { width: 100%; min-height: 44px; border: 0; background: none; color: #6b5340; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; margin-bottom: 20px; }
+
+.review-title { font-size: 20px; font-weight: 800; margin: 0 0 10px; }
+.review { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.review li { display: grid; gap: 4px; border-radius: 14px; border: 1px solid #ebd3ac; border-inline-start: 4px solid #3f7a4e; background: #fffdf6; padding: 12px; }
+.review li.no { border-inline-start-color: #a8322a; }
+.review-q { font-size: 16px; font-weight: 700; }
+.review-row { font-size: 15px; color: #5c4632; }
+.review-why { font-size: 14px; color: #6b5340; }
+@media (max-width: 360px) { h1.title { font-size: 36px; } .question { font-size: 22px; } .opt { font-size: 17px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="app" id="app"></div>
+    <p class="foot">© جمال أيمن · الأسئلة كلها من تأليفنا.</p>
+</div>
+<script>
+const BANK = [] = [
+    // ── سهل ─────────────────────────────────────────────
+    { i: 1, t: 'e', q: 'إيه جمع كلمة «كتاب»؟', o: ['كُتُب', 'كاتبون', 'مكتبات', 'كتابات'], a: 0, w: '«كتاب» بتتجمع جمع تكسير على «كُتُب».' },
+    { i: 2, t: 'e', q: 'إيه مفرد كلمة «أقلام»؟', o: ['قلم', 'قليم', 'أقلمة', 'قالم'], a: 0, w: 'مفرد «أقلام» هو «قلم».' },
+    { i: 3, t: 'e', q: 'إيه ضد كلمة «الكرم»؟', o: ['البخل', 'الجود', 'السخاء', 'العطاء'], a: 0, w: 'الكرم ضدّه البخل، والجود والسخاء مرادفاته.' },
+    { i: 4, t: 'e', q: 'إيه عاصمة مصر؟', o: ['القاهرة', 'الإسكندرية', 'الجيزة', 'المنصورة'], a: 0, w: 'القاهرة هي العاصمة، والإسكندرية أكبر مواني مصر.' },
+    { i: 5, t: 'e', q: 'إيه النهر اللي بيمر بالقاهرة؟', o: ['النيل', 'الفرات', 'دجلة', 'الأردن'], a: 0, w: 'النيل بيعدّي القاهرة ويدّي مصر أراضيها الزراعية.' },
+    { i: 6, t: 'e', q: 'الإسكندرية مطلّة على أنهي بحر؟', o: ['البحر المتوسط', 'البحر الأحمر', 'بحر العرب', 'الخليج العربي'], a: 0, w: 'الإسكندرية على ساحل البحر المتوسط شمال مصر.' },
+    { i: 7, t: 'e', q: 'كم عدد حروف اللغة العربية؟', o: ['٢٨', '٢٦', '٢٩', '٣٠'], a: 0, w: 'حروف الهجاء العربية ٢٨ حرفًا، من الألف للياء.' },
+    { i: 8, t: 'e', q: 'كم دقيقة في الساعة الواحدة؟', o: ['٦٠', '٥٠', '١٠٠', '٤٥'], a: 0, w: 'الساعة ٦٠ دقيقة، والدقيقة ٦٠ ثانية.' },
+    { i: 9, t: 'e', q: 'كم لاعب في فريق كرة القدم على الملعب؟', o: ['١١', '١٠', '١٢', '٩'], a: 0, w: 'كل فريق ١١ لاعبًا، منهم حارس مرمى واحد.' },
+    { i: 10, t: 'e', q: 'إيه أكبر هرم في مصر؟', o: ['هرم خوفو', 'هرم خفرع', 'هرم منقرع', 'هرم زوسر'], a: 0, w: 'هرم خوفو في الجيزة هو الأكبر، ومن عجائب الدنيا السبع القديمة.' },
+    { i: 11, t: 'e', q: 'أنهي عضو في الجسم بيضخّ الدم؟', o: ['القلب', 'الكبد', 'الرئة', 'الكلية'], a: 0, w: 'القلب بيضخّ الدم لكل الجسم عبر الشرايين.' },
+    { i: 12, t: 'e', q: 'كم عدد أيام الأسبوع؟', o: ['٧', '٦', '٥', '٨'], a: 0, w: 'الأسبوع ٧ أيام، ويبدأ في مصر يوم السبت.' },
+    { i: 13, t: 'e', q: 'إيه عاصمة السعودية؟', o: ['الرياض', 'جدة', 'مكة', 'الدمام'], a: 0, w: 'الرياض هي العاصمة، ومكة المكرمة أهم مدنها الدينية.' },
+    { i: 14, t: 'e', q: 'إيه عاصمة الأردن؟', o: ['عمّان', 'إربد', 'الزرقاء', 'العقبة'], a: 0, w: 'عمّان عاصمة الأردن وأكبر مدنه.' },
+    { i: 15, t: 'e', q: 'إيه اسم الممر المائي اللي بيربط البحر الأحمر بالمتوسط؟', o: ['قناة السويس', 'مضيق جبل طارق', 'قناة بنما', 'مضيق هرمز'], a: 0, w: 'قناة السويس في مصر بتربط البحرين وبتوفّر طريق ملاحة طويل.' },
+    { i: 16, t: 'e', q: 'إيه ضد كلمة «الجدّ»؟', o: ['الهزل', 'العمل', 'الصبر', 'النشاط'], a: 0, w: 'الجدّ ضدّه الهزل، والجدّ في الكلام يعني الصدق فيه.' },
+    { i: 17, t: 'e', q: 'إيه مفرد كلمة «مُدُن»؟', o: ['مدينة', 'مَدَد', 'مِدَان', 'مدني'], a: 0, w: 'مفرد «مُدُن» هو «مدينة».' },
+    { i: 18, t: 'e', q: 'إيه الغاز اللي بنحتاجه عشان نتنفّس؟', o: ['الأكسجين', 'النيتروجين', 'ثاني أكسيد الكربون', 'الهيدروجين'], a: 0, w: 'الأكسجين هو اللي بتاخده الرئتين من الهوا.' },
+    { i: 19, t: 'e', q: 'كم عدد ألوان قوس قزح؟', o: ['٧', '٥', '٦', '٩'], a: 0, w: 'الألوان السبعة: أحمر، برتقالي، أصفر، أخضر، أزرق، نيلي، بنفسجي.' },
+    { i: 20, t: 'e', q: 'إيه عاصمة لبنان؟', o: ['بيروت', 'طرابلس', 'صيدا', 'زحلة'], a: 0, w: 'بيروت عاصمة لبنان وأكبر مدنه.' },
+
+    // ── متوسط ───────────────────────────────────────────
+    { i: 21, t: 'm', q: 'في جملة «ذهب الولدُ إلى المدرسة»، إيه إعراب «الولد»؟', o: ['فاعل مرفوع', 'مفعول به منصوب', 'مبتدأ مرفوع', 'خبر مرفوع'], a: 0, w: '«الولد» هو اللي قام بالفعل، فيبقى فاعلًا مرفوعًا.' },
+    { i: 22, t: 'm', q: 'في جملة «الطيورُ مغردةٌ»، إيه إعراب «مغردة»؟', o: ['خبر مرفوع', 'صفة منصوبة', 'فاعل مرفوع', 'مفعول به'], a: 0, w: '«الطيور» مبتدأ، و«مغردة» خبر المبتدأ مرفوع بالضمة.' },
+    { i: 23, t: 'm', q: 'أنهي كلمة من دول جمع تكسير؟', o: ['كُتُب', 'معلمون', 'مسلمون', 'لاعبون'], a: 0, w: '«كُتُب» جمع تكسير لأن صورة المفرد اتغيرت، والباقي جمع مذكر سالم.' },
+    { i: 24, t: 'm', q: 'إيه المثنى من كلمة «فتاة»؟', o: ['فتاتان', 'فتاتين', 'فتاوتان', 'فتيتان'], a: 0, w: 'المثنى المرفوع «فتاتان»، والمنصوب والمجرور «فتاتين».' },
+    { i: 25, t: 'm', q: 'إيه اسم الفاعل من الفعل «كَتَبَ»؟', o: ['كاتب', 'مكتوب', 'كتابة', 'مكتب'], a: 0, w: 'اسم الفاعل «كاتب» على وزن فاعل، و«مكتوب» اسم مفعول.' },
+    { i: 26, t: 'm', q: 'كلمة «السَّراب» بتعني إيه؟', o: ['حاجة بتبان زي المية في الصحرا ومش مية', 'مية غزيرة في الصحرا', 'ريح شديدة', 'رملة عالية'], a: 0, w: 'السراب انعكاس ضوء بيخلّي الرمل يبان كأنه ماء.' },
+    { i: 27, t: 'm', q: 'إيه جمع كلمة «صحراء»؟', o: ['صحاري', 'صحراوات', 'صحارىء', 'صحراءات'], a: 0, w: '«صحاري» جمع تكسير لـ«صحراء».' },
+    { i: 28, t: 'm', q: 'إيه عاصمة المغرب؟', o: ['الرباط', 'الدار البيضاء', 'مراكش', 'فاس'], a: 0, w: 'الرباط هي العاصمة، والدار البيضاء أكبر مدن المغرب.' },
+    { i: 29, t: 'm', q: 'إيه عاصمة الإمارات العربية المتحدة؟', o: ['أبوظبي', 'دبي', 'الشارقة', 'العين'], a: 0, w: 'أبوظبي العاصمة، ودبي أشهر مدنها سياحيًا.' },
+    { i: 30, t: 'm', q: 'إيه عاصمة السودان؟', o: ['الخرطوم', 'أم درمان', 'بورتسودان', 'كسلا'], a: 0, w: 'الخرطوم عاصمة السودان، وبتلتقي فيها فروع النيل.' },
+    { i: 31, t: 'm', q: 'كم عدد محافظات مصر؟', o: ['٢٧', '٢٥', '٢٩', '٢٢'], a: 0, w: 'مصر ٢٧ محافظة، منها ٤ محافظات حضرية.' },
+    { i: 32, t: 'm', q: 'وادي الملوك موجود في أنهي مدينة؟', o: ['الأقصر', 'أسوان', 'المنيا', 'سوهاج'], a: 0, w: 'وادي الملوك في البر الغربي للأقصر، وفيه مقابر ملوك مصر القديمة.' },
+    { i: 33, t: 'm', q: 'إيه أكبر مدينة عربية من حيث عدد السكان؟', o: ['القاهرة', 'الرياض', 'بغداد', 'الدار البيضاء'], a: 0, w: 'القاهرة الكبرى أكبر تجمّع سكاني في العالم العربي.' },
+    { i: 34, t: 'm', q: 'إيه أكبر كوكب في المجموعة الشمسية؟', o: ['المشتري', 'زُحل', 'الأرض', 'نبتون'], a: 0, w: 'المشتري أكبر الكواكب، وحجمه يكفي لأكثر من ألف أرض.' },
+    { i: 35, t: 'm', q: 'أنهي كوكب معروف بالكوكب الأحمر؟', o: ['المريخ', 'الزهرة', 'عطارد', 'أورانوس'], a: 0, w: 'المريخ لونه مائل للأحمر بسبب أكسيد الحديد في ترابه.' },
+    { i: 36, t: 'm', q: 'إيه أسرع حيوان بري؟', o: ['الفهد', 'الأسد', 'الحصان', 'الغزال'], a: 0, w: 'الفهد بيوصل لأكثر من ١٠٠ كم/س في مسافات قصيرة.' },
+    { i: 37, t: 'm', q: 'إيه أكبر محيط في العالم؟', o: ['المحيط الهادي', 'المحيط الأطلسي', 'المحيط الهندي', 'المحيط المتجمد'], a: 0, w: 'المحيط الهادي أكبر وأعمق محيطات الأرض.' },
+    { i: 38, t: 'm', q: 'كم عدد سور القرآن الكريم؟', o: ['١١٤', '١١٠', '١٢٠', '١٠٤'], a: 0, w: 'القرآن ١١٤ سورة، أولها الفاتحة وآخرها الناس.' },
+    { i: 39, t: 'm', q: 'إيه عاصمة اليابان؟', o: ['طوكيو', 'أوساكا', 'كيوتو', 'سيول'], a: 0, w: 'طوكيو عاصمة اليابان وأكبر تجمّع سكاني في العالم.' },
+    { i: 40, t: 'm', q: 'إيه وحدة قياس الحرارة الشائعة في مصر؟', o: ['الدرجة المئوية', 'الفهرنهايت', 'الكلفن', 'الرطل'], a: 0, w: 'مصر بتستخدم الدرجة المئوية، والمية بتغلي عند ١٠٠ درجة.' },
+
+    // ── صعب ─────────────────────────────────────────────
+    { i: 41, t: 'h', q: 'في جملة «المعلمان حاضران»، إيه إعراب «حاضران»؟', o: ['خبر مرفوع بالألف', 'خبر منصوب بالياء', 'صفة مجرورة', 'فاعل مرفوع'], a: 0, w: 'الخبر هنا مثنى، فبيترفع بالألف نيابة عن الضمة.' },
+    { i: 42, t: 'h', q: 'كلمة «السُّهاد» بتعني إيه؟', o: ['الأرق وقلة النوم', 'النوم العميق', 'الصداع الشديد', 'الجوع'], a: 0, w: 'السهاد هو السهر والأرق، وضدّه الهجوع.' },
+    { i: 43, t: 'h', q: 'كلمة «الوَميض» بتعني إيه؟', o: ['اللمعان الخفيف', 'الصوت العالي', 'الحركة السريعة', 'الظلام الدامس'], a: 0, w: 'الوميض لمعان ضوء بيظهر ويختفي بسرعة.' },
+    { i: 44, t: 'h', q: 'كلمة «الوَجيز» بتعني إيه؟', o: ['المختصر القصير', 'الطويل الممل', 'الغامض', 'الجميل'], a: 0, w: 'الوجيز هو الكلام القليل اللي بيوصّل المعنى.' },
+    { i: 45, t: 'h', q: 'إيه جمع كلمة «مستشفى»؟', o: ['مستشفيات', 'مستشفون', 'مستاشف', 'مستشفايات'], a: 0, w: '«مستشفى» بتتجمع على «مستشفيات» لأنها اسم مكان منتهي بألف.' },
+    { i: 46, t: 'h', q: 'في «قرأتُ الكتابَ»، إيه علامة إعراب «الكتاب»؟', o: ['الفتحة', 'الضمة', 'الكسرة', 'السكون'], a: 0, w: '«الكتاب» مفعول به منصوب، وعلامة نصبه الفتحة.' },
+    { i: 47, t: 'h', q: 'إيه عاصمة ليبيا؟', o: ['طرابلس', 'بنغازي', 'مصراتة', 'سبها'], a: 0, w: 'طرابلس هي العاصمة في الغرب، وبنغازي أكبر مدن الشرق.' },
+    { i: 48, t: 'h', q: 'إيه عاصمة الجزائر؟', o: ['الجزائر العاصمة', 'وهران', 'قسنطينة', 'عنابة'], a: 0, w: 'العاصمة اسمها «الجزائر» زي اسم البلد، ووهران تاني أكبر مدنها.' },
+    { i: 49, t: 'h', q: 'إيه عاصمة أستراليا؟', o: ['كانبرا', 'سيدني', 'ملبورن', 'بيرث'], a: 0, w: 'كانبرا هي العاصمة، وسيدني أشهر مدن أستراليا بس مش العاصمة.' },
+    { i: 50, t: 'h', q: 'كم عدد الدول الأعضاء في جامعة الدول العربية؟', o: ['٢٢', '٢٠', '٢٥', '١٨'], a: 0, w: '٢٢ دولة عضو في الجامعة، ومقرّها القاهرة.' },
+    { i: 51, t: 'h', q: 'إيه أطول قمة جبلية في مصر؟', o: ['جبل كاترين', 'جبل موسى', 'جبل الشايب', 'جبل عتاقة'], a: 0, w: 'جبل كاترين في سيناء أعلى قمة في مصر، وبيوصل نحو ٢٦٢٩ مترًا.' },
+    { i: 52, t: 'h', q: 'كم عدد أسنان الإنسان البالغ؟', o: ['٣٢', '٢٨', '٣٦', '٢٤'], a: 0, w: 'البالغ عنده ٣٢ سنًّا، منهم ٤ ضروس عقل.' },
+    { i: 53, t: 'h', q: 'إيه أكبر صحراء حارة في العالم؟', o: ['الصحراء الكبرى', 'صحراء الربع الخالي', 'صحراء جوبي', 'صحراء كالاهاري'], a: 0, w: 'الصحراء الكبرى في شمال أفريقيا أكبر صحراء حارة في العالم.' },
+    { i: 54, t: 'h', q: 'إيه أطول سورة في القرآن الكريم؟', o: ['البقرة', 'آل عمران', 'النساء', 'الأعراف'], a: 0, w: 'سورة البقرة أطول السور، وفيها آية الكرسي.' },
+    { i: 55, t: 'h', q: 'إيه وزن كلمة «مَكْتَب»؟', o: ['مَفْعَل', 'مَفْعِل', 'فاعل', 'مِفعال'], a: 0, w: '«مَكْتَب» على وزن مَفْعَل بفتحة على العين، و«مَكْتِب» بالكسر هي اللي على وزن مَفْعِل.' },
+    { i: 56, t: 'h', q: 'كلمة «الوُجوم» بتعني إيه؟', o: ['الحزن الشديد والسكوت', 'الفرح', 'الغضب السريع', 'الخوف'], a: 0, w: 'الوجوم حزن بيظهر على الوش مع سكوت.' },
+    { i: 57, t: 'h', q: 'إيه أكبر دولة عربية من حيث المساحة؟', o: ['الجزائر', 'السعودية', 'السودان', 'ليبيا'], a: 0, w: 'الجزائر أكبر دولة أفريقية وعربية من حيث المساحة.' },
+    { i: 58, t: 'h', q: 'إيه جمع كلمة «قنديل»؟', o: ['قناديل', 'قندلات', 'قندال', 'قنادل'], a: 0, w: '«قنديل» بتتجمع على «قناديل».' },
+    { i: 59, t: 'h', q: 'كم عدد أيام السنة الهجرية تقريبًا؟', o: ['٣٥٤ يوم', '٣٦٥ يوم', '٣٨٤ يوم', '٣٤٠ يوم'], a: 0, w: 'السنة الهجرية أقصر من الميلادية بنحو ١١ يومًا، يعني حوالي ٣٥٤ يوم.' },
+    { i: 60, t: 'h', q: 'إيه عاصمة قطر؟', o: ['الدوحة', 'الوكرة', 'الخور', 'الريان'], a: 0, w: 'الدوحة عاصمة قطر وأكبر مدنها.' },
+];
+
+const byId = {};
+BANK.forEach(function (q) { byId[q.i] = q; });
+
+const ar = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+const ROUND_MS = 120000, Q_MS = 12000, FB_MS = 950;
+const LETTERS = ['أ', 'ب', 'ج', 'د'];
+const DEFAULT_BASE = 'https://gamal215.github.io/meen-yaaref/';
+const STORE = 'https://gamal215.github.io/games/';
+
+function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+}
+
+function shareBase() {
+    try {
+        if (location.hostname && location.hostname.indexOf('github.io') >= 0) {
+            return location.origin + location.pathname.replace(/index\.html$/, '');
+        }
+    } catch (e) { }
+    return DEFAULT_BASE;
+}
+
+function mmss(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    return ar(Math.floor(s / 60)) + ':' + ar(String(s % 60).padStart(2, '0'));
+}
+
+function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+        a = (a + 0x6d2b79f5) >>> 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+var orderCache = {};
+function orderFor(id) {
+    if (orderCache[id]) return orderCache[id];
+    var r = rng(id * 2654435761 + 7);
+    var arr = [0, 1, 2, 3];
+    for (var i = 3; i > 0; i--) {
+        var j = Math.floor(r() * (i + 1));
+        var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    orderCache[id] = arr;
+    return arr;
+}
+
+function shuffle(list) {
+    var out = list.slice();
+    for (var i = out.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    return out;
+}
+
+function pick(tier, count) {
+    var pool = BANK.filter(function (q) { return q.t === tier; }).map(function (q) { return q.i; });
+    return shuffle(pool).slice(0, count);
+}
+
+function freshRound() {
+    return pick('e', 3).concat(pick('m', 4), pick('h', 3));
+}
+
+function parsePayload(raw) {
+    var value = raw;
+    try { value = decodeURIComponent(raw); } catch (e) { }
+    var parts = value.split('~');
+    if (parts.length < 3 || parts[0] !== '1') return null;
+    var score = Number(parts[1]);
+    var ids = (parts[2].match(/\d{2}/g) || []).map(Number);
+    var name = (parts[3] || '').slice(0, 16);
+    if (!isFinite(score) || score < 0 || score > 10 || Math.floor(score) !== score) return null;
+    if (ids.length !== 10) return null;
+    for (var i = 0; i < ids.length; i++) { if (!byId[ids[i]]) return null; }
+    return { score: score, ids: ids, name: name };
+}
+
+function readChallenge() {
+    var sources = [location.search];
+    try { sources.push(decodeURIComponent(location.hash)); } catch (e) { sources.push(location.hash); }
+    for (var i = 0; i < sources.length; i++) {
+        var m = /[?&]c=([^&]+)/.exec(sources[i] || '');
+        if (m) {
+            var found = parsePayload(m[1]);
+            if (found) return found;
+        }
+    }
+    return null;
+}
+
+function buildLink(score, ids, name) {
+    var payload = ['1', score, ids.map(function (id) { return String(id).padStart(2, '0'); }).join(''), (name || '').trim()].join('~');
+    return shareBase() + '?c=' + encodeURIComponent(payload);
+}
+
+function band(score) {
+    if (score === 10) return 'كامل! مين يعرف؟ إنت.';
+    if (score >= 8) return 'قوي جدًا. باقي شوية على العلامة الكاملة.';
+    if (score >= 5) return 'نص الطريق. في أسئلة ساهلة ضاعت.';
+    if (score >= 2) return 'محتاج مراجعة، بس دي لعبة في الآخر.';
+    return 'خيرها في غيرها. جرّب تاني.';
+}
+
+var S = {
+    phase: 'home', ids: [], idx: 0, answers: [], feedback: null,
+    roundEnd: 0, qEnd: 0, name: '', challenge: readChallenge()
+};
+var ticker = null;
+var app = document.getElementById('app');
+
+function start(list) {
+    S.ids = list;
+    S.answers = new Array(10).fill(null);
+    S.idx = 0;
+    S.feedback = null;
+    S.roundEnd = Date.now() + ROUND_MS;
+    S.qEnd = Date.now() + Q_MS;
+    S.phase = 'play';
+    renderPlay();
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(tick, 100);
+}
+
+function resolve(chosen) {
+    if (S.feedback !== null || S.phase !== 'play') return;
+    S.answers[S.idx] = chosen;
+    S.feedback = { chosen: chosen };
+    renderPlay();
+    var wait = Math.min(FB_MS, Math.max(0, S.roundEnd - Date.now()));
+    setTimeout(function () {
+        if (S.phase !== 'play') return;
+        if (Date.now() >= S.roundEnd || S.idx >= 9) { finish(); return; }
+        S.idx += 1;
+        S.feedback = null;
+        S.qEnd = Date.now() + Q_MS;
+        renderPlay();
+    }, wait);
+}
+
+function finish() {
+    if (S.phase !== 'play') return;
+    S.phase = 'done';
+    S.feedback = null;
+    if (ticker) { clearInterval(ticker); ticker = null; }
+    renderDone();
+}
+
+function tick() {
+    if (S.phase !== 'play') return;
+    var now = Date.now();
+    var roundLeft = Math.max(0, S.roundEnd - now);
+    var qLeft = Math.max(0, S.qEnd - now);
+    var clock = document.getElementById('clock');
+    if (clock) clock.textContent = mmss(roundLeft);
+    var rb = document.getElementById('rbar');
+    if (rb) rb.style.width = (roundLeft / ROUND_MS) * 100 + '%';
+    var qb = document.getElementById('qbar');
+    if (qb) {
+        qb.style.width = (qLeft / Q_MS) * 100 + '%';
+        qb.className = qLeft < 4000 ? 'low' : '';
+    }
+    if (now >= S.roundEnd) { finish(); return; }
+    if (S.feedback === null && now >= S.qEnd) resolve(null);
+}
+
+function renderHome() {
+    var c = S.challenge;
+    var banner = c ? '<div class="banner"><span class="banner-line">' + esc(c.name || 'صاحبك') + ' جاب <b>' + ar(c.score) + '</b> من ' + ar(10) + '</span><span class="banner-sub">هتلعب نفس الـ' + ar(10) + ' أسئلة. تقدر تغلبه؟</span></div>' : '';
+    app.innerHTML =
+        '<div class="mark" aria-hidden="true">؟</div>' +
+        '<h1 class="title">مين يعرف؟</h1>' +
+        '<p class="tag">تحدي الدقيقتين</p>' +
+        banner +
+        '<button type="button" class="btn btn-main" id="start">' + (c ? 'اقبل التحدي' : 'يلا نبدأ') + '</button>' +
+        '<ul class="rules"><li><b>' + ar(10) + '</b> أسئلة</li><li><b>' + ar(12) + '</b> ثانية للسؤال</li><li><b>' + ar(2) + '</b> دقيقتين</li></ul>' +
+        '<p class="hint">١٢ ثانية للسؤال، والجولة كلها دقيقتين. من غير تسجيل ولا تحميل. أول ' + ar(3) + ' أسئلة ساهلة، وآخر ' + ar(3) + ' صعبة.</p>';
+    document.getElementById('start').addEventListener('click', function () {
+        start(S.challenge ? S.challenge.ids : freshRound());
+    });
+}
+
+function renderPlay() {
+    var q = byId[S.ids[S.idx]];
+    var order = orderFor(q.i);
+    var now = Date.now();
+    var roundLeft = Math.max(0, S.roundEnd - now);
+    var qLeft = Math.max(0, S.qEnd - now);
+    var correctDisplay = order.indexOf(q.a);
+    var opts = order.map(function (original, display) {
+        var cls = 'opt';
+        if (S.feedback) {
+            if (display === correctDisplay) cls += ' right';
+            else if (S.feedback.chosen !== null && display === order.indexOf(S.feedback.chosen)) cls += ' wrong';
+        }
+        return '<button type="button" class="' + cls + '" data-k="' + original + '"' + (S.feedback ? ' disabled' : '') + '>' +
+            '<span class="letter">' + LETTERS[display] + '</span><span class="opt-text">' + esc(q.o[original]) + '</span></button>';
+    }).join('');
+    var fb = '';
+    if (S.feedback) {
+        fb = S.feedback.chosen === q.a ? 'صحّ عليك' : (S.feedback.chosen === null ? 'الوقت خلص — الإجابة الصح ملوّنة' : 'غلط — الإجابة الصح ملوّنة');
+    }
+    app.innerHTML =
+        '<div class="top"><span>سؤال ' + ar(S.idx + 1) + ' من ' + ar(10) + '</span><span class="clock" id="clock">' + mmss(roundLeft) + '</span></div>' +
+        '<div class="bar"><i id="rbar" style="width:' + (roundLeft / ROUND_MS) * 100 + '%"></i></div>' +
+        '<div class="qbar"><i id="qbar" class="' + (qLeft < 4000 ? 'low' : '') + '" style="width:' + (qLeft / Q_MS) * 100 + '%"></i></div>' +
+        '<h2 class="question">' + esc(q.q) + '</h2>' +
+        '<div class="options" id="options">' + opts + '</div>' +
+        '<p class="fb">' + fb + '</p>';
+    document.getElementById('options').addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button[data-k]') : null;
+        if (!b || b.disabled) return;
+        resolve(Number(b.getAttribute('data-k')));
+    });
+}
+
+function scoreOf() {
+    var total = 0;
+    for (var i = 0; i < S.ids.length; i++) {
+        if (S.answers[i] === byId[S.ids[i]].a) total += 1;
+    }
+    return total;
+}
+
+function currentLink() {
+    return buildLink(scoreOf(), S.ids, S.name);
+}
+
+function waLink() {
+    var text = 'جبت ' + ar(scoreOf()) + ' من ' + ar(10) + ' في تحدي «مين يعرف؟» — تقدر تغلبني؟\n' + currentLink();
+    return 'https://wa.me/?text=' + encodeURIComponent(text);
+}
+
+function renderDone() {
+    var score = scoreOf();
+    var c = S.challenge;
+    var cls = score >= 8 ? 'high' : (score >= 5 ? '' : 'low');
+    var versus = '';
+    if (c) {
+        var verdict = score > c.score ? 'كسبت التحدي' : (score === c.score ? 'اتعادلتو' : 'خسرت التحدي');
+        versus = '<div class="versus"><span class="versus-title">' + verdict + '</span><span class="versus-line">إنت ' + ar(score) + ' — ' + esc(c.name || 'صاحبك') + ' ' + ar(c.score) + '</span></div>';
+    }
+    var review = S.ids.map(function (id, i) {
+        var q = byId[id];
+        var chosen = S.answers[i];
+        var ok = chosen === q.a;
+        return '<li class="' + (ok ? 'ok' : 'no') + '">' +
+            '<span class="review-q">' + esc(q.q) + '</span>' +
+            '<span class="review-row">إجابتك: <b>' + (chosen === null ? 'مفيش — الوقت خلص' : esc(q.o[chosen])) + '</b></span>' +
+            (ok ? '' : '<span class="review-row">الصح: <b>' + esc(q.o[q.a]) + '</b></span>') +
+            '<span class="review-why">' + esc(q.w) + '</span></li>';
+    }).join('');
+    app.innerHTML =
+        '<div class="score ' + cls + '"><span class="score-num">' + ar(score) + '</span><span class="score-of">من ' + ar(10) + '</span></div>' +
+        '<p class="band">' + band(score) + '</p>' +
+        versus +
+        '<div class="share">' +
+        '<label class="name-label" for="name">اسمك على لينك التحدي (اختياري)</label>' +
+        '<input id="name" class="name" maxlength="14" placeholder="مثال: جيمي" value="' + esc(S.name) + '">' +
+        '<a class="btn btn-main" id="wa" href="' + waLink() + '" target="_blank" rel="noreferrer">تحدى صاحبك على واتساب</a>' +
+        '<button type="button" class="btn btn-soft" id="copy">انسخ لينك التحدي</button>' +
+        '<p class="share-hint">اللي يفتح اللينك بيلعب نفس الأسئلة ويشوف غلبك ولا لأ.</p>' +
+        '</div>' +
+        '<a class="store" href="' + STORE + '" target="_blank" rel="noreferrer">دُكّان · كل ألعاب جمال أيمن</a>' +
+        '<button type="button" class="again" id="again">العب جولة تانية</button>' +
+        '<h3 class="review-title">راجع إجاباتك</h3>' +
+        '<ol class="review">' + review + '</ol>';
+
+    var nameInput = document.getElementById('name');
+    nameInput.addEventListener('input', function () {
+        S.name = nameInput.value.slice(0, 14);
+        document.getElementById('wa').setAttribute('href', waLink());
+    });
+    document.getElementById('again').addEventListener('click', function () {
+        start(S.challenge ? S.challenge.ids : freshRound());
+    });
+    document.getElementById('copy').addEventListener('click', function () {
+        var btn = document.getElementById('copy');
+        var text = currentLink();
+        var done = function () {
+            btn.textContent = 'اتنسخ';
+            setTimeout(function () { btn.textContent = 'انسخ لينك التحدي'; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, btn, done); });
+        } else {
+            legacyCopy(text, btn, done);
+        }
+    });
+}
+
+function legacyCopy(text, btn, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch (e) { btn.textContent = 'اضغط مطوّل على اللينك وانسخه'; }
+    document.body.removeChild(ta);
+}
+
+renderHome();
+</script>
+</body>
+</html>

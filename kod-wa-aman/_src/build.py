@@ -219,9 +219,9 @@ def build_home(lang):
     if lang == "ar":
         hero = """
 <section class="hero">
-  <h1>لينكس وكالي بالعربي، من الصفر — ببلاش.</h1>
-  <p class="lead">٣٨ حلقة على ٥ مستويات، مكتوبة إحنا مش منقولة. مع مختبر آمن على جهازك،
-  وتحديات قانونية على بيئتنا إحنا، وخريطة للمشهد العالمي اللي بيتكلموا عنه.</p>
+  <h1>لينكس وكالي بالعربية، من الصفر — مجانًا.</h1>
+  <p class="lead">٣٨ حلقة على خمسة مستويات، كتبناها ولم ننقلها. مع مختبر آمن على جهازك،
+  وتحديات قانونية على بيئتنا، وخريطة للمشهد العالمي الذي يُتحدَّث عنه.</p>
   <div class="stats">
     <div class="stat"><b>٣٨</b>حلقة</div>
     <div class="stat"><b>٥</b>مستويات</div>
@@ -231,33 +231,33 @@ def build_home(lang):
   <div class="cta">
     <a class="btn" href="learn/index.html">ابدأ المسار</a>
     <a class="btn ghost" href="lab/index.html">جهّز مختبرك الآمن</a>
-    <a class="btn ghost" href="world/index.html">شوف خريطة عالم الأمن</a>
+    <a class="btn ghost" href="world/index.html">اطّلع على خريطة عالم الأمن</a>
   </div>
   <div class="rule warn">
-    <strong>قبل أي حاجة:</strong> كل اللي هنا تعليمي ودفاعي. التطبيق على أي شبكة أو جهاز مش بتاعك
-    جريمة في القانون المصري وفي كل مكان. التطبيق على مختبرك انت بس.
+    <strong>قبل أي شيء:</strong> كل ما هنا تعليمي ودفاعي. تجربة أي شبكة أو جهاز لا تملكه
+    جريمة في القانون المصري وفي كل مكان. جرّب على مختبرك فقط.
   </div>
 </section>"""
-        continue_card = ('<div class="card" data-continue data-continue-label="كمّل من هنا" '
-                         'data-continue-note="التقدّم بيتحفظ على جهازك انت بس. مفيش تسجيل ومفيش إيميل." '
+        continue_card = ('<div class="card" data-continue data-continue-label="أكمل من هنا" '
+                         'data-continue-note="يُحفظ التقدّم على جهازك فقط. بلا تسجيل وبلا بريد إلكتروني." '
                          'data-open-label="افتح الحلقة"></div>')
         faq = """
-<h2>أسئلة بتتكرر</h2>
+<h2>أسئلة متكررة</h2>
 <div class="card">
-  <h3 style="margin-top:0">محتاج أسجّل؟</h3>
-  <p style="margin-bottom:0">لأ. مفيش تسجيل ولا إيميل. التقدّم بيتحفظ على جهازك انت، ولو مسحت بيانات المتصفح بيروح — بس مفيش حاجة بتتبعت لأي سيرفر.</p>
+  <h3 style="margin-top:0">هل أحتاج إلى التسجيل؟</h3>
+  <p style="margin-bottom:0">لا. لا حساب ولا بريد إلكتروني. يُحفظ التقدّم على جهازك، وإذا مسحت بيانات المتصفح يضيع — ولا يُرسل شيء إلى أي سيرفر.</p>
 </div>
 <div class="card">
-  <h3 style="margin-top:0">محتاج جهاز قوي؟</h3>
-  <p style="margin-bottom:0">لأ للمستويين الأولين. الطرفية على أي لينكس أو WSL كفاية. الأجهزة الوهمية بتلزم من المستوى ٣، و٤ جيجا رام بتشتغل بس ببطء.</p>
+  <h3 style="margin-top:0">هل أحتاج جهازًا قويًا؟</h3>
+  <p style="margin-bottom:0">لا للمستويين الأولين. طرفية على أي توزيعة لينكس أو WSL تكفي. الأجهزة الوهمية تلزم من المستوى الثالث، و٤ جيجابايت من الذاكرة تعمل، لكن ببطء.</p>
 </div>
 <div class="card">
-  <h3 style="margin-top:0">أقدر أتعلم بالإنجليزي؟</h3>
-  <p style="margin-bottom:0">أيوه — فيه زرار <strong>English</strong> فوق في كل صفحة، والموقع كله متكرر بالإنجليزي بنفس المحتوى والمسارات.</p>
+  <h3 style="margin-top:0">هل أستطيع التعلّم بالإنجليزية؟</h3>
+  <p style="margin-bottom:0">نعم — زر <strong>English</strong> أعلى كل صفحة، والموقع كامل بالإنجليزية بنفس المحتوى والمسارات.</p>
 </div>"""
-        sec_path, sec_ch, sec_start = "المسار", "التحديات", "من وين تبدأ النهاردة"
-        start_card = ('<h3 style="margin-top:0">الحلقة الأولى: إيه هو لينكس وليه السيرفرات كلها بيه</h3>'
-                      "<p>١٠ دقايق تفرق معاك أكتر من عشر كورسات. ابدأ بيها وبعدها اعمل أول تمرين.</p>"
+        sec_path, sec_ch, sec_start = "المسار", "التحديات", "من أين تبدأ اليوم"
+        start_card = ('<h3 style="margin-top:0">الحلقة الأولى: ما هو لينكس ولماذا تعمل به كل السيرفرات</h3>'
+                      "<p>عشر دقائق تنفعك أكثر من عشرة كورسات. ابدأ بها ثم نفّذ أول تمرين.</p>"
                       '<a class="btn small" href="lesson/linux-01/index.html">افتح الحلقة</a>')
     else:
         hero = """
@@ -314,15 +314,15 @@ def build_home(lang):
         continue_card,
         "<h2>%s</h2>" % sec_path,
         "\n".join(levels),
-        '<p><a class="btn ghost small" href="%s">%s</a></p>' % (rel("learn/index.html", lang, depth), "المسار كامل" if lang == "ar" else "See the full path"),
+        '<p><a class="btn ghost small" href="%s">%s</a></p>' % (rel("learn/index.html", lang, depth), "المسار الكامل" if lang == "ar" else "See the full path"),
         "<h2>%s</h2>" % sec_ch,
         '<div class="grid">%s</div>' % "".join(ch),
         "<h2>%s</h2>" % sec_start,
         '<div class="card">%s</div>' % start_card,
         '<div class="card"><h3 style="margin-top:0">%s</h3><p style="margin:6px 0 10px">%s</p>'
         '<a class="btn small" href="%s">%s</a></div>'
-        % (("أو جرّب من غير ما تثبت حاجة" if lang == "ar" else "Or try it with nothing installed"),
-           ("الطرفية جوه التاب: نظام ملفات وهمي وأوامر حقيقية، وأول تمرين فيه flag."
+        % (("أو جرّب دون تثبيت أي شيء" if lang == "ar" else "Or try it with nothing installed"),
+           ("الطرفية داخل المتصفح: نظام ملفات وهمي وأوامر حقيقية، وأول تمرين فيه flag."
             if lang == "ar" else
             "The terminal in the tab: a simulated filesystem, real commands, and a first exercise with a flag."),
            rel("lab/shell/index.html", lang, depth),

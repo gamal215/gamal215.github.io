@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSH: تدخل جهاز تاني بأمان — كود وأمان</title>
-<meta name="description" content="تعمل مفتاح SSH وتفهم الفرق بين الخاص والعام.">
+<title>SSH: الدخول إلى جهاز آخر بأمان — كود وأمان</title>
+<meta name="description" content="تنشئ مفتاح SSH وتفهم الفرق بين الخاص والعام.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/ssh/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/ssh/index.html">
 <link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lesson/ssh/index.html">
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/ssh/index.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SSH: تدخل جهاز تاني بأمان — كود وأمان">
-<meta property="og:description" content="تعمل مفتاح SSH وتفهم الفرق بين الخاص والعام.">
+<meta property="og:title" content="SSH: الدخول إلى جهاز آخر بأمان — كود وأمان">
+<meta property="og:description" content="تنشئ مفتاح SSH وتفهم الفرق بين الخاص والعام.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/ssh/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -29,14 +29,14 @@
 </div></header>
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
-<h1>SSH: تدخل جهاز تاني بأمان</h1>
-<div class="lessonmeta"><span class="badge ready">المستوى 1 · الحلقة 10</span><span class="badge">⏱ 12–14 دقيقة</span></div>
-<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تعمل مفتاح SSH وتفهم الفرق بين الخاص والعام.</li><li>تعرف ليه صلاحيات المفتاح الخاص 600 بالظبط.</li><li>تدخل جهاز عن طريق الشبكة من غير باسورد.</li></ul></div>
+<h1>SSH: الدخول إلى جهاز آخر بأمان</h1>
+<div class="lessonmeta"><span class="badge ready">المستوى 1 · الدرس 10</span><span class="badge">⏱ 12–14 دقيقة</span></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تنشئ مفتاح SSH وتفهم الفرق بين الخاص والعام.</li><li>تعرف لماذا صلاحيات المفتاح الخاص 600 بالضبط.</li><li>تدخل جهازًا عبر الشبكة دون كلمة مرور.</li></ul></div>
 <h2>لماذا مفتاح وليس كلمة سر</h2>
 <p>كلمة السر قد تُخمَّن وتُسرق. أما المفتاح فقطعتان: <strong>خاصة</strong> تبقى على جهازك ولا يراها أحد، و<strong>عامة</strong> تضعها على السيرفر. فيطلب السيرفر من جهازك إثبات حيازته للخاصة، ولا تعبر كلمة سر الشبكة.</p>
 <pre><code>ssh-keygen -t ed25519</code></pre>
 <p>ينشئ الأمر ملفين في <code dir='ltr' style='unicode-bidi:isolate'>~/.ssh</code>: <code dir='ltr' style='unicode-bidi:isolate'>id_ed25519</code> (الخاص) و<code dir='ltr' style='unicode-bidi:isolate'>id_ed25519.pub</code> (العام). والذي يذهب إلى السيرفر هو <code dir='ltr' style='unicode-bidi:isolate'>.pub</code> فقط — لا ترسل الآخر أبدًا.</p>
-<h2>ليه 600</h2>
+<h2>لماذا 600</h2>
 <p>إن قرأ المفتاح الخاص أي مستخدم آخر على الجهاز فقد فقد سريته. لذلك يرفض SSH العمل إن كانت الصلاحيات مفتوحة، ويطلب منك <code dir='ltr' style='unicode-bidi:isolate'>chmod 600</code>.</p>
 <pre><code>ls -l ~/.ssh
 chmod 600 ~/.ssh/id_ed25519</code></pre>
@@ -48,10 +48,10 @@ scp file.txt learner@host:~</code></pre>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">أنشئ مفتاحًا جديدًا في <code dir='ltr' style='unicode-bidi:isolate'>~/.ssh</code> باسم <code dir='ltr' style='unicode-bidi:isolate'>kod</code>، ثم اعرض صلاحياته بـ<code dir='ltr' style='unicode-bidi:isolate'>ls -l</code>. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم الذي يجب أن تكون عليه صلاحيات المفتاح الخاص.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l2-ssh">جرّبه في المختبر</a></p>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ssh-keygen -t ed25519 -f ~/.ssh/kod</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ls -l ~/.ssh</code></li><li class="is-hidden">انظر إلى أول حروف صلاحيات المفتاح الخاص</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ssh-keygen -t ed25519 -f ~/.ssh/kod</code></li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>ls -l ~/.ssh</code></li><li class="is-hidden">انظر إلى أول حروف صلاحيات المفتاح الخاص</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {".ssh": {"type": "dir", "children": {"known_hosts": {"type": "file", "content": "|1|aGVsbG8=|d29ybGQ= ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExample\n", "perm": "-rw-r--r--"}}}}}}}}, "_check": "284b7e6d788f363f910f7beb1910473e23ce9d6c871f1ce0f31f22a982d48ad4"}</script>
 <p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
-<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/logs/index.html">الحلقة الجاية: السجلات: journalctl</a></div>
+<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الدرس السابق</a><a class="btn ghost small" href="../../lesson/logs/index.html">الدرس التالي: السجلات: journalctl</a></div>
 </main>
 <footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>

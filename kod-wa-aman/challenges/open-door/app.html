@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تسجيل الدخول — الباب المفتوح</title>
-<meta name="description" content="صفحة تسجيل دخول فيها ثغرة مقصودة، جوّه تحدي الباب المفتوح. محاكاة تعليمية.">
+<meta name="description" content="صفحة تسجيل دخول فيها ثغرة مقصودة، داخل تحدي الباب المفتوح. محاكاة تعليمية.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/challenges/open-door/app.html">
 <link rel="stylesheet" href="../../assets/style.css">
@@ -10,7 +10,7 @@
 </head><body>
 <main class="wrap" id="main" style="max-width:520px">
 <h1 style="margin-top:28px">تسجيل الدخول</h1>
-<div class="rule warn">محاكاة تعليمية. مفيش سيرفر ولا بيانات حقيقية.</div>
+<div class="rule warn">محاكاة تعليمية. لا سيرفر ولا بيانات حقيقية.</div>
 <div class="card">
 <p style="margin-top:0"><label>اسم المستخدم<br><input type="text" id="u" autocomplete="off" spellcheck="false"></label></p>
 <p><label>كلمة السر<br><input type="text" id="p" autocomplete="off" spellcheck="false"></label></p>
@@ -22,7 +22,7 @@
 </main>
 <script>
 var USERS=[{u:"admin",p:"KOD{always_true_wins}"},{u:"guest",p:"guest"}];
-var OK="دخلت ✅", BAD="مفيش مستخدم بالبيانات دي.";
+var OK="دخلت ✅", BAD="لا مستخدم بهذه البيانات.";
 
 function login(){
   var u=document.getElementById('u').value, p=document.getElementById('p').value;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OSINT على نفسك — كود وأمان</title>
-<meta name="description" content="تعرف إيه اللي أي حد يقدر يعرفه عنك من برّه.">
+<meta name="description" content="أن تعرف ما يمكن لأي شخص معرفته عنك من الخارج.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/osint/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/osint/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/osint/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OSINT على نفسك — كود وأمان">
-<meta property="og:description" content="تعرف إيه اللي أي حد يقدر يعرفه عنك من برّه.">
+<meta property="og:description" content="أن تعرف ما يمكن لأي شخص معرفته عنك من الخارج.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/osint/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -30,23 +30,23 @@
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>OSINT على نفسك</h1>
-<div class="lessonmeta"><span class="badge ready">المستوى 3 · الحلقة 25</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تعرف إيه اللي أي حد يقدر يعرفه عنك من برّه.</li><li>تقرا سجل الـDNS العكسي.</li><li>تقفل اللي مش محتاج يكون ظاهر.</li></ul></div>
+<div class="lessonmeta"><span class="badge ready">المستوى 3 · الدرس 25</span><span class="badge">⏱ 14–16 دقيقة</span></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تعرف ما يمكن لأي شخص معرفته عنك من الخارج.</li><li>أن تقرأ سجل DNS العكسي.</li><li>أن تغلق ما لا يحتاج إلى أن يكون ظاهرًا.</li></ul></div>
 <h2>ابدأ بنفسك</h2>
-<p>قبل ما تبص على حد، بص على نفسك. أي دومين باسمك، وأي سيرفر بتاعك، فيه معلومات مكشوفة لأي حد على النت من غير أي اختراق.</p>
+<p>قبل أن تنظر إلى غيرك، انظر إلى نفسك. أي نطاق باسمك وأي سيرفر لك فيه معلومات مكشوفة لأي شخص على الإنترنت، دون أي اختراق.</p>
 <pre><code>dig kod-lab.example
 dig -x 203.0.113.44</code></pre>
-<p><code dir='ltr' style='unicode-bidi:isolate'>dig -x</code> بيعمل ترجمة عكسية: من العنوان للاسم. ساعات بيرجع اسم السيرفر الداخلي — وده اللي بيقول للمهاجم يبدأ منين.</p>
-<h2>المعلومات اللي بتتسرّب من غير ما تحس</h2>
-<p>اسم السيرفر الداخلي، نسخة البرنامج في الهيدر، اسم المستخدم في الإيميل، السيرة الذاتية اللي فيها كل حاجة. كل واحدة لوحدها مش خطيرة، ومجموعهم بيرسم صورة كاملة.</p>
-<div class="rule"><p style="margin:0">القاعدة: لو معلومة مش محتاج إنها تكون عامة، شيلها. الأسهل من إنك تحمي حاجة إنها متبقاش موجودة أصلاً.</p></div>
+<p><code dir='ltr' style='unicode-bidi:isolate'>dig -x</code> يجري ترجمة عكسية: من العنوان إلى الاسم. أحيانًا يعيد اسم السيرفر الداخلي، وهذا ما يقول للمهاجم من أين يبدأ.</p>
+<h2>معلومات تتسرّب دون أن تنتبه</h2>
+<p>اسم السيرفر الداخلي، وإصدار البرنامج في الهيدر، واسم المستخدم في البريد، والسيرة الذاتية التي فيها كل شيء. كل واحدة وحدها ليست خطيرة، ومجموعها يرسم صورة كاملة.</p>
+<div class="rule"><p style="margin:0">القاعدة: إن كانت المعلومة لا تحتاج إلى أن تكون عامة، فأزلها. الأسهل من حماية شيء ألا يكون موجودًا أصلًا.</p></div>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">اعمل ترجمة عكسية للعنوان <code dir='ltr' style='unicode-bidi:isolate'>203.0.113.44</code>. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والاسم اللي رجع.</p></div>
+<div class="rule"><p style="margin:0">اعمل ترجمة عكسية للعنوان <code dir='ltr' style='unicode-bidi:isolate'>203.0.113.44</code>. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> والاسم الذي رجع.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l3-ptr">جرّبه في المختبر</a></p>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>dig -x 203.0.113.44</code></li><li class="is-hidden">الاسم في سطر الإجابة</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والاسم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>dig -x 203.0.113.44</code></li><li class="is-hidden">الاسم في سطر الإجابة</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والاسم</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_dns": {"kod-lab.example": {"ip": "203.0.113.44", "ttl": 300}, "PTR:203.0.113.44": {"ip": "kod-lab.example", "type": "PTR", "ttl": 3600}}, "_check": "1cfacdbb4efcfbd7db3902e6d672941c54fb4af9b1c55015585146fdcfce7975"}</script>
 <p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
-<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/nmap/index.html">الحلقة الجاية: nmap وقراءة النتائج</a></div>
+<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الدرس السابق</a><a class="btn ghost small" href="../../lesson/nmap/index.html">الدرس التالي: nmap وقراءة النتائج</a></div>
 </main>
 <footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>

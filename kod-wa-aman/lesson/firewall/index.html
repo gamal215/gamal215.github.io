@@ -30,8 +30,8 @@
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>الجدار الناري: ufw</h1>
-<div class="lessonmeta"><span class="badge ready">المستوى 2 · الحلقة 18</span><span class="badge">⏱ 12–14 دقيقة</span></div>
-<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تشوف قواعد الجدار الناري الحالية.</li><li>تفهم الفرق بين بورت للعالم وبورت لمكان محدد.</li><li>تلاقي البورت اللي مش المفروض يكون مفتوح.</li></ul></div>
+<div class="lessonmeta"><span class="badge ready">المستوى 2 · الدرس 18</span><span class="badge">⏱ 12–14 دقيقة</span></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>تشوف قواعد الجدار الناري الحالية.</li><li>تفهم الفرق بين بورت للعالم وبورت لمكان محدد.</li><li>تلاقي البورت اللي مش المفروض يكون مفتوح.</li></ul></div>
 <h2>قاعدة واحدة بتكفي</h2>
 <p><code dir='ltr' style='unicode-bidi:isolate'>ufw</code> واجهة بسيطة على iptables. الفكرة: كل حاجة مقفولة، وتفتح اللي محتاجه بس.</p>
 <pre><code>sudo ufw status
@@ -46,10 +46,10 @@ sudo ufw delete allow 3306</code></pre>
 <h2>التمرين</h2>
 <div class="rule"><p style="margin:0">بص على قواعد الجدار الناري. فيه بورت واحد مفتوح للعالم كله ومش المفروض يكون كده. اكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم البورت.</p></div>
 <p><a class="btn ghost small" href="../../lab/index.html#l2-ufw">جرّبه في المختبر</a></p>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>sudo ufw status</code></li><li class="is-hidden">بص على اللي مكتوب جنبه <code dir='ltr' style='unicode-bidi:isolate'>Anywhere</code></li><li class="is-hidden">اللي مش 22 ولا 443</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم البورت</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>sudo ufw status</code></li><li class="is-hidden">بص على اللي مكتوب جنبه <code dir='ltr' style='unicode-bidi:isolate'>Anywhere</code></li><li class="is-hidden">اللي مش 22 ولا 443</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم البورت</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {}}}}}, "_ufw": [{"to": "22/tcp", "action": "ALLOW", "from": "Anywhere"}, {"to": "443/tcp", "action": "ALLOW", "from": "Anywhere"}, {"to": "3306/tcp", "action": "ALLOW", "from": "Anywhere"}, {"to": "22/tcp (v6)", "action": "ALLOW", "from": "Anywhere (v6)"}], "_check": "757db91a80964d58a2b0d26bffd641bcbe142aae4f7f4771233619fa53fc179c"}</script>
 <p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
-<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/wifi/index.html">الحلقة الجاية: الواي فاي وWPA2</a></div>
+<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الدرس السابق</a><a class="btn ghost small" href="../../lesson/wifi/index.html">الدرس التالي: الواي فاي وWPA2</a></div>
 </main>
 <footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>

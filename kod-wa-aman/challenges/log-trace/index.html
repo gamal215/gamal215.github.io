@@ -31,17 +31,17 @@
 <p style="margin-top:20px"><a href="../../challenges/index.html">→ كل التحديات</a></p>
 <h1>أثر في السجل</h1>
 <p><span class="tag">blue team</span> <span class="badge">متوسط</span> <span class="badge">⏱ 15 دقيقة</span></p>
-<div class="rule warn"><strong>القاعدة الذهبية:</strong> التحدي ده على بيئة إحنا بنيناها. مفيش أي هدف حقيقي هنا، وممنوع تطبّق أي خطوة منه على شبكة أو جهاز مش بتاعك.</div>
+<div class="rule warn"><strong>القاعدة الذهبية:</strong> هذا التحدي على بيئة بنيناها نحن. لا هدف حقيقي هنا، وممنوع تطبيق أي خطوة منه على شبكة أو جهاز ليس لك.</div>
 <p>حزمة سجلات لاختراق محاكى. اعثر على نقطة الدخول والخطأ الذي سمح به.</p>
 <h2>الملف</h2>
 <div class="card"><p style="margin-top:0"><a class="btn small" href="../../challenges/log-trace/access.log" download>نزّل access.log</a></p><p style="color:var(--dim);margin-bottom:0">سجل سيرفر ويب ليوم واحد. فيه هجوم محاكى جوّاه.</p></div>
-<h2>المطلوب</h2><div class="card"><ol style="margin:0"><li>لاقي عنوان IP المهاجم.</li><li>لاقي أول طلب في محاولة الاختراق.</li><li>اعرف إيه الخطأ في السيرفر اللي سمح للمحاولة تنجح.</li></ol><p style="margin-bottom:0;color:var(--dim)">الـflag شكله <code dir='ltr' style='unicode-bidi:isolate'>KOD{IP}</code> — حط عنوان الـIP مكان IP.</p></div>
+<h2>المطلوب</h2><div class="card"><ol style="margin:0"><li>اعرف عنوان IP المهاجم.</li><li>اعرف أول طلب في محاولة الاختراق.</li><li>اعرف الخطأ في السيرفر الذي سمح للمحاولة بالنجاح.</li></ol><p style="margin-bottom:0;color:var(--dim)">الـflag شكله <code dir='ltr' style='unicode-bidi:isolate'>KOD{IP}</code> — حط عنوان الـIP مكان IP.</p></div>
 <h2>تلميح</h2>
-<div class="card"><p style="margin:0">السجل مليان طلبات عادية. المهاجم بيسيب أثر في الأداة اللي استخدمها — بص على User-Agent والمسارات الغريبة.</p></div>
+<div class="card"><p style="margin:0">السجل مليء بطلبات عادية. المهاجم يترك أثرًا في الأداة التي استخدمها — انظر إلى User-Agent والمسارات الغريبة.</p></div>
 <h2>ابعت الـflag</h2>
-<div class="card"><p style="margin-top:0;color:var(--dim)">الـflag شكله <code dir='ltr' style='unicode-bidi:isolate'>KOD{...}</code>. بيتأكد في المتصفح، مفيش أي حاجة بتتبعت لسيرفر.</p><form data-flag="d549cf9fcfecbdb784fcd41092a7a27f868efabddba8d0da573e82caa991956b" data-ok="صح ✅ التحدي اتحل." data-bad="مش صح. جرّب تاني." onsubmit="return checkFlag(event)"><input type="text" name="flag" placeholder="KOD{...}" autocomplete="off" spellcheck="false" aria-label="flag"><p style="margin:10px 0 0"><button class="btn" type="submit">تحقّق</button><span data-result style="margin-inline-start:10px" aria-live="polite"></span></p></form></div>
+<div class="card"><p style="margin-top:0;color:var(--dim)">الـflag شكله <code dir='ltr' style='unicode-bidi:isolate'>KOD{...}</code>. يُتحقق منه في المتصفح، ولا يُرسل أي شيء إلى سيرفر.</p><form data-flag="d549cf9fcfecbdb784fcd41092a7a27f868efabddba8d0da573e82caa991956b" data-ok="صحيح ✅ حُلّ التحدي." data-bad="غير صحيح. جرّب مرة أخرى." onsubmit="return checkFlag(event)"><input type="text" name="flag" placeholder="KOD{...}" autocomplete="off" spellcheck="false" aria-label="flag"><p style="margin:10px 0 0"><button class="btn" type="submit">تحقّق</button><span data-result style="margin-inline-start:10px" aria-live="polite"></span></p></form></div>
 <h2>لو وقفت</h2>
-<div class="card"><p style="margin:0">اكتب سؤالك في <a href="../../community/index.html">المنتدى</a> واذكر اسم التحدي. مفيش حرق للحل — التلميحات بس.</p></div>
+<div class="card"><p style="margin:0">اكتب سؤالك في <a href="../../community/index.html">المنتدى</a> واذكر اسم التحدي. لا كشف للحل — التلميحات فقط.</p></div>
 </main>
 <footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>

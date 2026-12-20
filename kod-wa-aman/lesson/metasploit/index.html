@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Metasploit للاختبار المصرّح — كود وأمان</title>
-<meta name="description" content="تقرا نشرة أمنية وتعرف منها النسخة المتأثرة.">
+<meta name="description" content="أن تقرأ نشرة أمنية وتعرف منها النسخة المتأثرة.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lesson/metasploit/index.html">
 <link rel="alternate" hreflang="ar" href="https://gamal215.github.io/kod-wa-aman/lesson/metasploit/index.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lesson/metasploit/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metasploit للاختبار المصرّح — كود وأمان">
-<meta property="og:description" content="تقرا نشرة أمنية وتعرف منها النسخة المتأثرة.">
+<meta property="og:description" content="أن تقرأ نشرة أمنية وتعرف منها النسخة المتأثرة.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lesson/metasploit/index.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary">
@@ -30,23 +30,23 @@
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
 <h1>Metasploit للاختبار المصرّح</h1>
-<div class="lessonmeta"><span class="badge ready">المستوى 3 · الحلقة 29</span><span class="badge">⏱ 14–16 دقيقة</span></div>
-<div class="objectives"><h2>هتطلع من الحلقة إيه</h2><ul><li>تقرا نشرة أمنية وتعرف منها النسخة المتأثرة.</li><li>تفهم يعني إيه «مصرّح» في الاختبار.</li><li>تعرف ترتيب الشغل: نشرة، نسخة، تحقق، إصلاح.</li></ul></div>
+<div class="lessonmeta"><span class="badge ready">المستوى 3 · الدرس 29</span><span class="badge">⏱ 14–16 دقيقة</span></div>
+<div class="objectives"><h2>ماذا تخرج به من الدرس</h2><ul><li>أن تقرأ نشرة أمنية وتعرف منها النسخة المتأثرة.</li><li>أن تفهم معنى «مصرّح» في الاختبار.</li><li>أن تعرف ترتيب العمل: نشرة، نسخة، تحقق، إصلاح.</li></ul></div>
 <h2>قبل الأداة: النشرة</h2>
-<p>أي ثغرة ليها نشرة فيها رقم <code dir='ltr' style='unicode-bidi:isolate'>CVE</code> والنسخ المتأثرة. قبل أي أداة، بتقرا النشرة: أنهي نسخة عندك؟ لو مش متأثرة، مفيش شغل.</p>
+<p>لكل ثغرة نشرة فيها رقم <code dir='ltr' style='unicode-bidi:isolate'>CVE</code> والنسخ المتأثرة. قبل أي أداة اقرأ النشرة: أي نسخة لديك؟ إن لم تكن متأثرة فلا عمل.</p>
 <pre><code>cat advisory.txt
 apache2 -v</code></pre>
-<p><code dir='ltr' style='unicode-bidi:isolate'>CVE</code> رقم فريد عالمي. النشرة بتقولك النسخة اللي فيها المشكلة والنسخة اللي صلّحتها. ده اللي بيخلي الشغل هندسة مش تخمين.</p>
-<h2>«مصرّح» معناها مكتوب</h2>
-<p>الاختبار المصرّح معناه تصريح مكتوب من صاحب النظام، بيحدد النطاق والوقت. من غير الورقة دي، الشغل نفسه جريمة حتى لو مكنش فيه أي ضرر.</p>
-<div class="rule"><p style="margin:0">لو لقيت ثغرة على سيرفر مش بتاعك، الطريق الصح إنك تبلّغ صاحب السيرفر — مش إنك تجربها. ده اللي بيفرّق بين باحث ومخالف.</p></div>
+<p><code dir='ltr' style='unicode-bidi:isolate'>CVE</code> رقم فريد عالمي. النشرة تخبرك بالنسخة التي فيها المشكلة والنسخة التي صلّحتها. هذا ما يجعل العمل هندسة لا تخمينًا.</p>
+<h2>«مصرّح» تعني مكتوبًا</h2>
+<p>الاختبار المصرّح يعني تصريحًا مكتوبًا من صاحب النظام، يحدد النطاق والوقت. بدون هذه الورقة، العمل نفسه جريمة حتى دون أي ضرر.</p>
+<div class="rule"><p style="margin:0">إن وجدت ثغرة على سيرفر ليس لك، فالطريق الصحيح أن تبلّغ صاحب السيرفر، لا أن تجربها. هذا ما يفرّق بين باحث ومخالف.</p></div>
 <h2>التمرين</h2>
-<div class="rule"><p style="margin:0">افتح النشرة الأمنية، واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم الـCVE اللي فيها.</p></div>
+<div class="rule"><p style="margin:0">افتح النشرة الأمنية، واكتب <code dir='ltr' style='unicode-bidi:isolate'>check</code> ورقم الـCVE الذي فيها.</p></div>
 
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat advisory.txt</code></li><li class="is-hidden">دور على السطر اللي فيه <code dir='ltr' style='unicode-bidi:isolate'>CVE-</code></li><li class="is-hidden">الرقم كامل</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>cat advisory.txt</code></li><li class="is-hidden">ابحث عن السطر الذي فيه <code dir='ltr' style='unicode-bidi:isolate'>CVE-</code></li><li class="is-hidden">الرقم كاملًا</li><li class="is-hidden"><code dir='ltr' style='unicode-bidi:isolate'>check</code> والرقم</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div><script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"advisory.txt": {"type": "file", "content": "APACHE HTTP SERVER 2.4.49 — PATH TRAVERSAL\nCVE-2021-41773\nA flaw in path normalisation lets a request escape the document root.\nAffected: 2.4.49 (2.4.50 fixed it, then CVE-2021-42013).\nFixed in: 2.4.51\n", "perm": "-rw-r--r--"}}}}}}, "_check": "67f6a65526f8bb7f7bae144764e6234923634642aa5df9c73dfef1e22742e755"}</script>
 <p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
-<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الحلقة السابقة</a><a class="btn ghost small" href="../../lesson/social/index.html">الحلقة الجاية: الهندسة الاجتماعية</a></div>
+<div class="lessonnav"><a class="btn ghost small" href="../../learn/index.html">الدرس السابق</a><a class="btn ghost small" href="../../lesson/social/index.html">الدرس التالي: الهندسة الاجتماعية</a></div>
 </main>
 <footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>
 <script src="../../assets/app.js" defer></script>

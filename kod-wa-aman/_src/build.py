@@ -240,7 +240,7 @@ def build_home(lang):
 </section>"""
         continue_card = ('<div class="card" data-continue data-continue-label="أكمل من هنا" '
                          'data-continue-note="يُحفظ التقدّم على جهازك فقط. بلا تسجيل وبلا بريد إلكتروني." '
-                         'data-open-label="افتح الحلقة"></div>')
+                         'data-open-label="افتح الدرس"></div>')
         faq = """
 <h2>أسئلة متكررة</h2>
 <div class="card">
@@ -256,9 +256,9 @@ def build_home(lang):
   <p style="margin-bottom:0">نعم — زر <strong>English</strong> أعلى كل صفحة، والموقع كامل بالإنجليزية بنفس المحتوى والمسارات.</p>
 </div>"""
         sec_path, sec_ch, sec_start = "المسار", "التحديات", "من أين تبدأ اليوم"
-        start_card = ('<h3 style="margin-top:0">الحلقة الأولى: ما هو لينكس ولماذا تعمل به كل السيرفرات</h3>'
+        start_card = ('<h3 style="margin-top:0">الدرس الأول: ما هو لينكس ولماذا تعمل به كل السيرفرات</h3>'
                       "<p>عشر دقائق تنفعك أكثر من عشرة كورسات. ابدأ بها ثم نفّذ أول تمرين.</p>"
-                      '<a class="btn small" href="lesson/linux-01/index.html">افتح الحلقة</a>')
+                      '<a class="btn small" href="lesson/linux-01/index.html">افتح الدرس</a>')
     else:
         hero = """
 <section class="hero">
@@ -394,7 +394,7 @@ def build_learn(lang):
             ))
 
     total = sum(len(l["episodes"]) for l in C.LEVELS)
-    lead = ("امشي بالترتيب. المستوى ٠ و١ هما اللي بيخلّوا الناس يكمّلوا — مش سكيب."
+    lead = ("سِر بالترتيب. المستويان ٠ و١ هما ما يجعل الناس يكملون — لا تتخطَّهما."
             if lang == "ar" else
             "Take it in order. Levels 0 and 1 are what make people finish — do not skip them.")
 
@@ -413,8 +413,8 @@ def build_learn(lang):
         % (esc(t["search_ph"]), esc(t["search_ph"]), total, esc(t["search_count"]), esc(t["no_results"])),
         "\n".join(blocks),
         '<div class="rule"><strong>%s</strong> %s</div>' % (
-            ("الترتيب مش اختياري:" if lang == "ar" else "Order is not optional:"),
-            ("كل مستوى مبني على اللي قبله. لو انت عارف حاجة، اعمل تمرين المستوى بسرعة وكمّل، مش تتخطاه."
+            ("الترتيب ليس اختياريًا:" if lang == "ar" else "Order is not optional:"),
+            ("كل مستوى مبني على ما قبله. إن كنت تعرف شيئًا، فاعمل تمرين المستوى بسرعة وأكمل، ولا تتخطّه."
              if lang == "ar" else
              "Every level builds on the one before. If you already know something, do that level's exercise quickly and move on; do not skip it.")),
     ])
@@ -458,7 +458,7 @@ def build_lesson(lang):
         '<div class="lessonmeta"><span class="badge ready">%s</span><span class="badge">⏱ %s</span></div>'
         % (esc(L["subtitle"]), esc(L["time"])),
         '<div class="objectives"><h2>%s</h2><ul>%s</ul></div>'
-        % ("هتطلع من الحلقة إيه" if lang == "ar" else "What you take from this lesson", objs),
+        % ("ماذا تخرج به من الدرس" if lang == "ar" else "What you take from this lesson", objs),
         '<div class="card" style="text-align:center;color:var(--dim)">%s</div>' % esc(L["video_note"]),
         "\n".join(body_parts),
         mark,
@@ -489,10 +489,10 @@ def build_challenges(lang):
                 c["minutes"] if lang == "ar" else c["minutes_en"], t[c["diff"]]))
 
     if lang == "ar":
-        lead = "تلات تحديات على بيئتنا إحنا. كل واحد بيعلّمك حاجة واحدة، وكلهم قانونيين بالكامل."
-        warn = ('<strong>قبل ما تبدأ:</strong> كل تحدّي هنا على مختبر إحنا بنيناه. مفيش أي هدف حقيقي، '
-                "وممنوع أي خطوة منه على شبكة حد تاني. القانون المصري بيعتبر ده جريمة، وانت مسؤول عن اللي بتعمله.")
-        h2 = "إزاي بتتحل"
+        lead = "ثلاثة تحديات على بيئتنا نحن. كل واحد يعلّمك شيئًا واحدًا، وكلها قانونية بالكامل."
+        warn = ('<strong>قبل أن تبدأ:</strong> كل تحدٍّ هنا على مختبر بنيناه نحن. لا هدف حقيقي، '
+                "وممنوع أي خطوة منه على شبكة شخص آخر. القانون المصري يعتبر هذا جريمة، وأنت مسؤول عما تفعله.")
+        h2 = "كيف تُحل"
         h1 = "التحديات"
     else:
         lead = "Three challenges on an environment we built. Each teaches one thing, and all of them are legal."
@@ -526,12 +526,12 @@ def build_challenge(lang, c):
     note = ar_note if lang == "ar" else en_note
 
     if lang == "ar":
-        golden = ('<strong>القاعدة الذهبية:</strong> التحدي ده على بيئة إحنا بنيناها. مفيش أي هدف حقيقي هنا، '
-                  "وممنوع تطبّق أي خطوة منه على شبكة أو جهاز مش بتاعك.")
+        golden = ('<strong>القاعدة الذهبية:</strong> هذا التحدي على بيئة بنيناها نحن. لا هدف حقيقي هنا، '
+                  "وممنوع تطبيق أي خطوة منه على شبكة أو جهاز ليس لك.")
         h_file, h_hint, h_flag, h_stuck = "الملف" if c["slug"] != "open-door" else "التطبيق", "تلميح", "ابعت الـflag", "لو وقفت"
-        flag_note = "الـflag شكله <code>KOD{...}</code>. بيتأكد في المتصفح، مفيش أي حاجة بتتبعت لسيرفر."
-        ok, bad = "صح ✅ التحدي اتحل.", "مش صح. جرّب تاني."
-        stuck = ('اكتب سؤالك في <a href="%s">المنتدى</a> واذكر اسم التحدي. مفيش حرق للحل — التلميحات بس.'
+        flag_note = "الـflag شكله <code>KOD{...}</code>. يُتحقق منه في المتصفح، ولا يُرسل أي شيء إلى سيرفر."
+        ok, bad = "صحيح ✅ حُلّ التحدي.", "غير صحيح. جرّب مرة أخرى."
+        stuck = ('اكتب سؤالك في <a href="%s">المنتدى</a> واذكر اسم التحدي. لا كشف للحل — التلميحات فقط.'
                  % rel("community/index.html", lang, depth))
         back = "→ كل التحديات"
         req = ""
@@ -551,7 +551,7 @@ def build_challenge(lang, c):
                '<p style="margin-bottom:0;color:var(--dim)">%s</p></div>'
                % (("المطلوب" if lang == "ar" else "What to find"),
                   "".join("<li>%s</li>" % x for x in (
-                      ["لاقي عنوان IP المهاجم.", "لاقي أول طلب في محاولة الاختراق.", "اعرف إيه الخطأ في السيرفر اللي سمح للمحاولة تنجح."]
+                      ["اعرف عنوان IP المهاجم.", "اعرف أول طلب في محاولة الاختراق.", "اعرف الخطأ في السيرفر الذي سمح للمحاولة بالنجاح."]
                       if lang == "ar" else
                       ["Find the attacker's IP address.", "Find the first request of the attack.", "Identify the server mistake that let the attempt work."])),
                   ("الـflag شكله <code>KOD{IP}</code> — حط عنوان الـIP مكان IP." if lang == "ar"
@@ -591,26 +591,26 @@ def build_challenge(lang, c):
 LAB = {
     "ar": {
         "h1": "مختبرك الآمن",
-        "warn": ('<strong>اقرا ده الأول.</strong> أي اختبار على شبكة أو جهاز مش بتاعك — حتى لو «تجربة صغيرة» — '
+        "warn": ('<strong>اقرأ هذا أولًا.</strong> أي اختبار على شبكة أو جهاز ليس لك، حتى لو «تجربة صغيرة»، '
                  "جريمة في القانون المصري (قانون مكافحة جرائم تقنية المعلومات) وفي كل الدول تقريبًا، "
-                 "وممكن تتحوّل لقضية وانت مش واخد بالك. كل التطبيق هنا على جهازك انت، على أجهزة وهمية جوّاه."),
-        "need": "إيه اللي هتحتاجه",
+                 "وقد يتحول إلى قضية وأنت لا تنتبه. كل التطبيق هنا على جهازك أنت، على أجهزة وهمية داخله."),
+        "need": "ما الذي تحتاجه",
         "need_items": [
-            "جهاز فيه ٨ جيجا رام أو أكتر (٤ ممكنة بس هتكون بطيئة).",
+            "جهاز فيه ٨ جيجا رام أو أكثر (٤ ممكنة لكنها ستكون بطيئة).",
             "VirtualBox — مجاني ومفتوح المصدر.",
             "صورة أوبنتو — مجانية من الموقع الرسمي.",
-            "بعد المستوى ٣: أجهزة تدريب مخصصة للاختبار (زي DVWA وMetasploitable) بتتنزّل على نفس الجهاز الوهمي.",
+            "بعد المستوى ٣: أجهزة تدريب مخصصة للاختبار (مثل DVWA وMetasploitable) تُنزَّل على الجهاز الوهمي نفسه.",
         ],
         "steps": "الخطوات",
         "steps_items": [
             "نزّل VirtualBox وثبّته.",
             "اعمل جهاز وهمي جديد واختار صورة أوبنتو.",
-            "خد «snapshot» قبل أي تجربة — ترجّع بيه في ثانية لو خربت حاجة.",
-            "اعمل شبكة داخلية (Host-only) بين أجهزتك الوهمية: كده التجارب معزولة عن شبكتك الحقيقية.",
+            "خذ «snapshot» قبل أي تجربة، تعود به في ثانية إن خرب شيء.",
+            "أنشئ شبكة داخلية (Host-only) بين أجهزتك الوهمية: بهذا تبقى التجارب معزولة عن شبكتك الحقيقية.",
         ],
-        "rule": ('<strong>قاعدة ثابتة:</strong> «مفيش هدف غير مختبرك». لو مش متأكد إن الجهاز بتاعك، متعملش أي حاجة.'),
-        "weak_h": "مش معاك جهاز قوي؟",
-        "weak": ("ينفع تبدأ بالطرفية على أي لينكس، أو حتى WSL على ويندوز، للمستويين ٠ و١. الأجهزة الوهمية بتلزم من المستوى ٣."),
+        "rule": ('<strong>قاعدة ثابتة:</strong> «لا هدف غير مختبرك». إن لم تكن متأكدًا أن الجهاز لك، فلا تفعل شيئًا.'),
+        "weak_h": "ليس لديك جهاز قوي؟",
+        "weak": ("يمكنك أن تبدأ بالطرفية على أي لينكس، أو حتى WSL على ويندوز، للمستويين ٠ و١. الأجهزة الوهمية تلزم من المستوى ٣."),
     },
     "en": {
         "h1": "Your safe lab",
@@ -641,18 +641,18 @@ COMMUNITY = {
     "ar": {
         "h1": "المنتدى",
         "lead": "أسئلة، حلول، وأفكار — من غير تعقيد ومن غير فلوس.",
-        "note": ('<strong>بصراحة:</strong> المنتدى لسه بيتفتح. لحد ما يبقى فيه مكان مخصص للأسئلة، '
-                 "أي سؤال بيتبعت على صفحة المشاكل في GitHub، وإحنا بنجاوب هناك."),
+        "note": ('<strong>بصراحة:</strong> المنتدى لم يُفتح بعد. وإلى أن يوجد مكان مخصص للأسئلة، '
+                 "يُرسل أي سؤال على صفحة المشاكل في GitHub، ونجيب هناك."),
         "btn": "افتح صفحة الأسئلة",
         "rules_h": "قواعد بسيطة",
         "rules": [
-            "مفيش حرق حلول التحديات — تلميحات بس.",
-            "مفيش أي كلام عن اختراق جهة حقيقية، ولا روابط لأسواق أو أدوات مش قانونية.",
-            "السؤال الغامض بياخد وقت أطول — اكتب اللي عملته واللي ظهرلك.",
+            "لا كشف لحلول التحديات — تلميحات فقط.",
+            "لا كلام عن اختراق جهة حقيقية، ولا روابط لأسواق أو أدوات غير قانونية.",
+            "السؤال الغامض يأخذ وقتًا أطول — اكتب ما فعلته وما ظهر لك.",
         ],
         "else_h": "وفي نفس الوقت",
         "else": [
-            ("الخريطة", "خريطة عالم الأمن: من كان فين، وما الذي جرى، وما الدرس.", "world/index.html"),
+            ("الخريطة", "خريطة عالم الأمن: أين كان كل منهم، وما الذي جرى، وما الدرس.", "world/index.html"),
             ("المختبر", "جهّز بيئة آمنة على جهازك قبل أي تمرين.", "lab/index.html"),
             ("عن الموقع", "سياسة المحتوى، ومين ورا المشروع.", "about/index.html"),
         ],
@@ -684,16 +684,16 @@ ABOUT = {
         "lead": "قناة وموقع بيعليمك لينكس والأمن بالعربي، من الصفر، وببلاش.",
         "policy_h": "سياسة المحتوى",
         "policy": [
-            ("تعليمي ودفاعي.", "بنشرح إزاي الهجمة بتحصل عشان تحمي نفسك، مش عشان تعتدي على حد."),
-            ("مفيش هدف حقيقي.", "كل التطبيق على مختبر بيتعمل على جهازك."),
-            ("القانون.", "الاختبار على أنظمة مش بتاعتك جريمة. مفيش استثناء ومفيش «بس للتجربة»."),
-            ("الديب ويب.", "بنشرح إزاي شغال وإزاي بتتتبع فيه وإزاي تتحمى منه — مفيش روابط ولا توصيل لأي حاجة غير قانونية."),
-            ("اللغات.", "كل صفحة ليها نسخة عربية وإنجليزية، بنفس المحتوى. مفيش نسخة «أقل» من التانية."),
+            ("تعليمي ودفاعي.", "نشرح كيف تحدث الهجمة لتحمي نفسك، لا لتعتدي على أحد."),
+            ("لا هدف حقيقي.", "كل التطبيق على مختبر يعمل على جهازك."),
+            ("القانون.", "الاختبار على أنظمة ليست لك جريمة. لا استثناء ولا «لكن للتجربة»."),
+            ("الديب ويب.", "نشرح كيف يعمل وكيف يُتتبَّع فيه وكيف تتحمى منه — لا روابط ولا توصيل لأي شيء غير قانوني."),
+            ("اللغات.", "لكل صفحة نسخة عربية وإنجليزية بالمحتوى نفسه. لا نسخة «أقل» من الأخرى."),
         ],
         "who_h": "مين وراه",
-        "who": ("جمال أيمن — مدرّس عربي وبيصنع محتوى تعليمي بالعربي. الموقع والقناة مشروع واحد: "
-                "الحلقة على يوتيوب، والنص والتمرين والتحدي هنا."),
-        "free": "كل حاجة هنا مجانية: مفيش اشتراك، مفيش محتوى مدفوع، ومفيش إعلانات داخل الدروس.",
+        "who": ("جمال أيمن — مدرّس عربي يصنع محتوى تعليميًا بالعربية. الموقع والقناة مشروع واحد: "
+                "الدرس على يوتيوب، والنص والتمرين والتحدي هنا."),
+        "free": "كل شيء هنا مجاني: لا اشتراك، ولا محتوى مدفوع، ولا إعلانات داخل الدروس.",
     },
     "en": {
         "h1": "About Kod wa Aman",
@@ -893,8 +893,8 @@ def build_lab(lang):
         "<p>%s</p>" % esc(d["weak"]),
         '<div class="card"><h3 style="margin-top:0">%s</h3><p style="margin:6px 0 10px">%s</p>'
         '<a class="btn small" href="%s">%s</a></div>'
-        % (("مش عايز تثبت حاجة دلوقتي؟" if lang == "ar" else "Not ready to install anything?"),
-           ("جرّب الطرفية جوه التاب: نظام ملفات وهمي وأوامر لينكس حقيقية، من غير تثبيت ولا سيرفر."
+        % (("لا تريد تثبيت شيء الآن؟" if lang == "ar" else "Not ready to install anything?"),
+           ("جرّب الطرفية داخل التاب: نظام ملفات وهمي وأوامر لينكس حقيقية، دون تثبيت ولا سيرفر."
             if lang == "ar" else
             "Try the terminal in the tab: a simulated filesystem and real Linux commands, with nothing to install and no server."),
            rel("lab/shell/index.html", lang, depth),
@@ -1090,8 +1090,8 @@ def build_app(lang):
     if lang == "ar":
         title = "تسجيل الدخول — الباب المفتوح"
         user_l, pass_l, go = "اسم المستخدم", "كلمة السر", "دخول"
-        warn = "محاكاة تعليمية. مفيش سيرفر ولا بيانات حقيقية."
-        ok, bad = "دخلت ✅", "مفيش مستخدم بالبيانات دي."
+        warn = "محاكاة تعليمية. لا سيرفر ولا بيانات حقيقية."
+        ok, bad = "دخلت ✅", "لا مستخدم بهذه البيانات."
         back = "→ رجوع للتحدي"
     else:
         title = "Sign in — The open door"
@@ -1108,7 +1108,7 @@ def build_app(lang):
         '<html lang="%s" dir="%s"><head><meta charset="utf-8">' % (la, dr),
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
         "<title>%s</title>" % esc(title),
-        '<meta name="description" content="%s">' % esc("صفحة تسجيل دخول فيها ثغرة مقصودة، جوّه تحدي الباب المفتوح. محاكاة تعليمية." if lang == "ar" else "A login page with a deliberate flaw, inside the open-door challenge. A teaching simulation."),
+        '<meta name="description" content="%s">' % esc("صفحة تسجيل دخول فيها ثغرة مقصودة، داخل تحدي الباب المفتوح. محاكاة تعليمية." if lang == "ar" else "A login page with a deliberate flaw, inside the open-door challenge. A teaching simulation."),
         '<meta name="robots" content="noindex">',
         '<link rel="canonical" href="%s">' % abs_url("challenges/open-door/app.html", lang),
         '<link rel="stylesheet" href="%s">' % css,
@@ -1240,20 +1240,20 @@ def fs_for(user):
             user: _d({
                 "notes.txt": _f(
                     "ملاحظاتي السريعة:\n"
-                    "- المشروع القديم لسه في projects/old.\n"
-                    "- مش كل الملفات بتظهر لوحدها.\n"
+                    "- المشروع القديم ما زال في projects/old.\n"
+                    "- ليست كل الملفات تظهر وحدها.\n"
                     "- لو نسيت أمر، man بيفكّرك."),
                 "projects": _d({
                     "readme.txt": _f(
                         "backup.sh بيشتغل كل يوم ٢ بالليل.\n"
-                        "لو غيّرت مسار النسخ، غيّره هنا كمان."),
+                        "لو غيّرت مسار النسخ، فغيّره هنا أيضًا."),
                     "backup.sh": _f(
                         "#!/bin/bash\n"
                         "tar -czf /home/" + user + "/backup.tgz /home/" + user + "/projects\n"
                         'echo "done"'),
                     "old": _d({
                         ".todo": _f(
-                            "TODO: أشيل السكربت القديم ده.\n"
+                            "TODO: أزيل السكربت القديم هذا.\n"
                             "KOD{first_shell}\n")}),
                 }),
             }),
@@ -1298,11 +1298,11 @@ def fs_search(user):
             user: _d({
                 "projects": _d({
                     "site-redesign": _d({
-                        "notes.txt": _f("غيّرت الألوان والخطوط. الباقي زي ما هو."),
-                        "todo.md": _f("- صوّر الصفحة الرئيسية\n- راجع الموبايل")}),
+                        "notes.txt": _f("غيّرت الألوان والخطوط. الباقي كما هو."),
+                        "todo.md": _f("- صوّر الصفحة الرئيسية\n- راجع نسخة الموبايل")}),
                     "backup-2024": _d({
-                        "readme.txt": _f("النسخة القديمة. متلمسهاش."),
-                        "old.tar.gz": _f("(ملف مضغوط وهمي — مش محتاج تفتحه)")}),
+                        "readme.txt": _f("النسخة القديمة. لا تلمسها."),
+                        "old.tar.gz": _f("(ملف مضغوط وهمي — لا تحتاج إلى فتحه)")}),
                     "invoices": _d({
                         "jan.txt": _f("فاتورة يناير — ٤٥٠ جنيه"),
                         "feb.txt": _f("فاتورة فبراير — ٤٥٠ جنيه")}),
@@ -1322,12 +1322,12 @@ EXERCISES = {
         "fs": None,
         "check": "0e4c4a4042101b245a414fbd0958cc75ca6e22d2e1bafa01f227218f79532cf3",
         "ar": {
-            "h1": "الطرفية جوه التاب",
-            "lead": "تمرين طرفية حقيقي من غير تثبيت ولا سيرفر: نظام ملفات وهمي جوه المتصفح، والأوامر الحقيقية. كل حاجة على جهازك، مفيش شبكة.",
-            "mission": "<strong>التمرين:</strong> فيه ملف مخفي جوه مجلد المشروع القديم، فيه الـflag. المشروع في <code>projects/old</code>، والملفات اللي بتبدأ بنقطة مش بتظهر في <code>ls</code> لوحدها.",
-            "steps": ["اكتب <code>ls</code> وشوف فين انت.", "روح على المجلد: <code>cd projects/old</code>.",
-                      "شوف الملفات المخفية: <code>ls -a</code>.", "افتح الملف: <code>cat .todo</code>."],
-            "next": "التمرين التاني: دوّر على الملف",
+            "h1": "الطرفية داخل التاب",
+            "lead": "تمرين طرفية حقيقي دون تثبيت ولا سيرفر: نظام ملفات وهمي داخل المتصفح، وأوامر حقيقية. كل شيء على جهازك، ولا شبكة.",
+            "mission": "<strong>التمرين:</strong> ملف مخفي داخل مجلد المشروع القديم فيه الـflag. المشروع في <code>projects/old</code>، والملفات التي تبدأ بنقطة لا تظهر في <code>ls</code> وحدها.",
+            "steps": ["اكتب <code>ls</code> لتعرف أين أنت.", "اذهب إلى المجلد: <code>cd projects/old</code>.",
+                      "اعرض الملفات المخفية: <code>ls -a</code>.", "افتح الملف: <code>cat .todo</code>."],
+            "next": "التمرين الثاني: ابحث عن الملف",
         },
         "en": {
             "h1": "A terminal in the tab",
@@ -1343,11 +1343,11 @@ EXERCISES = {
         "fs": "search",
         "check": "903d848504d15ee3f5ea0c645a1331cedf41a85b45b644fa94501cc21fb31351",
         "ar": {
-            "h1": "دوّر على الملف",
-            "lead": "نفس الطرفية، تمرين تاني: مش هتفتح الملفات واحد واحد. هتستخدم <code>grep</code> عشان تلاقي سطر واحد جوه ملف طويل.",
-            "mission": "<strong>التمرين:</strong> فيه ملف جوه <code>projects/scripts</code> فيه سطر فيه <code>PASS=</code> والقيمة اللي بعده هي الـflag. لاقيه بـ<code>grep</code>، وبعدها اكتب <code>check</code> والـflag جنبه.",
-            "steps": ["<code>cd projects/scripts</code>", "<code>ls</code> وشوف الملفات.",
-                      "<code>grep PASS deploy.log</code>", "اكتب <code>check</code> وبعدها الـflag اللي طلع."],
+            "h1": "ابحث عن الملف",
+            "lead": "نفس الطرفية، تمرين ثانٍ: لن تفتح الملفات واحدًا واحدًا. ستستخدم <code>grep</code> لتجد سطرًا واحدًا داخل ملف طويل.",
+            "mission": "<strong>التمرين:</strong> ملف داخل <code>projects/scripts</code> فيه سطر فيه <code>PASS=</code> والقيمة التي بعده هي الـflag. اعثر عليه بـ<code>grep</code>، ثم اكتب <code>check</code> والـflag بعده.",
+            "steps": ["<code>cd projects/scripts</code>", "<code>ls</code> لترى الملفات.",
+                      "<code>grep PASS deploy.log</code>", "اكتب <code>check</code> ثم الـflag الذي ظهر."],
             "next": "التمرين الأول: الملف المخفي",
         },
         "en": {
@@ -1383,11 +1383,11 @@ def build_shell(lang, key="hidden"):
         '<button class="btn ghost small" type="button" data-help-btn data-next-label="%s" data-done-label="%s">%s</button>'
         '<ol class="helpsteps" data-help-steps>%s</ol>'
         '<p class="hintnote" data-help-note hidden>%s</p></div>' % (
-            ("خطوة كمان" if lang == "ar" else "One more step"),
-            ("دي كل المساعدة" if lang == "ar" else "That is all the help"),
+            ("خطوة أخرى" if lang == "ar" else "One more step"),
+            ("هذا كل التلميح" if lang == "ar" else "That is all the help"),
             ("تلميح" if lang == "ar" else "Hint"),
             "".join('<li class="is-hidden">%s</li>' % x for x in T["steps"]),
-            ("بان إنك محتاج مساعدة، ففتحتلك أول خطوة." if lang == "ar"
+            ("يبدو أنك تحتاج مساعدة، فهذه أول خطوة." if lang == "ar"
              else "You look stuck, so here is the first step.")),
         "<h2>%s</h2>" % ("جرّب بنفسك" if lang == "ar" else "Try it yourself"),
         ('<div class="term" id="kod-term" data-user="%s"><div class="term-scroll"><div class="term-body" data-term-body></div>'
@@ -1400,7 +1400,7 @@ def build_shell(lang, key="hidden"):
            else "No command here leaves the browser. The system is entirely simulated."),
         '<p><a class="btn ghost small" href="%s">%s</a></p>'
         % (rel(EXERCISES[other]["path"], lang, depth), T["next"]),
-        "<h2>%s</h2>" % ("مش عارف تبدأ؟" if lang == "ar" else "Stuck?"),
+        "<h2>%s</h2>" % ("لا تعرف من أين تبدأ؟" if lang == "ar" else "Stuck?"),
         '<div class="card"><p style="margin:0">%s</p></div>'
         % ("اكتب <code>help</code> لكل الأوامر، و<code>man ls</code> لو نسيت أمر. الأوامر هنا مبسّطة عمدًا."
            if lang == "ar" else
@@ -1460,8 +1460,8 @@ def fs_terminal(user):
 def fs_users(user):
     return _d({
         "srv": _d({"share": _d({
-            "public.txt": _pf("ملاحظات الفريق. مفيش حاجة سرية هنا.", "-rw-r--r--"),
-            "report.txt": _pf("تقرير الشهر. للقراية بس.", "-rw-r-----"),
+            "public.txt": _pf("ملاحظات الفريق. لا شيء سري هنا.", "-rw-r--r--"),
+            "report.txt": _pf("تقرير الشهر. للقراءة فقط.", "-rw-r-----"),
             "notes.txt": _pf("KOD{world_writable}", "-rwxrwxrwx"),
         })}),
         "home": _d({user: _d({})}),
@@ -1551,10 +1551,10 @@ def build_lesson_ex(lang, L):
         "<h1>%s</h1>" % esc(T["title"]),
         '<div class="lessonmeta"><span class="badge ready">%s %s · %s %s</span><span class="badge">⏱ %s</span></div>'
         % (C.UI[lang]["level_word"], L["level"] if lang == "ar" else L["level_en"],
-           "الحلقة" if lang == "ar" else "lesson", L["num"] if lang == "ar" else L["num_en"],
+           "الدرس" if lang == "ar" else "lesson", L["num"] if lang == "ar" else L["num_en"],
            esc(L["time"] if lang == "ar" else L["time_en"])),
         '<div class="objectives"><h2>%s</h2><ul>%s</ul></div>'
-        % ("هتطلع من الحلقة إيه" if lang == "ar" else "What you take from this lesson", objs),
+        % ("ماذا تخرج به من الدرس" if lang == "ar" else "What you take from this lesson", objs),
         "\n".join(parts),
         "<h2>%s</h2>" % ("التمرين" if lang == "ar" else "Exercise"),
         '<div class="rule"><p style="margin:0">%s</p></div>' % ex["mission"],
@@ -1563,11 +1563,11 @@ def build_lesson_ex(lang, L):
         '<button class="btn ghost small" type="button" data-help-btn data-next-label="%s" data-done-label="%s">%s</button>'
         '<ol class="helpsteps" data-help-steps>%s</ol>'
         '<p class="hintnote" data-help-note hidden>%s</p></div>' % (
-            ("خطوة كمان" if lang == "ar" else "One more step"),
-            ("دي كل المساعدة" if lang == "ar" else "That is all the help"),
+            ("خطوة أخرى" if lang == "ar" else "One more step"),
+            ("هذا كل التلميح" if lang == "ar" else "That is all the help"),
             ("تلميح" if lang == "ar" else "Hint"),
             steps,
-            ("بان إنك محتاج مساعدة، ففتحتلك أول خطوة." if lang == "ar"
+            ("يبدو أنك تحتاج مساعدة، فهذه أول خطوة." if lang == "ar"
              else "You look stuck, so here is the first step.")),
         term_markup(user, FS_TREES[slug](user), ex["flag"]),
         '<p style="color:var(--dim);font-size:14px">%s</p>'

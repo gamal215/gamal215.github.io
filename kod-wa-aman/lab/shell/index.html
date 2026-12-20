@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الطرفية جوه التاب — كود وأمان</title>
+<title>الطرفية داخل التاب — كود وأمان</title>
 <meta name="description" content="تمرين طرفية في المتصفح من غير تثبيت: نظام ملفات وهمي وأوامر لينكس حقيقية.">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://gamal215.github.io/kod-wa-aman/lab/shell/index.html">
@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://gamal215.github.io/kod-wa-aman/en/lab/shell/index.html">
 <link rel="alternate" hreflang="x-default" href="https://gamal215.github.io/kod-wa-aman/lab/shell/index.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="الطرفية جوه التاب — كود وأمان">
+<meta property="og:title" content="الطرفية داخل التاب — كود وأمان">
 <meta property="og:description" content="تمرين طرفية في المتصفح من غير تثبيت: نظام ملفات وهمي وأوامر لينكس حقيقية.">
 <meta property="og:url" content="https://gamal215.github.io/kod-wa-aman/lab/shell/index.html">
 <meta property="og:locale" content="ar_EG">
@@ -29,16 +29,16 @@
 </div></header>
 <main class="wrap" id="main">
 <p style="margin-top:20px"><a href="../../lab/index.html">→ المختبر</a></p>
-<h1>الطرفية جوه التاب</h1>
-<p class="lead">تمرين طرفية حقيقي من غير تثبيت ولا سيرفر: نظام ملفات وهمي جوه المتصفح، والأوامر الحقيقية. كل حاجة على جهازك، مفيش شبكة.</p>
-<div class="rule"><p style="margin:0"><strong>التمرين:</strong> فيه ملف مخفي جوه مجلد المشروع القديم، فيه الـflag. المشروع في <code dir='ltr' style='unicode-bidi:isolate'>projects/old</code>، والملفات اللي بتبدأ بنقطة مش بتظهر في <code dir='ltr' style='unicode-bidi:isolate'>ls</code> لوحدها.</p></div>
-<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة كمان" data-done-label="دي كل المساعدة">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden">اكتب <code dir='ltr' style='unicode-bidi:isolate'>ls</code> وشوف فين انت.</li><li class="is-hidden">روح على المجلد: <code dir='ltr' style='unicode-bidi:isolate'>cd projects/old</code>.</li><li class="is-hidden">شوف الملفات المخفية: <code dir='ltr' style='unicode-bidi:isolate'>ls -a</code>.</li><li class="is-hidden">افتح الملف: <code dir='ltr' style='unicode-bidi:isolate'>cat .todo</code>.</li></ol><p class="hintnote" data-help-note hidden>بان إنك محتاج مساعدة، ففتحتلك أول خطوة.</p></div>
+<h1>الطرفية داخل التاب</h1>
+<p class="lead">تمرين طرفية حقيقي دون تثبيت ولا سيرفر: نظام ملفات وهمي داخل المتصفح، وأوامر حقيقية. كل شيء على جهازك، ولا شبكة.</p>
+<div class="rule"><p style="margin:0"><strong>التمرين:</strong> ملف مخفي داخل مجلد المشروع القديم فيه الـflag. المشروع في <code dir='ltr' style='unicode-bidi:isolate'>projects/old</code>، والملفات التي تبدأ بنقطة لا تظهر في <code dir='ltr' style='unicode-bidi:isolate'>ls</code> وحدها.</p></div>
+<div class="helpbox"><button class="btn ghost small" type="button" data-help-btn data-next-label="خطوة أخرى" data-done-label="هذا كل التلميح">تلميح</button><ol class="helpsteps" data-help-steps><li class="is-hidden">اكتب <code dir='ltr' style='unicode-bidi:isolate'>ls</code> لتعرف أين أنت.</li><li class="is-hidden">اذهب إلى المجلد: <code dir='ltr' style='unicode-bidi:isolate'>cd projects/old</code>.</li><li class="is-hidden">اعرض الملفات المخفية: <code dir='ltr' style='unicode-bidi:isolate'>ls -a</code>.</li><li class="is-hidden">افتح الملف: <code dir='ltr' style='unicode-bidi:isolate'>cat .todo</code>.</li></ol><p class="hintnote" data-help-note hidden>يبدو أنك تحتاج مساعدة، فهذه أول خطوة.</p></div>
 <h2>جرّب بنفسك</h2>
 <div class="term" id="kod-term" data-user="متدرب"><div class="term-scroll"><div class="term-body" data-term-body></div><div class="term-line"><span class="term-prompt" data-term-prompt></span> <input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command" dir="ltr"></div></div></div>
-<script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"notes.txt": {"type": "file", "content": "ملاحظاتي السريعة:\n- المشروع القديم لسه في projects/old.\n- مش كل الملفات بتظهر لوحدها.\n- لو نسيت أمر، man بيفكّرك."}, "projects": {"type": "dir", "children": {"readme.txt": {"type": "file", "content": "backup.sh بيشتغل كل يوم 2 بالليل.\nلو غيّرت مسار النسخ، غيّره هنا كمان."}, "backup.sh": {"type": "file", "content": "#!/bin/bash\ntar -czf /home/متدرب/backup.tgz /home/متدرب/projects\necho \"done\""}, "old": {"type": "dir", "children": {".todo": {"type": "file", "content": "TODO: أشيل السكربت القديم ده.\nKOD{first_shell}\n"}}}}}}}}}, "etc": {"type": "dir", "children": {"passwd": {"type": "file", "content": "root:x:0:0:root:/root:/bin/bash\nمتدرب:x:1000:1000:متدرب:/home/متدرب:/bin/bash\n"}}}, "var": {"type": "dir", "children": {"log": {"type": "dir", "children": {"auth.log": {"type": "file", "content": "Dec 20 01:01:11 sshd[1123]: Accepted password for متدرب from 203.0.113.11\nDec 20 01:02:02 sshd[1124]: Failed password for root from 203.0.113.77\nDec 20 01:02:09 sshd[1125]: Failed password for admin from 203.0.113.77\n"}}}}}}, "_check": "0e4c4a4042101b245a414fbd0958cc75ca6e22d2e1bafa01f227218f79532cf3"}</script>
+<script type="application/json" id="kod-fs">{"type": "dir", "children": {"home": {"type": "dir", "children": {"متدرب": {"type": "dir", "children": {"notes.txt": {"type": "file", "content": "ملاحظاتي السريعة:\n- المشروع القديم ما زال في projects/old.\n- ليست كل الملفات تظهر وحدها.\n- لو نسيت أمر، man بيفكّرك."}, "projects": {"type": "dir", "children": {"readme.txt": {"type": "file", "content": "backup.sh بيشتغل كل يوم 2 بالليل.\nلو غيّرت مسار النسخ، فغيّره هنا أيضًا."}, "backup.sh": {"type": "file", "content": "#!/bin/bash\ntar -czf /home/متدرب/backup.tgz /home/متدرب/projects\necho \"done\""}, "old": {"type": "dir", "children": {".todo": {"type": "file", "content": "TODO: أزيل السكربت القديم هذا.\nKOD{first_shell}\n"}}}}}}}}}, "etc": {"type": "dir", "children": {"passwd": {"type": "file", "content": "root:x:0:0:root:/root:/bin/bash\nمتدرب:x:1000:1000:متدرب:/home/متدرب:/bin/bash\n"}}}, "var": {"type": "dir", "children": {"log": {"type": "dir", "children": {"auth.log": {"type": "file", "content": "Dec 20 01:01:11 sshd[1123]: Accepted password for متدرب from 203.0.113.11\nDec 20 01:02:02 sshd[1124]: Failed password for root from 203.0.113.77\nDec 20 01:02:09 sshd[1125]: Failed password for admin from 203.0.113.77\n"}}}}}}, "_check": "0e4c4a4042101b245a414fbd0958cc75ca6e22d2e1bafa01f227218f79532cf3"}</script>
 <p style="color:var(--dim);font-size:14px">لا يخرج أي أمر من المتصفح. هذا النظام وهمي بالكامل.</p>
-<p><a class="btn ghost small" href="../../lab/shell/search/index.html">التمرين التاني: دوّر على الملف</a></p>
-<h2>مش عارف تبدأ؟</h2>
+<p><a class="btn ghost small" href="../../lab/shell/search/index.html">التمرين الثاني: ابحث عن الملف</a></p>
+<h2>لا تعرف من أين تبدأ؟</h2>
 <div class="card"><p style="margin:0">اكتب <code dir='ltr' style='unicode-bidi:isolate'>help</code> لكل الأوامر، و<code dir='ltr' style='unicode-bidi:isolate'>man ls</code> لو نسيت أمر. الأوامر هنا مبسّطة عمدًا.</p></div>
 </main>
 <footer class="site"><div class="links"><a href="../../learn/index.html">المسار</a><a href="../../lab/index.html">المختبر</a><a href="../../world/index.html">عالم الأمن</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a><a href="../../certificate/index.html">الشهادة</a></div><div>© جمال أيمن 2026 — كل المحتوى تعليمي ودفاعي. لا يوجد أي هدف خارج بيئتك المختبرية.</div><div style="margin-top:6px;font-size:13px">مجاني بالكامل · بلا تسجيل · بلا إعلانات</div></footer>

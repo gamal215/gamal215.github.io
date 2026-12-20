@@ -33,7 +33,8 @@
     }
   }[lang];
 
-  var cwd = ['home', 'student'];
+  var user = root.getAttribute('data-user') || 'learner';
+  var cwd = ['home', user];
   var lines = [];
 
   function node(path) {
@@ -47,7 +48,7 @@
   function resolve(arg) {
     if (!arg) return cwd.slice();
     var parts;
-    if (arg === '~') parts = ['home', 'student'];
+    if (arg === '~') parts = ['home', user];
     else if (arg.charAt(0) === '/') parts = [];
     else parts = cwd.slice();
     var seg = (arg === '~' ? [] : arg.split('/'));
@@ -89,7 +90,7 @@
       out(T.hint);
     },
     pwd: function () { out(pathOf(cwd)); },
-    whoami: function () { out('student'); },
+    whoami: function () { out(user); },
     echo: function (args) { out(args.join(' ')); },
     clear: function () { lines = []; render(); },
     cd: function (args) {
@@ -181,13 +182,47 @@
 
   var solved = false;
 
+  var fails = 0;
+
+  function failed() {
+    fails++;
+    if (fails === 3 || (fails > 3 && (fails - 3) % 2 === 0)) revealStep(true);
+  }
+
   function run(cmdline) {
     var parts = cmdline.trim().split(/\s+/);
     var cmd = parts.shift();
     if (!cmd) return;
-    out('student@kod:~$ ' + cmdline, 'cmd');
-    if (!COMMANDS[cmd]) { out(T.nocommand + cmd, 'err'); return; }
+    out(user + '@kod:$ ' + cmdline, 'cmd');
+    if (!COMMANDS[cmd]) { out(T.nocommand + cmd, 'err'); failed(); return; }
+    var before = lines.length;
     try { COMMANDS[cmd](parts); } catch (e) { out('error: ' + e.message, 'err'); }
+    for (var i = before; i < lines.length; i++) {
+      if (lines[i].className.indexOf('err') !== -1) { failed(); break; }
+    }
+  }
+
+  /* ---- progressive help ---- */
+  var helpBtn = document.querySelector('[data-help-btn]');
+  var helpSteps = Array.prototype.slice.call(document.querySelectorAll('[data-help-steps] li'));
+  var helpNote = document.querySelector('[data-help-note]');
+  var revealed = 0;
+
+  function revealStep(auto) {
+    if (revealed >= helpSteps.length) return;
+    helpSteps[revealed].classList.remove('is-hidden');
+    revealed++;
+    if (helpBtn) {
+      helpBtn.textContent = revealed >= helpSteps.length
+        ? (helpBtn.getAttribute('data-done-label') || helpBtn.textContent)
+        : (helpBtn.getAttribute('data-next-label') || helpBtn.textContent);
+      if (revealed >= helpSteps.length) helpBtn.disabled = true;
+    }
+    if (auto && helpNote) helpNote.hidden = false;
+  }
+
+  if (helpBtn) {
+    helpBtn.addEventListener('click', function () { revealStep(false); });
   }
 
   function render() {
@@ -195,7 +230,7 @@
     body.textContent = '';
     lines.forEach(function (l) { body.appendChild(l); });
     var prompt = root.querySelector('[data-term-prompt]');
-    prompt.textContent = 'student@kod:' + pathOf(cwd) + '$';
+    prompt.textContent = user + '@kod:' + pathOf(cwd) + '$';
     body.parentNode.scrollTop = body.parentNode.scrollHeight;
   }
 

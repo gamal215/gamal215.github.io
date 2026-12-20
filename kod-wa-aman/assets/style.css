@@ -189,3 +189,10 @@ footer.site .links a:hover{color:var(--txt)}
 .term-input{flex:1;min-width:120px;background:transparent;border:0;outline:0;color:#e8eef6;
   font:inherit;padding:2px 0;caret-color:var(--acc2)}
 .term-input:focus-visible{outline:1px dashed var(--line);outline-offset:2px}
+
+/* progressive help under the terminal */
+.helpbox{margin:14px 0}
+.helpsteps{margin:10px 0 0;padding-inline-start:22px}
+.helpsteps li{margin:8px 0;color:var(--txt)}
+.helpsteps li.is-hidden{display:none}
+.hintnote{color:var(--dim);font-size:14px;margin:8px 0 0}

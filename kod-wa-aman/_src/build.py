@@ -1047,46 +1047,48 @@ def _d(children):
     return {"type": "dir", "children": children}
 
 
-FS = _d({
-    "home": _d({
-        "student": _d({
-            "notes.txt": _f(
-                "ملاحظاتي السريعة:\n"
-                "- المشروع القديم لسه في projects/old.\n"
-                "- مش كل الملفات بتظهر لوحدها.\n"
-                "- لو نسيت أمر، man بيفكّرك."),
-            "projects": _d({
-                "readme.txt": _f(
-                    "backup.sh بيشتغل كل يوم ٢ بالليل.\n"
-                    "لو غيّرت مسار النسخ، غيّره هنا كمان."),
-                "backup.sh": _f(
-                    "#!/bin/bash\n"
-                    "tar -czf /home/student/backup.tgz /home/student/projects\n"
-                    'echo "done"'),
-                "old": _d({
-                    ".todo": _f(
-                        "TODO: أشيل السكربت القديم ده.\n"
-                        "KOD{first_shell}\n")}),
+def fs_for(user):
+    return _d({
+        "home": _d({
+            user: _d({
+                "notes.txt": _f(
+                    "ملاحظاتي السريعة:\n"
+                    "- المشروع القديم لسه في projects/old.\n"
+                    "- مش كل الملفات بتظهر لوحدها.\n"
+                    "- لو نسيت أمر، man بيفكّرك."),
+                "projects": _d({
+                    "readme.txt": _f(
+                        "backup.sh بيشتغل كل يوم ٢ بالليل.\n"
+                        "لو غيّرت مسار النسخ، غيّره هنا كمان."),
+                    "backup.sh": _f(
+                        "#!/bin/bash\n"
+                        "tar -czf /home/" + user + "/backup.tgz /home/" + user + "/projects\n"
+                        'echo "done"'),
+                    "old": _d({
+                        ".todo": _f(
+                            "TODO: أشيل السكربت القديم ده.\n"
+                            "KOD{first_shell}\n")}),
+                }),
             }),
         }),
-    }),
-    "etc": _d({
-        "passwd": _f(
-            "root:x:0:0:root:/root:/bin/bash\n"
-            "student:x:1000:1000:student:/home/student:/bin/bash\n")}),
-    "var": _d({
-        "log": _d({
-            "auth.log": _f(
-                "Dec 20 01:01:11 sshd[1123]: Accepted password for student from 203.0.113.11\n"
-                "Dec 20 01:02:02 sshd[1124]: Failed password for root from 203.0.113.77\n"
-                "Dec 20 01:02:09 sshd[1125]: Failed password for admin from 203.0.113.77\n")})}),
-})
+        "etc": _d({
+            "passwd": _f(
+                "root:x:0:0:root:/root:/bin/bash\n"
+                + user + ":x:1000:1000:" + user + ":/home/" + user + ":/bin/bash\n")}),
+        "var": _d({
+            "log": _d({
+                "auth.log": _f(
+                    "Dec 20 01:01:11 sshd[1123]: Accepted password for " + user + " from 203.0.113.11\n"
+                    "Dec 20 01:02:02 sshd[1124]: Failed password for root from 203.0.113.77\n"
+                    "Dec 20 01:02:09 sshd[1125]: Failed password for admin from 203.0.113.77\n")})}),
+    })
 
 
 def build_shell(lang):
     page, depth = "lab/shell/index.html", (2 if lang == "ar" else 3)
     t = C.UI[lang]
-    fs_json = json.dumps(FS, ensure_ascii=False)
+    user = "متدرب" if lang == "ar" else "learner"
+    fs_json = json.dumps(fs_for(user), ensure_ascii=False)
     if lang == "ar":
         h1 = "الطرفية جوه التاب"
         lead = ("تمرين طرفية حقيقي من غير تثبيت ولا سيرفر: نظام ملفات وهمي جوه المتصفح، والأوامر الحقيقية. "
@@ -1097,7 +1099,7 @@ def build_shell(lang):
                  "شوف الملفات المخفية: <code>ls -a</code>.", "افتح الملف: <code>cat .todo</code>."]
         hint_h = "مش عارف تبدأ؟"
         hint = "اكتب <code>help</code> لكل الأوامر، و<code>man ls</code> لو نسيت أمر. الأوامر هنا مبسّطة عمدًا."
-        term_h = "الطرفية"
+        term_h = "جرّب بنفسك"
         back = "→ المختبر"
     else:
         h1 = "A terminal in the tab"
@@ -1109,7 +1111,7 @@ def build_shell(lang):
                  "Show hidden files: <code>ls -a</code>.", "Open the file: <code>cat .todo</code>."]
         hint_h = "Stuck?"
         hint = "Type <code>help</code> for every command, and <code>man ls</code> when you forget one. The commands are deliberately simplified."
-        term_h = "The terminal"
+        term_h = "Try it yourself"
         back = "→ Lab"
 
     body = "\n".join([
@@ -1117,12 +1119,21 @@ def build_shell(lang):
         "<h1>%s</h1>" % h1,
         '<p class="lead">%s</p>' % lead,
         '<div class="rule"><p style="margin:0">%s</p></div>' % mission,
-        '<div class="card"><ol style="margin:0">%s</ol></div>' % "".join("<li>%s</li>" % x for x in steps),
+        '<div class="helpbox">'
+        '<button class="btn ghost small" type="button" data-help-btn data-next-label="%s" data-done-label="%s">%s</button>'
+        '<ol class="helpsteps" data-help-steps>%s</ol>'
+        '<p class="hintnote" data-help-note hidden>%s</p></div>' % (
+            ("خطوة كمان" if lang == "ar" else "One more step"),
+            ("دي كل المساعدة" if lang == "ar" else "That is all the help"),
+            ("محتاج مساعدة؟" if lang == "ar" else "Need a hand?"),
+            "".join('<li class="is-hidden">%s</li>' % x for x in steps),
+            ("بان إنك محتاج مساعدة، ففتحتلك أول خطوة." if lang == "ar"
+             else "You look stuck, so here is the first step.")),
         "<h2>%s</h2>" % term_h,
-        '<div class="term" id="kod-term"><div class="term-scroll"><div class="term-body" data-term-body></div>'
-        '<div class="term-line"><span class="term-prompt" data-term-prompt></span> '
-        '<input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" '
-        'spellcheck="false" aria-label="command" dir="ltr"></div></div></div>',
+        ('<div class="term" id="kod-term" data-user="%s"><div class="term-scroll"><div class="term-body" data-term-body></div>'
+         '<div class="term-line"><span class="term-prompt" data-term-prompt></span> '
+         '<input class="term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" '
+         'spellcheck="false" aria-label="command" dir="ltr"></div></div></div>') % user,
         '<script type="application/json" id="kod-fs">%s</script>' % fs_json,
         '<p style="color:var(--dim);font-size:14px">%s</p>'
         % ("مفيش أي أمر هنا بيخرج من المتصفح. النظام ده وهمي بالكامل." if lang == "ar"

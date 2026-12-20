@@ -32,7 +32,12 @@ function login(){
     }
   }catch(e){ rows=[]; }
   const r=document.getElementById('r');
-  if(rows.length){ r.innerHTML='<span style="color:#4ec97a">دخلت ✅ — الصفوف الراجعة: '+rows.length+'</span>'; }
+  if(rows.length){
+    r.innerHTML='<span style="color:#4ec97a">دخلت ✅</span><pre style="margin-top:10px">'+rows.map(x=>'user: '+x.u+'
+pass: '+x.p).join('
+
+')+'</pre>';
+  }
   else { r.innerHTML='<span style="color:#ff6b6b">مفيش مستخدم بالبيانات دي.</span>'; }
 }
 </script></body></html>

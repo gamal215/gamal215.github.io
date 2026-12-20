@@ -1,0 +1,198 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  سَطْر: سب تايتل عربي تلقائي في المتصفح. أول نسخة: ٢٠ ديسمبر ٢٠٢٦.
+  Built by Gamal Ayman. First version: 20 December 2026.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سَطْر — سب تايتل عربي تلقائي للفيديو | أدوات جمال</title>
+<meta name="description" content="حوّل أي فيديو أو صوت لكابشن عربي متزامن: تفريغ تلقائي للكلام العربي، تعديل الأسطر، تنزيل SRT أو VTT، أو حرق الكابشنز على الفيديو نفسه. مجاني وفي المتصفح.">
+<link rel="canonical" href="https://gamal215.github.io/tools/subs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/subs.html">
+<meta property="og:title" content="سَطْر — سب تايتل عربي تلقائي">
+<meta property="og:description" content="كابشن عربي متزامن لأي فيديو: تفريغ تلقائي، تعديل، SRT/VTT، وكابشنز محروقة على الفيديو.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.seg button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+.seg button[disabled]{opacity:.45;cursor:not-allowed}
+.hint{color:var(--mut);font-size:.88rem;line-height:1.7;margin:8px 0 0}
+.warnbox{border:1px solid var(--line);border-inline-start:4px solid var(--warn);background:var(--card);border-radius:10px;padding:10px 13px;font-size:.9rem;color:var(--ink);margin:10px 0 0;line-height:1.7}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px 14px;text-align:center;color:var(--mut);background:var(--bg);cursor:pointer}
+.drop.over{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.drop b{color:var(--acc);display:block;font-size:1.02rem;margin-bottom:4px}
+video#video{width:100%;border-radius:12px;background:#000;max-height:52vh;margin-top:12px}
+.finfo{font-size:.9rem;color:var(--mut);margin-top:10px;line-height:1.7}
+#status{font-size:.93rem;line-height:1.7;margin-top:10px;min-height:1.4em}
+#status.ok{color:var(--acc);font-weight:700}
+#status.err{color:var(--warn);font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar > i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .25s}
+.cues{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-height:60vh;overflow:auto}
+.cue{display:grid;grid-template-columns:auto 1fr;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg)}
+.cue.act{border-color:var(--acc);background:var(--acc-soft)}
+.cue .n{font-size:.8rem;color:var(--mut);font-weight:700;min-width:2.2em;text-align:center;padding-top:8px}
+.cue .t{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:.98rem;line-height:1.7;background:var(--card);color:var(--ink);resize:vertical;min-height:44px}
+.cue .meta{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.cue .meta input{width:5.4em;border:1px solid var(--line);border-radius:7px;padding:5px 6px;font:inherit;font-size:.82rem;background:var(--card);color:var(--ink);direction:ltr;text-align:center}
+.cue .meta button{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:7px;padding:4px 8px;font:inherit;font-size:.8rem;cursor:pointer;min-height:32px}
+.cue .meta button:hover{border-color:var(--acc);color:var(--acc)}
+.empty{color:var(--mut);font-size:.92rem;text-align:center;padding:18px 8px;border:1px dashed var(--line);border-radius:10px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt label{display:block;font-size:.86rem;color:var(--mut);margin-bottom:4px}
+.opt select,.opt input[type=range]{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+#burnout{width:100%;margin-top:12px;border-radius:12px;background:#000}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:.8rem;color:var(--mut);margin-inline-start:6px;font-weight:400}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>سَطْر — سب تايتل عربي</h1>
+    <p class="lede">حمّل فيديو أو صوت، والأداة تكتب الكلام العربي وتظبّط توقيت كل سطر. تعدّل اللي عايزه، وتنزّل <b>SRT</b> أو <b>VTT</b>، أو تحرق الكابشنز على الفيديو نفسه وتنزّله جاهز للنشر.</p>
+  </section>
+
+  <section class="panel">
+    <h2>١) الفيديو أو الصوت</h2>
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="اختار ملف فيديو أو صوت">
+      <b>دوس هنا تختار فيديو أو صوت</b>
+      MP4 / MOV / WebM / MP3 / M4A / WAV — الملف بيفضل على جهازك
+    </div>
+    <input type="file" id="file" accept="video/*,audio/*" hidden>
+    <div class="finfo" id="finfo"></div>
+    <video id="video" playsinline preload="metadata" hidden></video>
+  </section>
+
+  <section class="panel">
+    <h2>٢) نكتب الكابشن إزاي؟</h2>
+    <div class="seg" id="seg">
+      <button id="mode-server" aria-pressed="true">تلقائي — سيرفرنا (أسرع وأدق)</button>
+      <button id="mode-local" aria-pressed="false">تلقائي — على الجهاز</button>
+      <button id="mode-text" aria-pressed="false">عندي النص</button>
+    </div>
+
+    <div id="pane-server">
+      <p class="hint">الصوت بس هو اللي بيترفع للتفريغ، والفيديو بيفضل على جهازك. التليفون مش بيعمل أي مجهود.</p>
+      <div class="row">
+        <button class="btn" id="btn-go-server">ابدأ التفريغ التلقائي</button>
+      </div>
+    </div>
+
+    <div id="pane-local" hidden>
+      <div class="warnbox">المسار ده بيشغّل موديل تفريغ <b>جوه المتصفح</b>، من غير أي سيرفر. أول مرة بينزّل حوالي ٤٠ ميجا، وبيبقى محفوظ بعد كده. على تليفون ضعيف ممكن ياخد وقت أطول من الفيديو نفسه، فاستخدمه لو النت قاطع أو مش عايز ترفع حاجة.</div>
+      <div class="opt">
+        <div><label for="local-model">الموديل</label>
+          <select id="local-model">
+            <option value="Xenova/whisper-tiny" selected>سريع — whisper-tiny (~٤٠ ميجا)</option>
+            <option value="Xenova/whisper-base">أدق — whisper-base (~٨٠ ميجا)</option>
+          </select>
+        </div>
+        <div><label for="local-lang">اللغة</label>
+          <select id="local-lang"><option value="ar" selected>عربي</option><option value="en">إنجليزي</option></select>
+        </div>
+      </div>
+      <div class="row"><button class="btn" id="btn-go-local">ابدأ التفريغ على الجهاز</button></div>
+    </div>
+
+    <div id="pane-text" hidden>
+      <p class="hint">اكتب أو الصق النص، والأداة تقسّمه أسطر على طول الفيديو، وبعد كده تظبّط كل سطر بزرار ⏱ عند سماعه.</p>
+      <label class="fld"><span>النص</span>
+        <textarea id="textin" rows="6" placeholder="اكتب الكلام هنا… كل نقطة أو سطر جديد بيبقى كابشن لوحده" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;line-height:1.9"></textarea>
+      </label>
+      <div class="row"><button class="btn ghost" id="btn-split-text">قسّم على الفيديو</button></div>
+    </div>
+
+    <div id="status"></div>
+    <div class="bar" id="bar" hidden><i></i></div>
+  </section>
+
+  <section class="panel">
+    <h2>٣) الكابشن <span class="pill" id="cuecount">٠ سطر</span></h2>
+    <ul class="cues" id="cues"></ul>
+    <div class="row">
+      <button class="btn ghost small" id="btn-shift-back">قدّم الكل −٠٫٥ ث</button>
+      <button class="btn ghost small" id="btn-shift-fwd">أخّر الكل +٠٫٥ ث</button>
+      <button class="btn ghost small" id="btn-clear">امسح كل الكابشن</button>
+    </div>
+    <p class="hint">زرار ⏱ بيحط بداية السطر على مكان الفيديو الحالي. و«قصّ» بيقسّم السطر لنصين، و«دمج» بيضمه للي بعده.</p>
+  </section>
+
+  <section class="panel">
+    <h2>٤) التنزيل</h2>
+    <div class="row">
+      <button class="btn" id="btn-srt">نزّل SRT</button>
+      <button class="btn ghost" id="btn-vtt">نزّل VTT</button>
+      <button class="btn ghost" id="btn-txt">نزّل النص</button>
+    </div>
+    <h2 style="margin-top:22px">حرق الكابشنز على الفيديو</h2>
+    <p class="hint">بيتفرّج على الفيديو مرة واحدة بالسرعة العادية وهو بيرسم الكابشنز على الصورة، وبعدها بتنزّل الفيديو بالكابشنز محروقة (WebM). سيب التاب مفتوح لحد ما يخلص.</p>
+    <div class="opt">
+      <div><label for="burn-size">حجم الخط</label><input type="range" id="burn-size" min="28" max="96" value="52" step="2"></div>
+      <div><label for="burn-pos">المكان</label>
+        <select id="burn-pos"><option value="bottom" selected>تحت</option><option value="middle">وسط</option><option value="top">فوق</option></select>
+      </div>
+      <div><label for="burn-font">الخط</label>
+        <select id="burn-font"><option value="tajawal" selected>طَجَوال (واضح)</option><option value="naskh">نسخ (نظام)</option></select>
+      </div>
+      <div><label for="burn-bg">الخلفية</label>
+        <select id="burn-bg"><option value="box" selected>مربّع أسود خفيف</option><option value="stroke">حدود سودا</option><option value="none">من غير</option></select>
+      </div>
+    </div>
+    <div class="row"><button class="btn" id="btn-burn">احرق الكابشنز</button></div>
+    <div id="burnstatus"></div>
+    <video id="burnout" controls hidden playsinline></video>
+    <div class="row"><a class="btn" id="btn-burn-dl" hidden download>نزّل الفيديو بالكابشنز</a></div>
+  </section>
+
+  <section class="about">
+    <h2>إيه اللي الأداة دي بتعمله</h2>
+    <p>«سَطْر» بتاخد فيديو أو ملف صوت، وتطلّعلك الكلام اللي فيه مكتوب عربي ومتوقّت سطر سطر. بعد كده تعدّل النص والتوقيت في جدول بسيط، وتنزّل ملف <b>SRT</b> (اللي بيتركّب على يوتيوب وفيسبوك وفي أي برنامج مونتاج) أو <b>VTT</b> (اللي بيستخدم في الويب ومشغّلات الفيديو).</p>
+    <p>ولو مش عايز تتعامل مع ملفات تايتل خالص، فيه زرار بيحرق الكابشنز على الفيديو نفسه: بتاخد الفيديو جاهز بالكلام مكتوب عليه، مناسب للشورتس والريلز.</p>
+    <h2>خطوات الاستخدام</h2>
+    <ol>
+      <li>اختار الفيديو أو الصوت من جهازك.</li>
+      <li>اختار طريقة الكتابة: تلقائي من السيرفر، أو على الجهاز، أو الصق نص جاهز.</li>
+      <li>راجع الأسطر: عدّل النص، وظبّط البداية والنهاية، واقصّ أو ادمج.</li>
+      <li>نزّل SRT أو VTT، أو احرق الكابشنز على الفيديو.</li>
+    </ol>
+    <h2>أسئلة شائعة</h2>
+    <details><summary>الفيديو بيطلع من جهازي؟</summary><p>في المسار التلقائي، الصوت بس هو اللي بيتبعت للتفريغ، والفيديو نفسه بيفضل على جهازك. وفي مسار «على الجهاز» مفيش أي حاجة بتطلع خالص.</p></details>
+    <details><summary>بيعرف اللهجة المصرية؟</summary><p>أيوه، الموديل بيفهم العربي عمومًا واللهجة المصرية كويس، بس الأسماء والكلمات الغريبة ساعات بتتكتب غلط — وده سبب وجود جدول التعديل.</p></details>
+    <details><summary>بيشتغل على تليفون ضعيف؟</summary><p>أيوه، المسار التلقائي بيشتغل على السيرفر فالتليفون مش بيعمل أي مجهود. الحرق بيشغّل الفيديو مرة واحدة بالسرعة العادية.</p></details>
+    <details><summary>الفيديو اللي بينزل بأي صيغة؟</summary><p>WebM، وده مقبول على يوتيوب. لو محتاج MP4 لإنستجرام أو تيك توك، حوّله بأي محوّل أو ارفعه على يوتيوب الأول.</p></details>
+    <details><summary>فيه حد أقصى للطول؟</summary><p>الأداة مصمّمة للشورتس والفيديوهات القصيرة. الفيديوهات الطويلة بتشتغل بس بتاخد وقت أطول وبتحتاج ذاكرة أكبر على التليفون.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، والفيديو بيفضل على جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/subs.js"></script>
+</body>
+</html>

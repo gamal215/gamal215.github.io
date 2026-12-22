@@ -390,7 +390,8 @@ table.plan tr.now td{background:#f7f3e6}
     <h2>واجب منزلي</h2>
     <p class="sub" id="hs-sub"></p>
     <table class="info" id="hs-info"></table>
-    <p class="hint" style="margin:6px 0 0">اكتب إجابتك تحت كل سؤال.</p>
+    <p class="hint" id="hs-src" style="margin:6px 0 0"></p>
+    <p class="hint" style="margin:4px 0 0">اكتب إجابتك تحت كل سؤال.</p>
     <ol class="hwlist" id="hs-body"></ol>
     <div class="wspace"></div>
     <div class="foot">© جمال أيمن</div>
@@ -571,6 +572,39 @@ table.plan tr.now td{background:#f7f3e6}
 
   /* أحدث أفكار التحضير — ملف واحد في الموقع، وآخر نسخة محفوظة أوفلاين */
   var FEED = 'feed/ideas.json', FEEDKEY = 'tools.daftar.feed.v1';
+  var BOOKEX = null, BOOKKEY = 'tools.daftar.bookex.v1';
+
+  function loadBookEx() {
+    try {
+      var raw = localStorage.getItem(BOOKKEY);
+      if (raw) { BOOKEX = JSON.parse(raw); }
+    } catch (e) {}
+    fetch('data/book-exercises.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        BOOKEX = j;
+        try { localStorage.setItem(BOOKKEY, JSON.stringify(j)); } catch (e) {}
+        render();
+      })
+      .catch(function () {});
+  }
+
+  /* تمارين الكتاب للدرس الحالي — لو مش موجودة، بنقول كده صريح */
+  function bookExFor() {
+    if (!BOOKEX || !BOOKEX.books) return null;
+    var g = state.grade, s = state.subject, t = topic();
+    if (!g || !s || !t) return null;
+    for (var i = 0; i < BOOKEX.books.length; i++) {
+      var b = BOOKEX.books[i];
+      if (b.grade !== g.id || b.subject !== s.id) continue;
+      for (var j = 0; j < (b.lessons || []).length; j++) {
+        var L = b.lessons[j];
+        if (L.match && t.indexOf(L.match) > -1) return L;
+        if (L.lesson && (t.indexOf(L.lesson) > -1 || L.lesson.indexOf(t) > -1)) return L;
+      }
+    }
+    return null;
+  }
 
   function renderIdeas(list) {
     var box = $('ideas');
@@ -640,6 +674,7 @@ table.plan tr.now td{background:#f7f3e6}
     dataNote('');
     if (navigator.onLine) pullUpdate();
     loadIdeas();
+    loadBookEx();
     window.addEventListener('online', function () { dataNote('رجع النت — بيسحب التحديث'); pullUpdate(); });
     window.addEventListener('offline', function () { dataNote('مفيش نت — شغال أوفلاين'); });
   })();
@@ -1273,8 +1308,16 @@ table.plan tr.now td{background:#f7f3e6}
       box.appendChild(d);
     });
 
-    /* ورقة الواجب: الواجب + تدريبات من التقويم */
-    var items = hw.concat(t ? studentQs(t) : []);
+    /* ورقة الواجب: تمارين الكتاب لو موجودة، وإلا أسئلة الأداة بمصدرها المكتوب */
+    var B = bookExFor();
+    var items, noteEl = $('hs-src');
+    if (B && B.exercises && B.exercises.length) {
+      items = B.exercises.map(function (e) { return (e.type ? e.type + ': ' : '') + e.text; });
+      if (noteEl) noteEl.textContent = 'الأسئلة دي من كتاب الوزارة — صفحة ' + ar(B.book_page) + '، منقولة بالنص.';
+    } else {
+      items = hw.concat(t ? studentQs(t) : []);
+      if (noteEl) noteEl.textContent = 'الكتاب لسه مااتنقلش للدرس ده، فالأسئلة دي من إعداد الأداة مش من الكتاب.';
+    }
     $('hs-body').innerHTML = items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
   }
 

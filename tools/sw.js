@@ -1,5 +1,5 @@
 /* أدوات جمال — service worker: يخلي الأداة تفتح أوفلاين بالكامل */
-var CACHE = 'daftar-v4';
+var CACHE = 'daftar-v5';
 var FILES = [
   './daftar.html',
   './assets/style.css',
@@ -14,7 +14,8 @@ var FILES = [
   './assets/img/a-flipped.svg',
   './assets/img/a-play.svg',
   './assets/img/a-inquiry.svg',
-  './feed/ideas.json'
+  './feed/ideas.json',
+  './data/book-exercises.json'
 ];
 
 self.addEventListener('install', function (e) {
@@ -34,7 +35,7 @@ self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
 
   /* الصفحة وملف البيانات: نجيب الجديد لو فيه نت، وإلا نرجع للمخزّن */
-  if (url.pathname.indexOf('curriculum.json') > -1 || url.pathname.indexOf('ideas.json') > -1 || /daftar\.html$/.test(url.pathname)) {
+  if (url.pathname.indexOf('curriculum.json') > -1 || url.pathname.indexOf('ideas.json') > -1 || url.pathname.indexOf('book-exercises.json') > -1 || /daftar\.html$/.test(url.pathname)) {
     e.respondWith(
       fetch(e.request).then(function (r) {
         var copy = r.clone();

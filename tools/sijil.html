@@ -313,6 +313,7 @@
     var msg = 'اتسجل: ' + st.name + ' — ' + kindName(kind) + (score !== null ? ' (' + ar(score) + ')' : '');
     toast(msg, 's-toast');
     $('s-note').value = '';
+    if (kind === 'score') $('s-score').value = '';
     renderGrid();
     renderStudents(st.id);
     renderLog();

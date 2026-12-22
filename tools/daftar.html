@@ -83,6 +83,12 @@
   .cmp .note{font-size:.74rem;color:#7a8a86}
   .stats{font-size:.84rem;color:#0f5c55;background:#eef3f1;border-radius:10px;padding:8px 10px;margin:6px 0 12px;line-height:1.75}
   .hidden{display:none !important}
+.sheet.alt{display:none}
+.minute{background:#f2f8f6;border-right:4px solid #0f5c55;border-radius:8px;padding:8px 10px;font-size:.92rem;line-height:1.85;margin:8px 0}
+.sheet h3{font-size:.95rem;margin:10px 0 4px;color:#0f5c55}
+.hwlist{font-size:.98rem;line-height:2.1;margin:4px 0 0;padding-inline-start:22px}
+.qbig{font-size:.95rem;line-height:1.9;background:#eef3f1;border-radius:8px;padding:8px 10px;margin:8px 0}
+.wspace{margin-top:8px;height:42mm;border:1px dashed #b9c7c3;border-radius:6px;background:repeating-linear-gradient(#fff 0 8mm,#e7eeec 8mm 8.4mm)}
   @media print{
     html,body{background:#fff}
     .noprint{display:none !important}
@@ -101,6 +107,14 @@
     .sheet .sign{margin-top:8px;font-size:8pt}
     .sheet .foot{margin-top:5px;font-size:6.5pt}
     .fldp{break-inside:avoid;page-break-inside:avoid}
+    .minute{font-size:8.6pt;line-height:1.6;padding:4px 6px;margin:0 0 5px;border-right-width:3px}
+    .sheet h3{font-size:9pt;margin:6px 0 2px}
+    .hwlist{font-size:9.5pt;line-height:1.9}
+    .qbig{font-size:9pt;padding:4px 6px;margin:4px 0}
+    .wspace{height:95mm}
+    .sheet.alt{display:none}
+    body.p-student #sheet,body.p-guid #sheet,body.p-hw #sheet{display:none !important}
+    body.p-student #ssheet,body.p-guid #gsheet,body.p-hw #hsheet{display:block}
   }
 </style>
 </head>
@@ -171,8 +185,20 @@
     <div id="cmpbox"></div>
   </section>
 
+  <section class="panel noprint">
+    <h2>٤) اطبع</h2>
+    <p class="hint" style="margin-top:0">كل ورقة بتطلع A4 لوحدها: ورقة التحضير للمعلم، وورقة الطالب أبسط وفيها مساحة للكتابة، ونسخة التوجيه فيها الحقول الرسمية والتوقيعات، والواجب في ورقة مستقلة.</p>
+    <div class="row">
+      <button class="btn small" data-print="prep">ورقة التحضير</button>
+      <button class="btn small" data-print="student">ورقة الطالب</button>
+      <button class="btn small ghost" data-print="guid">نسخة التوجيه</button>
+      <button class="btn small ghost" data-print="hw">ورقة الواجب</button>
+    </div>
+    <p class="hint" id="pmsg"></p>
+  </section>
+
   <section class="panel">
-    <h2>٤) استورد توزيعة</h2>
+    <h2>٥) استورد توزيعة</h2>
     <p class="hint" style="margin-top:0">لو معاك التوزيعة على ورق أو في ملف: اكتبها سطر لكل درس بالشكل <b>التاريخ | الدرس | الصفحات</b> — والصفحات اختيارية. هتتحفظ على جهازك وتظهر في القايمة.</p>
     <div>
       <label class="fld"><span>التوزيعة (سطر لكل درس)</span>
@@ -239,12 +265,44 @@
     <p class="status" id="s-status" hidden></p>
     <table class="info" id="s-info"></table>
     <div class="minfo" id="s-minfo"></div>
+    <p class="minute" id="s-minute" hidden></p>
     <div class="cards" id="s-cards"></div>
     <div class="printonly grid2" id="s-fields"></div>
     <div class="sign">
       <div>توقيع المعلم</div>
       <div>توقيع الموجه</div>
     </div>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+
+  <section class="sheet alt" id="ssheet">
+    <h2>ورقة الطالب</h2>
+    <p class="sub" id="ss-sub"></p>
+    <table class="info" id="ss-info"></table>
+    <div id="ss-body"></div>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+
+  <section class="sheet alt" id="gsheet">
+    <h2>ورقة تحضير — نسخة التوجيه</h2>
+    <p class="sub" id="gs-sub"></p>
+    <table class="info" id="gs-info"></table>
+    <div class="printonly grid2" id="gs-fields"></div>
+    <div class="sign">
+      <div>توقيع المعلم</div>
+      <div>توقيع الموجه</div>
+      <div>مدير المدرسة</div>
+    </div>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+
+  <section class="sheet alt" id="hsheet">
+    <h2>واجب منزلي</h2>
+    <p class="sub" id="hs-sub"></p>
+    <table class="info" id="hs-info"></table>
+    <p class="hint" style="margin:6px 0 0">اكتب إجابتك تحت كل سؤال.</p>
+    <ol class="hwlist" id="hs-body"></ol>
+    <div class="wspace"></div>
     <div class="foot">© جمال أيمن</div>
   </section>
 </div>
@@ -850,6 +908,10 @@
     state.fields = t ? buildApproach(t, mins, revs(), approach) : {};
     buildCards();
     buildPrint();
+    buildAlt();
+    var mt = $('s-minute');
+    if (t && state.fields.outcomes) { mt.hidden = false; mt.textContent = minuteText(t); }
+    else { mt.hidden = true; mt.textContent = ''; }
     if (t) renderCompare();
   }
 
@@ -891,6 +953,122 @@
       box.appendChild(d);
     });
   }
+
+  /* ملخص الدرس في جملة أو جملتين — يتقال في أول الحصة */
+  function minuteText(t) {
+    var f = state.fields || {};
+    var out = String(f.outcomes || '').split('\n')[0].trim();
+    var mq = String(f.mainq || '').trim();
+    var txt = 'الدرس بيتكلم عن «' + t + '»';
+    if (mq) txt += '، وفكرته الأساسية في السؤال: ' + mq;
+    if (out) txt += ' وفي الآخر: ' + out;
+    return 'حصة في دقيقة: ' + txt;
+  }
+
+  /* أسئلة الطالب والواجب — من عنوان الدرس، مش نص جديد */
+  function studentQs(t) {
+    return [
+      'اكتب بكلماتك: إيه معنى «' + t + '»؟',
+      'استخرج من الدرس جملة واحدة تلخص الفكرة العامة.',
+      'اذكر موقف من حياتك يشبه اللي في الدرس.',
+      'اقرأ الدرس قراءة سليمة، وعلّم على الكلمات الصعبة.'
+    ];
+  }
+
+  function linesOf(k) {
+    return String((state.fields || {})[k] || '').split('\n')
+      .map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+
+  function rowsHtml(list) {
+    var h = '';
+    for (var i = 0; i < list.length; i += 2) {
+      h += '<tr><th>' + esc(list[i][0]) + '</th><td>' + esc(list[i][1]) + '</td>';
+      if (list[i + 1]) h += '<th>' + esc(list[i + 1][0]) + '</th><td>' + esc(list[i + 1][1]) + '</td>';
+      else h += '<th></th><td></td>';
+      h += '</tr>';
+    }
+    return h;
+  }
+
+  /* الأوراق التلاتة: الطالب، التوجيه، الواجب */
+  function buildAlt() {
+    var t = topic(), g = state.grade, s = state.subject, l = chosenLesson();
+    var date = $('f-date').value.trim();
+    var branch = $('f-branch').value || '—';
+    var mins = parseInt(toEn($('f-min').value), 10) || 50;
+    var apName = (APPROACHES.filter(function (x) { return x.id === approach; })[0] || {}).n || '';
+    var sub = t ? ('الدرس: ' + t + (apName ? ' · ' + apName : '')) : 'اختار الدرس الأول';
+    $('ss-sub').textContent = sub;
+    $('gs-sub').textContent = sub;
+    $('hs-sub').textContent = sub;
+
+    $('ss-info').innerHTML = rowsHtml([
+      ['الدرس', t || '—'], ['الصف', g ? g.name : '—'],
+      ['المادة', s ? s.name : '—'], ['التاريخ', date || '—']
+    ]);
+    $('hs-info').innerHTML = rowsHtml([
+      ['الدرس', t || '—'], ['الصف', g ? g.name : '—'],
+      ['المادة', s ? s.name : '—'], ['التاريخ', date || '—'],
+      ['اسم الطالب', '................................'], ['الفصل', '................']
+    ]);
+    $('gs-info').innerHTML = rowsHtml([
+      ['الدرس', t || '—'], ['المادة', s ? s.name : '—'],
+      ['الصف', g ? g.name : '—'], ['الفرع', branch],
+      ['التاريخ', date || '—'], ['الأسبوع', l && l.d ? l.d : '—'],
+      ['الصفحات', l && l.p ? l.p : '—'], ['زمن الحصة', ar(mins) + ' دقيقة'],
+      ['المعلم', $('f-teacher').value.trim() || '................']
+    ]);
+
+    /* ورقة الطالب: نفس الدرس بلغة أبسط ومساحة للكتابة */
+    var outs = linesOf('outcomes'), ev = linesOf('eval'), hw = linesOf('homework');
+    var b = '';
+    if (t) b += '<p class="qbig">الدرس النهاردة: <b>' + esc(t) + '</b></p>';
+    if (state.fields.mainq) b += '<p class="qbig">سؤال نفكر فيه: ' + esc(state.fields.mainq) + '</p>';
+    if (outs.length) {
+      b += '<h3>اللي المفروض تعمله في الحصة</h3><ol class="hwlist">';
+      outs.forEach(function (x) { b += '<li>' + esc(x) + '</li>'; });
+      b += '</ol>';
+    }
+    if (t) {
+      b += '<h3>جاوب في الورقة</h3><ol class="hwlist">';
+      studentQs(t).forEach(function (x) { b += '<li>' + esc(x) + '</li>'; });
+      b += '</ol>';
+    }
+    b += '<div class="wspace"></div>';
+    if (hw.length) b += '<h3>واجب البيت</h3><p>' + esc(hw.join(' ')) + '</p>';
+    $('ss-body').innerHTML = b;
+
+    /* نسخة التوجيه: نفس الحقول الستاشر + توقيعات */
+    var box = $('gs-fields');
+    box.innerHTML = '';
+    FIELDS.forEach(function (fd) {
+      var d = document.createElement('div');
+      d.className = 'fldp' + (fd.wide ? ' wide' : '');
+      var bb = document.createElement('b');
+      bb.textContent = fd.n;
+      var pp = document.createElement('p');
+      pp.textContent = state.fields[fd.k] || '';
+      d.appendChild(bb); d.appendChild(pp);
+      box.appendChild(d);
+    });
+
+    /* ورقة الواجب: الواجب + تدريبات من التقويم */
+    var items = hw.concat(t ? studentQs(t) : []);
+    $('hs-body').innerHTML = items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+  }
+
+  function printAs(mode) {
+    if (!topic()) { $('pmsg').textContent = 'اختار الدرس الأول، وبعدين اطبع.'; return; }
+    $('pmsg').textContent = '';
+    document.body.classList.add('p-' + mode);
+    setTimeout(function () { window.print(); }, 80);
+    setTimeout(function () { document.body.classList.remove('p-' + mode); }, 3000);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-print]'), function (b) {
+    b.addEventListener('click', function () { printAs(b.getAttribute('data-print')); });
+  });
 
   function doImport() {
     var txt = $('f-import').value;

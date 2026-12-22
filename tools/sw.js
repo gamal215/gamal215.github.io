@@ -1,5 +1,5 @@
 /* أدوات جمال — service worker: يخلي الأداة تفتح أوفلاين بالكامل */
-var CACHE = 'daftar-v2';
+var CACHE = 'daftar-v3';
 var FILES = [
   './daftar.html',
   './assets/style.css',
@@ -32,8 +32,8 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
 
-  /* ملف البيانات: نجيب الجديد لو فيه نت، وإلا نرجع للمخزّن */
-  if (url.pathname.indexOf('curriculum.json') > -1) {
+  /* الصفحة وملف البيانات: نجيب الجديد لو فيه نت، وإلا نرجع للمخزّن */
+  if (url.pathname.indexOf('curriculum.json') > -1 || /daftar\.html$/.test(url.pathname)) {
     e.respondWith(
       fetch(e.request).then(function (r) {
         var copy = r.clone();

@@ -127,6 +127,12 @@ table.plan{width:100%;border-collapse:collapse;font-size:9pt;margin-top:3mm}
 table.plan th,table.plan td{border:0.3mm solid #b9c7c3;padding:1.6mm;text-align:right}
 table.plan th{background:#eef3f1;color:#0f5c55}
 table.plan tr.now td{background:#f7f3e6}
+.icard{border:1px solid #dbe4e1;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
+.icard h3{margin:0 0 4px;font-size:1rem;color:#0f5c55}
+.icard p{margin:4px 0 0;font-size:.9rem;line-height:1.85}
+.icard .itag{display:inline-block;background:#eef3f1;color:#0f5c55;border-radius:20px;padding:1px 8px;font-size:.75rem}
+.icard .isrc{font-size:.78rem;color:#5c6b68}
+.icard .isrc a{color:#0f5c55}
   @media print{
     html,body{background:#fff}
     .noprint{display:none !important}
@@ -288,6 +294,13 @@ table.plan tr.now td{background:#f7f3e6}
       </div>
       <p class="hint" id="impmsg"></p>
     </div>
+  </section>
+
+  <section class="panel noprint">
+    <h2>٦) أحدث أفكار التحضير</h2>
+    <p class="hint" style="margin-top:0">أفكار من مصادر منشورة، بتتحدّث من ملف واحد في الموقع. لو مفيش نت، آخر نسخة محفوظة بتفضل ظاهرة.</p>
+    <div id="ideas"></div>
+    <p class="hint" id="ideasmsg"></p>
   </section>
 
 <section class="about noprint" aria-label="عن الأداة">
@@ -556,6 +569,69 @@ table.plan tr.now td{background:#f7f3e6}
       .catch(function () { dataNote('مفيش نت — شغال على النسخة المحفوظة'); });
   }
 
+  /* أحدث أفكار التحضير — ملف واحد في الموقع، وآخر نسخة محفوظة أوفلاين */
+  var FEED = 'feed/ideas.json', FEEDKEY = 'tools.daftar.feed.v1';
+
+  function renderIdeas(list) {
+    var box = $('ideas');
+    if (!list || !list.length) { box.innerHTML = '<p class="hint">مفيش أفكار محفوظة لسه.</p>'; return; }
+    box.innerHTML = '';
+    list.slice(0, 8).forEach(function (it) {
+      var d = document.createElement('div');
+      d.className = 'icard';
+      var h = document.createElement('h3');
+      h.textContent = it.title || '';
+      d.appendChild(h);
+      if (it.tag) {
+        var tg = document.createElement('span');
+        tg.className = 'itag';
+        tg.textContent = it.tag;
+        d.appendChild(tg);
+      }
+      if (it.idea) {
+        var pp = document.createElement('p');
+        pp.textContent = it.idea;
+        d.appendChild(pp);
+      }
+      var f = document.createElement('p');
+      f.className = 'isrc';
+      if (it.url) {
+        var a = document.createElement('a');
+        a.href = it.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = it.source || 'المصدر';
+        f.appendChild(a);
+      } else {
+        f.textContent = it.source || '';
+      }
+      if (it.date) f.appendChild(document.createTextNode(' · ' + it.date));
+      d.appendChild(f);
+      box.appendChild(d);
+    });
+  }
+
+  function loadIdeas() {
+    try {
+      var raw = localStorage.getItem(FEEDKEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        renderIdeas(o.items);
+        $('ideasmsg').textContent = 'آخر تحديث: ' + (o.updated || '—');
+      }
+    } catch (e) {}
+    fetch(FEED + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        renderIdeas(j.items);
+        try { localStorage.setItem(FEEDKEY, JSON.stringify(j)); } catch (e) {}
+        $('ideasmsg').textContent = 'آخر تحديث: ' + (j.updated || '—') + ' · ' + ar((j.items || []).length) + ' فكرة';
+      })
+      .catch(function () {
+        $('ideasmsg').textContent = 'مفيش نت — دي آخر نسخة محفوظة من الأفكار.';
+      });
+  }
+
   (function initData() {
     try {
       var raw = localStorage.getItem(STORE);
@@ -563,6 +639,7 @@ table.plan tr.now td{background:#f7f3e6}
     } catch (e) {}
     dataNote('');
     if (navigator.onLine) pullUpdate();
+    loadIdeas();
     window.addEventListener('online', function () { dataNote('رجع النت — بيسحب التحديث'); pullUpdate(); });
     window.addEventListener('offline', function () { dataNote('مفيش نت — شغال أوفلاين'); });
   })();

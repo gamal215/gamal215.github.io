@@ -1798,7 +1798,7 @@ table.plan tr.now td{background:#f7f3e6}
         var dt = new Date(it.at);
         when = ar(dt.getDate()) + '/' + ar(dt.getMonth() + 1) + '/' + ar(dt.getFullYear());
       } catch (e) {}
-      p.textContent = [it.g, it.s, it.d ? ('درس ' + it.d) : '', when ? ('محفوظ ' + when) : '']
+      p.textContent = [it.g, it.s, it.d ? ('الحصة: ' + it.d) : '', when ? ('محفوظ ' + when) : '']
         .filter(Boolean).join(' · ');
       var row = document.createElement('div');
       row.className = 'row';

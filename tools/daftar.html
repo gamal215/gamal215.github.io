@@ -73,6 +73,14 @@
   .status.now{background:#eef3f1;color:#0f5c55;border:1px solid #cfe0da}
   .status.late{background:#fff6e5;color:#7a4b00;border:1px solid #f0d9a8}
   .status.none{background:#fdecec;color:#8a1f1f;border:1px solid #f2c9c9}
+  .cmp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fcfdfc}
+  .cmp.win{border-color:#0f5c55;background:#f2f8f6;box-shadow:0 0 0 2px #d9ece7 inset}
+  .cmp h3{margin:0 0 4px;font-size:1rem;color:#0f5c55;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .cmp .tag{font-size:.72rem;background:#0f5c55;color:#fff;border-radius:999px;padding:2px 8px;font-weight:400}
+  .cmp p{margin:4px 0;font-size:.86rem;line-height:1.8}
+  .cmp .fit{color:#4a5a57;font-size:.82rem}
+  .cmp img{display:block;width:100%;max-width:320px;height:auto;margin:6px 0}
+  .cmp .note{font-size:.74rem;color:#7a8a86}
   .stats{font-size:.84rem;color:#0f5c55;background:#eef3f1;border-radius:10px;padding:8px 10px;margin:6px 0 12px;line-height:1.75}
   .hidden{display:none !important}
   @media print{
@@ -86,8 +94,8 @@
     table.info{font-size:8.4pt;margin:0 0 6px}
     table.info th,table.info td{padding:3px 5px}
     .grid2{gap:6px}
-    .fldp{font-size:8.4pt;line-height:1.65;padding:4px 6px;min-height:0;border-radius:3px}
-    .fldp b{font-size:8.2pt;margin:0 0 1px}
+    .fldp{font-size:7.9pt;line-height:1.5;padding:3px 5px;min-height:0;border-radius:3px}
+    .fldp b{font-size:7.9pt;margin:0 0 1px}
     .cards{display:none !important}
     .status{display:none !important}
     .sheet .sign{margin-top:8px;font-size:8pt}
@@ -152,7 +160,19 @@
   </section>
 
   <section class="panel">
-    <h2>٣) استورد توزيعة</h2>
+    <h2>٣) أسلوب التحضير</h2>
+    <p class="hint" style="margin-top:0">نفس الدرس بيتحضّر بأكتر من طريقة. اختار أسلوب، أو دوس «قارن» والأداة تقولك أنهي أنسب وليه.</p>
+    <div class="rev" id="approaches"></div>
+    <div class="row">
+      <button class="btn small" id="cmp">قارن الأساليب</button>
+      <button class="btn small ghost" id="speak">اسمع التحضير</button>
+    </div>
+    <p class="hint" id="speakmsg"></p>
+    <div id="cmpbox"></div>
+  </section>
+
+  <section class="panel">
+    <h2>٤) استورد توزيعة</h2>
     <p class="hint" style="margin-top:0">لو معاك التوزيعة على ورق أو في ملف: اكتبها سطر لكل درس بالشكل <b>التاريخ | الدرس | الصفحات</b> — والصفحات اختيارية. هتتحفظ على جهازك وتظهر في القايمة.</p>
     <div>
       <label class="fld"><span>التوزيعة (سطر لكل درس)</span>
@@ -184,10 +204,12 @@
 <p>والورقة فيها الستاشر حقل: الفرع، وأهداف الدرس، ونواتج التعلم، ومؤشرات التعلم، والمحتوى، والسؤال الرئيسي للدرس، وسؤال التهيئة، وسؤال التمهيد، والمصادر، والربط بالحياة والمواد التانية، والاستراتيجية، والتمايز، والأداء الصفي، والأداء المنزلي، والتقويم، والقيم والمهارات الحياتية. وسؤال التهيئة وسؤال التمهيد حقلين منفصلين، كل واحد سؤال واحد بس: التهيئة بتفتح ذهن التلميذ على اللي فات، والتمهيد بيدخله في الدرس الجديد.</p>
 <p>وفيه أربع حقول زيادة على النموذج القديم، وهي اللي بيفرّقوا التحضير الحديث: مؤشرات التعلم (إزاي تعرف إن الناتج اتحقق)، والسؤال الرئيسي للدرس، والربط بالحياة والمواد التانية، والتمايز — يعني نشاط للضعاف ونشاط إثرائي للمتفوقين. الحقول دي بتتولد مع الورقة وتقدر تعدّلها زي أي حقل تاني.</p>
 <p>والمحتوى بيطلع مقسوم على زمن الحصة: مراجعة الحفظ أول سطر لو علّمت عليها، وبعدها التهيئة والتمهيد، وبعدها العرض، وبعدها التطبيق والتقويم والواجب، وكل سطر جنبه الزمن بتاعه، ومجموعهم بيساوي زمن الحصة اللي كتبته. وتقدر تعلّم على أنواع مراجعة تانية — سريعة، أو بالكلمات، أو بالأنشطة — فتنزل في المحتوى في مكانها.</p>
-<p>وكل حقل في الورقة بيتكتب فيه بعد ما يطلع: تضغط عليه وتعدّل، تشيل سطر أو تزوّد سطر. وعلى الطباعة الورقة بتطلع A4 واحدة بعمودين، عشان الحقول الاثناشر ياخدوا مكانهم من غير ما تبقى ورقتين.</p>
+<p>ونفس الدرس بيتحضّر بأكتر من طريقة: مباشر، وتعاوني، وفصل مقلوب، ولعب وأنشطة، واستقصاء. تختار الأسلوب أو تدوس «قارن الأساليب»، فالأداة تقارن الخمسة وتقولك أنهي واحد أنسب للدرس ده وليه، والنسخة دي تنفع لحصة أولى ولا مراجعة ولا فصل ضعيف ولا وقت ضيق. وكل أسلوب بيطلع ورقة كاملة بالستاشر حقل.</p>
+<p>وكل حقل في الورقة بيتكتب فيه بعد ما يطلع: تضغط عليه وتعدّل، تشيل سطر أو تزوّد سطر. وعلى الطباعة الورقة بتطلع A4 واحدة بعمودين.</p>
+<p>وفيه زرار «اسمع التحضير» بيقرا الورقة بصوت من جهازك — الصوت العربي بيجي من نظام الموبايل نفسه، مفيش أي خدمة برّه. والرسومات اللي في المقارنة مرسومة بالكود جوه الأداة، مش صور من النت.</p>
 <h2>مثال عملي</h2>
 <p>مثال: سادس دين، درس «تابع سورة القلم (١٧-٢٨)». تختار الصف السادس، والتربية الدينية الإسلامية، والدرس من القايمة، والفرع «قرآن». تكتب التاريخ وزمن الحصة ٤٥، وتعلّم على مراجعة الحفظ والأنشطة، وتدوس «جهّز الورقة».</p>
-<p>تطلع الورقة: أهداف زي «أن يتلو التلميذ الآيات تلاوة صحيحة»، ونواتج تعلم زي «يشرح معاني الكلمات الجديدة»، ومحتوى مقسوم: مراجعة الحفظ ٥ دقايق، والتهيئة ٥، والتمهيد ٥، والعرض ٢٠، والتطبيق ١٠. وسؤال تهيئة واحد زي «مين فاكر إحنا اتكلمنا الأسبوع اللي فات عن إيه؟»، وسؤال تمهيد واحد عن الدرس الجديد.</p>
+<p>تطلع الورقة: أهداف، ونواتج تعلم، ومؤشرات، ومحتوى مقسوم بالزمن (مراجعة الحفظ ٥ دقايق، والتهيئة ٥، والتمهيد ٥، والعرض ٢٠، والتطبيق ١٠، والتقويم ٥ = ٥٠)، وسؤال تهيئة واحد، وسؤال تمهيد واحد.</p>
 <p>وفي المصادر: الكتاب المدرسي والمصحف. والاستراتيجية: حوار ومناقشة وتعلم تعاوني. والتقويم أسئلة الكتاب، والقيم: الأمانة والشكر. بعدها تعدّل اللي تحبه وتدوس طباعة.</p>
 <h2>خطوات الاستخدام</h2>
 <ol>
@@ -198,14 +220,14 @@
 <li>دوس طباعة، واطبع على A4 رأسية، وامسح «الترويسة والتذييل» من نافذة الطباعة.</li>
 <li>ولو معاك توزيعة جديدة، استوردها من القسم التالت وهتلاقي دروسها في القايمة.</li>
 </ol>
-<p>ملاحظة: الدروس والتواريخ اللي جوه الأداة جاية من توزيعة الوزارة اللي بعتها المعلم، واللي تاريخه فاضي معناه إن الرقم لسه محتاج يتأكد من الورقة. والأداة مش بتكتب نص قرآني ولا حديث من نفسها — بتحط مرجع السورة والآيات، والنص يتكتب من المصحف.</p>
+<p>ملاحظة: دروس الأداة وتواريخها من التوزيعة اللي بعتها المعلم، واللي تاريخه فاضي محتاج يتأكد. والأداة مش بتكتب نص قرآني من نفسها — بتحط مرجع السورة، والنص يتكتب من المصحف.</p>
 <h2>أسئلة شائعة</h2>
 <details><summary>الستاشر حقل بيدخلوا ورقة واحدة؟</summary><p>أيوه، الحقول مرتبة في عمودين على A4 رأسية. لو كتبت في حقل محتوى طويل جدًا ممكن تمتد، وده بيحصل في الدروس الطويلة.</p></details>
 <details><summary>ليه التهيئة والتمهيد حقلين؟</summary><p>لأن التهيئة سؤال على اللي فات يفتح ذهن التلميذ، والتمهيد سؤال على الدرس الجديد نفسه. كل واحد سؤال واحد، ومينفعش يتحطوا في حقل واحد.</p></details>
 <details><summary>الفرع بيتحدد لوحده؟</summary><p>لأ، إنت اللي بتختاره من القايمة. القايمة بتتغير حسب المادة: قرآن وتوحيد وفقه وسيرة وقيم في الدين، ونحو وقراءة وتعبير وإملاء في العربي.</p></details>
 <details><summary>النص القرآني بيتكتب لوحده؟</summary><p>لأ. الأداة بتحط مرجع السورة والآيات، والنص يتكتب من المصحف، عشان مايتنشرش نص ديني غلط.</p></details>
 <details><summary>التوزيعة اللي استوردتها بتتحفظ فين؟</summary><p>على جهازك جوه المتصفح، ومش بتطلع لأي مكان. لو مسحت بيانات المتصفح بتروح، فاحفظ نسخة منها في ملف عندك.</p></details>
-<details><summary>ينفع أستخدمها لصف مش موجود في القايمة؟</summary><p>أيوه، اختار الصف اللي موجود واكتب عنوان الدرس بنفسك، والورقة هتطلع بنفس الحقول.</p></details>
+
 </section>
 
 </main>
@@ -486,6 +508,217 @@
     return { cls: 'ok', txt: 'الدرس جاي في التوزيعة.' };
   }
 
+  var APPROACHES = [
+    { id: 'direct', n: 'مباشر', img: 'assets/img/a-direct.svg',
+      short: 'المعلم يشرح خطوة خطوة، والتلاميذ يتدربوا فردي.',
+      fit: ['وقت الحصة ضيق', 'درس فيه مفاهيم جديدة كتير'],
+      st: 'شرح مباشر، وحوار ومناقشة',
+      ad: 'أداء صفي: أسئلة الكتاب، وتدريب فردي',
+      hw: 'أداء منزلي: صفحة الواجب من كتيب التقييمات',
+      ev: 'أسئلة تقويم مباشرة في آخر الحصة',
+      diff: 'للضعاف: بطاقة فيها معاني الكلمات، وسؤال واحد في المرة.\nللمتفوقين: سؤال إثرائي واحد بعد الدرس.',
+      extra: ['شرح العناصر الأساسية على السبورة', 'أمثلة محلولة قدام التلاميذ', 'تدريب فردي في الكراسة'] },
+    { id: 'coop', n: 'تعاوني', img: 'assets/img/a-coop.svg',
+      short: 'الفصل يتقسم مجموعات، وكل مجموعة تنجز جزء وتعرضه.',
+      fit: ['فصل كبير', 'مستويات مختلفة في نفس الفصل'],
+      st: 'تعلم تعاوني، وعمل في مجموعات',
+      ad: 'أداء صفي: كل مجموعة تنجز جزء وتعرضه على الفصل',
+      hw: 'أداء منزلي: تكملة عمل المجموعة في البيت',
+      ev: 'تصحيح جماعي وعرض كل مجموعة',
+      diff: 'للضعاف: كل مجموعة فيها تلميذ قوي يساعد.\nللمتفوقين: يقود المجموعة ويكتب خلاصة العرض.',
+      extra: ['تقسيم الفصل لمجموعات وتوزيع المهام', 'كل مجموعة تشتغل على جزء من الدرس', 'عرض كل مجموعة وتصحيح جماعي'] },
+    { id: 'flipped', n: 'فصل مقلوب', img: 'assets/img/a-flipped.svg',
+      short: 'التلميذ يشوف المادة قبل الحصة، والحصة للتدريب والمناقشة.',
+      fit: ['دروس الحفظ والتلاوة', 'تلاميذ عندهم نت أو فيديو في البيت'],
+      st: 'فصل مقلوب، وتعلم نشط',
+      ad: 'أداء صفي: تطبيق مباشر بعد ما شاف المادة في البيت',
+      hw: 'أداء منزلي: يشوف الفيديو أو يقرأ الدرس قبل الحصة الجاية',
+      ev: 'أسئلة تطبيقية على اللي شافه في البيت',
+      diff: 'للضعاف: يشوف المقطع مرتين مع بطاقة معاني.\nللمتفوقين: يجهّز سؤالين عن الدرس قبل الحصة.',
+      extra: ['مراجعة سريعة للي شافوه في البيت', 'تدريب وتطبيق في الحصة', 'مناقشة الأخطاء الشائعة'] },
+    { id: 'play', n: 'لعب وأنشطة', img: 'assets/img/a-play.svg',
+      short: 'الدرس يتحوّل لعبة أو مسابقة، والتلميذ يتعلم وهو بيلعب.',
+      fit: ['حصة مراجعة', 'آخر اليوم لما التركيز بيقل'],
+      st: 'تعلم باللعب، ومسابقات صفية',
+      ad: 'أداء صفي: مسابقة بين مجموعات على أسئلة الدرس',
+      hw: 'أداء منزلي: سؤال واحد يكتبه التلميذ للفصل',
+      ev: 'نتيجة المسابقة والأخطاء اللي ظهرت',
+      diff: 'للضعاف: أسئلة أقصر في المسابقة.\nللمتفوقين: أسئلة تحدّي إضافية.',
+      extra: ['تقسيم الفصل لمجموعات وشرح قواعد اللعبة', 'جولات أسئلة على الدرس', 'حساب النقاط وتصحيح الأخطاء'] },
+    { id: 'inquiry', n: 'استقصاء', img: 'assets/img/a-inquiry.svg',
+      short: 'الدرس يبدأ بسؤال كبير، والتلاميذ يستقصوا ويوصلوا للنتيجة.',
+      fit: ['دروس القيم والمواقف', 'فصل بيحب يسأل'],
+      st: 'استقصاء، وعصف ذهني، وحوار',
+      ad: 'أداء صفي: التلاميذ يجمعوا أدلة ويستنتجوا',
+      hw: 'أداء منزلي: يكتب إجابة السؤال الكبير في فقرة',
+      ev: 'مناقشة الاستنتاجات ومقارنتها بالكتاب',
+      diff: 'للضعاف: أسئلة موجهة خطوة خطوة.\nللمتفوقين: يبحث عن مثال إضافي من حياته.',
+      extra: ['طرح السؤال الكبير على الفصل', 'جمع الملاحظات والأدلة من الكتاب', 'استنتاج القاعدة ومقارنتها بالكتاب'] }
+  ];
+
+  var approach = 'direct';
+
+  function buildApproach(t, mins, r, ap) {
+    var A = APPROACHES.filter(function (x) { return x.id === ap; })[0] || APPROACHES[0];
+    var T = splitTime(mins, r);
+    var steps = [];
+    if (T.hifz) steps.push('مراجعة الحفظ (درس الأسبوع اللي فات): ' + ar(T.hifz) + ' دقايق');
+    if (T.quick) steps.push('مراجعة سريعة: خمسة أسئلة قصيرة — ' + ar(T.quick) + ' دقايق');
+    if (T.words) steps.push('مراجعة الكلمات الجديدة ومعانيها — ' + ar(T.words) + ' دقايق');
+    steps.push('سؤال التهيئة — ' + ar(T.warm) + ' دقايق');
+    steps.push('سؤال التمهيد وكتابة عنوان الدرس على السبورة — ' + ar(T.intro) + ' دقايق');
+    var inner = Math.max(1, Math.round(T.show * 0.6));
+    steps.push('العرض (' + A.n + '): ' + A.extra[0] + ' — ' + ar(inner) + ' دقيقة');
+    steps.push(A.extra[1] + ' — ' + ar(Math.max(1, T.show - inner)) + ' دقيقة');
+    steps.push(A.extra[2] + ' — ' + ar(T.apply) + ' دقيقة');
+    steps.push('التقويم الختامي — ' + ar(T.ev) + ' دقايق');
+    steps.push('مجموع أزمنة الخطوات: ' + ar(mins) + ' دقيقة');
+
+    var f = {};
+    f.goals = 'أن يتلو التلميذ نص الدرس قراءة صحيحة.\n' +
+              'أن يشرح التلميذ معنى «' + t + '» بأسلوبه.\n' +
+              'أن يستخرج التلميذ الفكرة العامة في جملة واحدة.\n' +
+              'أن يجيب التلميذ عن أسئلة التقويم إجابة صحيحة.';
+    f.outcomes = 'يقرأ التلميذ النص قراءة سليمة.\nيوضح معاني الكلمات الجديدة.\nيستنتج الحكم أو القيمة اللي في الدرس.\nيطبّق اللي اتعلمه في موقف من حياته.';
+    f.indicators = 'يقرأ التلميذ النص من غير أخطاء.\nيذكر معنيين على الأقل للكلمات الجديدة.\nيستخرج الفكرة العامة في جملة واحدة.';
+    f.content = steps.join('\n');
+    f.mainq = 'إيه اللي يخلينا نهتم بـ«' + t + '» في حياتنا كل يوم؟';
+    f.warmup = 'مين فاكر إحنا اتكلمنا الأسبوع اللي فات عن إيه؟';
+    f.intro = 'لو قلت لك «' + t + '»، إيه أول حاجة تيجي في بالك؟';
+    f.sources = 'الكتاب المدرسي' + (isQuran(t) ? '، والمصحف' : '') + '، والسبورة' + (r.indexOf('words') > -1 ? '، وبطاقات الكلمات' : '');
+    f.link = 'الربط بمادة تانية: ' + (isQuran(t) ? 'اللغة العربية (المعاني والمفردات)' : 'الدراسات الاجتماعية (المواقف والأحداث)') + '.\n' +
+             'الربط بحياة التلميذ: موقف من بيته أو مدرسته يشبه اللي في الدرس.';
+    f.strategy = A.st;
+    f.diff = A.diff;
+    f.classwork = A.ad;
+    f.homework = A.hw;
+    f.eval = A.ev;
+    f.values = valuesFor(t);
+    return f;
+  }
+
+  /* توصية مكتوبة لمعلم مش لمبرمج */
+  function recommend(t, mins, r) {
+    var sc = { direct: 1, coop: 1, flipped: 1, play: 1, inquiry: 1 };
+    var why = { direct: [], coop: [], flipped: [], play: [], inquiry: [] };
+
+    if (isQuran(t)) {
+      sc.flipped += 3; sc.play += 1;
+      why.flipped.push('الدرس فيه تلاوة وحفظ، والفصل المقلوب بيخلي الحفظ في البيت والتطبيق في الحصة');
+    }
+    if (/مراجعة/.test(t)) {
+      sc.play += 3; sc.coop += 2;
+      why.play.push('عنوان الدرس مراجعة، واللعب والمسابقات أفضل طريقة لتثبيت المراجعة');
+    }
+    if (mins <= 40) {
+      sc.direct += 3;
+      why.direct.push('زمن الحصة قصير (' + ar(mins) + ' دقيقة)، والمباشر بيلحق يخلص في الوقت');
+    }
+    if (mins >= 50) {
+      sc.coop += 2; sc.inquiry += 1;
+      why.coop.push('الحصة طويلة، وفيها وقت لمجموعات وعرض، والوقت الطويل بيتحمل نشاط تعاوني');
+    }
+    if (/قيم|تقوى|رفق|رحمة|أمانة|صدق|آداب|تعاون/.test(t)) {
+      sc.inquiry += 3; sc.play += 1;
+      why.inquiry.push('الدرس قيم وسلوك، والاستقصاء بيسيب التلميذ يوصل للقيمة بنفسه فبتثبت');
+    }
+    if (/غزوة|حج|الحج|أركان|أحكام|الزكاة|الصلاة/.test(t)) {
+      sc.coop += 2; sc.direct += 1;
+      why.coop.push('الدرس فيه تفاصيل وأحكام كتير، وتقسيمه على مجموعات بيخفف الحمل ويخلّي كل مجموعة تتقن جزء');
+    }
+    if (r.indexOf('act') > -1) {
+      sc.coop += 2; sc.play += 1;
+      why.coop.push('إنت مختار مراجعة بالأنشطة، والتعاوني بيستغلها أحسن');
+    }
+
+    var best = 'direct', bestScore = -1;
+    Object.keys(sc).forEach(function (k) { if (sc[k] > bestScore) { bestScore = sc[k]; best = k; } });
+    var A = APPROACHES.filter(function (x) { return x.id === best; })[0];
+    var reason = why[best].length ? why[best][0] : 'ده الأسلوب اللي بيدي أفضل توازن بين الشرح والتطبيق في الدرس ده';
+    return { id: best, name: A.n, reason: reason, scores: sc };
+  }
+
+  function renderCompare() {
+    var t = topic(), mins = parseInt(toEn($('f-min').value), 10) || 50;
+    var box = $('cmpbox');
+    if (!t) { box.innerHTML = '<p class="hint">اختار درس الأول.</p>'; return; }
+    var rec = recommend(t, mins, revs());
+    var html = '<div class="cmp win"><h3>' + esc(rec.name) + ' <span class="tag">الأنسب للدرس ده</span></h3>' +
+      '<p><b>ليه؟</b> ' + esc(rec.reason) + '.</p>' +
+      '<p class="fit">مناسب لإيه: ' + esc((APPROACHES.filter(function (x) { return x.id === rec.id; })[0].fit || []).join(' · ')) + '.</p>' +
+      '<div class="row"><button class="btn small" data-ap="' + rec.id + '">استخدم الأسلوب ده</button></div></div>';
+    APPROACHES.forEach(function (A) {
+      if (A.id === rec.id) return;
+      html += '<div class="cmp"><h3>' + esc(A.n) + '</h3>' +
+        '<img src="' + A.img + '" alt="" loading="lazy">' +
+        '<p>' + esc(A.short) + '</p>' +
+        '<p class="fit">مناسب لإيه: ' + esc((A.fit || []).join(' · ')) + '</p>' +
+        '<p class="note">الرسمة مرسومة بالكود جوه الأداة، مش صورة من النت.</p>' +
+        '<div class="row"><button class="btn small ghost" data-ap="' + A.id + '">استخدم الأسلوب ده</button></div></div>';
+    });
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll('button[data-ap]'), function (b) {
+      b.addEventListener('click', function () {
+        approach = b.getAttribute('data-ap');
+        syncApproachUI();
+        render();
+        $('sheet').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  function renderApproaches() {
+    var box = $('approaches');
+    box.innerHTML = '';
+    APPROACHES.forEach(function (A) {
+      var lab = document.createElement('label');
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = 'ap'; inp.value = A.id;
+      inp.checked = (A.id === approach);
+      inp.addEventListener('change', function () { approach = A.id; render(); });
+      var sp = document.createElement('span');
+      sp.innerHTML = '<b>' + esc(A.n) + '</b> — ' + esc(A.short);
+      lab.appendChild(inp); lab.appendChild(sp);
+      box.appendChild(lab);
+    });
+  }
+
+  function syncApproachUI() {
+    Array.prototype.forEach.call($('approaches').querySelectorAll('input'), function (i) {
+      i.checked = (i.value === approach);
+    });
+  }
+
+  /* قراءة التحضير بصوت — من جهاز المستخدم، مفيش أي خدمة برّه */
+  function sheetText() {
+    var t = topic();
+    var out = ['تحضير درس ' + t];
+    FIELDS.forEach(function (fd) {
+      var v = state.fields[fd.k];
+      if (v) out.push(fd.n + ': ' + v);
+    });
+    return out.join('. ');
+  }
+
+  function speak() {
+    var msg = $('speakmsg');
+    if (!('speechSynthesis' in window)) {
+      msg.textContent = 'المتصفح ده مش بيدعم القراءة الصوتية. جرّب Chrome على أندرويد.';
+      return;
+    }
+    var voices = window.speechSynthesis.getVoices() || [];
+    var arv = voices.filter(function (v) { return /^ar/i.test(v.lang || ''); });
+    var u = new SpeechSynthesisUtterance(sheetText());
+    u.lang = arv.length ? arv[0].lang : 'ar-EG';
+    if (arv.length) u.voice = arv[0];
+    u.rate = 0.95;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+    msg.textContent = arv.length
+      ? ('بيقرأ بصوت عربي من الجهاز: ' + arv[0].name)
+      : 'مفيش صوت عربي مثبت على الجهاز — هنقرأ بأي صوت متاح. لو مش سامع عربي، ثبّت صوت عربي من إعدادات أندرويد (Google TTS).';
+  }
+
   function isQuran(t) { return /سورة|آيات|تلاوة|حفظ|القرآن|قلم|معارج|حاقة|تكوير|انفطار/.test(t); }
 
   /* القيم: من موضوع الدرس، وإلا قيم عامة آمنة */
@@ -568,7 +801,8 @@
     var mins = parseInt(toEn($('f-min').value), 10);
     if (!mins || mins < 20) mins = 50;
 
-    $('s-sub').textContent = t ? ('الدرس: ' + t) : 'اختار الدرس ودوس «جهّز الورقة»';
+    var apName = (APPROACHES.filter(function (x) { return x.id === approach; })[0] || {}).n || '';
+    $('s-sub').textContent = t ? ('الدرس: ' + t + (apName ? ' · ' + apName : '')) : 'اختار الدرس ودوس «جهّز الورقة»';
 
     var inList = !!(l && l.t === t);
     var st = $('s-status');
@@ -613,9 +847,10 @@
       $('linfo').textContent = $('linfo').textContent.replace(/ · مجموع الأزمنة:.*$/, '') +
         ' · مجموع أزمنة الخطوات: ' + ar(mins) + ' دقيقة (' + ar(T2.warm) + ' تهيئة + ' + ar(T2.intro) + ' تمهيد + ' + ar(T2.show) + ' عرض + ' + ar(T2.apply) + ' تطبيق + ' + ar(T2.ev) + ' تقويم)';
     }
-    state.fields = t ? build(t, mins, revs()) : {};
+    state.fields = t ? buildApproach(t, mins, revs(), approach) : {};
     buildCards();
     buildPrint();
+    if (t) renderCompare();
   }
 
   function buildCards() {
@@ -706,6 +941,8 @@
     $('s-fields').innerHTML = '';
     $('s-sub').textContent = 'اختار الدرس ودوس «جهّز الورقة»';
   });
+  $('cmp').addEventListener('click', renderCompare);
+  $('speak').addEventListener('click', speak);
   $('imp').addEventListener('click', doImport);
   $('imprm').addEventListener('click', function () {
     var g = gradeById($('f-grade').value);
@@ -715,6 +952,7 @@
     syncLessons();
   });
 
+  renderApproaches();
   syncGrades();
   render();
 

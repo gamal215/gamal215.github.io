@@ -1,5 +1,5 @@
 /* أدوات جمال — service worker: يخلي الأداة تفتح أوفلاين بالكامل */
-var CACHE = 'daftar-v1';
+var CACHE = 'daftar-v2';
 var FILES = [
   './daftar.html',
   './assets/style.css',
@@ -8,7 +8,12 @@ var FILES = [
   './assets/curriculum.json',
   './manifest.webmanifest',
   './assets/icon-192.png',
-  './assets/icon-512.png'
+  './assets/icon-512.png',
+  './assets/img/a-direct.svg',
+  './assets/img/a-coop.svg',
+  './assets/img/a-flipped.svg',
+  './assets/img/a-play.svg',
+  './assets/img/a-inquiry.svg'
 ];
 
 self.addEventListener('install', function (e) {

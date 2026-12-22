@@ -1,0 +1,453 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  أول نسخة من الموقع: ٧ ديسمبر ٢٠٢٦.
+  Built by Gamal Ayman. First version: 7 December 2026.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحضير درس من نص المنهج — أدوات جمال</title>
+<meta name="description" content="الصق نص الدرس من الكتاب، وتطلع مذكرة تحضير أولية: أهداف وكلمات جديدة وخطوات موقوتة وأسئلة تقويم وواجب، تعدّلها وتطبعها على ورقة A4.">
+<link rel="canonical" href="https://gamal215.github.io/tools/prep.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/prep.html">
+<meta property="og:title" content="تحضير درس من نص المنهج — أدوات جمال">
+<meta property="og:description" content="الصق نص الدرس من الكتاب، وتطلع مذكرة تحضير أولية: أهداف وكلمات جديدة وخطوات موقوتة وأسئلة تقويم وواجب، تعدّلها وتطبعها على ورقة A4.">
+<meta property="og:image" content="https://gamal215.github.io/tools/assets/og/prep.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تحضير درس من نص المنهج">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تحضير درس من نص المنهج — أدوات جمال">
+<meta name="twitter:description" content="الصق نص الدرس من الكتاب، وتطلع مذكرة تحضير أولية: أهداف وكلمات جديدة وخطوات موقوتة وأسئلة تقويم وواجب، تعدّلها وتطبعها على ورقة A4.">
+<meta name="twitter:image" content="https://gamal215.github.io/tools/assets/og/prep.png">
+
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .sheet-wrap{max-width:840px;margin:0 auto;padding:0 18px}
+  .sheet{
+    background:#fff;color:#141414;border:1px solid #d8d8d8;border-radius:10px;
+    padding:24px 22px;margin:18px 0;
+    font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif;
+  }
+  .sheet h2{margin:0;font-size:1.35rem;color:#0f5c55;text-align:center}
+  .sheet .sub{text-align:center;color:#555;font-size:.85rem;margin:2px 0 14px}
+  table.info{width:100%;border-collapse:collapse;font-size:.92rem;margin:0 0 14px}
+  table.info th,table.info td{border:1px solid #b9b9b9;padding:6px 8px;text-align:right}
+  table.info th{background:#eef3f1;color:#0f5c55;font-weight:700;width:26%}
+  .sheet h3{font-size:1rem;margin:16px 0 6px;color:#0f5c55;border-bottom:1px solid #d8d8d8;padding-bottom:3px}
+  .sheet ul{margin:0;padding-inline-start:22px;font-size:.95rem;line-height:1.95}
+  .sheet ul li{margin:0}
+  .sheet .dots{color:#999;letter-spacing:2px}
+  table.steps{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+  table.steps th,table.steps td{border:1px solid #b9b9b9;padding:6px 8px;vertical-align:top;text-align:right}
+  table.steps th{background:#eef3f1;color:#0f5c55}
+  table.steps td.t{width:20%;text-align:center;white-space:nowrap}
+  .sheet .sign{display:flex;justify-content:space-between;gap:16px;margin-top:22px;font-size:.85rem;color:#444}
+  .sheet .sign div{flex:1;text-align:center;border-top:1px solid #bbb;padding-top:6px}
+  .sheet .foot{margin-top:16px;text-align:center;font-size:.72rem;color:#777}
+  .stats{font-size:.85rem;color:#0f5c55;background:#eef3f1;border-radius:10px;padding:8px 12px;margin:0 0 14px;line-height:1.7}
+  .hidden{display:none !important}
+  @media print{
+    html,body{background:#fff}
+    .noprint{display:none !important}
+    @page{size:A4 portrait;margin:10mm}
+    .sheet-wrap{max-width:none;padding:0;margin:0}
+    .sheet{border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+    .sheet h2{font-size:15pt}
+    .sheet .sub{font-size:9.5pt;margin:0 0 8px}
+    table.info,table.steps{font-size:9.5pt}
+    table.info th,table.info td,table.steps th,table.steps td{padding:4px 6px}
+    .sheet h3{font-size:11pt;margin:10px 0 4px}
+    .sheet ul{font-size:9.5pt;line-height:1.7}
+    .sheet .sign{margin-top:12px;font-size:9pt}
+    .sheet .foot{margin-top:8px;font-size:7pt}
+    table.steps tr{break-inside:avoid;page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap noprint">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>تحضير درس من نص المنهج</h1>
+    <p class="lede">الصق نص الدرس زي ما هو في الكتاب، وتطلع مذكرة تحضير أولية: أهداف، وكلمات جديدة، وخطوات موقوتة، وأسئلة تقويم، وواجب. تعدّلها في دقيقة وتطبعها على A4.</p>
+  </section>
+
+  <section class="panel">
+    <h2>الدرس</h2>
+    <label class="fld"><span>عنوان الدرس</span>
+      <input type="text" id="f-title" value="الجملة الاسمية">
+    </label>
+    <div style="display:grid;gap:0 12px;grid-template-columns:1fr 1fr">
+      <label class="fld"><span>المادة</span><input type="text" id="f-subject" value="اللغة العربية"></label>
+      <label class="fld"><span>الصف</span><input type="text" id="f-class" value="الثالث الابتدائي"></label>
+      <label class="fld"><span>اسم المعلم</span><input type="text" id="f-teacher" value="جمال أيمن"></label>
+      <label class="fld"><span>زمن الحصة (دقيقة)</span><input type="text" id="f-min" value="٤٥" inputmode="numeric"></label>
+    </div>
+    <label class="fld"><span>نص الدرس من الكتاب</span>
+      <textarea id="f-text" rows="8">الجملة الاسمية هي الجملة التي تبدأ باسم. المبتدأ هو الاسم الذي نبدأ به الجملة، والخبر هو الذي يكمّل معناها. في جملة «التلميذ مجتهد» المبتدأ هو التلميذ، والخبر هو مجتهد. الخبر قد يكون مفردًا مثل «مجتهد»، وقد يكون جملة مثل «التلميذ يقرأ الدرس». المبتدأ والخبر مرفوعان دائمًا. نستخرج من الجملة الاسمية المبتدأ بالسؤال: من الذي نتكلم عنه؟ ونستخرج الخبر بالسؤال: ما حاله؟</textarea>
+    </label>
+    <div class="row">
+      <button class="btn" id="go">طلّع التحضير</button>
+      <button class="btn small ghost" id="sample">مثال تاني</button>
+    </div>
+    <p class="hint">الأداة بتفكك النص وتحسب، مش بتفهمه: بتعد الجمل، وبتطلّع الكلمات اللي بتتكرر، وتبني عليها صيغ جاهزة. راجع كل سطر وعدّله قبل الطباعة.</p>
+  </section>
+
+  <section class="panel hidden" id="out">
+    <h2>التحضير — عدّل زي ما تحب</h2>
+    <p class="stats" id="stats"></p>
+    <label class="fld"><span>أهداف الدرس (سطر لكل هدف)</span>
+      <textarea id="f-goals" rows="5"></textarea>
+    </label>
+    <label class="fld"><span>الكلمات الجديدة</span>
+      <textarea id="f-words" rows="2"></textarea>
+    </label>
+    <label class="fld"><span>خطوات الدرس (سطر لكل خطوة بالشكل: الزمن — العنوان: الشرح)</span>
+      <textarea id="f-steps" rows="6"></textarea>
+    </label>
+    <label class="fld"><span>التقويم (سطر لكل سؤال)</span>
+      <textarea id="f-eval" rows="5"></textarea>
+    </label>
+    <label class="fld"><span>الواجب المنزلي</span>
+      <textarea id="f-hw" rows="2"></textarea>
+    </label>
+    <div class="row">
+      <button class="btn" id="print">اطبع المذكرة</button>
+    </div>
+    <p class="hint">الطباعة A4 رأسية. لو ظهرت «الترويسة والتذييل» في نافذة الطباعة اقفلها.</p>
+  </section>
+
+<section class="about noprint" aria-label="عن الأداة">
+<div class="xlinks">
+  <p class="xh">من شغل جمال أيمن</p>
+  <ul>
+    <li><a href="https://github.com/gamal215/muarib/releases" rel="noopener"><b>مُعْرِب · تطبيق أندرويد</b><span>إعراب وصرف ومقررات وتحضير دروس، يشتغل من غير إنترنت.</span></a></li>
+  </ul>
+</div>
+<div class="related">
+  <p class="rh">أدوات ليها علاقة</p>
+  <ul><li><a href="lesson.html">مذكرة تحضير درس</a></li><li><a href="worksheet.html">مذكرة وورقة عمل</a></li><li><a href="plan.html">توزيع المنهج</a></li><li><a href="timer.html">مؤقّت الحصة</a></li></ul>
+</div>
+
+<h2>إيه اللي الأداة دي بتعمله</h2>
+<p>المدرس بيفتح الكتاب، بيلاقي نص الدرس، وبعدين بيقعد يكتب تحضير من الصفر: أهداف، وكلمات جديدة، وخطوات، وأسئلة. الأداة دي بتشيل عنه الخطوة الأولى: بياخد نص الدرس زي ما هو في الكتاب، ويلزقه، فبتطلع له مذكرة تحضير أولية فيها كل الخانات، وهو بيعدّل فيها ويطبع.</p>
+<p>الأداة بتشتغل بالحساب مش بالتخمين: بتقسم النص لجمل، وبتعد كلماته، وبتشوف الكلمات اللي بتتكرر فيه بعد ما تشيل أدوات الربط والضمائر، وبتعتبر دي الكلمات المهمة في الدرس. وبتوزّع زمن الحصة على أربع خطوات — تمهيد، وعرض، وتدريب، وتطبيق — بنسبة معروفة، فمجموع الزمن يساوي زمن الحصة اللي إنت كتبته.</p>
+<p>وبعد كده بتكتب لك أهداف على صيغة «أن يشرح التلميذ معنى…» و«أن يستخدم التلميذ كلمة… في جملة»، وأسئلة تقويم على صيغة «ما معنى كلمة…» و«أكمل»، وواجب بيطلب معاني الكلمات الجديدة. وكل ده في خانات تقدر تكتب فوقه أو تشيله، والطباعة على A4 رأسية في ورقة واحدة.</p>
+<h2>مثال عملي</h2>
+<p>مثال: درس «الجملة الاسمية» للصف الثالث. تلزق نص الدرس من الكتاب، وتكتب العنوان والمادة والصف وزمن الحصة ٤٥ دقيقة.</p>
+<p>الأداة بتطلع لك في الأهداف: «أن يشرح التلميذ معنى: المبتدأ، والخبر، والجملة»، و«أن يستخدم التلميذ كلمة «المبتدأ» في جملة من عنده»، و«أن يستخرج التلميذ الفكرة العامة للنص في جملة واحدة». وفي الخطوات: تمهيد ٥ دقايق، وعرض ١٨ دقيقة تقرأ فيه النص وتشرح الكلمات، وتدريب ١٤ دقيقة، وتطبيق ٨ دقايق.</p>
+<p>وفي التقويم: «ما معنى كلمة «الخبر» في النص؟»، وسؤال «أكمل» فيه جملة من الدرس ناقصة كلمة، وسؤال «اكتب جملة من عندك فيها كلمة «المبتدأ»». وفي الواجب: قراءة النص وكتابة معاني الكلمات الجديدة.</p>
+<h2>خطوات الاستخدام</h2>
+<ol>
+<li>اكتب عنوان الدرس، والمادة، والصف، واسم المعلم، وزمن الحصة بالدقايق.</li>
+<li>الصق نص الدرس من الكتاب في الخانة الكبيرة، زي ما هو، بالجمل الكاملة.</li>
+<li>دوس «طلّع التحضير»، واقرأ السطر اللي فوق الخانات: فيه عدد كلمات النص وجمله وزمن قراءته.</li>
+<li>راجع الأهداف واحدة واحدة، وشيل اللي مش مناسب لصفك، وزوّد هدف من عندك لو محتاج.</li>
+<li>عدّل الخطوات: غيّر الزمن لو الحصة أقصر، وزوّد خطوة «الغلق» أو «التقييم» لو مدرستك بتطلبها.</li>
+<li>دوس «اطبع المذكرة»، واطبع على A4 رأسية، واحفظ نسخة PDF في ملف التحضير.</li>
+</ol>
+<p>ولو النص طويل، قسّمه على حصتين: خد النص كله مرة، وبعدين امسح نص النص من خانة الخطوات واكتب «تكملة الدرس السابق» في التمهيد. ولو النص قصير جدًا، الأداة هتطلع كلمات أقل، وده طبيعي — زوّد الكلمات بنفسك من شرحك.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>الأداة بتفهم النص؟</summary><p>لأ. هي بتقسم النص لجمل، وبتعد الكلمات اللي بتتكرر، وبتوزّع الزمن. عشان كده المذكرة اللي بتطلع «مسودة» محتاجة مراجعتك، وممكن يكون فيها سطر مش مناسب لصفك تشيله.</p></details>
+<details><summary>النص بتاعي فيه آيات أو أبيات، هتتقطع؟</summary><p>الأداة بتقسم على النقطة وعلامة الاستفهام وعلامة التعجب والسطر الجديد. الآية اللي في سطر لوحدها بتفضل جملة كاملة، لكن لو فيها نقطة في وسطها ممكن تتقسم — راجع الخطوات وصلّح.</p></details>
+<details><summary>زمن الحصة مش ٤٥ دقيقة، ينفع أغيّره؟</summary><p>أيوه، اكتب الزمن اللي عندك بالدقايق، والأداة هتوزّعه على الخطوات الأربع بنفس النسبة، ومجموعهم هيساوي الزمن اللي كتبته.</p></details>
+<details><summary>نص الدرس بيطلع من جهازي؟</summary><p>لأ، كل الحساب بيحصل جوه المتصفح على جهازك، والنص مش بيتبعت لأي مكان.</p></details>
+<details><summary>أقدر أحفظ التحضير وأرجع له تاني؟</summary><p>اطبعه أو خد PDF، لأن الخانات مش بتتحفظ لوحدها. لو هتعدّل بعدين، افتح الصفحة تاني والصق النص من جديد.</p></details>
+<details><summary>إيه الفرق بينها وبين «مذكرة تحضير درس»؟</summary><p>«مذكرة تحضير درس» بتكتب فيها كل حاجة بنفسك من الأول. الأداة دي بتطلع لك المسودة من نص الكتاب، وإنت بتعدّل. الاتنين بيطبعوا على نفس الشكل.</p></details>
+</section>
+
+</main>
+
+<div class="sheet-wrap">
+  <section class="sheet" id="sheet">
+    <h2>مذكرة تحضير درس</h2>
+    <p class="sub" id="s-sub"></p>
+    <table class="info" id="s-info"></table>
+
+    <h3>أهداف الدرس</h3>
+    <ul id="s-goals"></ul>
+
+    <h3>الكلمات الجديدة</h3>
+    <p id="s-words" style="margin:0;font-size:.95rem;line-height:1.9"></p>
+
+    <h3>خطوات الدرس</h3>
+    <table class="steps" id="s-steps"></table>
+
+    <h3>التقويم</h3>
+    <ul id="s-eval"></ul>
+
+    <h3>الواجب المنزلي</h3>
+    <p id="s-hw" style="margin:0;font-size:.95rem;line-height:1.9"></p>
+
+    <div class="sign">
+      <div>توقيع المعلم</div>
+      <div>توقيع الموجه</div>
+    </div>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+</div>
+
+<footer class="noprint">
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، ونص الدرس ما بيسيبش جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var DOTS = '................................';
+  var DIAC = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+
+  /* كلمات رابطة وضمائر ما تنفعش تبقى «كلمة جديدة» في الدرس */
+  var STOP = ('من في على عن الى إلى مع هذا هذه ذلك تلك التي الذي الذين اللاتي كان كانت يكون تكون ' +
+    'ان أن إن انه أنه انها أنها لا ما هو هي هم هن ثم قد كل بعد قبل بين حتى او أو و ف ب ل ك ' +
+    'كما عند عندما حيث بها به بها لها له فيه فيها منها منه عليه عليها إليه اليها نحن أنت انت أنا انا ' +
+    'هناك أيضا أيضًا كذلك لكن غير سوف سوي بعض جدا جدًا أي اي وهو وهي بهذا بهذه هناك هنا').split(/\s+/);
+
+  var STOPMAP = {};
+  STOP.forEach(function (w) { if (w) STOPMAP[w] = 1; });
+
+  /* ١ = مفرد، ٢ = مثنى، ٣-١٠ = جمع، ١١+ = مفرد */
+  function plural(n, one, two, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return ar(n) + ' ' + many;
+    return ar(n) + ' ' + one;
+  }
+
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+d); });
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function lines(text) {
+    return String(text || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function bare(w) {
+    return w.replace(DIAC, '');
+  }
+
+  function sentences(text) {
+    return String(text || '')
+      .replace(/\r/g, '')
+      .split(/[\n.؟!?؛]+/)
+      .map(function (s) { return s.replace(/\s+/g, ' ').trim(); })
+      .filter(function (s) { return s.split(' ').length >= 3; });
+  }
+
+  function tokens(text) {
+    return bare(String(text || '')).split(/[^\u0621-\u064A\u0660-\u0669a-zA-Z]+/)
+      .filter(function (w) { return w.length >= 3; });
+  }
+
+  /* أهم الكلمات: تتكرر، ومش من أدوات الربط، ومن غير تكرار نفس الجذر */
+  function keyWords(text, n) {
+    var freq = {}, order = [], i, w, k;
+    var list = tokens(text);
+    for (i = 0; i < list.length; i++) {
+      w = list[i];
+      if (w.length > 4 && w.charAt(0) === 'و') w = w.slice(1);
+      if (w.length > 5 && /^(بال|كال|فال)/.test(w)) w = w.slice(1);
+      if (w.length > 4 && w.slice(0, 2) === 'لل') w = w.slice(2);
+      if (w.slice(0, 2) === 'ال') w = w.slice(2);
+      if (w.length < 3 || STOPMAP[w]) continue;
+      if (!freq[w]) { freq[w] = 0; order.push(w); }
+      freq[w]++;
+    }
+    var arr = order.map(function (w2) { return { w: w2, c: freq[w2] }; });
+    arr.sort(function (a, b) { return b.c - a.c || b.w.length - a.w.length; });
+    var out = [], seen = {};
+    for (i = 0; i < arr.length && out.length < n; i++) {
+      k = arr[i].w.slice(0, 4);
+      if (seen[k]) continue;
+      seen[k] = 1;
+      out.push(arr[i].w);
+    }
+    return out;
+  }
+
+  function joinAr(terms, sep) {
+    return terms.join(sep);
+  }
+
+  function build(scroll) {
+    var text = $('f-text').value;
+    var title = $('f-title').value.trim();
+    var rawMin = $('f-min').value.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (d) {
+      var i = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d);
+      if (i < 0) i = '\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9'.indexOf(d);
+      return i > -1 ? String(i) : d;
+    });
+    var mins = parseInt(rawMin, 10);
+    if (!mins || mins < 15) mins = 45;
+    if (mins > 180) mins = 180;
+
+    var sents = sentences(text);
+    var all = tokens(text);
+    var terms = keyWords(text, 6);
+    var t1 = terms[0] || '';
+    var t2 = terms[1] || '';
+    var t3 = terms[2] || '';
+
+    /* الزمن: تمهيد ٥، عرض ٤٠٪، تدريب ٣٠٪، والباقي تطبيق */
+    var warm = 5, pres = Math.round(mins * 0.4), train = Math.round(mins * 0.3);
+    var apply = mins - warm - pres - train;
+    if (apply < 5) { train = train - (5 - apply); apply = 5; }
+    if (train < 5) { pres = pres - (5 - train); train = 5; }
+
+    var first = sents[0] ? sents[0] : '';
+
+    var goals = [];
+    goals.push('أن يقرأ التلميذ نص الدرس قراءة صحيحة معبّرة.');
+    if (t3) goals.push('أن يشرح التلميذ معنى: ' + joinAr([t1, t2, t3], '، ') + '.');
+    else if (t1) goals.push('أن يشرح التلميذ معنى كلمة «' + t1 + '».');
+    if (t1) goals.push('أن يستخدم التلميذ كلمة «' + t1 + '» في جملة من عنده.');
+    goals.push('أن يستخرج التلميذ الفكرة العامة للنص في جملة واحدة.');
+    goals.push('أن يجيب التلميذ عن أسئلة التقويم إجابة صحيحة.');
+
+    var steps = [];
+    steps.push(ar(warm) + ' دقيقة — التمهيد: أسأل التلاميذ سؤالًا يفتح الموضوع، وأكتب عنوان الدرس «' + (title || 'الدرس') + '» على السبورة.');
+    steps.push(ar(pres) + ' دقيقة — العرض: أقرأ النص بصوت واضح' + (first ? '، وأبدأ بـ: «' + first.slice(0, 110) + '»' : '') +
+      (t3 ? '، وأشرح الكلمات الجديدة: ' + joinAr([t1, t2, t3], '، ') + '.' : '.'));
+    steps.push(ar(train) + ' دقيقة — التدريب: التلاميذ يقرأون النص بالتناوب، وكل تلميذ يستخرج كلمة جديدة ويشرح معناها.');
+    steps.push(ar(apply) + ' دقيقة — التطبيق: أسئلة التقويم على السبورة، وبعدها الواجب.');
+
+    var evalQ = [];
+    if (t1) evalQ.push('ما معنى كلمة «' + t1 + '» في النص؟');
+    var blank = '';
+    if (t2) {
+      for (var i = 0; i < sents.length; i++) {
+        if (bare(sents[i]).indexOf(t2) > -1) { blank = sents[i]; break; }
+      }
+      if (blank) {
+        var re = new RegExp('(ال)?' + t2.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        blank = blank.replace(re, function (m0, al) { return (al || '') + '.....'; });
+        evalQ.push('أكمل: «' + blank + '.»');
+      }
+    }
+    if (t2) evalQ.push('اكتب جملة من عندك فيها كلمة «' + t2 + '».');
+    evalQ.push('اشرح في جملتين الفكرة العامة للنص.');
+    evalQ.push('اذكر ثلاث كلمات جديدة تعلمتها اليوم.');
+
+    var hw = 'اقرأ النص مرة أخرى، واكتب معاني الكلمات: ' +
+      (terms.length ? joinAr(terms.slice(0, 3), '، ') : 'الجديدة') + '، وأجب عن سؤالين من أسئلة التقويم.';
+
+    $('f-goals').value = goals.join('\n');
+    $('f-words').value = terms.length ? joinAr(terms, '، ') : '';
+    $('f-steps').value = steps.join('\n');
+    $('f-eval').value = evalQ.join('\n');
+    $('f-hw').value = hw;
+
+    var wpm = Math.max(1, Math.round(all.length / 130));
+    $('stats').textContent = 'النص ' + ar(all.length) + ' كلمة في ' + plural(sents.length, 'جملة', 'جملتين', 'جمل') +
+      ' — قراءته بصوت عالي بتاخد حوالي ' + ar(wpm) + ' دقيقة. زمن الحصة ' + ar(mins) + ' دقيقة، والتوزيع تحت على ' + plural(steps.length, 'خطوة', 'خطوتين', 'خطوات') + '.';
+
+    $('out').classList.remove('hidden');
+    render();
+    if (scroll) $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function fill(ul, items, emptyText) {
+    ul.innerHTML = '';
+    var list = items.length ? items : [emptyText];
+    list.forEach(function (t) {
+      var li = document.createElement('li');
+      if (!items.length) li.className = 'dots';
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+  }
+
+  function stepParts(line) {
+    var time = '', rest = line;
+    var m = line.match(/^([^—–\-]{1,24})[—–\-]\s*(.+)$/);
+    if (m) { time = m[1].trim(); rest = m[2].trim(); }
+    var name = '', detail = rest;
+    var c = rest.indexOf(':');
+    if (c > 0 && c < 30) { name = rest.slice(0, c).trim(); detail = rest.slice(c + 1).trim(); }
+    return { time: time, name: name, detail: detail };
+  }
+
+  function render() {
+    var title = $('f-title').value.trim();
+    var subject = $('f-subject').value.trim();
+    var klass = $('f-class').value.trim();
+    var teacher = $('f-teacher').value.trim();
+    var mins = $('f-min').value.trim();
+
+    $('s-sub').textContent = title ? 'الدرس: ' + title : '';
+
+    $('s-info').innerHTML =
+      '<tr><th>المادة</th><td>' + esc(subject || DOTS) + '</td>' +
+      '<th>الصف</th><td>' + esc(klass || DOTS) + '</td></tr>' +
+      '<tr><th>اسم المعلم</th><td>' + esc(teacher || DOTS) + '</td>' +
+      '<th>زمن الحصة</th><td>' + esc(mins ? mins + ' دقيقة' : DOTS) + '</td></tr>';
+
+    fill($('s-goals'), lines($('f-goals').value), DOTS);
+    $('s-words').textContent = $('f-words').value.trim() || DOTS;
+
+    var rows = '', st = lines($('f-steps').value);
+    st.forEach(function (line, i) {
+      var p = stepParts(line);
+      rows += '<tr><td class="t">' + esc(p.time || DOTS) + '</td><td>' +
+        (p.name ? '<b>' + esc(p.name) + ':</b> ' : '') + esc(p.detail) + '</td></tr>';
+    });
+    if (!rows) rows = '<tr><td class="t">' + DOTS + '</td><td>' + DOTS + '</td></tr>';
+    $('s-steps').innerHTML = '<thead><tr><th class="t">الزمن</th><th>الخطوة</th></tr></thead><tbody>' + rows + '</tbody>';
+
+    fill($('s-eval'), lines($('f-eval').value), DOTS);
+    $('s-hw').textContent = $('f-hw').value.trim() || DOTS;
+  }
+
+  var SAMPLE = {
+    title: 'أنواع الفعل',
+    text: 'الفعل في اللغة العربية ثلاثة أنواع: فعل ماضٍ، وفعل مضارع، وفعل أمر. الفعل الماضي يدل على حدث وقع وانتهى، مثل «كتب» و«لعب». الفعل المضارع يدل على حدث يحدث الآن أو سيحدث، مثل «يكتب» و«يلعب». وفعل الأمر يدل على طلب فعل شيء، مثل «اكتب» و«العب». الفعل الماضي مبني على الفتح إذا لم يتصل به ضمير، والفعل المضارع مرفوع إذا لم يسبقه ناصب أو جازم.'
+  };
+
+  $('go').addEventListener('click', function () { build(true); });
+  $('print').addEventListener('click', function () { window.print(); });
+  $('sample').addEventListener('click', function () {
+    $('f-title').value = SAMPLE.title;
+    $('f-text').value = SAMPLE.text;
+    build(true);
+  });
+  ['f-title', 'f-subject', 'f-class', 'f-teacher', 'f-min', 'f-goals', 'f-words', 'f-steps', 'f-eval', 'f-hw']
+    .forEach(function (id) {
+      $(id).addEventListener('input', render);
+    });
+
+  /* الصفحة بتفتح بمثال محلول، عشان اللي بيستعجل يشوف الشكل على طول */
+  build(false);
+})();
+</script>
+</body>
+</html>

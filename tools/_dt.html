@@ -1,0 +1,665 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  أول نسخة من الموقع: ٧ ديسمبر ٢٠٢٦.
+  Built by Gamal Ayman. First version: 7 December 2026.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر التحضير — ورقة تحضير من التوزيعة — أدوات جمال</title>
+<meta name="description" content="اختار الصف والمادة والدرس من توزيعة المنهج، وتطلع ورقة تحضير واحدة فيها الفرع والأهداف ونواتج التعلم والمحتوى وسؤال التهيئة وسؤال التمهيدي والمصادر والاستراتيجية والأداء الصفي والمنزلي والتقويم والقيم، جاهزة للطباعة على A4.">
+<link rel="canonical" href="https://gamal215.github.io/tools/daftar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/daftar.html">
+<meta property="og:title" content="دفتر التحضير — ورقة تحضير من التوزيعة — أدوات جمال">
+<meta property="og:description" content="اختار الدرس من التوزيعة، وتطلع ورقة تحضير واحدة فيها الفرع والأهداف ونواتج التعلم والمحتوى والتهيئة والتمهيد والمصادر والاستراتيجية والأداء والتقويم والقيم، جاهزة للطباعة.">
+<meta property="og:image" content="https://gamal215.github.io/tools/assets/og/daftar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="دفتر التحضير">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دفتر التحضير — ورقة تحضير من التوزيعة — أدوات جمال">
+<meta name="twitter:description" content="اختار الدرس من التوزيعة، وتطلع ورقة تحضير واحدة جاهزة للطباعة.">
+<meta name="twitter:image" content="https://gamal215.github.io/tools/assets/og/daftar.png">
+
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .sheet-wrap{max-width:900px;margin:0 auto;padding:0 14px}
+  .sheet{
+    background:#fff;color:#141414;border:1px solid #d8d8d8;border-radius:10px;
+    padding:18px 16px;margin:16px 0;
+    font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif;
+  }
+  .sheet h2{margin:0;font-size:1.25rem;color:#0f5c55;text-align:center}
+  .sheet .sub{text-align:center;color:#555;font-size:.82rem;margin:2px 0 10px}
+  table.info{width:100%;border-collapse:collapse;font-size:.85rem;margin:0 0 10px;table-layout:fixed}
+  table.info th,table.info td{border:1px solid #b9b9b9;padding:4px 6px;text-align:right;word-wrap:break-word}
+  table.info th{background:#eef3f1;color:#0f5c55;font-weight:700;width:16%}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .fldp{border:1px solid #b9b9b9;border-radius:5px;padding:5px 7px;font-size:.82rem;line-height:1.75;min-height:44px}
+  .fldp.wide{grid-column:1 / -1}
+  .fldp b{display:block;color:#0f5c55;font-size:.8rem;margin:0 0 2px;font-weight:700}
+  .fldp p{margin:0;white-space:pre-wrap}
+  .fldp p:empty:before{content:'—';color:#aaa}
+  .sheet .sign{display:flex;justify-content:space-between;gap:14px;margin-top:14px;font-size:.8rem;color:#444}
+  .sheet .sign div{flex:1;text-align:center;border-top:1px solid #bbb;padding-top:5px}
+  .sheet .foot{margin-top:10px;text-align:center;font-size:.7rem;color:#777}
+  .cards{display:none}
+  .rcard{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px;background:#fcfdfc}
+  .rcard label{display:block;margin:0}
+  .rcard label span{display:block;font-size:.8rem;color:#0f5c55;font-weight:700;margin:0 0 3px}
+  .rcard input,.rcard textarea{width:100%;font:inherit;font-size:.92rem;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#141414;line-height:1.7}
+  .rcard textarea{resize:vertical;min-height:58px}
+  .minfo{display:none}
+  .minfo div{display:flex;gap:8px;font-size:.82rem;line-height:1.9;border-bottom:1px solid #eee;padding:2px 0}
+  .minfo b{color:#0f5c55;min-width:74px}
+  .minfo span{flex:1}
+  @media (max-width:560px){ .printonly{display:none} .cards{display:block} table.info{display:none} .minfo{display:block} }
+  .rev{margin:0 0 10px}
+  .rev label{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;line-height:1.7;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .rev input{margin-top:4px}
+  .status{font-size:.84rem;border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.75}
+  .status.ok{background:#e9f5ee;color:#1c5b3a;border:1px solid #bfe0cd}
+  .status.now{background:#eef3f1;color:#0f5c55;border:1px solid #cfe0da}
+  .status.late{background:#fff6e5;color:#7a4b00;border:1px solid #f0d9a8}
+  .status.none{background:#fdecec;color:#8a1f1f;border:1px solid #f2c9c9}
+  .stats{font-size:.84rem;color:#0f5c55;background:#eef3f1;border-radius:10px;padding:8px 10px;margin:6px 0 12px;line-height:1.75}
+  .hidden{display:none !important}
+  @media print{
+    html,body{background:#fff}
+    .noprint{display:none !important}
+    @page{size:A4 portrait;margin:7mm}
+    .sheet-wrap{max-width:none;padding:0;margin:0}
+    .sheet{border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+    .sheet h2{font-size:13pt}
+    .sheet .sub{font-size:8.5pt;margin:0 0 5px}
+    table.info{font-size:8.4pt;margin:0 0 6px}
+    table.info th,table.info td{padding:3px 5px}
+    .grid2{gap:6px}
+    .fldp{font-size:8.4pt;line-height:1.65;padding:4px 6px;min-height:0;border-radius:3px}
+    .fldp b{font-size:8.2pt;margin:0 0 1px}
+    .cards{display:none !important}
+    .sheet .sign{margin-top:8px;font-size:8pt}
+    .sheet .foot{margin-top:5px;font-size:6.5pt}
+    .fldp{break-inside:avoid;page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap noprint" style="display:none">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>دفتر التحضير</h1>
+    <p class="lede">اختار الصف والمادة والدرس من التوزيعة، وتطلع ورقة تحضير واحدة فيها الستاشر حقل: الفرع، والأهداف، ونواتج التعلم، ومؤشرات التعلم، والمحتوى، والسؤال الرئيسي، وسؤال التهيئة، وسؤال التمهيد، والمصادر، والربط بالحياة، والاستراتيجية، والتمايز، والأداء الصفي، والأداء المنزلي، والتقويم، والقيم والمهارات الحياتية.</p>
+  </section>
+
+  <section class="panel">
+    <h2>١) الدرس</h2>
+    <div style="display:grid;gap:0 10px;grid-template-columns:1fr 1fr">
+      <label class="fld"><span>الصف</span><select id="f-grade"></select></label>
+      <label class="fld"><span>المادة</span><select id="f-subject"></select></label>
+    </div>
+    <label class="fld"><span>الدرس من التوزيعة</span><select id="f-lesson"></select></label>
+    <label class="fld"><span>أو اكتب عنوان الدرس بنفسك</span>
+      <input type="text" id="f-topic" placeholder="مثال: نشيد وطني">
+    </label>
+    <label class="fld"><span>الفرع</span><select id="f-branch"></select></label>
+    <p class="stats" id="linfo"></p>
+    <div style="display:grid;gap:0 10px;grid-template-columns:1fr 1fr">
+      <label class="fld"><span>التاريخ</span><input type="text" id="f-date" placeholder="٢٠٢٦/١٢/٢٢"></label>
+      <label class="fld"><span>زمن الحصة (دقيقة)</span><input type="text" id="f-min" value="٥٠" inputmode="numeric"></label>
+    </div>
+    <label class="fld"><span>اسم المعلم</span><input type="text" id="f-teacher" value="جمال أيمن"></label>
+  </section>
+
+  <section class="panel">
+    <h2>٢) المراجعات</h2>
+    <div class="rev">
+      <label><input type="checkbox" id="r-hifz" checked><span><b>مراجعة الحفظ</b> — أول سطر في المحتوى، على درس الأسبوع اللي فات.</span></label>
+      <label><input type="checkbox" id="r-quick"><span><b>مراجعة سريعة</b> — خمسة أسئلة في أول خمس دقايق.</span></label>
+      <label><input type="checkbox" id="r-words"><span><b>مراجعة الكلمات</b> — الكلمات الجديدة ومعانيها.</span></label>
+      <label><input type="checkbox" id="r-act"><span><b>مراجعة بالأنشطة</b> — تدريبات الكتاب في مجموعات.</span></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="go">جهّز الورقة</button>
+      <button class="btn small ghost" id="clear">امسح الورقة</button>
+    </div>
+    <p class="hint">كل حقل بيتكتب فيه مباشرة بعد ما يطلع. على الموبايل بيظهر حقل تحت التاني، وعلى الطباعة بتطلع ورقة واحدة بعمودين.</p>
+  </section>
+
+  <section class="panel">
+    <h2>٣) استورد توزيعة</h2>
+    <p class="hint" style="margin-top:0">لو معاك التوزيعة على ورق أو في ملف: اكتبها سطر لكل درس بالشكل <b>التاريخ | الدرس | الصفحات</b> — والصفحات اختيارية. هتتحفظ على جهازك وتظهر في القايمة.</p>
+    <div>
+      <label class="fld"><span>التوزيعة (سطر لكل درس)</span>
+        <textarea id="f-import" rows="5" placeholder="٢٠٢٦/١٢/٢٣ | غزوة تبوك | ٤٥-٤٨
+٢٠٢٦/١٢/٣٠ | الإمام مالك بن أنس | ٤٩-٥٢"></textarea>
+      </label>
+      <div class="row">
+        <button class="btn small" id="imp">احفظ التوزيعة</button>
+        <button class="btn small ghost" id="imprm">امسح اللي استوردته</button>
+      </div>
+      <p class="hint" id="impmsg"></p>
+    </div>
+  </section>
+
+<section class="about noprint" aria-label="عن الأداة">
+<div class="xlinks">
+  <p class="xh">من شغل جمال أيمن</p>
+  <ul>
+    <li><a href="https://github.com/gamal215/muarib/releases" rel="noopener"><b>مُعْرِب · تطبيق أندرويد</b><span>إعراب وصرف ومقررات وتحضير دروس، يشتغل من غير إنترنت.</span></a></li>
+  </ul>
+</div>
+<div class="related">
+  <p class="rh">أدوات ليها علاقة</p>
+  <ul><li><a href="prep.html">تحضير من نص المنهج</a></li><li><a href="lesson.html">مذكرة تحضير درس</a></li><li><a href="plan.html">توزيع المنهج</a></li><li><a href="worksheet.html">ورقة عمل</a></li></ul>
+</div>
+
+<h2>إيه اللي الأداة دي بتعمله</h2>
+<p>دي ورقة التحضير اللي بتتسلم وتتحط في الملف. بتختار الصف، وبعده المادة، وبعدها الدرس من قايمة دروس الترم اللي جاية من توزيعة المنهج، وبعدها تختار الفرع — قرآن ولا توحيد ولا فقه ولا سيرة في الدين، ونحو ولا قراءة ولا تعبير ولا إملاء في العربي. وبكده الورقة بتبدأ من الدرس الصح مش من ورقة فاضية.</p>
+<p>والورقة فيها الستاشر حقل: الفرع، وأهداف الدرس، ونواتج التعلم، ومؤشرات التعلم، والمحتوى، والسؤال الرئيسي للدرس، وسؤال التهيئة، وسؤال التمهيد، والمصادر، والربط بالحياة والمواد التانية، والاستراتيجية، والتمايز، والأداء الصفي، والأداء المنزلي، والتقويم، والقيم والمهارات الحياتية. وسؤال التهيئة وسؤال التمهيد حقلين منفصلين، كل واحد سؤال واحد بس: التهيئة بتفتح ذهن التلميذ على اللي فات، والتمهيد بيدخله في الدرس الجديد.</p>
+<p>وفيه أربع حقول زيادة على النموذج القديم، وهي اللي بيفرّقوا التحضير الحديث: مؤشرات التعلم (إزاي تعرف إن الناتج اتحقق)، والسؤال الرئيسي للدرس، والربط بالحياة والمواد التانية، والتمايز — يعني نشاط للضعاف ونشاط إثرائي للمتفوقين. الحقول دي بتتولد مع الورقة وتقدر تعدّلها زي أي حقل تاني.</p>
+<p>والمحتوى بيطلع مقسوم على زمن الحصة: مراجعة الحفظ أول سطر لو علّمت عليها، وبعدها التهيئة والتمهيد، وبعدها العرض، وبعدها التطبيق والتقويم والواجب، وكل سطر جنبه الزمن بتاعه، ومجموعهم بيساوي زمن الحصة اللي كتبته. وتقدر تعلّم على أنواع مراجعة تانية — سريعة، أو بالكلمات، أو بالأنشطة — فتنزل في المحتوى في مكانها.</p>
+<p>وكل حقل في الورقة بيتكتب فيه بعد ما يطلع: تضغط عليه وتعدّل، تشيل سطر أو تزوّد سطر. وعلى الطباعة الورقة بتطلع A4 واحدة بعمودين، عشان الحقول الاثناشر ياخدوا مكانهم من غير ما تبقى ورقتين.</p>
+<h2>مثال عملي</h2>
+<p>مثال: سادس دين، درس «تابع سورة القلم (١٧-٢٨)». تختار الصف السادس، والتربية الدينية الإسلامية، والدرس من القايمة، والفرع «قرآن». تكتب التاريخ وزمن الحصة ٤٥، وتعلّم على مراجعة الحفظ والأنشطة، وتدوس «جهّز الورقة».</p>
+<p>تطلع الورقة: أهداف زي «أن يتلو التلميذ الآيات تلاوة صحيحة»، ونواتج تعلم زي «يشرح معاني الكلمات الجديدة»، ومحتوى مقسوم: مراجعة الحفظ ٥ دقايق، والتهيئة ٥، والتمهيد ٥، والعرض ٢٠، والتطبيق ١٠. وسؤال تهيئة واحد زي «مين فاكر إحنا اتكلمنا الأسبوع اللي فات عن إيه؟»، وسؤال تمهيد واحد عن الدرس الجديد.</p>
+<p>وفي المصادر: الكتاب المدرسي والمصحف. والاستراتيجية: حوار ومناقشة وتعلم تعاوني. والتقويم أسئلة الكتاب، والقيم: الأمانة والشكر. بعدها تعدّل اللي تحبه وتدوس طباعة.</p>
+<h2>خطوات الاستخدام</h2>
+<ol>
+<li>اختار الصف، وبعده المادة، وبعده الدرس من التوزيعة، وبعده الفرع.</li>
+<li>اكتب التاريخ وزمن الحصة، وتأكد إن اسم المعلم صح.</li>
+<li>علّم على المراجعات اللي عايزها، ودوس «جهّز الورقة».</li>
+<li>اضغط على أي حقل واكتب فيه اللي إنت عايزه بالظبط.</li>
+<li>دوس طباعة، واطبع على A4 رأسية، وامسح «الترويسة والتذييل» من نافذة الطباعة.</li>
+<li>ولو معاك توزيعة جديدة، استوردها من القسم التالت وهتلاقي دروسها في القايمة.</li>
+</ol>
+<p>ملاحظة: الدروس والتواريخ اللي جوه الأداة جاية من توزيعة الوزارة اللي بعتها المعلم، واللي تاريخه فاضي معناه إن الرقم لسه محتاج يتأكد من الورقة. والأداة مش بتكتب نص قرآني ولا حديث من نفسها — بتحط مرجع السورة والآيات، والنص يتكتب من المصحف.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>الستاشر حقل بيدخلوا ورقة واحدة؟</summary><p>أيوه، الحقول مرتبة في عمودين على A4 رأسية. لو كتبت في حقل محتوى طويل جدًا ممكن تمتد، وده بيحصل في الدروس الطويلة.</p></details>
+<details><summary>ليه التهيئة والتمهيد حقلين؟</summary><p>لأن التهيئة سؤال على اللي فات يفتح ذهن التلميذ، والتمهيد سؤال على الدرس الجديد نفسه. كل واحد سؤال واحد، ومينفعش يتحطوا في حقل واحد.</p></details>
+<details><summary>الفرع بيتحدد لوحده؟</summary><p>لأ، إنت اللي بتختاره من القايمة. القايمة بتتغير حسب المادة: قرآن وتوحيد وفقه وسيرة وقيم في الدين، ونحو وقراءة وتعبير وإملاء في العربي.</p></details>
+<details><summary>النص القرآني بيتكتب لوحده؟</summary><p>لأ. الأداة بتحط مرجع السورة والآيات، والنص يتكتب من المصحف، عشان مايتنشرش نص ديني غلط.</p></details>
+<details><summary>التوزيعة اللي استوردتها بتتحفظ فين؟</summary><p>على جهازك جوه المتصفح، ومش بتطلع لأي مكان. لو مسحت بيانات المتصفح بتروح، فاحفظ نسخة منها في ملف عندك.</p></details>
+<details><summary>ينفع أستخدمها لصف مش موجود في القايمة؟</summary><p>أيوه، اختار الصف اللي موجود واكتب عنوان الدرس بنفسك، والورقة هتطلع بنفس الحقول.</p></details>
+</section>
+
+</main>
+
+<div class="sheet-wrap">
+  <section class="sheet" id="sheet">
+    <h2>ورقة تحضير</h2>
+    <p class="sub" id="s-sub">اختار الدرس ودوس «جهّز الورقة»</p>
+    <p class="status" id="s-status" hidden></p>
+    <table class="info" id="s-info"></table>
+    <div class="minfo" id="s-minfo"></div>
+    <div class="cards" id="s-cards"></div>
+    <div class="printonly grid2" id="s-fields"></div>
+    <div class="sign">
+      <div>توقيع المعلم</div>
+      <div>توقيع الموجه</div>
+    </div>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+</div>
+
+<footer class="noprint">
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، وتوزيعتك ما بتسيبش جهازك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/curriculum.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var DOTS = '................................';
+  var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return AR.charAt(+d); });
+  }
+  function toEn(s) {
+    return String(s || '').replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (d) {
+      var i = AR.indexOf(d);
+      if (i < 0) i = '\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9'.indexOf(d);
+      return i > -1 ? String(i) : d;
+    });
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* الحقول الاثناشر — الترتيب زي ما اتطلب بالظبط */
+  var FIELDS = [
+    { k: 'goals', n: 'أهداف الدرس', wide: true },
+    { k: 'outcomes', n: 'نواتج التعلم', wide: true },
+    { k: 'indicators', n: 'مؤشرات التعلم', wide: true },
+    { k: 'content', n: 'المحتوى', wide: true },
+    { k: 'mainq', n: 'السؤال الرئيسي للدرس' },
+    { k: 'warmup', n: 'سؤال تهيئة' },
+    { k: 'intro', n: 'سؤال تمهيدي' },
+    { k: 'sources', n: 'المصادر' },
+    { k: 'link', n: 'الربط بالحياة والمواد التانية' },
+    { k: 'strategy', n: 'الاستراتيجية' },
+    { k: 'diff', n: 'التمايز (علاجي وإثرائي)' },
+    { k: 'classwork', n: 'الأداء الصفي' },
+    { k: 'homework', n: 'الأداء المنزلي' },
+    { k: 'eval', n: 'التقويم' },
+    { k: 'values', n: 'القيم والمهارات الحياتية' }
+  ];
+
+  var BRANCHES = {
+    rel: ['قرآن', 'توحيد', 'فقه', 'سيرة', 'قيم'],
+    ar: ['نحو', 'قراءة', 'تعبير', 'إملاء']
+  };
+
+  var KEY = 'tools.daftar.cur.';
+  function loadExtra(gradeId, subId) {
+    try {
+      var raw = localStorage.getItem(KEY + gradeId + '.' + subId);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+  function saveExtra(gradeId, subId, list) {
+    try { localStorage.setItem(KEY + gradeId + '.' + subId, JSON.stringify(list)); return true; }
+    catch (e) { return false; }
+  }
+
+  var CUR = window.CURRICULUM || { grades: [] };
+  var state = { grade: null, subject: null, fields: {} };
+
+  function grades() { return CUR.grades || []; }
+  function gradeById(id) {
+    var g = grades(), i;
+    for (i = 0; i < g.length; i++) if (g[i].id === id) return g[i];
+    return null;
+  }
+  function subjectById(g, id) {
+    var s = (g && g.subjects) || [], i;
+    for (i = 0; i < s.length; i++) if (s[i].id === id) return s[i];
+    return null;
+  }
+  function lessonsOf(g, s) {
+    var base = (s && s.lessons) ? s.lessons.slice() : [];
+    loadExtra(g.id, s.id).forEach(function (e) {
+      var found = false;
+      base.forEach(function (b) { if (b.t === e.t) { found = true; b.d = e.d || b.d; b.p = e.p || b.p; } });
+      if (!found) base.push(e);
+    });
+    return base;
+  }
+
+  function fillSelect(el, items, value) {
+    el.innerHTML = '';
+    items.forEach(function (it) {
+      var o = document.createElement('option');
+      o.value = it.id;
+      o.textContent = it.name;
+      el.appendChild(o);
+    });
+    if (value) el.value = value;
+  }
+
+  function syncGrades() {
+    fillSelect($('f-grade'), grades().map(function (g) { return { id: g.id, name: g.name }; }));
+    syncSubjects();
+  }
+
+  function syncSubjects() {
+    var g = gradeById($('f-grade').value);
+    state.grade = g;
+    fillSelect($('f-subject'), (g.subjects || []).map(function (s) { return { id: s.id, name: s.short || s.name }; }));
+    syncBranches();
+    syncLessons();
+  }
+
+  function syncBranches() {
+    var sid = $('f-subject').value;
+    var list = BRANCHES[sid] || [];
+    fillSelect($('f-branch'), list.map(function (b) { return { id: b, name: b }; }));
+  }
+
+  function syncLessons() {
+    var g = gradeById($('f-grade').value);
+    var s = subjectById(g, $('f-subject').value);
+    state.subject = s;
+    var list = lessonsOf(g, s);
+    var el = $('f-lesson');
+    el.innerHTML = '';
+    if (!list.length) {
+      var o0 = document.createElement('option');
+      o0.value = '';
+      o0.textContent = 'مفيش دروس محفوظة للمادة دي — اكتب الدرس تحت';
+      el.appendChild(o0);
+    }
+    list.forEach(function (l, i) {
+      var o = document.createElement('option');
+      o.value = String(i);
+      var w2 = l.d ? weekStatus(l.d) : null;
+      o.textContent = l.t + (l.d ? ' — ' + l.d : '') + (w2 && w2.cls === 'late' ? ' (فات)' : '');
+      el.appendChild(o);
+    });
+    info();
+    render();
+  }
+
+  function chosenLesson() {
+    var g = gradeById($('f-grade').value);
+    var s = subjectById(g, $('f-subject').value);
+    var list = lessonsOf(g, s);
+    var idx = parseInt($('f-lesson').value, 10);
+    return isNaN(idx) ? null : list[idx];
+  }
+
+  function topic() {
+    var typed = $('f-topic').value.trim();
+    if (typed) return typed;
+    var l = chosenLesson();
+    return l ? l.t : '';
+  }
+
+  function info() {
+    var g = state.grade, s = state.subject, l = chosenLesson();
+    var out = [];
+    if (g && s) out.push(g.name + ' — ' + s.name + ' — ' + (s.term || ''));
+    if (l) {
+      out.push('الدرس: ' + l.t);
+      out.push(l.d ? 'الأسبوع: ' + l.d : 'الأسبوع: لسه محتاج تأكيد من التوزيعة');
+      if (l.p) out.push('الصفحات: ' + l.p);
+    }
+    if (s && s.source) out.push('المصدر: ' + s.source);
+    $('linfo').textContent = out.join(' · ');
+  }
+
+  function revs() {
+    var r = [];
+    if ($('r-hifz').checked) r.push('hifz');
+    if ($('r-quick').checked) r.push('quick');
+    if ($('r-words').checked) r.push('words');
+    if ($('r-act').checked) r.push('act');
+    return r;
+  }
+
+  /* التوزيعة مصدر الحقيقة: بنقرأ الأسبوع منها ونقارنه بالنهاردة */
+  function parseWeek(d) {
+    var parts = String(d || '').split(/[–—\-]/);
+    if (parts.length < 2) return null;
+    function mk(x) {
+      var n = toEn(x).replace(/[^0-9]/g, '/').split('/').filter(Boolean);
+      if (n.length < 3) return null;
+      var dt = new Date(+n[0], +n[1] - 1, +n[2]);
+      return isNaN(dt.getTime()) ? null : dt;
+    }
+    var a = mk(parts[0]), b = mk(parts[1]);
+    if (!a || !b) return null;
+    return { s: a, e: b };
+  }
+
+  function weekStatus(d) {
+    var w = parseWeek(d);
+    if (!w) return { cls: '', txt: '' };
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var e = new Date(w.e.getTime()); e.setHours(23, 59, 59, 999);
+    if (e < today) return { cls: 'late', txt: 'الأسبوع ده فات — الدرس متأخر عن التوزيعة.' };
+    if (w.s <= today && today <= e) return { cls: 'now', txt: 'الأسبوع الحالي في التوزيعة.' };
+    return { cls: 'ok', txt: 'الدرس جاي في التوزيعة.' };
+  }
+
+  function isQuran(t) { return /سورة|آيات|تلاوة|حفظ|القرآن|قلم|معارج|حاقة|تكوير|انفطار/.test(t); }
+
+  /* القيم: من موضوع الدرس، وإلا قيم عامة آمنة */
+  function valuesFor(t) {
+    if (/حج|عمرة/.test(t)) return 'التعاون، النظام، الصبر على المشقة.';
+    if (/غزوة|تبوك|حنين|طائف|صحابة|أبو |الإمام|مالك|حنيفة|هريرة/.test(t)) return 'الشجاعة، التضحية، الأمانة في القول والعمل.';
+    if (/قلم|أمانة|صدق/.test(t)) return 'الأمانة، الشكر، حق الفقير.';
+    if (/تقوى|إيمان|بعث|نشور|حساب|جزاء|اليوم الآخر/.test(t)) return 'تقوى الله، المسؤولية، الاستعداد للآخرة.';
+    if (/رفق|رحمة|حيوان/.test(t)) return 'الرحمة، الرفق بالضعيف، حماية البيئة.';
+    return 'التعاون، احترام الآخر، الاعتماد على النفس.';
+  }
+
+  /* توزيع الزمن: المجموع لازم يساوي زمن الحصة بالظبط */
+  function splitTime(mins, r) {
+    var t = { warm: 5, intro: 5, ev: 5, hifz: 0, quick: 0, words: 0, apply: 0, show: 0 };
+    var reviewCount = (r.indexOf('hifz') > -1 ? 1 : 0) + (r.indexOf('quick') > -1 ? 1 : 0) + (r.indexOf('words') > -1 ? 1 : 0);
+    var reviewEach = reviewCount ? Math.max(3, Math.round(mins * 0.1)) : 0;
+    if (r.indexOf('hifz') > -1) t.hifz = reviewEach;
+    if (r.indexOf('quick') > -1) t.quick = reviewEach;
+    if (r.indexOf('words') > -1) t.words = reviewEach;
+    t.apply = Math.round(mins * 0.2);
+    if (t.apply < 5) t.apply = 5;
+    var fixed = t.warm + t.intro + t.ev + t.hifz + t.quick + t.words + t.apply;
+    var show = mins - fixed;
+    while (show < 8 && t.apply > 5) { t.apply--; show = mins - (t.warm + t.intro + t.ev + t.hifz + t.quick + t.words + t.apply); }
+    while (show < 8 && t.ev > 3) { t.ev--; show = mins - (t.warm + t.intro + t.ev + t.hifz + t.quick + t.words + t.apply); }
+    t.show = Math.max(1, show);
+    return t;
+  }
+
+  function build(t, mins, r) {
+    var T = splitTime(mins, r);
+    var steps = [];
+    if (T.hifz) steps.push('مراجعة الحفظ (درس الأسبوع اللي فات): ' + ar(T.hifz) + ' دقايق');
+    if (T.quick) steps.push('مراجعة سريعة: خمسة أسئلة قصيرة على السبورة — ' + ar(T.quick) + ' دقايق');
+    if (T.words) steps.push('مراجعة الكلمات الجديدة ومعانيها — ' + ar(T.words) + ' دقايق');
+    steps.push('سؤال التهيئة — ' + ar(T.warm) + ' دقايق');
+    steps.push('سؤال التمهيد وكتابة عنوان الدرس على السبورة — ' + ar(T.intro) + ' دقايق');
+    steps.push('العرض: شرح «' + t + '»' + (isQuran(t) ? '، وتلاوة النص من المصحف' : '') + ' — ' + ar(T.show) + ' دقيقة');
+    if (r.indexOf('act') > -1) steps.push('الأنشطة والتدريبات في مجموعات — ' + ar(T.apply) + ' دقيقة');
+    else steps.push('التطبيق: تدريبات الكتاب — ' + ar(T.apply) + ' دقيقة');
+    steps.push('التقويم الختامي — ' + ar(T.ev) + ' دقايق');
+    steps.push('مجموع أزمنة الخطوات: ' + ar(mins) + ' دقيقة');
+
+    var f = {};
+    f.goals = 'أن يتلو التلميذ نص الدرس قراءة صحيحة.\n' +
+              'أن يشرح التلميذ معنى «' + t + '» بأسلوبه.\n' +
+              'أن يستخرج التلميذ الفكرة العامة في جملة واحدة.\n' +
+              'أن يجيب التلميذ عن أسئلة التقويم إجابة صحيحة.';
+    f.outcomes = 'يقرأ التلميذ النص قراءة سليمة.\n' +
+                 'يوضح معاني الكلمات الجديدة.\n' +
+                 'يستنتج الحكم أو القيمة اللي في الدرس.\n' +
+                 'يطبّق اللي اتعلمه في موقف من حياته.';
+    f.content = steps.join('\n');
+    f.indicators = 'يقرأ التلميذ النص من غير أخطاء.\n' +
+                   'يذكر معنيين على الأقل للكلمات الجديدة.\n' +
+                   'يستخرج الفكرة العامة في جملة واحدة.';
+    f.mainq = 'إيه اللي يخلينا نهتم بـ«' + t + '» في حياتنا كل يوم؟';
+    f.link = 'الربط بمادة تانية: ' + (isQuran(t) ? 'اللغة العربية (المعاني والمفردات)' : 'الدراسات الاجتماعية (المواقف والأحداث)') + '.\n' +
+             'الربط بحياة التلميذ: موقف من بيته أو مدرسته يشبه اللي في الدرس.';
+    f.diff = 'للضعاف: بطاقة فيها معاني الكلمات، وسؤال واحد في المرة.\n' +
+             'للمتفوقين: نشاط إثرائي — يكتب فقرة أو يعمل سؤالًا لباقي الفصل.';
+    f.warmup = 'مين فاكر إحنا اتكلمنا الأسبوع اللي فات عن إيه؟';
+    f.intro = 'لو قلت لك «' + t + '»، إيه أول حاجة تيجي في بالك؟';
+    f.sources = 'الكتاب المدرسي' + (isQuran(t) ? '، والمصحف' : '') + '، والسبورة' +
+                (r.indexOf('words') > -1 ? '، وبطاقات الكلمات' : '');
+    f.strategy = 'حوار ومناقشة، عصف ذهني، تعلم تعاوني.';
+    f.classwork = 'أداء صفي: أسئلة الكتاب، ونشاط «' + t + '» في الكراسة.';
+    f.homework = 'أداء منزلي: صفحة الواجب من كتيب التقييمات على «' + t + '».';
+    f.eval = 'أسئلة الكتاب + سؤال شفهي: إيه أهم حاجة اتعلمتها النهاردة؟';
+    f.values = valuesFor(t);
+    return f;
+  }
+
+  function render() {
+    var g = gradeById($('f-grade').value);
+    var s = subjectById(g, $('f-subject').value);
+    var l = chosenLesson();
+    var t = topic();
+    var mins = parseInt(toEn($('f-min').value), 10);
+    if (!mins || mins < 20) mins = 50;
+
+    $('s-sub').textContent = t ? ('الدرس: ' + t) : 'اختار الدرس ودوس «جهّز الورقة»';
+
+    var inList = !!(l && l.t === t);
+    var st = $('s-status');
+    if (!t) {
+      st.hidden = true;
+    } else if (!inList) {
+      st.hidden = false;
+      st.className = 'status none';
+      st.textContent = 'الدرس ده مش في التوزيعة المحفوظة للمادة دي. الورقة هتطلع من غير أسبوع ولا صفحات — تأكد من التوزيعة قبل ما تطبع.';
+    } else if (!l.d) {
+      st.hidden = false;
+      st.className = 'status late';
+      st.textContent = 'الدرس في التوزيعة، لكن أسبوعه لسه مش متأكد. اكتب التاريخ بنفسك أو استورد التوزيعة كاملة.';
+    } else {
+      var ws = weekStatus(l.d);
+      st.hidden = false;
+      st.className = 'status ' + (ws.cls || 'now');
+      st.textContent = 'الأسبوع في التوزيعة: ' + l.d + ' — ' + ws.txt;
+    }
+
+    var date = $('f-date').value.trim();
+    var branch = $('f-branch').value || '—';
+    var pairs = [
+      ['المادة', s ? s.name : DOTS], ['الصف', g ? g.name : DOTS],
+      ['الفرع', branch], ['التاريخ', date || DOTS],
+      ['الأسبوع', l && l.d ? l.d : '—'], ['الصفحات', l && l.p ? l.p : '—'],
+      ['المعلم', $('f-teacher').value.trim() || DOTS], ['زمن الحصة', ar(mins) + ' دقيقة']
+    ];
+    var rowsHtml = '', miniHtml = '';
+    for (var i = 0; i < pairs.length; i += 2) {
+      rowsHtml += '<tr><th>' + esc(pairs[i][0]) + '</th><td>' + esc(pairs[i][1]) + '</td>' +
+                  '<th>' + esc(pairs[i + 1][0]) + '</th><td>' + esc(pairs[i + 1][1]) + '</td></tr>';
+    }
+    pairs.forEach(function (p) {
+      miniHtml += '<div><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></div>';
+    });
+    $('s-info').innerHTML = rowsHtml;
+    $('s-minfo').innerHTML = miniHtml;
+
+    if (t) {
+      var T2 = splitTime(mins, revs());
+      $('linfo').textContent = $('linfo').textContent.replace(/ · مجموع الأزمنة:.*$/, '') +
+        ' · مجموع أزمنة الخطوات: ' + ar(mins) + ' دقيقة (' + ar(T2.warm) + ' تهيئة + ' + ar(T2.intro) + ' تمهيد + ' + ar(T2.show) + ' عرض + ' + ar(T2.apply) + ' تطبيق + ' + ar(T2.ev) + ' تقويم)';
+    }
+    state.fields = t ? build(t, mins, revs()) : {};
+    buildCards();
+    buildPrint();
+  }
+
+  function buildCards() {
+    var box = $('s-cards');
+    box.innerHTML = '';
+    FIELDS.forEach(function (fd) {
+      var d = document.createElement('div');
+      d.className = 'rcard';
+      var lab = document.createElement('label');
+      var sp = document.createElement('span');
+      sp.textContent = fd.n;
+      lab.appendChild(sp);
+      var el = document.createElement('textarea');
+      el.value = state.fields[fd.k] || '';
+      el.rows = (fd.k === 'content' || fd.k === 'goals' || fd.k === 'outcomes') ? 4 : 2;
+      el.addEventListener('input', function () {
+        state.fields[fd.k] = el.value;
+        buildPrint();
+      });
+      lab.appendChild(el);
+      d.appendChild(lab);
+      box.appendChild(d);
+    });
+  }
+
+  function buildPrint() {
+    var box = $('s-fields');
+    box.innerHTML = '';
+    FIELDS.forEach(function (fd) {
+      var d = document.createElement('div');
+      d.className = 'fldp' + (fd.wide ? ' wide' : '');
+      var b = document.createElement('b');
+      b.textContent = fd.n;
+      var p = document.createElement('p');
+      p.textContent = state.fields[fd.k] || '';
+      d.appendChild(b);
+      d.appendChild(p);
+      box.appendChild(d);
+    });
+  }
+
+  function doImport() {
+    var txt = $('f-import').value;
+    var list = [], bad = 0;
+    txt.split('\n').forEach(function (line) {
+      line = line.trim();
+      if (!line) return;
+      var parts = line.split('|').map(function (p) { return p.trim(); });
+      if (parts.length === 1) { list.push({ t: parts[0], d: '', p: '' }); return; }
+      if (!parts[1]) { bad++; return; }
+      list.push({ t: parts[1], d: parts[0] || '', p: parts[2] || '' });
+    });
+    if (!list.length) { $('impmsg').textContent = 'مفيش سطور مفهومة. الشكل: التاريخ | الدرس | الصفحات'; return; }
+    var g = gradeById($('f-grade').value);
+    var s = subjectById(g, $('f-subject').value);
+    var ok = saveExtra(g.id, s.id, list);
+    $('impmsg').textContent = ok
+      ? ('اتحفظ ' + ar(list.length) + ' درس على جهازك' + (bad ? '، و' + ar(bad) + ' سطر مش مفهوم' : '') + '.')
+      : 'المتصفح رافض يحفظ. جرّب تفتح الصفحة في نافذة عادية مش تصفح متخفي.';
+    syncLessons();
+  }
+
+  $('f-grade').addEventListener('change', syncSubjects);
+  $('f-subject').addEventListener('change', function () { syncBranches(); syncLessons(); });
+  $('f-lesson').addEventListener('change', function () {
+    var l = chosenLesson();
+    if (l && l.d && !$('f-date').value.trim()) {
+      var w = parseWeek(l.d);
+      if (w) $('f-date').value = toArDate(w.s);
+    }
+    info(); render();
+  });
+
+  function toArDate(dt) {
+    var m = dt.getMonth() + 1, d = dt.getDate();
+    return ar(dt.getFullYear()) + '/' + ar(m < 10 ? '0' + m : m) + '/' + ar(d < 10 ? '0' + d : d);
+  }
+  $('f-topic').addEventListener('input', render);
+  ['f-date', 'f-min', 'f-teacher', 'f-branch'].forEach(function (id) { $(id).addEventListener('change', render); $(id).addEventListener('input', render); });
+  ['r-hifz', 'r-quick', 'r-words', 'r-act'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('go').addEventListener('click', function () {
+    render();
+    $('sheet').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('clear').addEventListener('click', function () {
+    state.fields = {};
+    $('s-cards').innerHTML = '';
+    $('s-fields').innerHTML = '';
+    $('s-sub').textContent = 'اختار الدرس ودوس «جهّز الورقة»';
+  });
+  $('imp').addEventListener('click', doImport);
+  $('imprm').addEventListener('click', function () {
+    var g = gradeById($('f-grade').value);
+    var s = subjectById(g, $('f-subject').value);
+    try { localStorage.removeItem(KEY + g.id + '.' + s.id); } catch (e) {}
+    $('impmsg').textContent = 'اتمسح. رجعت دروس التوزيعة الأصلية.';
+    syncLessons();
+  });
+
+  syncGrades();
+  render();
+})();
+</script>
+</body>
+</html>

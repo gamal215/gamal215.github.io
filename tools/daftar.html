@@ -28,6 +28,10 @@
 
 <meta name="theme-color" content="#0f5c55">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دفتر التحضير">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .sheet-wrap{max-width:900px;margin:0 auto;padding:0 14px}
@@ -64,6 +68,11 @@
   .rev{margin:0 0 10px}
   .rev label{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;line-height:1.7;padding:6px 0;border-bottom:1px dashed var(--line)}
   .rev input{margin-top:4px}
+  .status{font-size:.84rem;border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.75}
+  .status.ok{background:#e9f5ee;color:#1c5b3a;border:1px solid #bfe0cd}
+  .status.now{background:#eef3f1;color:#0f5c55;border:1px solid #cfe0da}
+  .status.late{background:#fff6e5;color:#7a4b00;border:1px solid #f0d9a8}
+  .status.none{background:#fdecec;color:#8a1f1f;border:1px solid #f2c9c9}
   .stats{font-size:.84rem;color:#0f5c55;background:#eef3f1;border-radius:10px;padding:8px 10px;margin:6px 0 12px;line-height:1.75}
   .hidden{display:none !important}
   @media print{
@@ -104,6 +113,8 @@
     <h1>دفتر التحضير</h1>
     <p class="lede">اختار الصف والمادة والدرس من التوزيعة، وتطلع ورقة تحضير واحدة فيها الستاشر حقل: الفرع، والأهداف، ونواتج التعلم، ومؤشرات التعلم، والمحتوى، والسؤال الرئيسي، وسؤال التهيئة، وسؤال التمهيد، والمصادر، والربط بالحياة، والاستراتيجية، والتمايز، والأداء الصفي، والأداء المنزلي، والتقويم، والقيم والمهارات الحياتية.</p>
   </section>
+
+  <p class="stats" id="datanote"></p>
 
   <section class="panel">
     <h2>١) الدرس</h2>
@@ -202,6 +213,7 @@
   <section class="sheet" id="sheet">
     <h2>ورقة تحضير</h2>
     <p class="sub" id="s-sub">اختار الدرس ودوس «جهّز الورقة»</p>
+    <p class="status" id="s-status" hidden></p>
     <table class="info" id="s-info"></table>
     <div class="minfo" id="s-minfo"></div>
     <div class="cards" id="s-cards"></div>
@@ -283,6 +295,57 @@
   }
 
   var CUR = window.CURRICULUM || { grades: [] };
+  var STORE = 'tools.daftar.data.v1';
+  var checkedAt = null;
+
+  function dataNote(msg) {
+    var el = $('datanote');
+    if (!el) return;
+    var upd = (CUR && (CUR.updated || CUR.updated_iso)) || '—';
+    var chk = '—';
+    if (checkedAt) {
+      var d = new Date(checkedAt);
+      chk = ar(d.getDate()) + '/' + ar(d.getMonth() + 1) + ' ' + ar(d.getHours()) + ':' + ar(('0' + d.getMinutes()).slice(-2));
+    }
+    el.textContent = 'آخر تحديث للبيانات: ' + upd + ' · آخر فحص: ' + chk + (msg ? ' · ' + msg : '');
+  }
+
+  function applyData(obj, savedAt) {
+    if (!obj || !obj.grades) return false;
+    CUR = obj;
+    if (savedAt) checkedAt = savedAt;
+    return true;
+  }
+
+  function pullUpdate() {
+    fetch('assets/curriculum.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var same = CUR && j.version && j.version === CUR.version;
+        checkedAt = Date.now();
+        if (!same) {
+          applyData(j, checkedAt);
+          try { localStorage.setItem(STORE, JSON.stringify({ data: j, savedAt: checkedAt })); } catch (e) {}
+          syncGrades();
+          dataNote('في تحديث للبيانات واتطبّق');
+        } else {
+          try { localStorage.setItem(STORE, JSON.stringify({ data: CUR, savedAt: checkedAt })); } catch (e) {}
+          dataNote('');
+        }
+      })
+      .catch(function () { dataNote('مفيش نت — شغال على النسخة المحفوظة'); });
+  }
+
+  (function initData() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (raw) { var o = JSON.parse(raw); applyData(o.data, o.savedAt); }
+    } catch (e) {}
+    dataNote('');
+    if (navigator.onLine) pullUpdate();
+    window.addEventListener('online', function () { dataNote('رجع النت — بيسحب التحديث'); pullUpdate(); });
+    window.addEventListener('offline', function () { dataNote('مفيش نت — شغال أوفلاين'); });
+  })();
   var state = { grade: null, subject: null, fields: {} };
 
   function grades() { return CUR.grades || []; }
@@ -352,7 +415,8 @@
     list.forEach(function (l, i) {
       var o = document.createElement('option');
       o.value = String(i);
-      o.textContent = l.t + (l.d ? ' — ' + l.d : '');
+      var w2 = l.d ? weekStatus(l.d) : null;
+      o.textContent = l.t + (l.d ? ' — ' + l.d : '') + (w2 && w2.cls === 'late' ? ' (فات)' : '');
       el.appendChild(o);
     });
     info();
@@ -394,6 +458,31 @@
     if ($('r-words').checked) r.push('words');
     if ($('r-act').checked) r.push('act');
     return r;
+  }
+
+  /* التوزيعة مصدر الحقيقة: بنقرأ الأسبوع منها ونقارنه بالنهاردة */
+  function parseWeek(d) {
+    var parts = String(d || '').split(/[–—\-]/);
+    if (parts.length < 2) return null;
+    function mk(x) {
+      var n = toEn(x).replace(/[^0-9]/g, '/').split('/').filter(Boolean);
+      if (n.length < 3) return null;
+      var dt = new Date(+n[0], +n[1] - 1, +n[2]);
+      return isNaN(dt.getTime()) ? null : dt;
+    }
+    var a = mk(parts[0]), b = mk(parts[1]);
+    if (!a || !b) return null;
+    return { s: a, e: b };
+  }
+
+  function weekStatus(d) {
+    var w = parseWeek(d);
+    if (!w) return { cls: '', txt: '' };
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var e = new Date(w.e.getTime()); e.setHours(23, 59, 59, 999);
+    if (e < today) return { cls: 'late', txt: 'الأسبوع ده فات — الدرس متأخر عن التوزيعة.' };
+    if (w.s <= today && today <= e) return { cls: 'now', txt: 'الأسبوع الحالي في التوزيعة.' };
+    return { cls: 'ok', txt: 'الدرس جاي في التوزيعة.' };
   }
 
   function isQuran(t) { return /سورة|آيات|تلاوة|حفظ|القرآن|قلم|معارج|حاقة|تكوير|انفطار/.test(t); }
@@ -479,6 +568,25 @@
     if (!mins || mins < 20) mins = 50;
 
     $('s-sub').textContent = t ? ('الدرس: ' + t) : 'اختار الدرس ودوس «جهّز الورقة»';
+
+    var inList = !!(l && l.t === t);
+    var st = $('s-status');
+    if (!t) {
+      st.hidden = true;
+    } else if (!inList) {
+      st.hidden = false;
+      st.className = 'status none';
+      st.textContent = 'الدرس ده مش في التوزيعة المحفوظة للمادة دي. الورقة هتطلع من غير أسبوع ولا صفحات — تأكد من التوزيعة قبل ما تطبع.';
+    } else if (!l.d) {
+      st.hidden = false;
+      st.className = 'status late';
+      st.textContent = 'الدرس في التوزيعة، لكن أسبوعه لسه مش متأكد. اكتب التاريخ بنفسك أو استورد التوزيعة كاملة.';
+    } else {
+      var ws = weekStatus(l.d);
+      st.hidden = false;
+      st.className = 'status ' + (ws.cls || 'now');
+      st.textContent = 'الأسبوع في التوزيعة: ' + l.d + ' — ' + ws.txt;
+    }
 
     var date = $('f-date').value.trim();
     var branch = $('f-branch').value || '—';
@@ -571,7 +679,19 @@
 
   $('f-grade').addEventListener('change', syncSubjects);
   $('f-subject').addEventListener('change', function () { syncBranches(); syncLessons(); });
-  $('f-lesson').addEventListener('change', function () { info(); render(); });
+  $('f-lesson').addEventListener('change', function () {
+    var l = chosenLesson();
+    if (l && l.d && !$('f-date').value.trim()) {
+      var w = parseWeek(l.d);
+      if (w) $('f-date').value = toArDate(w.s);
+    }
+    info(); render();
+  });
+
+  function toArDate(dt) {
+    var m = dt.getMonth() + 1, d = dt.getDate();
+    return ar(dt.getFullYear()) + '/' + ar(m < 10 ? '0' + m : m) + '/' + ar(d < 10 ? '0' + d : d);
+  }
   $('f-topic').addEventListener('input', render);
   ['f-date', 'f-min', 'f-teacher', 'f-branch'].forEach(function (id) { $(id).addEventListener('change', render); $(id).addEventListener('input', render); });
   ['r-hifz', 'r-quick', 'r-words', 'r-act'].forEach(function (id) { $(id).addEventListener('change', render); });
@@ -596,6 +716,12 @@
 
   syncGrades();
   render();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 })();
 </script>
 </body>

@@ -146,6 +146,13 @@ table.plan tr.now td{background:#f7f3e6}
 .icard .isrc a{color:#0f5c55}
 .srcmark{font-size:.72rem;color:#0f5c55;background:#eef3f1;border-radius:20px;padding:1px 6px;white-space:nowrap}
 .srcmark.tool{color:#7a5a1f;background:#f7f3e6}
+  .arclist{margin-top:8px}
+  .arclist .it{border:1px solid #cfd8d5;border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#fff}
+  .arclist .it h3{margin:0 0 2px;font-size:1rem;color:var(--acc)}
+  .arclist .it p{margin:0 0 6px;font-size:.85rem;color:#5c6b68}
+  .arclist .it .row{margin:0;gap:6px}
+  .arclist .it button{border:1px solid #c9d3d0;background:transparent;color:#0f5c55;border-radius:8px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+  .arclist .it button.del{color:#8a3a3a;border-color:#dcc9c9}
   @media print{
     html,body{background:#fff}
     .noprint{display:none !important}
@@ -292,6 +299,32 @@ table.plan tr.now td{background:#f7f3e6}
 الآخر"></textarea>
     </label>
     <p class="hint" id="pmsg"></p>
+  </section>
+
+  <section class="panel noprint">
+    <h2>٥) الأرشيف وملف Word</h2>
+    <p class="hint" style="margin-top:0">احفظ التحضير في أرشيف على جهازك، وترجع تفتحه أو تعدّله في أي وقت من غير ما تعيد كتابته. وكمان نزّل أي ورقة كملف Word يفتح على الكمبيوتر وتعدّل فيه زي ما تحب.</p>
+    <div class="row">
+      <button class="btn small" id="arc-save">احفظ التحضير في الأرشيف</button>
+      <button class="btn small ghost" id="arc-export">نزّل الأرشيف كله</button>
+    </div>
+    <p class="hint" id="arc-msg"></p>
+    <div class="arclist" id="arc-list"></div>
+    <div class="row" style="margin-top:10px">
+      <label class="fld" style="margin:0"><span>الورقة اللي تحبها في ملف Word</span>
+        <select id="w-what">
+          <option value="prep">ورقة التحضير</option>
+          <option value="student">ورقة الطالب</option>
+          <option value="guid">نسخة التوجيه</option>
+          <option value="hw">ورقة الواجب</option>
+          <option value="weak">كراسة الضعاف</option>
+          <option value="dict">ورقة الإملاء</option>
+          <option value="plan">الخطة الأسبوعية</option>
+        </select>
+      </label>
+      <button class="btn small" id="w-go">نزّل Word</button>
+    </div>
+    <p class="hint">ملف Word بيطلع بنفس الحقول والجداول، وتقدر تعدّل فيه على الكمبيوتر قبل ما تطبعه أو تسلّمه. الملف ممكن يمتد على أكتر من صفحة حسب برنامج الكتابة، وظبّط المقاسات من Word لو محتاجه صفحة واحدة.</p>
   </section>
 
   <section class="panel">
@@ -1256,6 +1289,10 @@ table.plan tr.now td{background:#f7f3e6}
       $('linfo').textContent = $('linfo').textContent.replace(/ · مجموع الأزمنة:.*$/, '') +
         ' · مجموع أزمنة الخطوات: ' + ar(mins) + ' دقيقة (' + ar(T2.warm) + ' تهيئة + ' + ar(T2.intro) + ' تمهيد + ' + ar(T2.show) + ' عرض + ' + ar(T2.apply) + ' تطبيق + ' + ar(T2.ev) + ' تقويم)';
     }
+    if (LOCK) {
+      /* بنرجّع تحضير محفوظ من الأرشيف — منسيبش الحقول المحفوظة تتمسح */
+      LOCK = false;
+    } else {
     state.fields = t ? buildApproach(t, mins, revs(), approach) : {};
     if (t) {
       var Bx = bookExFor();
@@ -1264,6 +1301,7 @@ table.plan tr.now td{background:#f7f3e6}
         state.fields.classwork = 'أداء صفي من كتاب الوزارة — صفحة ' + ar(Bx.book_page) + ': ' + names + '.\n' +
           'والتمارين كاملة في ورقة الواجب المطبوعة.\n' + state.fields.classwork;
       }
+    }
     }
     buildCards();
     buildPrint();
@@ -1604,6 +1642,11 @@ table.plan tr.now td{background:#f7f3e6}
     b.addEventListener('click', function () { printAs(b.getAttribute('data-print')); });
   });
 
+  $('arc-save').addEventListener('click', arcSave);
+  $('arc-export').addEventListener('click', arcExportAll);
+  $('w-go').addEventListener('click', function () { wordExport($('w-what').value); });
+  arcRender();
+
   function doImport() {
     var txt = $('f-import').value;
     var list = [], bad = 0;
@@ -1663,6 +1706,199 @@ table.plan tr.now td{background:#f7f3e6}
     $('impmsg').textContent = 'اتمسح. رجعت دروس التوزيعة الأصلية.';
     syncLessons();
   });
+
+  /* ---------- الأرشيف ---------- */
+  var ARCKEY = 'tools.daftar.archive.v1';
+  var LOCK = false;
+
+  function arcLoad() {
+    try { return JSON.parse(localStorage.getItem(ARCKEY) || '[]') || []; } catch (e) { return []; }
+  }
+  function arcStore(list) {
+    try { localStorage.setItem(ARCKEY, JSON.stringify(list)); return true; } catch (e) { return false; }
+  }
+  function arcMsg(t) {
+    var el = $('arc-msg');
+    if (!el) return;
+    el.textContent = t || '';
+    clearTimeout(el._t);
+    if (t) el._t = setTimeout(function () { el.textContent = ''; }, 6000);
+  }
+  function snapshot() {
+    return {
+      g: $('f-grade').value, s: $('f-subject').value, br: $('f-branch').value,
+      ls: $('f-lesson').value, topic: $('f-topic').value, date: $('f-date').value,
+      min: $('f-min').value, teacher: $('f-teacher').value, ap: approach,
+      rev: { hifz: $('r-hifz').checked, quick: $('r-quick').checked, words: $('r-words').checked, act: $('r-act').checked },
+      fields: state.fields || {}
+    };
+  }
+  function restore(sn) {
+    if (!sn) return;
+    LOCK = true;
+    $('f-grade').value = sn.g;
+    syncSubjects();
+    $('f-subject').value = sn.s;
+    syncBranches(); syncLessons();
+    if (sn.br) $('f-branch').value = sn.br;
+    $('f-lesson').value = sn.ls || '';
+    $('f-topic').value = sn.topic || '';
+    $('f-date').value = sn.date || '';
+    $('f-min').value = sn.min || '٥٠';
+    $('f-teacher').value = sn.teacher || '';
+    var rv = sn.rev || {};
+    $('r-hifz').checked = !!rv.hifz; $('r-quick').checked = !!rv.quick;
+    $('r-words').checked = !!rv.words; $('r-act').checked = !!rv.act;
+    approach = sn.ap || 'direct';
+    state.fields = sn.fields || {};
+    renderApproaches();
+    LOCK = true;
+    render();
+    $('s-sub').scrollIntoView({ block: 'start' });
+  }
+  function arcSave() {
+    var t = topic();
+    if (!t) { arcMsg('اختار الدرس أو اكتب عنوانه الأول، وبعدين احفظ.'); return; }
+    var list = arcLoad();
+    var sn = snapshot();
+    list.unshift({
+      id: 'a' + Date.now().toString(36),
+      at: new Date().toISOString(),
+      t: t,
+      g: state.grade ? state.grade.name : '',
+      s: state.subject ? state.subject.name : '',
+      d: $('f-date').value.trim(),
+      sn: sn
+    });
+    if (list.length > 60) list = list.slice(0, 60);
+    if (!arcStore(list)) { arcMsg('المتصفح مش قادر يحفظ — المساحة ممكن تكون مليانة.'); return; }
+    arcRender();
+    arcMsg('اتحفظ في الأرشيف: ' + t);
+  }
+  function arcRender() {
+    var box = $('arc-list');
+    if (!box) return;
+    box.innerHTML = '';
+    var list = arcLoad();
+    if (!list.length) {
+      var p = document.createElement('p');
+      p.className = 'hint';
+      p.textContent = 'الأرشيف فاضي لسه. أول ما تحفظ تحضير هتلاقيه هنا.';
+      box.appendChild(p);
+      return;
+    }
+    list.forEach(function (it) {
+      var d = document.createElement('div');
+      d.className = 'it';
+      var h = document.createElement('h3');
+      h.textContent = it.t;
+      var p = document.createElement('p');
+      var when = '';
+      try {
+        var dt = new Date(it.at);
+        when = ar(dt.getDate()) + '/' + ar(dt.getMonth() + 1) + '/' + ar(dt.getFullYear());
+      } catch (e) {}
+      p.textContent = [it.g, it.s, it.d ? ('درس ' + it.d) : '', when ? ('محفوظ ' + when) : '']
+        .filter(Boolean).join(' · ');
+      var row = document.createElement('div');
+      row.className = 'row';
+      var bOpen = document.createElement('button');
+      bOpen.type = 'button'; bOpen.textContent = 'افتح';
+      bOpen.addEventListener('click', function () {
+        restore(it.sn);
+        arcMsg('اتفتح من الأرشيف: ' + it.t);
+      });
+      var bCopy = document.createElement('button');
+      bCopy.type = 'button'; bCopy.textContent = 'نسخة';
+      bCopy.addEventListener('click', function () {
+        var l2 = arcLoad();
+        l2.unshift({
+          id: 'a' + Date.now().toString(36), at: new Date().toISOString(),
+          t: it.t, g: it.g, s: it.s, d: it.d, sn: it.sn
+        });
+        arcStore(l2); arcRender(); arcMsg('اتعملت نسخة من: ' + it.t);
+      });
+      var bDel = document.createElement('button');
+      bDel.type = 'button'; bDel.className = 'del'; bDel.textContent = 'امسح';
+      bDel.addEventListener('click', function () {
+        if (!window.confirm('هتمسح «' + it.t + '» من الأرشيف؟')) return;
+        arcStore(arcLoad().filter(function (x) { return x.id !== it.id; }));
+        arcRender(); arcMsg('اتمسح من الأرشيف.');
+      });
+      row.appendChild(bOpen); row.appendChild(bCopy); row.appendChild(bDel);
+      d.appendChild(h); d.appendChild(p); d.appendChild(row);
+      box.appendChild(d);
+    });
+  }
+  function arcExportAll() {
+    var list = arcLoad();
+    if (!list.length) { arcMsg('مفيش حاجة في الأرشيف تتنزّل.'); return; }
+    var blob = new Blob([JSON.stringify({ app: 'أدوات جمال — دفتر التحضير', at: new Date().toISOString(), items: list }, null, 2)], { type: 'application/json' });
+    var nm = 'أرشيف-التحضير-' + new Date().toISOString().slice(0, 10) + '.json';
+    if (window.AD && AD.download) AD.download(blob, nm);
+    else { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nm; document.body.appendChild(a); a.click(); a.remove(); }
+    arcMsg('اتنزّل الأرشيف: ' + ar(list.length) + ' تحضير.');
+  }
+
+  /* ---------- ملف Word ---------- */
+  var WORD_MAP = { prep: 'sheet', student: 'ssheet', guid: 'gsheet', hw: 'hsheet', weak: 'wsheet', dict: 'dsheet', plan: 'plsheet' };
+  var WORD_NAME = { prep: 'ورقة-التحضير', student: 'ورقة-الطالب', guid: 'نسخة-التوجيه', hw: 'ورقة-الواجب', weak: 'كراسة-الضعاف', dict: 'ورقة-الاملاء', plan: 'الخطة-الاسبوعية' };
+  function wordExport(which) {
+    var id = WORD_MAP[which] || 'sheet';
+    var el = $(id);
+    if (!el) { arcMsg('مش لاقي الورقة دي.'); return; }
+    if (!topic()) { arcMsg('اختار الدرس الأول وبعدين نزّل Word.'); return; }
+    var css = '@page{size:A4;margin:1.2cm}' +
+      'body{font-family:"Traditional Arabic","Times New Roman",serif;direction:rtl;font-size:9.5pt;color:#111;line-height:1.25}' +
+      'h2{font-size:15pt;text-align:center;margin:0 0 2pt;color:#0f5c55}' +
+      'h3{font-size:12pt;margin:8pt 0 3pt;color:#0f5c55}' +
+      '.sub{text-align:center;font-size:9pt;color:#555;margin:0 0 6pt}' +
+      'table{border-collapse:collapse;width:100%;margin:0 0 6pt}' +
+      'table th,table td{border:1px solid #999;padding:2pt 4pt;font-size:9pt;vertical-align:top}' +
+      'table.info th{background:#eaf1ef;color:#0f5c55;width:22%;text-align:right}' +
+      '.grid2{display:block}' + 'td .fldp{margin:0}' +
+      '.fldp{border:1px solid #ccc;padding:2pt 4pt;margin:0 0 2pt;font-size:9pt}' +
+      '.fldp b{display:block;font-size:9.5pt;color:#0f5c55;margin:0 0 1pt}' +
+      '.fldp p{margin:0}' +
+      '.minute{border-right:3pt solid #0f5c55;background:#f3f7f6;padding:4pt 6pt;margin:0 0 6pt;font-size:10pt}' +
+      '.qbig{border:1px solid #bbb;padding:4pt 6pt;margin:3pt 0;font-size:10pt}' +
+      '.hwlist{font-size:11pt;line-height:1.9;margin:0 0 6pt}' +
+      '.sign{margin-top:14pt;font-size:9.5pt}' +
+      '.foot{font-size:7.5pt;color:#777;text-align:center;margin-top:8pt}' +
+      '.wspace{height:60pt;border-bottom:1px solid #bbb;margin:0 0 6pt}' +
+      '.wordrow .w{font-size:12pt}' +
+      '.cards{display:none}';
+    /* الحقول في Word بتتحوّل لجدول عمودين، عشان الورقة تفضل صفحة واحدة زي الطباعة */
+    var tmp = document.createElement('div');
+    tmp.innerHTML = el.innerHTML;
+    Array.prototype.forEach.call(tmp.querySelectorAll('.grid2'), function (g) {
+      var kids = Array.prototype.slice.call(g.children);
+      var tbl = document.createElement('table');
+      tbl.style.cssText = 'width:100%;border-collapse:collapse;margin:0 0 4pt';
+      for (var i = 0; i < kids.length; i += 2) {
+        var tr = document.createElement('tr');
+        for (var j = i; j < i + 2; j++) {
+          var td = document.createElement('td');
+          td.style.cssText = 'width:50%;vertical-align:top;padding:0 0 3pt 3pt;border:0';
+          if (kids[j]) td.appendChild(kids[j]);
+          tr.appendChild(td);
+        }
+        tbl.appendChild(tr);
+      }
+      g.parentNode.replaceChild(tbl, g);
+    });
+    Array.prototype.forEach.call(tmp.querySelectorAll('.cards,.status,.minute,.noprint,#s-minfo,.minfo'), function (x) {
+      if (x.parentNode) x.parentNode.removeChild(x);
+    });
+    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl">' +
+      '<head><meta charset="utf-8"><title>' + esc(topic()) + '</title><style>' + css + '</style></head>' +
+      '<body dir="rtl">' + tmp.innerHTML + '</body></html>';
+    var blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+    var nm = WORD_NAME[which] + '-' + (topic() || 'تحضير').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 40) + '.doc';
+    if (window.AD && AD.download) AD.download(blob, nm);
+    else { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nm; document.body.appendChild(a); a.click(); a.remove(); }
+    arcMsg('اتنزّل ملف Word: ' + nm + ' — افتحه بـ Word أو Google Docs.');
+  }
 
   renderApproaches();
   syncGrades();

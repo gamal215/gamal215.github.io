@@ -89,6 +89,29 @@
 .hwlist{font-size:.98rem;line-height:2.1;margin:4px 0 0;padding-inline-start:22px}
 .qbig{font-size:.95rem;line-height:1.9;background:#eef3f1;border-radius:8px;padding:8px 10px;margin:8px 0}
 .wspace{margin-top:8px;height:42mm;border:1px dashed #b9c7c3;border-radius:6px;background:repeating-linear-gradient(#fff 0 8mm,#e7eeec 8mm 8.4mm)}
+.envwrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.envface,.envslip{width:96mm;min-height:136mm;box-sizing:border-box;background:#fdfaf1;border-radius:4px;padding:7mm 6mm;position:relative}
+.envface{border:1px dashed #b9a26a}
+.envface:before{content:"";position:absolute;inset:3mm;border:0.7mm solid #0f5c55;border-radius:2px;pointer-events:none}
+.envface:after{content:"";position:absolute;inset:4.4mm;border:0.3mm solid #c8a94e;border-radius:1px;pointer-events:none}
+.envface .tape{position:absolute;top:-3mm;right:50%;transform:translateX(50%);width:34mm;height:9mm;background:linear-gradient(#e7cf86,#c8a94e);opacity:.85;border-radius:1px}
+.envface .seal{position:absolute;left:50%;top:26mm;transform:translateX(-50%);width:20mm;height:20mm;border-radius:50%;background:radial-gradient(#8c1c2b,#6d1220);color:#f6e2a8;display:flex;align-items:center;justify-content:center;font-size:14pt;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.envface .envt{position:absolute;top:52mm;right:0;left:0;text-align:center;color:#0f5c55;font-size:12pt;font-weight:700;margin:0}
+.envface .envl{position:absolute;top:62mm;right:0;left:0;text-align:center;color:#4a5a57;font-size:9.5pt;margin:0;padding:0 5mm}
+.envface .envn{position:absolute;bottom:26mm;right:6mm;left:6mm;font-size:9.5pt;color:#2b3a37}
+.envface .envd{position:absolute;bottom:16mm;right:6mm;left:6mm;font-size:9pt;color:#4a5a57}
+.envface .fold{position:absolute;color:#a99a6a;font-size:6.5pt}
+.envface .fv{left:50%;top:8mm;bottom:8mm;border-left:0.3mm dashed #cbbf95}
+.envface .fh1{right:6mm;left:6mm;top:44mm;border-top:0.3mm dashed #cbbf95}
+.envslip{border:0.4mm solid #0f5c55}
+.envslip h3{margin:0 0 3mm;color:#0f5c55;font-size:11pt;text-align:center}
+.envslip ol{margin:0;padding-inline-start:16px;font-size:9pt;line-height:1.9}
+.envslip li{margin-bottom:2.6mm}
+.envslip .ans{display:block;color:#0f5c55;font-size:8.6pt;margin-top:1px}
+.envslip .mk{float:left;color:#8a6d1f;font-size:8.4pt}
+.envsheet.faint .ans{color:#e9e9e9}
+.envslip .tot{margin-top:3mm;border-top:0.3mm solid #c8a94e;padding-top:2mm;font-size:9.5pt;color:#0f5c55;text-align:center}
+  @media (max-width:560px){ .envface,.envslip{width:100%;min-height:0;padding:16px 14px} .envface .seal{position:static;transform:none;margin:6px auto 8px} .envface .envt,.envface .envl,.envface .envn,.envface .envd{position:static;margin:6px 0} .envface .fold{display:none} .envface .tape{position:static;width:60%;height:10px;margin:0 auto 8px} }
   @media print{
     html,body{background:#fff}
     .noprint{display:none !important}
@@ -115,6 +138,17 @@
     .sheet.alt{display:none}
     body.p-student #sheet,body.p-guid #sheet,body.p-hw #sheet{display:none !important}
     body.p-student #ssheet,body.p-guid #gsheet,body.p-hw #hsheet{display:block}
+    #esheet{display:none}
+    body.p-env #sheet,body.p-env #ssheet,body.p-env #gsheet,body.p-env #hsheet{display:none !important}
+    body.p-env #esheet{display:block}
+    body.p-both #ssheet,body.p-both #gsheet,body.p-both #hsheet{display:none !important}
+    body.p-both #sheet,body.p-both #esheet{display:block}
+    body.p-both #esheet{page-break-before:always}
+    .envwrap{gap:6mm}
+    .envface,.envslip{width:93mm;min-height:132mm}
+    .envface{break-inside:avoid;page-break-inside:avoid}
+    .envslip{break-inside:avoid;page-break-inside:avoid}
+    .envsheet .foot{margin-top:3mm}
   }
 </style>
 </head>
@@ -193,6 +227,11 @@
       <button class="btn small" data-print="student">ورقة الطالب</button>
       <button class="btn small ghost" data-print="guid">نسخة التوجيه</button>
       <button class="btn small ghost" data-print="hw">ورقة الواجب</button>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <button class="btn small" data-print="env">ظرف الهدية لوحده</button>
+      <button class="btn small ghost" data-print="both">الظرف ورا التحضير (ملف واحد)</button>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:.86rem"><input type="checkbox" id="env-hide"> أجوبة باهتة</label>
     </div>
     <p class="hint" id="pmsg"></p>
   </section>
@@ -303,6 +342,29 @@
     <p class="hint" style="margin:6px 0 0">اكتب إجابتك تحت كل سؤال.</p>
     <ol class="hwlist" id="hs-body"></ol>
     <div class="wspace"></div>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+
+  <section class="sheet envsheet" id="esheet">
+    <h2>ظرف الهدية — أجوبة الأداء الصفي</h2>
+    <p class="sub">اطبع الورقة دي، قصّ على الخط المتقطع، اطوِ على الخط الباهت، وحط ورقة الأجوبة جوه الظرف.</p>
+    <div class="envwrap">
+      <div class="envface">
+        <div class="tape"></div>
+        <div class="seal">★</div>
+        <p class="envt">أجوبة الأداء الصفي</p>
+        <p class="envl" id="env-lesson"></p>
+        <div class="fh1 fold"></div>
+        <div class="fv fold"></div>
+        <p class="envn" id="env-name"></p>
+        <p class="envd" id="env-date"></p>
+      </div>
+      <div class="envslip">
+        <h3>أجوبة الأداء الصفي</h3>
+        <ol id="env-qs"></ol>
+        <p class="tot" id="env-total"></p>
+      </div>
+    </div>
     <div class="foot">© جمال أيمن</div>
   </section>
 </div>
@@ -909,6 +971,7 @@
     buildCards();
     buildPrint();
     buildAlt();
+    buildEnv();
     var mt = $('s-minute');
     if (t && state.fields.outcomes) { mt.hidden = false; mt.textContent = minuteText(t); }
     else { mt.hidden = true; mt.textContent = ''; }
@@ -1057,6 +1120,41 @@
     var items = hw.concat(t ? studentQs(t) : []);
     $('hs-body').innerHTML = items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
   }
+
+  /* ظرف الهدية: أسئلة الأداء الصفي وأجوبتها من نفس بيانات التحضير */
+  function envQs(t) {
+    return [
+      { q: 'إيه معنى «' + t + '» بكلماتك؟', a: 'يشرح التلميذ معنى العنوان بأسلوبه، ويذكر معنيين على الأقل للكلمات الجديدة.', m: 5 },
+      { q: 'استخرج الفكرة العامة للدرس في جملة واحدة.', a: 'جملة واحدة تشمل موضوع الدرس من غير تفاصيل.', m: 5 },
+      { q: 'اذكر موقف من حياتك يشبه اللي في الدرس.', a: 'أي موقف واقعي مرتبط بموضوع الدرس، ويقبل أي إجابة منطقية.', m: 5 },
+      { q: 'اقرأ نص الدرس قراءة سليمة، وبيّن الكلمات الصعبة.', a: 'قراءة من غير أخطاء، وتحديد الكلمات الصعبة ومعانيها.', m: 5 }
+    ];
+  }
+
+  function buildEnv() {
+    var t = topic();
+    var qs = t ? envQs(t) : [];
+    var g = state.grade, s = state.subject;
+    var date = $('f-date').value.trim();
+    var total = 0;
+    $('env-lesson').textContent = t ? ('الدرس: ' + t + (g ? ' · ' + g.name : '') + (s ? ' · ' + s.name : '')) : 'اختار الدرس الأول';
+    $('env-name').textContent = 'المعلم: ' + ($('f-teacher').value.trim() || '................');
+    $('env-date').textContent = 'التاريخ: ' + (date || '................');
+    var h = '';
+    qs.forEach(function (o) {
+      total += o.m;
+      h += '<li>' + esc(o.q) + ' <span class="mk">(' + ar(o.m) + ')</span>' +
+           '<span class="ans">الإجابة: ' + esc(o.a) + '</span></li>';
+    });
+    $('env-qs').innerHTML = h;
+    $('env-total').textContent = t
+      ? ('المجموع: ' + ar(total) + ' درجة · الدرجة: ......... من ' + ar(total))
+      : 'اختار الدرس الأول عشان الأسئلة تطلع من التحضير.';
+  }
+
+  $('env-hide').addEventListener('change', function () {
+    $('esheet').classList.toggle('faint', $('env-hide').checked);
+  });
 
   function printAs(mode) {
     if (!topic()) { $('pmsg').textContent = 'اختار الدرس الأول، وبعدين اطبع.'; return; }

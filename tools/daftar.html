@@ -146,6 +146,15 @@ table.plan tr.now td{background:#f7f3e6}
 .icard .isrc a{color:#0f5c55}
 .srcmark{font-size:.72rem;color:#0f5c55;background:#eef3f1;border-radius:20px;padding:1px 6px;white-space:nowrap}
 .srcmark.tool{color:#7a5a1f;background:#f7f3e6}
+  .nightbar{background:#fff4d6;border-bottom:1px solid #e8cf92;color:#5a4413}
+  .nightbar .wrap{padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .nightbar p{margin:0;font-size:.95rem;font-weight:700}
+  .recipe table.rtab{width:100%;border-collapse:collapse;margin:6px 0 8px}
+  .recipe table.rtab th,.recipe table.rtab td{border:1px solid #cfd8d5;padding:5px 7px;font-size:.9rem;text-align:right;vertical-align:top}
+  .recipe table.rtab th{background:#eaf1ef;color:var(--acc)}
+  .recipe .rq{margin:6px 0;padding:6px 9px;border-right:3px solid var(--acc);background:#f3f7f6;font-size:.92rem}
+  .recipe h3{margin:10px 0 4px;font-size:.98rem;color:var(--acc)}
+  .recipe ol{margin:0;padding-right:20px;font-size:.92rem;line-height:1.7}
   .arclist{margin-top:8px}
   .arclist .it{border:1px solid #cfd8d5;border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#fff}
   .arclist .it h3{margin:0 0 2px;font-size:1rem;color:var(--acc)}
@@ -200,6 +209,13 @@ table.plan tr.now td{background:#f7f3e6}
     body.p-dict #dsheet{display:block}
     body.p-dboth #ssheet,body.p-dboth #gsheet,body.p-dboth #hsheet,body.p-dboth #esheet{display:none !important}
     body.p-dboth #sheet,body.p-dboth #dsheet{display:block}
+    body.p-recipe #sheet,body.p-recipe #ssheet,body.p-recipe #gsheet,body.p-recipe #hsheet,body.p-recipe #esheet,body.p-recipe #wsheet,body.p-recipe #dsheet{display:none !important}
+    body.p-recipe #rsheet{display:block}
+    #rsheet table.rtab{width:100%;border-collapse:collapse}
+    #rsheet table.rtab th,#rsheet table.rtab td{border:1px solid #999;padding:3px 5px;font-size:9pt;text-align:right}
+    #rsheet table.rtab th{background:#eaf1ef;color:#0f5c55}
+    #rsheet .rq{border-right:3px solid #0f5c55;background:#f3f7f6;padding:4px 6px;margin:4px 0;font-size:9.5pt}
+    #rsheet ol{font-size:9.5pt;line-height:1.8;margin:0;padding-right:18px}
     body.p-dboth #dsheet{page-break-before:always}
     .wordrow .w{font-size:11pt}
     .dictol{font-size:9.5pt;line-height:2}
@@ -217,6 +233,16 @@ table.plan tr.now td{background:#f7f3e6}
     <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
   </div>
 </header>
+
+<div class="nightbar noprint" id="nightbar" hidden>
+  <div class="wrap">
+    <p id="nb-text"></p>
+    <div class="row" style="margin:0">
+      <button class="btn small" id="nb-open" type="button">افتح التحضير</button>
+      <button class="btn ghost small" id="nb-close" type="button">تمام</button>
+    </div>
+  </div>
+</div>
 
 <main class="wrap noprint">
   <section class="toolhead">
@@ -292,6 +318,7 @@ table.plan tr.now td{background:#f7f3e6}
       <button class="btn small" data-print="dict">ورقة الإملاء</button>
       <button class="btn small ghost" data-print="dboth">الإملاء ورا التحضير</button>
       <button class="btn small ghost" data-print="plan">الخطة الأسبوعية</button>
+      <button class="btn small" data-print="recipe">وصفة الدرس</button>
     </div>
     <label class="fld" style="margin-top:8px"><span>كلمات الضعاف والإملاء (سطر لكل كلمة — الأداة بتفصل المقاطع وتختار الترتيب)</span>
       <textarea id="f-words" rows="3" placeholder="الإيمان
@@ -325,6 +352,28 @@ table.plan tr.now td{background:#f7f3e6}
       <button class="btn small" id="w-go">نزّل Word</button>
     </div>
     <p class="hint">ملف Word بيطلع بنفس الحقول والجداول، وتقدر تعدّل فيه على الكمبيوتر قبل ما تطبعه أو تسلّمه. الملف ممكن يمتد على أكتر من صفحة حسب برنامج الكتابة، وظبّط المقاسات من Word لو محتاجه صفحة واحدة.</p>
+  </section>
+
+  <section class="panel noprint">
+    <h2>٦) وصفة الدرس</h2>
+    <p class="hint" style="margin-top:0">كارت تقرأه في دقيقة وانت واقف على السبورة: خطوات الحصة بالدقايق، والسؤال اللي تبدأ بيه، وتلات حاجات متسيبهاش، وإزاي تقفل الحصة. بيتظبط على زمن الحصة اللي كتبته فوق.</p>
+    <div class="recipe" id="s-recipe"></div>
+    <div class="row"><button class="btn small" id="rc-print" type="button">اطبع وصفة الدرس</button></div>
+  </section>
+
+  <section class="panel noprint">
+    <h2>٧) التذكير الليلي</h2>
+    <p class="hint" style="margin-top:0">حدد ميعاد، وأول ما تفتح الأداة بعد الميعاد ده هتلاقي فوق تنبيه «درس بكرة» بالدرس اللي في التوزيعة، وزرار يفتح تحضيره على طول.</p>
+    <label class="fld"><span>ميعاد التذكير</span>
+      <input type="time" id="n-time" value="21:00">
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;margin:6px 0"><input type="checkbox" id="n-on" checked><span>التذكير شغال</span></label>
+    <div class="row">
+      <button class="btn small" id="n-save" type="button">احفظ التذكير</button>
+      <button class="btn ghost small" id="n-test" type="button">شوف التنبيه دلوقتي</button>
+    </div>
+    <p class="hint" id="n-msg"></p>
+    <p class="hint">التنبيه ده جوه الأداة، مش إشعار على الموبايل، وبيشتغل أوفلاين عادي. الإشعار الحقيقي على الموبايل ممكن يتضاف بعدين لو حبيت، بس محتاج تثبيت الأداة على الشاشة وإذن إشعارات، وممكن يفشل على بعض الموبايلات.</p>
   </section>
 
   <section class="panel">
@@ -506,6 +555,12 @@ table.plan tr.now td{background:#f7f3e6}
     <h3>٤) جدول التصحيح</h3>
     <table class="mk2" id="ds-mark"></table>
     <div class="foot">© جمال أيمن</div>
+  </section>
+  <section class="sheet alt" id="rsheet">
+    <h2>وصفة الدرس</h2>
+    <p class="sub" id="rc-sub"></p>
+    <div id="rc-body"></div>
+    <div class="foot">© جمال أيمن · أدوات جمال</div>
   </section>
 </div>
 
@@ -1315,6 +1370,7 @@ table.plan tr.now td{background:#f7f3e6}
     else { mt.hidden = true; mt.textContent = ''; }
     buildListen();
     buildAnswers();
+    buildRecipe();
     if (t) renderCompare();
   }
 
@@ -1642,10 +1698,32 @@ table.plan tr.now td{background:#f7f3e6}
     b.addEventListener('click', function () { printAs(b.getAttribute('data-print')); });
   });
 
+  $('rc-print').addEventListener('click', function () { buildRecipe(); printAs('recipe'); });
+  $('n-save').addEventListener('click', function () {
+    var o = nLoad();
+    o.time = $('n-time').value || '21:00';
+    o.on = $('n-on').checked;
+    o.g = $('f-grade').value;
+    o.s = $('f-subject').value;
+    nStore(o);
+    try { localStorage.removeItem(NSHOWN); } catch (e) {}
+    var p = String(o.time).split(':');
+    nMsg(o.on ? ('اتحفظ: تنبيه كل يوم الساعة ' + ar(parseInt(p[0], 10)) + ':' + ('0' + (p[1] || '00')).slice(-2) + ' — أول ما تفتح الأداة بعده.') : 'التذكير متوقف.');
+  });
+  $('n-test').addEventListener('click', function () { checkNight(true); if (!$('nightbar').hidden) $('nightbar').scrollIntoView({ block: 'start' }); });
+  $('nb-close').addEventListener('click', hideBar);
+  $('nb-open').addEventListener('click', openFromBar);
   $('arc-save').addEventListener('click', arcSave);
   $('arc-export').addEventListener('click', arcExportAll);
   $('w-go').addEventListener('click', function () { wordExport($('w-what').value); });
   arcRender();
+
+  (function () {
+    var o = nLoad();
+    if (o.time) $('n-time').value = o.time;
+    if (typeof o.on === 'boolean') $('n-on').checked = o.on;
+    checkNight(false);
+  })();
 
   function doImport() {
     var txt = $('f-import').value;
@@ -1898,6 +1976,138 @@ table.plan tr.now td{background:#f7f3e6}
     if (window.AD && AD.download) AD.download(blob, nm);
     else { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nm; document.body.appendChild(a); a.click(); a.remove(); }
     arcMsg('اتنزّل ملف Word: ' + nm + ' — افتحه بـ Word أو Google Docs.');
+  }
+
+  /* ---------- وصفة الدرس ---------- */
+  function recipeHtml() {
+    var t = topic();
+    if (!t) return '<p class="hint">اختار الدرس الأول، والوصفة هتتظبط لوحدها.</p>';
+    var f = state.fields || {};
+    var mins = parseInt(toEn($('f-min').value), 10);
+    if (!mins || mins < 20) mins = 50;
+    var r = revs();
+    var T = splitTime(mins, r);
+    var first = function (k) {
+      var a = String(f[k] || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      return a.length ? a[0] : '';
+    };
+    var steps = [];
+    if (T.hifz) steps.push(['مراجعة الحفظ', T.hifz, 'درس الأسبوع اللي فات — سؤالين بس على السبورة.']);
+    if (T.quick) steps.push(['مراجعة سريعة', T.quick, 'خمسة أسئلة قصيرة في أول خمس دقايق.']);
+    if (T.words) steps.push(['مراجعة الكلمات', T.words, 'الكلمات الجديدة ومعانيها.']);
+    steps.push(['سؤال التهيئة', T.warm, f.warmup || 'اسأل سؤال يفتح دماغهم على الدرس.']);
+    steps.push(['التمهيد وكتابة العنوان', T.intro, f.intro || 'اسأل سؤال، وبعدين اكتب عنوان الدرس على السبورة.']);
+    steps.push(['العرض والشرح', T.show, 'اشرح «' + t + '» واقف على السبورة، بمثال من حياة التلاميذ' + (isQuran(t) ? '، واتلُ النص من المصحف.' : '.')]);
+    steps.push([r.indexOf('act') > -1 ? 'الأنشطة في مجموعات' : 'التطبيق', T.apply, first('classwork') || 'تدريبات الكتاب في الكراسة.']);
+    steps.push(['التقويم الختامي', T.ev, f.eval || 'سؤالين شفهيين: إيه أهم حاجة اتعلمتها؟']);
+
+    var must = [];
+    if (f.mainq) must.push('السؤال الرئيسي: ' + f.mainq);
+    var o1 = first('outcomes');
+    if (o1) must.push('ناتج التعلم: ' + o1);
+    var i1 = first('indicators');
+    if (i1) must.push('مؤشر تشوفه بعينك: ' + i1);
+    if (f.values) must.push('القيمة: ' + f.values);
+    must = must.slice(0, 3);
+
+    var h = '<p class="rline"><b>الدرس:</b> ' + esc(t) + ' · <b>زمن الحصة:</b> ' + ar(mins) + ' دقيقة</p>';
+    h += '<table class="rtab"><thead><tr><th style="width:28%">الخطوة</th><th style="width:14%">الدقايق</th><th>تعمل إيه</th></tr></thead><tbody>';
+    steps.forEach(function (st) {
+      h += '<tr><td>' + esc(st[0]) + '</td><td style="text-align:center">' + ar(st[1]) + '</td><td>' + esc(st[2]) + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    if (f.warmup) h += '<p class="rq"><b>ابدأ بالسؤال ده:</b> ' + esc(f.warmup) + '</p>';
+    if (f.eval) h += '<p class="rq"><b>اقفل الحصة بـ:</b> ' + esc(f.eval) + '</p>';
+    if (must.length) {
+      h += '<h3>حاجات متسيبهاش</h3><ol>';
+      must.forEach(function (m) { h += '<li>' + esc(m) + '</li>'; });
+      h += '</ol>';
+    }
+    return h;
+  }
+
+  function buildRecipe() {
+    var h = recipeHtml();
+    if ($('s-recipe')) $('s-recipe').innerHTML = h;
+    if ($('rc-body')) $('rc-body').innerHTML = h;
+    if ($('rc-sub')) {
+      var t = topic();
+      $('rc-sub').textContent = t ? (t + ' · ورقة تقرأها في دقيقة قبل ما تدخل الفصل') : '';
+    }
+  }
+
+  /* ---------- التذكير الليلي ---------- */
+  var NKEY = 'tools.daftar.night.v1', NSHOWN = 'tools.daftar.nightshown.v1';
+  function nLoad() { try { return JSON.parse(localStorage.getItem(NKEY) || '{}') || {}; } catch (e) { return {}; } }
+  function nStore(o) { try { localStorage.setItem(NKEY, JSON.stringify(o)); } catch (e) {} }
+  function nMsg(t) {
+    var el = $('n-msg');
+    if (!el) return;
+    el.textContent = t || '';
+    clearTimeout(el._t);
+    if (t) el._t = setTimeout(function () { el.textContent = ''; }, 6000);
+  }
+  function nextLesson(gId, sId) {
+    var g = gradeById(gId), s = subjectById(g, sId);
+    var list = lessonsOf(g, s);
+    var tm = new Date(); tm.setHours(0, 0, 0, 0); tm.setDate(tm.getDate() + 1);
+    var inWeek = null, next = null;
+    list.forEach(function (l) {
+      var w = parseWeek(l.d);
+      if (!w) return;
+      var e = new Date(w.e.getTime()); e.setHours(23, 59, 59, 999);
+      if (w.s <= tm && tm <= e) inWeek = l;
+      else if (!next && w.s > tm) next = l;
+    });
+    return { l: inWeek || next, tomorrow: !!inWeek, g: g, s: s, list: list };
+  }
+  function hideBar() { var b = $('nightbar'); if (b) b.hidden = true; }
+  function checkNight(force) {
+    var o = nLoad();
+    var bar = $('nightbar');
+    if (!bar) return;
+    if (!o.on || !o.time || !o.g || !o.s) { if (!force) hideBar(); else nMsg('التذكير مش متظبط — حدد الميعاد واحفظ.'); return; }
+    var now = new Date();
+    var p = String(o.time).split(':');
+    var due = new Date(); due.setHours(parseInt(p[0], 10) || 21, parseInt(p[1], 10) || 0, 0, 0);
+    var todayKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+    var shown = null;
+    try { shown = localStorage.getItem(NSHOWN); } catch (e) {}
+    if (!force) {
+      if (now < due) { hideBar(); return; }
+      if (shown === todayKey) { hideBar(); return; }
+    }
+    var nx = nextLesson(o.g, o.s);
+    var txt;
+    if (!nx.l) {
+      txt = 'مفيش درس قريب في التوزيعة للمادة دي — راجع التوزيعة.';
+      bar._open = null;
+    } else {
+      txt = (nx.tomorrow ? 'درس بكرة: ' : 'أقرب درس: ') + nx.l.t +
+        (nx.l.d ? ' — ' + nx.l.d : '') + (nx.l.p ? ' — صفحة ' + nx.l.p : '');
+      bar._open = { g: o.g, s: o.s, title: nx.l.t };
+    }
+    $('nb-text').textContent = txt;
+    bar.hidden = false;
+    if (!force) { try { localStorage.setItem(NSHOWN, todayKey); } catch (e) {} }
+  }
+  function openFromBar() {
+    var bar = $('nightbar');
+    if (!bar || !bar._open) { hideBar(); return; }
+    var o = bar._open;
+    $('f-grade').value = o.g;
+    syncSubjects();
+    $('f-subject').value = o.s;
+    syncBranches(); syncLessons();
+    $('f-topic').value = '';
+    var g = gradeById(o.g), s = subjectById(g, o.s), list = lessonsOf(g, s);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].t === o.title) { $('f-lesson').value = String(i); break; }
+    }
+    $('f-lesson').dispatchEvent(new Event('change', { bubbles: true }));
+    $('go').click();
+    hideBar();
+    $('s-sub').scrollIntoView({ block: 'start' });
   }
 
   renderApproaches();

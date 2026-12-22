@@ -133,6 +133,8 @@ table.plan tr.now td{background:#f7f3e6}
 .icard .itag{display:inline-block;background:#eef3f1;color:#0f5c55;border-radius:20px;padding:1px 8px;font-size:.75rem}
 .icard .isrc{font-size:.78rem;color:#5c6b68}
 .icard .isrc a{color:#0f5c55}
+.srcmark{font-size:.72rem;color:#0f5c55;background:#eef3f1;border-radius:20px;padding:1px 6px;white-space:nowrap}
+.srcmark.tool{color:#7a5a1f;background:#f7f3e6}
   @media print{
     html,body{background:#fff}
     .noprint{display:none !important}
@@ -170,6 +172,7 @@ table.plan tr.now td{background:#f7f3e6}
     .envface{break-inside:avoid;page-break-inside:avoid}
     .envslip{break-inside:avoid;page-break-inside:avoid}
     .envsheet .foot{margin-top:3mm}
+    .srcmark{font-size:6.6pt;padding:0 3px}
     body.p-plan #sheet,body.p-plan #ssheet,body.p-plan #gsheet,body.p-plan #hsheet,body.p-plan #esheet,body.p-plan #wsheet,body.p-plan #dsheet{display:none !important}
     body.p-plan #plsheet{display:block}
     table.plan{font-size:8.4pt}
@@ -1310,15 +1313,22 @@ table.plan tr.now td{background:#f7f3e6}
 
     /* ورقة الواجب: تمارين الكتاب لو موجودة، وإلا أسئلة الأداة بمصدرها المكتوب */
     var B = bookExFor();
-    var items, noteEl = $('hs-src');
+    var items = [], noteEl = $('hs-src');
     if (B && B.exercises && B.exercises.length) {
-      items = B.exercises.map(function (e) { return (e.type ? e.type + ': ' : '') + e.text; });
-      if (noteEl) noteEl.textContent = 'الأسئلة دي من كتاب الوزارة — صفحة ' + ar(B.book_page) + '، منقولة بالنص.';
+      B.exercises.forEach(function (e) {
+        items.push({ txt: (e.type ? e.type + ': ' : '') + e.text, book: true });
+      });
+      if (items.length < 8 && t) {
+        studentQs(t).slice(0, 8 - items.length).forEach(function (q) { items.push({ txt: q, book: false }); });
+      }
+      if (noteEl) noteEl.textContent = 'الأسئلة المكتوب جنبها «من الكتاب» منقولة بالنص من كتاب الوزارة — صفحة ' + ar(B.book_page) + '. واللي مكتوب جنبها «من إعداد الأداة» مش من الكتاب.';
     } else {
-      items = hw.concat(t ? studentQs(t) : []);
+      hw.concat(t ? studentQs(t) : []).forEach(function (q) { items.push({ txt: q, book: false }); });
       if (noteEl) noteEl.textContent = 'الكتاب لسه مااتنقلش للدرس ده، فالأسئلة دي من إعداد الأداة مش من الكتاب.';
     }
-    $('hs-body').innerHTML = items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    $('hs-body').innerHTML = items.map(function (o) {
+      return '<li>' + esc(o.txt) + (o.book ? ' <span class="srcmark">من الكتاب</span>' : ' <span class="srcmark tool">من إعداد الأداة</span>') + '</li>';
+    }).join('');
   }
 
   /* ظرف الهدية: أسئلة الأداء الصفي وأجوبتها من نفس بيانات التحضير */

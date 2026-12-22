@@ -1160,6 +1160,14 @@ table.plan tr.now td{background:#f7f3e6}
         ' · مجموع أزمنة الخطوات: ' + ar(mins) + ' دقيقة (' + ar(T2.warm) + ' تهيئة + ' + ar(T2.intro) + ' تمهيد + ' + ar(T2.show) + ' عرض + ' + ar(T2.apply) + ' تطبيق + ' + ar(T2.ev) + ' تقويم)';
     }
     state.fields = t ? buildApproach(t, mins, revs(), approach) : {};
+    if (t) {
+      var Bx = bookExFor();
+      if (Bx && Bx.exercises && Bx.exercises.length) {
+        var names = Bx.exercises.slice(0, 3).map(function (e) { return e.type || 'نشاط'; }).join('، ');
+        state.fields.classwork = 'أداء صفي من كتاب الوزارة — صفحة ' + ar(Bx.book_page) + ': ' + names + '.\n' +
+          'والتمارين كاملة في ورقة الواجب المطبوعة.\n' + state.fields.classwork;
+      }
+    }
     buildCards();
     buildPrint();
     buildAlt();

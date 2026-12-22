@@ -1,0 +1,561 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  أول نسخة من الموقع: ٧ ديسمبر ٢٠٢٦.
+  Built by Gamal Ayman. First version: 7 December 2026.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سجل الطلاب — أدوات جمال</title>
+<meta name="description" content="سجل لكل تلميذ: حضوره وغيابه وواجبه وسلوكه ودرجاته، بدوسة واحدة، واطبع تقرير التلميذ على A4. من غير تسجيل، وكل حاجة على جهازك.">
+<link rel="canonical" href="https://gamal215.github.io/tools/sijil.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/sijil.html">
+<meta property="og:title" content="سجل الطلاب — أدوات جمال">
+<meta property="og:description" content="سجل لكل تلميذ: الحضور والغياب والواجب والسلوك والدرجات، وتقرير جاهز للطباعة.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .sj-wrap{max-width:900px}
+  .sj-kinds{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+  .sj-kinds button{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:11px;padding:9px 14px;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+  .sj-kinds button.on{background:var(--acc);color:#fff}
+  @media (prefers-color-scheme:dark){.sj-kinds button.on{color:#0b1414}}
+  .sj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+  .sj-grid button{text-align:right;border:1px solid #cfd8d5;background:#fff;color:#141414;border-radius:10px;padding:10px 12px;font:inherit;font-size:.95rem;cursor:pointer;min-height:46px}
+  .sj-grid button:active{background:#e6eeec}
+  .sj-grid button b{display:block;font-size:.78rem;font-weight:400;color:#5c6b68;margin-top:2px}
+  .sj-toast{margin:10px 0 0;font-size:.92rem;color:var(--acc);min-height:1.3em;font-weight:700}
+  .sj-sum{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .sj-sum span{border:1px solid #cfd8d5;border-radius:999px;padding:6px 12px;font-size:.9rem;background:#fff;color:#141414}
+  .sj-sum span b{color:var(--acc)}
+  .sj-log{list-style:none;margin:0;padding:0}
+  .sj-log li{display:flex;align-items:center;gap:8px;border-bottom:1px solid #e3e8e6;padding:8px 2px;font-size:.92rem;flex-wrap:wrap}
+  .sj-log li .d{color:#5c6b68;font-size:.85rem;min-width:88px}
+  .sj-log li .k{font-weight:700;color:var(--acc)}
+  .sj-log li .n{color:#333;flex:1 1 120px}
+  .sj-log li button{border:1px solid #c9d3d0;background:transparent;color:#666;border-radius:8px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+  .sj-empty{color:#666;font-size:.92rem;margin:8px 0}
+  .sj-hint{color:#5c6b68;font-size:.85rem;margin:4px 0 0}
+  .sj-rep{display:none}
+  @media print{
+    @page{size:A4 portrait;margin:12mm}
+    html,body{background:#fff}
+    header.top,footer,main,.noprint{display:none !important}
+    .sj-rep{display:block;background:#fff;color:#141414;font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif}
+    .sj-rep h2{margin:0;text-align:center;color:#0f5c55;font-size:1.25rem}
+    .sj-rep .sub{text-align:center;color:#555;font-size:.9rem;margin:3px 0 2px}
+    .sj-rep .meta{text-align:center;color:#0f5c55;font-size:.9rem;font-weight:700;margin:0 0 10px}
+    .sj-rep table{width:100%;border-collapse:collapse;margin-top:8px}
+    .sj-rep th,.sj-rep td{border:1px solid #9a9a9a;padding:4px 6px;text-align:right;font-size:.86rem;vertical-align:top}
+    .sj-rep th{background:#eaf1ef;color:#0f5c55}
+    .sj-rep .line{display:flex;justify-content:space-between;margin-top:14px;font-size:.88rem}
+    .sj-rep .line span{border-top:1px solid #7f9a95;padding-top:4px;min-width:170px;text-align:center}
+    .sj-rep .copy{text-align:center;font-size:.7rem;color:#999;margin-top:12px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap sj-wrap noprint">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>سجل الطلاب</h1>
+    <p class="lede">اكتب أسماء الفصل مرة واحدة، وبعدها كل حصة دوس على اسم التلميذ عشان تسجّل حضوره أو غيابه أو واجبه أو سلوكه. وتقدر تفتح سجل أي تلميذ وتطبع تقريره على ورقة A4.</p>
+    <p class="sj-hint">كل حاجة بتتحفظ على جهازك لوحده، من غير تسجيل ومن غير نت بعد أول فتحة. نزّل نسخة احتياطية كل فترة من آخر الصفحة.</p>
+  </section>
+
+  <section class="panel">
+    <h2>١) الفصل والأسماء</h2>
+    <label class="fld"><span>الفصل</span>
+      <select id="s-class"></select>
+    </label>
+    <p class="row">
+      <button class="btn ghost small" id="s-newclass" type="button">فصل جديد</button>
+      <button class="btn ghost small" id="s-delclass" type="button">امسح الفصل ده</button>
+    </p>
+    <label class="fld"><span>أسماء التلاميذ — اسم في كل سطر</span>
+      <textarea id="s-names" rows="6" placeholder="محمد أحمد&#10;فاطمة علي&#10;عبد الرحمن سيد"></textarea>
+    </label>
+    <p class="row"><button class="btn" id="s-save" type="button">احفظ الأسماء</button></p>
+    <p class="sj-hint">لو غيّرت اسم أو شلت تلميذ، السجل القديم بتاعه بيفضل محفوظ ومش بيتمسح.</p>
+  </section>
+
+  <section class="panel">
+    <h2>٢) تسجيل سريع</h2>
+    <label class="fld"><span>التاريخ</span>
+      <input type="date" id="s-date">
+    </label>
+    <div>
+      <p class="sj-hint">نوع التسجيل:</p>
+      <div class="sj-kinds" id="s-kinds"></div>
+    </div>
+    <label class="fld"><span>ملاحظة (اختياري)</span>
+      <input type="text" id="s-note" maxlength="80" placeholder="مثال: محتاج مراجعة في الإملاء">
+    </label>
+    <label class="fld"><span>درجة (لو التسجيل درجة)</span>
+      <input type="number" id="s-score" min="0" max="100" step="0.5" inputmode="decimal" placeholder="من ١٠٠">
+    </label>
+    <p class="sj-hint">دوس على اسم التلميذ عشان يتسجل عليه النوع اللي مختاره.</p>
+    <div class="sj-grid" id="s-grid"></div>
+    <p class="sj-toast" id="s-toast" aria-live="polite"></p>
+  </section>
+
+  <section class="panel">
+    <h2>٣) سجل التلميذ</h2>
+    <label class="fld"><span>اختار التلميذ</span>
+      <select id="s-student"></select>
+    </label>
+    <div class="sj-sum" id="s-sum"></div>
+    <p class="sj-hint">آخر التسجيلات:</p>
+    <ul class="sj-log" id="s-log"></ul>
+    <p class="sj-empty" id="s-none">مفيش تسجيلات للتلميذ ده لسه.</p>
+    <p class="row"><button class="btn" id="s-print" type="button">اطبع تقرير التلميذ</button></p>
+    <p class="sj-hint">التقرير بيطلع على ورقة A4 واحدة فيها الملخص والتسجيلات وتوقيع المعلم وولي الأمر.</p>
+  </section>
+
+  <section class="panel">
+    <h2>٤) نسخة احتياطية</h2>
+    <p class="sj-hint">السجل محفوظ في المتصفح على الجهاز ده بس. لو مسحت بيانات المتصفح أو غيّرت الموبايل، السجل بيضيع. نزّل نسخة من وقت للتاني.</p>
+    <p class="row">
+      <button class="btn small" id="s-export" type="button">نزّل نسخة من السجل</button>
+      <label class="btn ghost small" for="s-import" style="cursor:pointer">رجّع من ملف</label>
+      <input type="file" id="s-import" accept=".json,application/json" hidden>
+    </p>
+    <p class="row"><button class="btn ghost small" id="s-wipe" type="button">امسح كل السجل</button></p>
+    <p class="sj-toast" id="s-btoast" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>أسئلة شائعة</h2>
+    <details><summary>السجل بيتحفظ فين؟</summary><p>جوه المتصفح على جهازك انت بس. مفيش سيرفر ومفيش حساب، ومحدش بيشوفه غيرك. وعلشان كده لو مسحت بيانات المتصفح السجل بيضيع، فنزّل نسخة احتياطية من وقت للتاني.</p></details>
+    <details><summary>ينفع أفتح السجل على موبايل تاني؟</summary><p>ينفع عن طريق النسخة الاحتياطية: نزّل الملف من الجهاز الأول، وافتح الأداة على الجهاز التاني ودوس «رجّع من ملف».</p></details>
+    <details><summary>التقرير بيطلع كام ورقة؟</summary><p>ورقة A4 واحدة: الملخص فوق، وتحتها التسجيلات. لو التسجيلات أكتر من ورقة، التقرير بيكمل على ورقة تانية.</p></details>
+    <details><summary>ينفع أسجل الدرجات هنا بدل كشف الدرجات؟</summary><p>ينفع للدرجات الصغيرة زي النشاط والواجب. أما درجات الامتحانات الرسمية والمجموع، فاستخدم أداة «كشف الدرجات» لأنها بتحسب المجموع والتقدير.</p></details>
+  </section>
+</main>
+
+<div class="sj-rep" id="rep"></div>
+
+<footer class="noprint">
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>أدوات مجانية بالكامل. بدون إعلانات، وبدون تسجيل، وبدون أي بيانات عنك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  var KEY = 'tools.sijil.v1';
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function uid() { return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  var KINDS = [
+    { id: 'hadr',   n: 'حاضر' },
+    { id: 'ghayab', n: 'غائب' },
+    { id: 'ta',     n: 'متأخر' },
+    { id: 'hw',     n: 'واجب ناقص' },
+    { id: 'share',  n: 'مشاركة' },
+    { id: 'beh',    n: 'سلوك' },
+    { id: 'score',  n: 'درجة' }
+  ];
+  function kindName(id) {
+    for (var i = 0; i < KINDS.length; i++) if (KINDS[i].id === id) return KINDS[i].n;
+    return '';
+  }
+
+  var DATA = { classes: [] };
+  var kind = 'hadr';
+  var cur = null;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var j = JSON.parse(raw);
+        if (j && j.classes && j.classes.length) { DATA = j; return; }
+      }
+    } catch (e) {}
+    DATA = { classes: [{ id: uid(), name: 'الصف الثالث الابتدائي', students: [] }] };
+    save();
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(DATA)); } catch (e) {}
+  }
+  function classById(id) {
+    for (var i = 0; i < DATA.classes.length; i++) if (DATA.classes[i].id === id) return DATA.classes[i];
+    return null;
+  }
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1), day = String(d.getDate());
+    return d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (day.length < 2 ? '0' + day : day);
+  }
+  function fmtDate(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return iso || '';
+    return ar(+p[2]) + '/' + ar(+p[1]) + '/' + ar(p[0]);
+  }
+
+  /* ---------- الفصل والأسماء ---------- */
+  function renderClasses() {
+    var sel = $('s-class');
+    var keep = sel.value || (cur && cur.id);
+    sel.innerHTML = '';
+    DATA.classes.forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c.id;
+      o.textContent = c.name + ' (' + ar(c.students.length) + ')';
+      sel.appendChild(o);
+    });
+    if (keep && classById(keep)) sel.value = keep;
+    cur = classById(sel.value) || DATA.classes[0];
+    $('s-names').value = cur.students.map(function (s) { return s.name; }).join('\n');
+    renderGrid();
+    renderStudents();
+  }
+
+  function saveNames() {
+    var lines = $('s-names').value.split(/\r?\n/)
+      .map(function (s) { return s.trim().replace(/\s+/g, ' '); })
+      .filter(function (s) { return s.length > 0; });
+    var byName = {};
+    cur.students.forEach(function (s) { byName[s.name] = s; });
+    var next = [];
+    var seen = {};
+    lines.forEach(function (n) {
+      if (seen[n]) return;
+      seen[n] = 1;
+      if (byName[n]) next.push(byName[n]);
+      else next.push({ id: uid(), name: n, log: [] });
+    });
+    var before = cur.students.length;
+    cur.students = next;
+    save();
+    renderClasses();
+    toast('اتحفظ: ' + ar(next.length) + ' اسم' + (before && next.length !== before ? ' (كان ' + ar(before) + ')' : '') + '.', 's-toast');
+  }
+
+  /* ---------- الأنواع ---------- */
+  function renderKinds() {
+    var box = $('s-kinds');
+    box.innerHTML = '';
+    KINDS.forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = k.n;
+      if (k.id === kind) b.className = 'on';
+      b.addEventListener('click', function () {
+        kind = k.id;
+        renderKinds();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- شبكة الأسماء ---------- */
+  function renderGrid() {
+    var box = $('s-grid');
+    box.innerHTML = '';
+    if (!cur || !cur.students.length) {
+      var p = document.createElement('p');
+      p.className = 'sj-empty';
+      p.textContent = 'اكتب أسماء الفصل فوق واضغط «احفظ الأسماء» الأول.';
+      box.appendChild(p);
+      return;
+    }
+    cur.students.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      var n = s.log.length;
+      var t = document.createElement('span');
+      t.textContent = s.name;
+      b.appendChild(t);
+      var sub = document.createElement('b');
+      sub.textContent = !n ? 'مفيش تسجيل' : (n === 1 ? 'تسجيل واحد' : (n === 2 ? 'تسجيلين' : ar(n) + ' تسجيلات'));
+      b.appendChild(sub);
+      b.addEventListener('click', function () { addEntry(s); });
+      box.appendChild(b);
+    });
+  }
+
+  function addEntry(st) {
+    var iso = $('s-date').value || todayISO();
+    var note = $('s-note').value.trim();
+    var score = null;
+    if (kind === 'score') {
+      var v = parseFloat($('s-score').value);
+      if (!isNaN(v)) score = v;
+    }
+    st.log.push({ d: iso, k: kind, note: note, sc: score });
+    save();
+    var msg = 'اتسجل: ' + st.name + ' — ' + kindName(kind) + (score !== null ? ' (' + ar(score) + ')' : '');
+    toast(msg, 's-toast');
+    $('s-note').value = '';
+    renderGrid();
+    renderStudents(st.id);
+    renderLog();
+  }
+
+  /* ---------- سجل التلميذ ---------- */
+  function renderStudents(pick) {
+    var sel = $('s-student');
+    var keep = pick || sel.value;
+    sel.innerHTML = '';
+    if (!cur) return;
+    cur.students.forEach(function (s) {
+      var o = document.createElement('option');
+      o.value = s.id;
+      o.textContent = s.name;
+      sel.appendChild(o);
+    });
+    if (keep) sel.value = keep;
+    renderLog();
+  }
+
+  function studentById(id) {
+    if (!cur) return null;
+    for (var i = 0; i < cur.students.length; i++) if (cur.students[i].id === id) return cur.students[i];
+    return null;
+  }
+
+  function summary(st) {
+    var out = { hadr: 0, ghayab: 0, ta: 0, hw: 0, share: 0, beh: 0, scores: [] };
+    st.log.forEach(function (e) {
+      if (e.k === 'score') { if (e.sc !== null && e.sc !== undefined) out.scores.push(e.sc); }
+      else if (out[e.k] !== undefined) out[e.k]++;
+    });
+    return out;
+  }
+
+  function renderLog() {
+    var st = studentById($('s-student').value);
+    var sum = $('s-sum'), log = $('s-log'), none = $('s-none');
+    sum.innerHTML = ''; log.innerHTML = '';
+    if (!st) { none.hidden = false; none.textContent = 'اكتب أسماء الفصل فوق الأول.'; return; }
+    var s = summary(st);
+    var avg = s.scores.length ? (s.scores.reduce(function (a, b) { return a + b; }, 0) / s.scores.length) : null;
+    [['حضور', s.hadr], ['غياب', s.ghayab], ['تأخر', s.ta], ['واجب ناقص', s.hw], ['مشاركة', s.share], ['سلوك', s.beh]].forEach(function (p) {
+      var sp = document.createElement('span');
+      sp.innerHTML = p[0] + ': <b>' + ar(p[1]) + '</b>';
+      sum.appendChild(sp);
+    });
+    if (avg !== null) {
+      var sp2 = document.createElement('span');
+      sp2.innerHTML = 'متوسط الدرجات: <b>' + ar(Math.round(avg * 10) / 10) + '</b>';
+      sum.appendChild(sp2);
+    }
+    none.hidden = st.log.length > 0;
+    var list = st.log.slice().sort(function (a, b) { return a.d < b.d ? 1 : (a.d > b.d ? -1 : 0); });
+    list.forEach(function (e) {
+      var li = document.createElement('li');
+      var d = document.createElement('span'); d.className = 'd'; d.textContent = fmtDate(e.d);
+      var k = document.createElement('span'); k.className = 'k'; k.textContent = kindName(e.k) + (e.sc !== null && e.sc !== undefined ? ' ' + ar(e.sc) : '');
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = e.note || '';
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'تراجع';
+      b.addEventListener('click', function () {
+        var i = st.log.indexOf(e);
+        if (i > -1) { st.log.splice(i, 1); save(); renderGrid(); renderLog(); toast('اتشال التسجيل.', 's-toast'); }
+      });
+      li.appendChild(d); li.appendChild(k); li.appendChild(n); li.appendChild(b);
+      log.appendChild(li);
+    });
+  }
+
+  function toast(msg, id) {
+    var el = $(id || 's-toast');
+    if (!el) return;
+    el.textContent = msg;
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.textContent = ''; }, 4000);
+  }
+
+  /* ---------- التقرير ---------- */
+  function buildReport() {
+    var rep = $('rep');
+    rep.innerHTML = '';
+    var st = studentById($('s-student').value);
+    if (!st || !cur) {
+      var p0 = document.createElement('p');
+      p0.textContent = 'اختار تلميذ الأول من «سجل التلميذ» وبعدين اطبع.';
+      rep.appendChild(p0);
+      return;
+    }
+    var h = document.createElement('h2');
+    h.textContent = 'تقرير متابعة تلميذ';
+    rep.appendChild(h);
+    var sub = document.createElement('p');
+    sub.className = 'sub';
+    sub.textContent = cur.name;
+    rep.appendChild(sub);
+    var meta = document.createElement('p');
+    meta.className = 'meta';
+    meta.textContent = 'التلميذ: ' + st.name + ' · إعداد: جمال أيمن · ' + fmtDate(todayISO());
+    rep.appendChild(meta);
+
+    var s = summary(st);
+    var avg = s.scores.length ? (s.scores.reduce(function (a, b) { return a + b; }, 0) / s.scores.length) : null;
+    var tbl = document.createElement('table');
+    var thead = document.createElement('thead');
+    var hr = document.createElement('tr');
+    ['حضور', 'غياب', 'تأخر', 'واجب ناقص', 'مشاركة', 'سلوك', 'متوسط الدرجات'].forEach(function (t) {
+      var th = document.createElement('th'); th.textContent = t; hr.appendChild(th);
+    });
+    thead.appendChild(hr); tbl.appendChild(thead);
+    var tb = document.createElement('tbody');
+    var tr = document.createElement('tr');
+    [s.hadr, s.ghayab, s.ta, s.hw, s.share, s.beh, (avg === null ? '—' : ar(Math.round(avg * 10) / 10))].forEach(function (v) {
+      var td = document.createElement('td');
+      td.style.textAlign = 'center';
+      td.textContent = typeof v === 'number' ? ar(v) : v;
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr); tbl.appendChild(tb);
+    rep.appendChild(tbl);
+
+    if (st.log.length) {
+      var t2 = document.createElement('table');
+      var h2 = document.createElement('thead');
+      var r2 = document.createElement('tr');
+      ['التاريخ', 'التسجيل', 'ملاحظة'].forEach(function (t) {
+        var th = document.createElement('th'); th.textContent = t; r2.appendChild(th);
+      });
+      h2.appendChild(r2); t2.appendChild(h2);
+      var b2 = document.createElement('tbody');
+      st.log.slice().sort(function (a, b) { return a.d < b.d ? -1 : (a.d > b.d ? 1 : 0); }).forEach(function (e) {
+        var row = document.createElement('tr');
+        var c1 = document.createElement('td'); c1.textContent = fmtDate(e.d); c1.style.whiteSpace = 'nowrap';
+        var c2 = document.createElement('td'); c2.textContent = kindName(e.k) + (e.sc !== null && e.sc !== undefined ? ' (' + ar(e.sc) + ')' : '');
+        var c3 = document.createElement('td'); c3.textContent = e.note || '';
+        row.appendChild(c1); row.appendChild(c2); row.appendChild(c3);
+        b2.appendChild(row);
+      });
+      t2.appendChild(b2);
+      rep.appendChild(t2);
+    } else {
+      var pe = document.createElement('p');
+      pe.textContent = 'مفيش تسجيلات للتلميذ ده لسه.';
+      rep.appendChild(pe);
+    }
+
+    var line = document.createElement('div');
+    line.className = 'line';
+    var s1 = document.createElement('span'); s1.textContent = 'توقيع المعلم';
+    var s2 = document.createElement('span'); s2.textContent = 'توقيع ولي الأمر';
+    line.appendChild(s1); line.appendChild(s2);
+    rep.appendChild(line);
+
+    var copy = document.createElement('div');
+    copy.className = 'copy';
+    copy.textContent = '© جمال أيمن · أدوات جمال';
+    rep.appendChild(copy);
+  }
+
+  /* ---------- نسخة احتياطية ---------- */
+  function exportJSON() {
+    var blob = new Blob([JSON.stringify(DATA, null, 2)], { type: 'application/json' });
+    var name = 'سجل-الطلاب-' + todayISO() + '.json';
+    if (window.AD && AD.download) AD.download(blob, name);
+    else {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    toast('اتنزّلت النسخة: ' + name, 's-btoast');
+  }
+
+  function importJSON(file) {
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var j = JSON.parse(String(r.result));
+        if (!j || !j.classes || !j.classes.length) throw new Error('bad');
+        DATA = j;
+        save();
+        renderClasses();
+        toast('اترجّع السجل: ' + ar(DATA.classes.length) + ' فصل.', 's-btoast');
+      } catch (e) {
+        toast('الملف ده مش نسخة سجل صالحة.', 's-btoast');
+      }
+    };
+    r.onerror = function () { toast('تعذّر قراءة الملف.', 's-btoast'); };
+    r.readAsText(file);
+  }
+
+  /* ---------- ربط ---------- */
+  $('s-class').addEventListener('change', function () { cur = classById($('s-class').value); renderClasses(); });
+  $('s-save').addEventListener('click', saveNames);
+  $('s-newclass').addEventListener('click', function () {
+    var n = window.prompt('اسم الفصل الجديد:', 'فصل جديد');
+    if (!n) return;
+    var c = { id: uid(), name: String(n).trim().slice(0, 40), students: [] };
+    DATA.classes.push(c);
+    save();
+    cur = c;
+    renderClasses();
+    $('s-class').value = c.id;
+    $('s-names').value = '';
+    toast('اتعمل فصل جديد.', 's-toast');
+  });
+  $('s-delclass').addEventListener('click', function () {
+    if (DATA.classes.length < 2) { toast('لازم يفضل فصل واحد على الأقل.', 's-toast'); return; }
+    if (!window.confirm('هتمسح الفصل «' + cur.name + '» وكل سجله؟ مفيش رجوع بعد كده.')) return;
+    DATA.classes = DATA.classes.filter(function (c) { return c.id !== cur.id; });
+    save();
+    cur = DATA.classes[0];
+    renderClasses();
+    toast('اتمسح الفصل.', 's-toast');
+  });
+  $('s-student').addEventListener('change', renderLog);
+  $('s-print').addEventListener('click', function () {
+    buildReport();
+    window.print();
+  });
+  $('s-export').addEventListener('click', exportJSON);
+  $('s-import').addEventListener('change', function () {
+    if (this.files && this.files[0]) importJSON(this.files[0]);
+    this.value = '';
+  });
+  $('s-wipe').addEventListener('click', function () {
+    if (!window.confirm('هتمسح كل السجل وكل الأسماء من الجهاز ده؟ نزّل نسخة احتياطية الأول لو محتاجها.')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    load();
+    renderClasses();
+    toast('اتمسح كل السجل.', 's-btoast');
+  });
+
+  load();
+  $('s-date').value = todayISO();
+  renderKinds();
+  renderClasses();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>

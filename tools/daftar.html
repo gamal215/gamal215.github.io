@@ -633,7 +633,13 @@ table.plan tr.now td{background:#f7f3e6}
     box.appendChild(h);
     var pg = document.createElement('p');
     pg.className = 'lpg';
-    pg.textContent = 'صفحة ' + ar(B.book_page) + ' — الإجابات اللي مكتوب جنبها «محتاجة مراجعة» جمال يتأكد منها من الكتاب';
+    var pages = [];
+    B.exercises.forEach(function (e) {
+      var m = /\(ص\s*([٠-٩]+)\)/.exec(e.type || '');
+      if (m && pages.indexOf(m[1]) < 0) pages.push(m[1]);
+    });
+    pg.textContent = (pages.length ? 'الصفحات: ' + pages.join('، ') : 'صفحة ' + ar(B.book_page)) +
+      ' — الإجابات اللي مكتوب جنبها «محتاجة مراجعة» جمال يتأكد منها من الكتاب';
     box.appendChild(pg);
     list.forEach(function (e) {
       var p = document.createElement('p');

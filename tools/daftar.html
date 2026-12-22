@@ -90,6 +90,12 @@
 .listen .lpg{font-size:.75rem;color:#7a6a45;margin:0 0 6px}
 .listen p{margin:0 0 6px;font-size:.95rem;line-height:2.05}
 .listen p:last-child{margin:0}
+.ansbox{background:#f4f7fb;border-right:4px solid #2c5f8a;border-radius:8px;padding:8px 10px;margin:8px 0}
+.ansbox h4{margin:0 0 4px;font-size:.95rem;color:#1f4a70}
+.ansbox .lpg{font-size:.75rem;color:#4a6478;margin:0 0 6px}
+.ansbox p{margin:0 0 6px;font-size:.9rem;line-height:1.9}
+.ansbox p b{color:#1f4a70}
+.ansbox p:last-child{margin:0}
 .sheet h3{font-size:.95rem;margin:10px 0 4px;color:#0f5c55}
 .hwlist{font-size:.98rem;line-height:2.1;margin:4px 0 0;padding-inline-start:22px}
 .qbig{font-size:.95rem;line-height:1.9;background:#eef3f1;border-radius:8px;padding:8px 10px;margin:8px 0}
@@ -365,6 +371,7 @@ table.plan tr.now td{background:#f7f3e6}
     <div class="minfo" id="s-minfo"></div>
     <p class="minute" id="s-minute" hidden></p>
     <div class="listen noprint" id="s-listen" hidden></div>
+    <div class="ansbox noprint" id="s-ans" hidden></div>
     <div class="cards" id="s-cards"></div>
     <div class="printonly grid2" id="s-fields"></div>
     <div class="sign">
@@ -613,6 +620,30 @@ table.plan tr.now td{background:#f7f3e6}
       }
     }
     return null;
+  }
+
+  function buildAnswers() {
+    var box = $('s-ans');
+    var B = topic() ? bookExFor() : null;
+    var list = (B && B.exercises) ? B.exercises.filter(function (e) { return e.answer && String(e.answer).trim(); }) : [];
+    if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = '';
+    var h = document.createElement('h4');
+    h.textContent = 'إجابات تمارين الكتاب';
+    box.appendChild(h);
+    var pg = document.createElement('p');
+    pg.className = 'lpg';
+    pg.textContent = 'صفحة ' + ar(B.book_page) + ' — الإجابات اللي مكتوب جنبها «محتاجة مراجعة» جمال يتأكد منها من الكتاب';
+    box.appendChild(pg);
+    list.forEach(function (e) {
+      var p = document.createElement('p');
+      var b = document.createElement('b');
+      b.textContent = (e.type || 'نشاط') + ': ';
+      p.appendChild(b);
+      p.appendChild(document.createTextNode(e.answer));
+      box.appendChild(p);
+    });
+    box.hidden = false;
   }
 
   function buildListen() {
@@ -1239,6 +1270,7 @@ table.plan tr.now td{background:#f7f3e6}
     if (t && state.fields.outcomes) { mt.hidden = false; mt.textContent = minuteText(t); }
     else { mt.hidden = true; mt.textContent = ''; }
     buildListen();
+    buildAnswers();
     if (t) renderCompare();
   }
 

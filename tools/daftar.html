@@ -112,6 +112,17 @@
 .envsheet.faint .ans{color:#e9e9e9}
 .envslip .tot{margin-top:3mm;border-top:0.3mm solid #c8a94e;padding-top:2mm;font-size:9.5pt;color:#0f5c55;text-align:center}
   @media (max-width:560px){ .envface,.envslip{width:100%;min-height:0;padding:16px 14px} .envface .seal{position:static;transform:none;margin:6px auto 8px} .envface .envt,.envface .envl,.envface .envn,.envface .envd{position:static;margin:6px 0} .envface .fold{display:none} .envface .tape{position:static;width:60%;height:10px;margin:0 auto 8px} }
+.wordrow{display:flex;align-items:center;gap:8px;border-bottom:0.3mm dotted #c9d3d0;padding:2mm 0}
+.wordrow .w{font-size:13pt;font-weight:700;color:#0f5c55;min-width:34mm}
+.wordrow .syl{font-size:9pt;color:#4a5a57;min-width:34mm}
+.wordrow .ln{flex:1;border-bottom:0.4mm dotted #8fa39e;height:6mm}
+.dlines{margin-top:2mm}
+.dlines div{height:9mm;border-bottom:0.4mm dotted #8fa39e}
+table.mk2{width:100%;border-collapse:collapse;font-size:8.5pt;margin-top:2mm}
+table.mk2 th,table.mk2 td{border:0.3mm solid #b9c7c3;padding:1.6mm;text-align:right}
+table.mk2 th{background:#eef3f1;color:#0f5c55}
+.dictol{padding-inline-start:20px;font-size:10pt;line-height:2.4}
+.dictol li span{display:inline-block;border-bottom:0.4mm dotted #8fa39e;width:46mm;margin-right:6mm}
   @media print{
     html,body{background:#fff}
     .noprint{display:none !important}
@@ -149,6 +160,15 @@
     .envface{break-inside:avoid;page-break-inside:avoid}
     .envslip{break-inside:avoid;page-break-inside:avoid}
     .envsheet .foot{margin-top:3mm}
+    body.p-weak #sheet,body.p-weak #ssheet,body.p-weak #gsheet,body.p-weak #hsheet,body.p-weak #esheet{display:none !important}
+    body.p-weak #wsheet{display:block}
+    body.p-dict #sheet,body.p-dict #ssheet,body.p-dict #gsheet,body.p-dict #hsheet,body.p-dict #esheet{display:none !important}
+    body.p-dict #dsheet{display:block}
+    body.p-dboth #ssheet,body.p-dboth #gsheet,body.p-dboth #hsheet,body.p-dboth #esheet{display:none !important}
+    body.p-dboth #sheet,body.p-dboth #dsheet{display:block}
+    body.p-dboth #dsheet{page-break-before:always}
+    .wordrow .w{font-size:11pt}
+    .dictol{font-size:9.5pt;line-height:2}
   }
 </style>
 </head>
@@ -233,6 +253,16 @@
       <button class="btn small ghost" data-print="both">الظرف ورا التحضير (ملف واحد)</button>
       <label style="display:inline-flex;align-items:center;gap:6px;font-size:.86rem"><input type="checkbox" id="env-hide"> أجوبة باهتة</label>
     </div>
+    <div class="row" style="margin-top:6px">
+      <button class="btn small" data-print="weak">كراسة الضعاف</button>
+      <button class="btn small" data-print="dict">ورقة الإملاء</button>
+      <button class="btn small ghost" data-print="dboth">الإملاء ورا التحضير</button>
+    </div>
+    <label class="fld" style="margin-top:8px"><span>كلمات الضعاف والإملاء (سطر لكل كلمة — الأداة بتفصل المقاطع وتختار الترتيب)</span>
+      <textarea id="f-words" rows="3" placeholder="الإيمان
+باليوم
+الآخر"></textarea>
+    </label>
     <p class="hint" id="pmsg"></p>
   </section>
 
@@ -365,6 +395,37 @@
         <p class="tot" id="env-total"></p>
       </div>
     </div>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+
+  <section class="sheet alt" id="wsheet">
+    <h2>كراسة الضعاف</h2>
+    <p class="sub" id="ws-sub"></p>
+    <table class="info" id="ws-info"></table>
+    <p class="hint" id="ws-diff" style="margin:4px 0"></p>
+    <h3>١) نقرأ الكلمة بالمقاطع</h3>
+    <div id="ws-read"></div>
+    <h3>٢) نكتب الكلمة</h3>
+    <div class="dlines" id="ws-write"></div>
+    <h3>٣) نوصّل الكلمة بمقاطعها</h3>
+    <table class="mk2" id="ws-match"></table>
+    <h3>٤) ملاحظة المعلم</h3>
+    <table class="mk2" id="ws-note"></table>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+
+  <section class="sheet alt" id="dsheet">
+    <h2>ورقة الإملاء</h2>
+    <p class="sub" id="ds-sub"></p>
+    <table class="info" id="ds-info"></table>
+    <h3>١) الكلمات (من الأسهل للأصعب)</h3>
+    <ol class="dictol" id="ds-words"></ol>
+    <h3>٢) جمل الإملاء</h3>
+    <ol class="dictol" id="ds-sent"></ol>
+    <h3>٣) الأخطاء المتوقعة وسببها</h3>
+    <table class="mk2" id="ds-err"></table>
+    <h3>٤) جدول التصحيح</h3>
+    <table class="mk2" id="ds-mark"></table>
     <div class="foot">© جمال أيمن</div>
   </section>
 </div>
@@ -972,6 +1033,8 @@
     buildPrint();
     buildAlt();
     buildEnv();
+    buildWeak();
+    buildDict();
     var mt = $('s-minute');
     if (t && state.fields.outcomes) { mt.hidden = false; mt.textContent = minuteText(t); }
     else { mt.hidden = true; mt.textContent = ''; }
@@ -1155,6 +1218,105 @@
   $('env-hide').addEventListener('change', function () {
     $('esheet').classList.toggle('faint', $('env-hide').checked);
   });
+
+  /* كلمات الضعاف والإملاء: من العنوان أو من اللي المعلم كتبه */
+  function wordList() {
+    var raw = ($('f-words').value || '').trim();
+    var t = topic();
+    var list = raw ? raw.split('\n').map(function (x) { return x.trim(); }).filter(Boolean)
+                   : (t ? t.split(/\s+/).filter(function (x) { return x.length > 2; }) : []);
+    return list;
+  }
+
+  /* تقطيع تقريبي على حروف المد — بيتظبط لو الكلمة متشكّلة */
+  function syllables(w) {
+    var t = String(w).replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+    var parts = [], cur = '';
+    function isLong(c) { return 'اويىآ'.indexOf(c) > -1; }
+    for (var i = 0; i < t.length; i++) {
+      cur += t[i];
+      var n = t[i + 1];
+      if (isLong(t[i]) && n && !isLong(n) && cur.length >= 2) { parts.push(cur); cur = ''; }
+    }
+    if (cur) parts.push(cur);
+    if (parts.length > 1 && parts[parts.length - 1].length < 2) {
+      parts[parts.length - 2] += parts.pop();
+    }
+    return parts.length ? parts : [t];
+  }
+
+  function buildWeak() {
+    var t = topic(), g = state.grade, s = state.subject;
+    var words = wordList();
+    var date = $('f-date').value.trim();
+    $('ws-sub').textContent = t ? ('الدرس: ' + t) : 'اختار الدرس الأول';
+    $('ws-info').innerHTML = rowsHtml([
+      ['الصف', g ? g.name : '—'], ['المادة', s ? s.name : '—'],
+      ['التاريخ', date || '—'], ['اسم الطالب', '................................']
+    ]);
+    $('ws-diff').textContent = (state.fields.diff ? ('ده تدريب علاجي للفروق الفردية: ' + state.fields.diff) : '')
+      + ' — المقاطع تقريبية، ولو الكلمة متشكّلة في الكتاب اكتبها هنا بالحركات وهيطلع التشكيل زي ما كتبته.';
+
+    var read = '', match = '<tr><th>المقاطع (مبعترة)</th><th>الكلمة</th></tr>';
+    var syls = words.map(function (w) { return syllables(w).join(' - '); });
+    var shuffled = syls.slice().reverse();
+    var rowsN = Math.max(words.length, shuffled.length);
+    for (var ri = 0; ri < rowsN; ri++) {
+      match += '<tr><td>' + (shuffled[ri] ? ('(' + ar(ri + 1) + ') ' + esc(shuffled[ri])) : '') + '</td><td>' +
+               (words[ri] ? ('(' + ar(ri + 1) + ') ' + esc(words[ri])) : '') + '</td></tr>';
+    }
+    words.forEach(function (w, i) {
+      var sy = syls[i];
+      read += '<div class="wordrow"><span class="w">' + esc(w) + '</span><span class="syl">' + esc(sy) + '</span><span class="ln"></span></div>';
+    });
+    if (!words.length) read = '<p class="hint">اكتب كلمات الدرس فوق، أو اختار درس.</p>';
+    $('ws-read').innerHTML = read;
+    $('ws-write').innerHTML = words.map(function () { return '<div></div>'; }).join('').repeat(2);
+    $('ws-match').innerHTML = match;
+    $('ws-note').innerHTML = '<tr><th>التاريخ</th><td></td><th>التوقيع</th><td></td></tr><tr><th>ملاحظة المعلم</th><td colspan="3"></td></tr>';
+  }
+
+  function errFor(w) {
+    var out = [];
+    if (/ة/.test(w)) out.push('التاء المربوطة');
+    if (/[أإآءؤئ]/.test(w)) out.push('الهمزة');
+    if (/ّ/.test(w)) out.push('الشدة');
+    if (/[ًٌٍ]/.test(w)) out.push('التنوين');
+    if (/ى/.test(w)) out.push('الألف المقصورة');
+    if (/[ضظذث]/.test(w)) out.push('حروف متشابهة');
+    if (/[اوي]/.test(w)) out.push('حروف المد');
+    return out;
+  }
+
+  function buildDict() {
+    var t = topic(), g = state.grade, s = state.subject;
+    var words = wordList().slice().sort(function (a, b) { return a.length - b.length; });
+    var date = $('f-date').value.trim();
+    $('ds-sub').textContent = t ? ('الدرس: ' + t) : 'اختار الدرس الأول';
+    $('ds-info').innerHTML = rowsHtml([
+      ['الصف', g ? g.name : '—'], ['المادة', s ? s.name : '—'],
+      ['التاريخ', date || '—'], ['عدد الكلمات', ar(words.length)]
+    ]);
+    $('ds-words').innerHTML = words.map(function (w) {
+      return '<li>' + esc(w) + ' <span></span></li>';
+    }).join('') || '<li>اكتب الكلمات فوق.</li>';
+    var sent = t ? [
+      'نتعلم النهاردة درس «' + t + '».',
+      state.fields.mainq ? String(state.fields.mainq).replace(/؟$/, '.') : 'الدرس ده مهم في حياتنا.',
+      'المعلم بيشرح، والتلميذ بيسمع ويكتب.'
+    ] : [];
+    $('ds-sent').innerHTML = sent.map(function (x) { return '<li>' + esc(x) + ' <span></span></li>'; }).join('');
+    var errs = '<tr><th>الكلمة</th><th>الخطأ المتوقع</th><th>السبب</th></tr>';
+    words.forEach(function (w) {
+      var e = errFor(w);
+      if (!e.length) return;
+      errs += '<tr><td>' + esc(w) + '</td><td>' + esc(e.join(' / ')) + '</td><td>' + esc('موضع ' + e[0] + ' في الكلمة') + '</td></tr>';
+    });
+    $('ds-err').innerHTML = errs;
+    var mk = '<tr><th>اسم الطالب</th><th>الدرجة</th><th>نوع الخطأ</th><th>ملاحظة</th></tr>';
+    for (var i = 0; i < 6; i++) mk += '<tr><td></td><td></td><td></td><td></td></tr>';
+    $('ds-mark').innerHTML = mk;
+  }
 
   function printAs(mode) {
     if (!topic()) { $('pmsg').textContent = 'اختار الدرس الأول، وبعدين اطبع.'; return; }

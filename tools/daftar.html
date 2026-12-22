@@ -1283,8 +1283,8 @@ table.mk2 th{background:#eef3f1;color:#0f5c55}
     if (/ّ/.test(w)) out.push('الشدة');
     if (/[ًٌٍ]/.test(w)) out.push('التنوين');
     if (/ى/.test(w)) out.push('الألف المقصورة');
+    if (/^ال/.test(w)) out.push('أل التعريف');
     if (/[ضظذث]/.test(w)) out.push('حروف متشابهة');
-    if (/[اوي]/.test(w)) out.push('حروف المد');
     return out;
   }
 
@@ -1310,7 +1310,7 @@ table.mk2 th{background:#eef3f1;color:#0f5c55}
     words.forEach(function (w) {
       var e = errFor(w);
       if (!e.length) return;
-      errs += '<tr><td>' + esc(w) + '</td><td>' + esc(e.join(' / ')) + '</td><td>' + esc('موضع ' + e[0] + ' في الكلمة') + '</td></tr>';
+      errs += '<tr><td>' + esc(w) + '</td><td>' + esc(e.join(' / ')) + '</td><td>' + esc('يتأكد المعلم من ' + e.join(' و') + ' في الكلمة') + '</td></tr>';
     });
     $('ds-err').innerHTML = errs;
     var mk = '<tr><th>اسم الطالب</th><th>الدرجة</th><th>نوع الخطأ</th><th>ملاحظة</th></tr>';

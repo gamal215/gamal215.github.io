@@ -123,6 +123,10 @@ table.mk2 th,table.mk2 td{border:0.3mm solid #b9c7c3;padding:1.6mm;text-align:ri
 table.mk2 th{background:#eef3f1;color:#0f5c55}
 .dictol{padding-inline-start:20px;font-size:10pt;line-height:2.4}
 .dictol li span{display:inline-block;border-bottom:0.4mm dotted #8fa39e;width:46mm;margin-right:6mm}
+table.plan{width:100%;border-collapse:collapse;font-size:9pt;margin-top:3mm}
+table.plan th,table.plan td{border:0.3mm solid #b9c7c3;padding:1.6mm;text-align:right}
+table.plan th{background:#eef3f1;color:#0f5c55}
+table.plan tr.now td{background:#f7f3e6}
   @media print{
     html,body{background:#fff}
     .noprint{display:none !important}
@@ -160,6 +164,9 @@ table.mk2 th{background:#eef3f1;color:#0f5c55}
     .envface{break-inside:avoid;page-break-inside:avoid}
     .envslip{break-inside:avoid;page-break-inside:avoid}
     .envsheet .foot{margin-top:3mm}
+    body.p-plan #sheet,body.p-plan #ssheet,body.p-plan #gsheet,body.p-plan #hsheet,body.p-plan #esheet,body.p-plan #wsheet,body.p-plan #dsheet{display:none !important}
+    body.p-plan #plsheet{display:block}
+    table.plan{font-size:8.4pt}
     body.p-weak #sheet,body.p-weak #ssheet,body.p-weak #gsheet,body.p-weak #hsheet,body.p-weak #esheet{display:none !important}
     body.p-weak #wsheet{display:block}
     body.p-dict #sheet,body.p-dict #ssheet,body.p-dict #gsheet,body.p-dict #hsheet,body.p-dict #esheet{display:none !important}
@@ -257,6 +264,7 @@ table.mk2 th{background:#eef3f1;color:#0f5c55}
       <button class="btn small" data-print="weak">كراسة الضعاف</button>
       <button class="btn small" data-print="dict">ورقة الإملاء</button>
       <button class="btn small ghost" data-print="dboth">الإملاء ورا التحضير</button>
+      <button class="btn small ghost" data-print="plan">الخطة الأسبوعية</button>
     </div>
     <label class="fld" style="margin-top:8px"><span>كلمات الضعاف والإملاء (سطر لكل كلمة — الأداة بتفصل المقاطع وتختار الترتيب)</span>
       <textarea id="f-words" rows="3" placeholder="الإيمان
@@ -395,6 +403,14 @@ table.mk2 th{background:#eef3f1;color:#0f5c55}
         <p class="tot" id="env-total"></p>
       </div>
     </div>
+    <div class="foot">© جمال أيمن</div>
+  </section>
+
+  <section class="sheet alt" id="plsheet">
+    <h2>الخطة الأسبوعية</h2>
+    <p class="sub" id="pl-sub"></p>
+    <table class="info" id="pl-info"></table>
+    <table class="plan" id="pl-table"></table>
     <div class="foot">© جمال أيمن</div>
   </section>
 
@@ -1033,6 +1049,7 @@ table.mk2 th{background:#eef3f1;color:#0f5c55}
     buildPrint();
     buildAlt();
     buildEnv();
+    buildPlan();
     buildWeak();
     buildDict();
     var mt = $('s-minute');
@@ -1316,6 +1333,26 @@ table.mk2 th{background:#eef3f1;color:#0f5c55}
     var mk = '<tr><th>اسم الطالب</th><th>الدرجة</th><th>نوع الخطأ</th><th>ملاحظة</th></tr>';
     for (var i = 0; i < 6; i++) mk += '<tr><td></td><td></td><td></td><td></td></tr>';
     $('ds-mark').innerHTML = mk;
+  }
+
+  /* الخطة الأسبوعية: كل دروس المادة من التوزيعة الرسمية، والأسبوع الحالي مظلّل */
+  function buildPlan() {
+    var g = state.grade, s = state.subject, l = chosenLesson();
+    $('pl-sub').textContent = (g ? g.name : '') + (s ? ' — ' + s.name : '');
+    var list = (s && s.lessons) ? s.lessons : [];
+    $('pl-info').innerHTML = rowsHtml([
+      ['عدد الدروس في التوزيعة', ar(list.length)],
+      ['المصدر', s && s.source ? s.source : '—']
+    ]);
+    var curWeek = l && l.week ? l.week : (l && l.d ? l.d : '');
+    var h = '<tr><th>الأسبوع</th><th>التاريخ</th><th>الدرس</th><th>الصفحات</th><th>ملاحظة</th></tr>';
+    list.forEach(function (x) {
+      var isNow = curWeek && ((x.week && x.week === curWeek) || (x.d && x.d === curWeek));
+      h += '<tr' + (isNow ? ' class="now"' : '') + '><td>' + esc(x.week ? ar(x.week) : '—') + '</td><td>' + esc(x.d || '—') +
+           '</td><td>' + esc(x.t) + '</td><td>' + esc(x.p || '—') + '</td><td></td></tr>';
+    });
+    if (!list.length) h += '<tr><td colspan="5">التوزيعة مش محمّلة للمادة دي.</td></tr>';
+    $('pl-table').innerHTML = h;
   }
 
   function printAs(mode) {

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الطرفية أول مرة — كود وأمان</title>
+<meta name="description" content="دورة لينكس وكالي بالعربي، مجانية، من الصفر — مع مختبر آمن وتحديات قانونية.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
+  <nav class="main"><a href="../../index.html">الرئيسية</a><a href="../../learn/index.html">المسار</a><a href="../../challenges/index.html">التحديات</a><a href="../../lab/index.html">المختبر</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></nav>
+</div></header>
+<main class="wrap">
+
+<p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
+<h1>الطرفية أول مرة: المسارات والأوامر الأساسية</h1>
+<p><span class="badge ready">المستوى ٠ · الحلقة ٣</span> <span class="badge">١٢ دقيقة</span></p>
+
+<div class="card" style="text-align:center;color:var(--dim)">
+  مكان الفيديو — بيتحط هنا لما الحلقة تتنشر.
+</div>
+
+<h2>الخلاصة في سطرين</h2>
+<p>الطرفية برنامج اسمه <strong>shell</strong> (في أوبنتو اسمه bash) بيقرا سطر منك، بيدوّر على البرنامج
+اللي اسمه في السطر، بينفّذه، وبيوّرلك النتيجة. مفيش زرار مخفي: كل حاجة مكتوبة قدامك.</p>
+
+<h2>تشريح الأمر</h2>
+<pre><code>ls  -la  /etc
+│    │    └── الهدف: على إيه بالظبط
+│    └─────── الاختيارات: بتغيّر شكل النتيجة
+└──────────── اسم البرنامج</code></pre>
+
+<h2>المسارات اللي هتحتاجها</h2>
+<table>
+  <tr><th>المسار</th><th>إيه فيه</th></tr>
+  <tr><td><code>/</code></td><td>الجذر — كل حاجة تحته</td></tr>
+  <tr><td><code>/home</code></td><td>بيوت المستخدمين، وبيتك انت غالبًا <code>/home/اسمك</code></td></tr>
+  <tr><td><code>/etc</code></td><td>إعدادات النظام</td></tr>
+  <tr><td><code>/var</code></td><td>المتغيّرات واللوجات</td></tr>
+  <tr><td><code>/usr</code></td><td>البرامج</td></tr>
+  <tr><td><code>~</code></td><td>بيتك انت — اختصار</td></tr>
+  <tr><td><code>.</code></td><td>هنا</td></tr>
+  <tr><td><code>..</code></td><td>المجلد اللي فوق</td></tr>
+</table>
+<p>المسار <strong>المطلق</strong> بيبدأ من الجذر، والـ<strong>نسبي</strong> بيبدأ من مكانك انت.</p>
+
+<h2>تنقّل وشوف</h2>
+<pre><code>pwd        # انت فين دلوقتي
+ls         # إيه في المجلد
+ls -l      # تفاصيل: صلاحيات، مالك، حجم، تاريخ
+ls -a      # كمان الملفات المخفية
+cd /etc    # انقل لمجلد
+cd         # ارجع لبيتك
+cd -       # ارجع للمجلد اللي كنت فيه قبله
+cd ..      # اطلع مجلد لفوق</code></pre>
+
+<h2>ملفات ومجلدات</h2>
+<pre><code>mkdir تدريب           # مجلد جديد
+mkdir -p تدريب/جوه    # السلسلة كلها مرة واحدة
+touch ملف.txt         # ملف فاضي
+cat ملف.txt           # اعرض اللي جواه
+less ملف.txt          # اقراه لو طويل (q للخروج)
+cp ملف.txt نسخة.txt   # انسخ
+mv ملف.txt اسم-تاني   # انقل أو غيّر الاسم
+rm ملف.txt            # امسح</code></pre>
+<div class="rule warn">
+  <strong>التحذير الوحيد في الحلقة:</strong> <code>rm</code> مش بيودّي حاجة لسلة محذوفات.
+  الملف اللي بتمسحه بأمر بيمشي خلاص. قبل أي <code>rm</code> اكتب <code>ls</code> على نفس المسار
+  واتأكد انت بتمسح إيه — والتمرين كله على الجهاز الوهمي، مش على نظامك الأصلي.
+</div>
+
+<h2>اسأل النظام بنفسك</h2>
+<pre><code>man ls        # الدليل الكامل (q للخروج، / للبحث)
+ls --help     # ملخص سريع
+apropos نسخ    # دوّر على أمر بالكلمة</code></pre>
+<p>و<code>Tab</code> بيكمّل الأسماء لوحده، وسهم لفوق بيرجّعك لأوامرك السابقة،
+و<code>history</code> بيعرضها كلها، و<code>Ctrl+C</code> بيوقف الأمر الشغّال،
+و<code>Ctrl+L</code> بينضّف الشاشة من غير ما يمسح حاجة.</p>
+
+<h2>التمرين</h2>
+<div class="card">
+  <ol style="margin:0">
+    <li>اعمل مجلد باسم <code>تدريب</code> وجواه مجلد تاني وملف فاضي.</li>
+    <li>اكتب <code>pwd</code> وانت جوه، وبعدين <code>cd ..</code> واكتبه تاني — إيه اللي اتغيّر؟</li>
+    <li>اكتب <code>ls -la</code> وشوف صلاحيات الملف اللي عملته.</li>
+    <li>جرّب <code>man ls</code>، واطلع منه بـ<code>q</code>.</li>
+  </ol>
+</div>
+
+<h2>الحلقة الجاية</h2>
+<p>المستخدمون والصلاحيات وsudo — ليه sudo مش باب خلفي، ومعنى إن ملف يكون executable.</p>
+
+</main>
+<footer class="site">
+  © جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. مفيش أي هدف غير مختبرك.
+</footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

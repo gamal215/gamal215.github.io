@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المستخدمون والصلاحيات وsudo — كود وأمان</title>
+<meta name="description" content="دورة لينكس وكالي بالعربي، مجانية، من الصفر — مع مختبر آمن وتحديات قانونية.">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round"><path d="M8 7 4 12l4 5"/><path d="M16 7l4 5-4 5"/><path d="M13.5 5 10.5 19"/></svg><span>كود وأمان</span></a>
+  <nav class="main"><a href="../../index.html">الرئيسية</a><a href="../../learn/index.html">المسار</a><a href="../../challenges/index.html">التحديات</a><a href="../../lab/index.html">المختبر</a><a href="../../community/index.html">المنتدى</a><a href="../../about/index.html">عن</a></nav>
+</div></header>
+<main class="wrap">
+
+<p style="margin-top:20px"><a href="../../learn/index.html">→ المسار</a></p>
+<h1>المستخدمون والصلاحيات وsudo</h1>
+<p><span class="badge ready">المستوى ٠ · الحلقة ٤</span> <span class="badge">١٢ دقيقة</span></p>
+
+<div class="card" style="text-align:center;color:var(--dim)">
+  مكان الفيديو — بيتحط هنا لما الحلقة تتنشر.
+</div>
+
+<h2>الخلاصة في سطرين</h2>
+<p>كل ملف في لينكس مكتوب عليه مين يقراه ومين يكتبه ومين ينفّذه، ومين مالكه. و<strong>sudo</strong>
+مش بيديك root — بينفّذ الأمر اللي بعده بصلاحية root وخلاص، وبيسجّل إنه اتنفّذ.</p>
+
+<h2>مين انت على الجهاز</h2>
+<pre><code>whoami   # اسمك
+id       # رقمك ومجموعاتك
+groups   # المجموعات بس</code></pre>
+<p><code>root</code> هو المستخدم رقم <code>0</code>. المستخدم اللي بتسطب بيه أوبنتو عادةً بيلاقي نفسه
+في مجموعة اسمها <code>sudo</code> — ودي بتسمحله يستخدم الأمر <code>sudo</code>، مش بتديه صلاحيات root على طول.</p>
+
+<h2>تقرا الصلاحيات</h2>
+<pre><code>-rw-r--r-- 1 gamal gamal 512 Dec 23 09:00 notes.txt
+│└┬┘└┬┘└┬┘   │     │
+│ │  │  │    │     └── المجموعة المالكة
+│ │  │  │    └──────── المالك
+│ │  │  └───────────── الباقي: قراءة بس
+│ │  └──────────────── المجموعة: قراءة بس
+│ └─────────────────── المالك: قراءة وكتابة
+└───────────────────── النوع: - ملف عادي، d مجلد</code></pre>
+
+<h2>الأرقام</h2>
+<table>
+  <tr><th>الحرف</th><th>معناه</th><th>رقمه</th></tr>
+  <tr><td><code>r</code></td><td>قراءة</td><td>٤</td></tr>
+  <tr><td><code>w</code></td><td>كتابة</td><td>٢</td></tr>
+  <tr><td><code>x</code></td><td>تنفيذ</td><td>١</td></tr>
+  <tr><td><code>-</code></td><td>ممنوع</td><td>٠</td></tr>
+</table>
+<p>بتجمع كل تلاتة لوحدها: <code>rw-</code> = ٦ · <code>r--</code> = ٤ · <code>r-x</code> = ٥.</p>
+
+<h2>تغيّرها</h2>
+<pre><code>chmod 644 ملف.txt    # المالك يقرا ويكتب، الباقي يقرا
+chmod 600 ملف.txt    # المالك بس — لملف فيه بيانات خاصة
+chmod 755 مجلد       # مجلد بيتفتح ويتنفّذ، والباقي يقرا
+chmod +x سكربت.sh    # خلّيه يتنفّذ
+chmod u+w ملف.txt    # رمزي: زوّد الكتابة للمالك
+chown gamal ملف.txt  # غيّر المالك (محتاج sudo)
+chgrp gamal ملف.txt  # غيّر المجموعة</code></pre>
+<div class="rule">
+  <strong>الملكية مش أقل من الصلاحية:</strong> ملف ملكك وعليه <code>777</code> لسه انت اللي تقدر
+  تحذفه وتغيّر صلاحيته، لأن الصلاحية على المجلد هو اللي بيحدد كده.
+</div>
+
+<h2>sudo: يعني إيه بالظبط</h2>
+<ul>
+  <li>بينفّذ <strong>أمر واحد</strong> بصلاحية root، مش بيديك جلسة root.</li>
+  <li>بيسألك <strong>كلمة سرك انت</strong>، مش كلمة سر root.</li>
+  <li>بيسجّل الأمر: مين نفّذه وامتى.</li>
+  <li>بيفضل «فاكرك» لربع ساعة تقريبًا، فمش بيسألك كل أمر.</li>
+  <li><code>sudo -l</code> بيوريك انت مسموحلك تنفّذ إيه بالظبط.</li>
+  <li><code>sudo -i</code> بتفتحلك جلسة root — سيبها أول ما تخلص.</li>
+</ul>
+<div class="rule ok">
+  في أوبنتو حساب root <strong>مقفول افتراضيًا</strong> ومفيش له كلمة سر، فـ<code>su</code> لوحده مش هينفع.
+  ده أأمن: صلاحية للحظة اللي انت محتاجها، مش طول اليوم.
+</div>
+
+<h2>تلات أخطاء شائعة</h2>
+<div class="rule warn">
+  <ol style="margin:0">
+    <li><code>chmod -R 777</code> على مجلد عشان «يشتغل» — بيفتح الملفات للكتابة لأي حد. استخدم صلاحية محددة.</li>
+    <li><code>sudo</code> قبل كل أمر — بيكسر ملكية الملفات وبيفتح باب أكبر من الحاجة.</li>
+    <li>تشغيل سكربت من النت بـ<code>sudo</code> من غير ما تقرا منه سطر. اقراه الأول، دايمًا.</li>
+  </ol>
+</div>
+<p>وملف <code>sudoers</code> بيتعدّل بأمر <code>visudo</code> بس، لأنه بيتحقق من الصيغة قبل الحفظ.</p>
+
+<h2>التمرين</h2>
+<div class="card">
+  <ol style="margin:0">
+    <li>اعمل ملف، واكتب <code>ls -l</code> عليه، واحسب الصلاحية بنفسك قبل ما تقراها.</li>
+    <li>غيّرها لـ<code>600</code> وشوف الفرق في <code>ls -l</code>.</li>
+    <li>اكتب <code>sudo -l</code> — انت مسموحلك بإيه؟</li>
+  </ol>
+</div>
+
+<h2>المصادر</h2>
+<ul>
+  <li><a href="https://man7.org/linux/man-pages/man1/chmod.1.html">chmod — الدليل الرسمي</a></li>
+  <li><a href="https://man7.org/linux/man-pages/man8/sudo.8.html">sudo — الدليل الرسمي</a></li>
+  <li><a href="https://man7.org/linux/man-pages/man5/sudoers.5.html">sudoers — الدليل الرسمي</a></li>
+  <li><a href="https://documentation.ubuntu.com/server/how-to/security/">أوبنتو — وثائق الأمان</a></li>
+</ul>
+
+<h2>الحلقة الجاية</h2>
+<p>إدارة الحزم والتحديث — تثبيت وتحديث من الطرفية بأمان.</p>
+
+</main>
+<footer class="site">
+  © جمال أيمن ٢٠٢٦ — كل المحتوى تعليمي ودفاعي. مفيش أي هدف غير مختبرك.
+</footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

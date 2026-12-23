@@ -272,7 +272,7 @@
 
       requestAnimationFrame(function () {
         measure();
-        prevPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     };
     img.onerror = function () {

@@ -1,0 +1,412 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  بنك الأسئلة: أسئلة على مستويات (سهل / متوسط / صعب) وورقة أسئلة للطباعة.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بنك الأسئلة — أدوات جمال</title>
+<meta name="description" content="اجمع أسئلة دروسك في بنك واحد على ثلاث مستويات (سهل ومتوسط وصعب)، واطبع ورقة أسئلة A4 للطالب مع مفتاح إجابة. مجاني، وكل حاجة على جهازك.">
+<link rel="canonical" href="https://gamal215.github.io/tools/qbank.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/qbank.html">
+<meta property="og:title" content="بنك الأسئلة — أدوات جمال">
+<meta property="og:description" content="أسئلة دروسك في بنك واحد على ثلاث مستويات، وورقة أسئلة A4 مع مفتاح إجابة.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .qb-wrap{max-width:820px}
+  .qb-lvl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+  .qb-chip{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:5px 12px;font-size:.86rem;cursor:pointer;font-family:inherit;color:inherit}
+  .qb-chip[aria-pressed="true"]{background:#0f5c55;color:#fff;border-color:#0f5c55}
+  .qb-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+  .qb-list li{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg)}
+  .qb-list .q{font-weight:600;display:block;margin-bottom:2px;overflow-wrap:anywhere}
+  .qb-list .a{color:var(--mut);font-size:.86rem;display:block;overflow-wrap:anywhere}
+  .qb-list .meta{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;font-size:.8rem;color:var(--mut)}
+  .qb-tag{border:1px solid var(--line);border-radius:14px;padding:1px 8px;font-size:.76rem}
+  .qb-tag.l-easy{background:#eaf6ee;border-color:#b7ddc4;color:#1c6b3a}
+  .qb-tag.l-mid{background:#fdf5e2;border-color:#e6cf94;color:#7a5b12}
+  .qb-tag.l-hard{background:#fdeceb;border-color:#e7b3ae;color:#8a2b23}
+  .qb-mini{background:none;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:.78rem;cursor:pointer;font-family:inherit;color:inherit}
+  .qb-mini:hover{border-color:#0f5c55;color:#0f5c55}
+  .qb-empty{color:var(--mut);font-size:.9rem;margin:12px 0 0}
+  .qb-warn{background:#fff4e5;border:1px solid #e0a33e;border-radius:8px;padding:8px 12px;margin:10px 0 0;font-size:.9rem;color:#7a4a00}
+  .qb-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+  .qb-nums label{display:block;font-size:.86rem;color:var(--mut)}
+  .qb-nums input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:1rem;background:var(--bg);color:inherit}
+  .qb-paper{display:none}
+  @media print{
+    @page{size:A4 portrait;margin:14mm}
+    html,body{background:#fff}
+    header.top,footer,main,.noprint{display:none !important}
+    .qb-paper{display:block;background:#fff;color:#111;font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif}
+    .qb-paper h2{margin:0;text-align:center;color:#0f5c55;font-size:1.3rem}
+    .qb-paper .sub{text-align:center;color:#555;font-size:.9rem;margin:3px 0 0}
+    .qb-paper .top-line{display:flex;justify-content:space-between;font-size:.9rem;border-bottom:1px solid #999;padding-bottom:5px;margin:10px 0 12px}
+    .qb-paper ol{padding-inline-start:8mm;margin:0}
+    .qb-paper li{margin-bottom:9px;font-size:1rem;line-height:1.7}
+    .qb-paper li .pts{color:#666;font-size:.8rem}
+    .qb-paper .key{margin-top:14px;border-top:1px dashed #999;padding-top:8px;font-size:.9rem}
+    .qb-paper .key b{color:#0f5c55}
+    .qb-paper .copy{text-align:center;font-size:.7rem;color:#999;margin-top:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap qb-wrap noprint">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>بنك الأسئلة</h1>
+    <p class="lede">اجمع أسئلة دروسك مرة واحدة، وحدّد لكل سؤال مستواه: سهل أو متوسط أو صعب. وبعدها اختار عدد الأسئلة من كل مستوى، واطبع ورقة A4 للطالب ومعاها مفتاح إجابة.</p>
+    <p class="hint">كل حاجة بتتحفظ في المتصفح على الجهاز ده لوحده: مفيش سيرفر ومفيش حساب. نزّل نسخة احتياطية من آخر الصفحة كل فترة.</p>
+  </section>
+
+  <section class="panel">
+    <h2>١) ضيف سؤال</h2>
+    <label class="fld"><span>الدرس أو الموضوع (اختياري)</span>
+      <input type="text" id="q-topic" maxlength="60" placeholder="مثال: درس الصداقة">
+    </label>
+    <label class="fld"><span>السؤال</span>
+      <textarea id="q-text" rows="3" placeholder="مثال: ما معنى كلمة «سُطِحَتْ» في سورة الغاشية؟"></textarea>
+    </label>
+    <label class="fld"><span>الإجابة</span>
+      <input type="text" id="q-ans" maxlength="200" placeholder="مثال: بُسِطَتْ ومُهِّدَتْ">
+    </label>
+    <div>
+      <p class="hint" style="margin:10px 0 0">المستوى:</p>
+      <div class="qb-lvl" id="q-lvl" role="group" aria-label="مستوى السؤال">
+        <button class="qb-chip" type="button" data-lvl="easy" aria-pressed="true">سهل</button>
+        <button class="qb-chip" type="button" data-lvl="mid" aria-pressed="false">متوسط</button>
+        <button class="qb-chip" type="button" data-lvl="hard" aria-pressed="false">صعب</button>
+      </div>
+    </div>
+    <p class="row"><button class="btn" id="q-add" type="button">ضيف السؤال</button>
+      <button class="btn ghost small" id="q-cancel" type="button" hidden>إلغاء التعديل</button></p>
+    <p class="msg" id="q-msg" aria-live="polite" hidden></p>
+    <p class="qb-warn" id="q-warn" hidden></p>
+  </section>
+
+  <section class="panel">
+    <h2>٢) البنك</h2>
+    <div class="qb-lvl" id="q-filter" role="group" aria-label="فلتر المستوى">
+      <button class="qb-chip" type="button" data-f="all" aria-pressed="true">الكل</button>
+      <button class="qb-chip" type="button" data-f="easy" aria-pressed="false">سهل</button>
+      <button class="qb-chip" type="button" data-f="mid" aria-pressed="false">متوسط</button>
+      <button class="qb-chip" type="button" data-f="hard" aria-pressed="false">صعب</button>
+    </div>
+    <p class="hint" id="q-count" style="margin:8px 0 0"></p>
+    <ul class="qb-list" id="q-list"></ul>
+    <p class="qb-empty" id="q-empty">البنك فاضي لسه. ابدأ بضيف أول سؤال من فوق.</p>
+  </section>
+
+  <section class="panel">
+    <h2>٣) ورقة أسئلة للطباعة</h2>
+    <p class="hint">اختار عدد الأسئلة من كل مستوى. لو المستوى مافيهوش أسئلة كفاية، الورقة بتاخد اللي موجود.</p>
+    <div class="qb-nums">
+      <label>سهل <input type="number" id="n-easy" min="0" max="50" value="3" inputmode="numeric"></label>
+      <label>متوسط <input type="number" id="n-mid" min="0" max="50" value="3" inputmode="numeric"></label>
+      <label>صعب <input type="number" id="n-hard" min="0" max="50" value="2" inputmode="numeric"></label>
+    </div>
+    <label class="fld"><span>عنوان الورقة (اختياري)</span>
+      <input type="text" id="p-title" maxlength="70" placeholder="مثال: مراجعة الوحدة الثالثة">
+    </label>
+    <p class="row"><button class="btn" id="p-print" type="button">اطبع ورقة الأسئلة</button></p>
+    <p class="hint">الورقة بتطلع A4: الأسئلة للطالب في الأول، ومفتاح الإجابة في آخر الورقة. لو مش عايز المفتاح، اطبع أول صفحة بس.</p>
+  </section>
+
+  <section class="panel">
+    <h2>٤) نسخة احتياطية</h2>
+    <p class="hint">البنك محفوظ في المتصفح على الجهاز ده بس. لو مسحت بيانات المتصفح أو غيّرت الموبايل، البنك بيضيع. وملف النسخة ملف نصّي عادي فيه كل الأسئلة والإجابات.</p>
+    <p class="row">
+      <button class="btn small" id="b-export" type="button">نزّل نسخة من البنك</button>
+      <label class="btn ghost small" for="b-import" style="cursor:pointer">رجّع من ملف</label>
+      <input type="file" id="b-import" accept=".json,application/json" hidden>
+    </p>
+    <p class="row"><button class="btn ghost small" id="b-wipe" type="button">امسح البنك كله</button></p>
+    <p class="msg" id="b-msg" aria-live="polite" hidden></p>
+  </section>
+
+  <section>
+    <h2>أسئلة شائعة</h2>
+    <details><summary>الأسئلة بتتحفظ فين؟</summary><p>في المتصفح على الجهاز ده، في مساحة الموقع (gamal215.github.io). مفيش سيرفر ومفيش حساب، بس أي حد يستخدم الجهاز ده أو يفتح ملف النسخة الاحتياطية يقدر يقرا الأسئلة. نزّل نسخة من وقت للتاني.</p></details>
+    <details><summary>الأسئلة بتتولد لوحدها؟</summary><p>لأ. انت اللي بتكتب السؤال والإجابة، والأداة بتنظّمهم على مستويات وبتطلع الورقة. لو عايز توليد أسئلة من نص درس، استخدم أداة «مولّد أسئلة اختيار من متعدد».</p></details>
+    <details><summary>إزاي أعدّل سؤال؟</summary><p>دوس «تعديل» جنب السؤال، هيتحمّل في الخانات فوق، عدّل اللي عايزه ودوس «احفظ التعديل».</p></details>
+    <details><summary>ينفع أنقل البنك لموبايل تاني؟</summary><p>ينفع: نزّل النسخة من الجهاز الأول، وافتح الأداة على الجهاز التاني ودوس «رجّع من ملف».</p></details>
+  </section>
+</main>
+
+<div class="qb-paper" id="paper"></div>
+
+<footer class="noprint">
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>أدوات مجانية بالكامل. بدون إعلانات، وبدون تسجيل، وبدون أي بيانات عنك.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  var KEY = 'tools.qbank.v1';
+  var LV = { easy: 'سهل', mid: 'متوسط', hard: 'صعب' };
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function uid() { return 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var DATA = { items: [] };
+  var lvl = 'easy';
+  var filter = 'all';
+  var editing = null;
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(DATA));
+      var w = $('q-warn');
+      if (w) { w.hidden = true; w.textContent = ''; }
+      return true;
+    } catch (e) {
+      var w2 = $('q-warn');
+      if (w2) {
+        w2.hidden = false;
+        w2.textContent = 'المتصفح مش قادر يحفظ البنك (مساحة المتصفح اتملّت أو التخزين متقفول). نزّل نسخة احتياطية دلوقتي من قسم «نسخة احتياطية».';
+      }
+      return false;
+    }
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var j = JSON.parse(raw);
+        if (j && j.items) { DATA = j; return; }
+      }
+    } catch (e) {}
+    DATA = { items: [] };
+    save();
+  }
+
+  function note(el, txt) {
+    if (!txt) { el.hidden = true; el.textContent = ''; return; }
+    el.textContent = txt;
+    el.hidden = false;
+  }
+
+  function counts() {
+    var c = { easy: 0, mid: 0, hard: 0 };
+    DATA.items.forEach(function (it) { if (c[it.lvl] != null) c[it.lvl]++; });
+    return c;
+  }
+
+  function renderList() {
+    var list = $('q-list');
+    var shown = DATA.items.filter(function (it) { return filter === 'all' || it.lvl === filter; });
+    list.innerHTML = '';
+    shown.forEach(function (it) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="q">' + esc(it.q) + '</span>' +
+        (it.a ? '<span class="a">الإجابة: ' + esc(it.a) + '</span>' : '<span class="a">من غير إجابة محفوظة</span>') +
+        '<span class="meta"><span class="qb-tag l-' + esc(it.lvl) + '">' + (LV[it.lvl] || '') + '</span>' +
+        (it.topic ? '<span>' + esc(it.topic) + '</span>' : '') +
+        '<button class="qb-mini" type="button" data-edit="' + esc(it.id) + '">تعديل</button>' +
+        '<button class="qb-mini" type="button" data-del="' + esc(it.id) + '">حذف</button></span>';
+      list.appendChild(li);
+    });
+    $('q-empty').hidden = shown.length > 0;
+    $('q-empty').textContent = DATA.items.length ? 'مفيش أسئلة في المستوى ده.' : 'البنك فاضي لسه. ابدأ بضيف أول سؤال من فوق.';
+    var c = counts();
+    $('q-count').textContent = 'البنك فيه ' + ar(DATA.items.length) + ' سؤال: سهل ' + ar(c.easy) + ' · متوسط ' + ar(c.mid) + ' · صعب ' + ar(c.hard);
+  }
+
+  function setLvl(v) {
+    lvl = v;
+    Array.prototype.forEach.call($('q-lvl').children, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lvl') === v ? 'true' : 'false');
+    });
+  }
+
+  function resetForm() {
+    editing = null;
+    $('q-text').value = '';
+    $('q-ans').value = '';
+    $('q-cancel').hidden = true;
+    $('q-add').textContent = 'ضيف السؤال';
+  }
+
+  $('q-lvl').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-lvl]');
+    if (b) setLvl(b.getAttribute('data-lvl'));
+  });
+
+  $('q-filter').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-f]');
+    if (!b) return;
+    filter = b.getAttribute('data-f');
+    Array.prototype.forEach.call($('q-filter').children, function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-f') === filter ? 'true' : 'false');
+    });
+    renderList();
+  });
+
+  $('q-add').addEventListener('click', function () {
+    var q = $('q-text').value.trim();
+    var a = $('q-ans').value.trim();
+    var t = $('q-topic').value.trim().slice(0, 60);
+    if (!q) { note($('q-msg'), 'اكتب السؤال الأول.'); return; }
+    if (editing) {
+      var it = null;
+      for (var i = 0; i < DATA.items.length; i++) if (DATA.items[i].id === editing) it = DATA.items[i];
+      if (it) { it.q = q; it.a = a; it.lvl = lvl; it.topic = t; }
+      save();
+      note($('q-msg'), 'اتحفظ التعديل.');
+    } else {
+      DATA.items.push({ id: uid(), q: q, a: a, lvl: lvl, topic: t, at: new Date().toISOString().slice(0, 10) });
+      save();
+      note($('q-msg'), 'اتضاف السؤال في مستوى ' + LV[lvl] + '.');
+    }
+    resetForm();
+    renderList();
+  });
+
+  $('q-cancel').addEventListener('click', function () { resetForm(); note($('q-msg'), ''); });
+
+  $('q-list').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var ed = b.getAttribute('data-edit');
+    var dl = b.getAttribute('data-del');
+    if (ed) {
+      var it = null;
+      for (var i = 0; i < DATA.items.length; i++) if (DATA.items[i].id === ed) it = DATA.items[i];
+      if (!it) return;
+      editing = ed;
+      $('q-text').value = it.q;
+      $('q-ans').value = it.a || '';
+      $('q-topic').value = it.topic || '';
+      setLvl(it.lvl);
+      $('q-add').textContent = 'احفظ التعديل';
+      $('q-cancel').hidden = false;
+      $('q-text').scrollIntoView({ block: 'center' });
+      $('q-text').focus();
+      return;
+    }
+    if (dl) {
+      if (!window.confirm('تحذف السؤال ده من البنك؟')) return;
+      DATA.items = DATA.items.filter(function (x) { return x.id !== dl; });
+      save();
+      renderList();
+      note($('q-msg'), 'اتحذف السؤال.');
+    }
+  });
+
+  /* ---------- الورقة ---------- */
+  function pick(l, n) {
+    var pool = DATA.items.filter(function (it) { return it.lvl === l; });
+    /* خلط بسيط عشان الورقة متبقاش بنفس الترتيب كل مرة */
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    return pool.slice(0, Math.max(0, n));
+  }
+
+  function buildPaper() {
+    var e = Math.max(0, parseInt($('n-easy').value, 10) || 0);
+    var m = Math.max(0, parseInt($('n-mid').value, 10) || 0);
+    var h = Math.max(0, parseInt($('n-hard').value, 10) || 0);
+    var picked = pick('easy', e).concat(pick('mid', m), pick('hard', h));
+    if (!picked.length) { note($('q-msg'), 'مفيش أسئلة كفاية في البنك. ضيف أسئلة الأول أو زوّد الأعداد.'); return false; }
+    var title = $('p-title').value.trim() || 'ورقة أسئلة';
+    var today = new Date();
+    var dstr = ar(today.getDate()) + ' / ' + ar(today.getMonth() + 1) + ' / ' + ar(today.getFullYear());
+    var html = '<h2>' + esc(title) + '</h2>' +
+      '<p class="sub">الاسم: ................................ &nbsp;&nbsp; الفصل: ................ &nbsp;&nbsp; التاريخ: ' + dstr + '</p>' +
+      '<div class="top-line"><span>عدد الأسئلة: ' + ar(picked.length) + '</span><span>الدرجة: ......... من .........</span></div><ol>';
+    picked.forEach(function (it) {
+      html += '<li>' + esc(it.q) + ' <span class="pts">(' + LV[it.lvl] + ')</span></li>';
+    });
+    html += '</ol><div class="key"><b>مفتاح الإجابة:</b><ol>';
+    picked.forEach(function (it) {
+      html += '<li>' + (it.a ? esc(it.a) : '—') + '</li>';
+    });
+    html += '</ol></div><p class="copy">أدوات جمال · gamal215.github.io/tools · © جمال أيمن</p>';
+    $('paper').innerHTML = html;
+    note($('q-msg'), '');
+    return true;
+  }
+
+  $('p-print').addEventListener('click', function () {
+    if (buildPaper()) setTimeout(function () { window.print(); }, 60);
+  });
+
+  /* ---------- نسخة احتياطية ---------- */
+  $('b-export').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(DATA, null, 2)], { type: 'application/json' });
+    var name = 'بنك-الأسئلة-' + new Date().toISOString().slice(0, 10) + '.json';
+    if (window.AD && AD.download) AD.download(blob, name);
+    else {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    note($('b-msg'), 'اتنزّلت النسخة: ' + name);
+  });
+
+  $('b-import').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var j = JSON.parse(String(r.result));
+        if (!j || !j.items || !j.items.length) throw new Error('bad');
+        DATA = j;
+        save();
+        renderList();
+        note($('b-msg'), 'اترجّع البنك: ' + ar(DATA.items.length) + ' سؤال.');
+      } catch (err) {
+        note($('b-msg'), 'الملف ده مش نسخة بنك صالحة.');
+      }
+      $('b-import').value = '';
+    };
+    r.onerror = function () { note($('b-msg'), 'تعذّر قراءة الملف.'); };
+    r.readAsText(f);
+  });
+
+  $('b-wipe').addEventListener('click', function () {
+    if (!window.confirm('هتمسح كل أسئلة البنك من الجهاز ده؟ نزّل نسخة احتياطية الأول لو محتاجها.')) return;
+    DATA = { items: [] };
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    save();
+    renderList();
+    note($('b-msg'), 'اتمسح البنك.');
+  });
+
+  load();
+  renderList();
+  note($('q-count'), '');
+})();
+</script>
+</body>
+</html>

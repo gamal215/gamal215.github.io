@@ -284,8 +284,15 @@ table.plan tr.now td{background:#f7f3e6}
     <label class="fld"><span>اسم المعلم</span><input type="text" id="f-teacher" value="جمال أيمن"></label>
   </section>
 
+  <section class="panel noprint" id="track-panel">
+    <h2>٢) متابعة الدروس</h2>
+    <p class="hint" style="margin-top:0">اللي بيعتبر «اتعمل» هو اللي إنت علّمته أو حفظته في الأرشيف أو كتبت عليه ملاحظات — مش التاريخ لوحده، لأن التوزيعة بتتأخر. والدرس اللي أسبوعه خلص ولسه ما اتعملش بيتكتب جنبه «أسبوعه فات» — من غير ما الأداة تقولك إنك متأخر.</p>
+    <p class="hint" id="track-sum"></p>
+    <div class="arclist" id="track-list"></div>
+  </section>
+
   <section class="panel">
-    <h2>٢) المراجعات</h2>
+    <h2>٣) المراجعات</h2>
     <div class="rev">
       <label><input type="checkbox" id="r-hifz" checked><span><b>مراجعة الحفظ</b> — أول سطر في المحتوى، على درس الأسبوع اللي فات.</span></label>
       <label><input type="checkbox" id="r-quick"><span><b>مراجعة سريعة</b> — خمسة أسئلة في أول خمس دقايق.</span></label>
@@ -300,7 +307,7 @@ table.plan tr.now td{background:#f7f3e6}
   </section>
 
   <section class="panel">
-    <h2>٣) أسلوب التحضير</h2>
+    <h2>٤) أسلوب التحضير</h2>
     <p class="hint" style="margin-top:0">نفس الدرس بيتحضّر بأكتر من طريقة. اختار أسلوب، أو دوس «قارن» والأداة تقولك أنهي أنسب وليه.</p>
     <div class="rev" id="approaches"></div>
     <div class="row">
@@ -312,7 +319,7 @@ table.plan tr.now td{background:#f7f3e6}
   </section>
 
   <section class="panel noprint">
-    <h2>٤) اطبع</h2>
+    <h2>٥) اطبع</h2>
     <p class="hint" style="margin-top:0">كل ورقة بتطلع A4 لوحدها: ورقة التحضير للمعلم، وورقة الطالب أبسط وفيها مساحة للكتابة، ونسخة التوجيه فيها الحقول الرسمية والتوقيعات، والواجب في ورقة مستقلة.</p>
     <div class="row">
       <button class="btn small" data-print="prep">ورقة التحضير</button>
@@ -341,7 +348,7 @@ table.plan tr.now td{background:#f7f3e6}
   </section>
 
   <section class="panel noprint" id="timer-panel">
-    <h2>٥) مؤقت الحصة</h2>
+    <h2>٦) مؤقت الحصة</h2>
     <p class="hint" style="margin-top:0">بيشتغل مع خطوات الدرس نفسه: يقولك إنت في أنهي خطوة، وفاضل كام دقيقة فيها، وفاضل كام للحصة كلها. شغال من غير نت.</p>
     <div class="row">
       <button class="btn small" id="tm-start">شغّل مؤقت الحصة</button>
@@ -362,7 +369,7 @@ table.plan tr.now td{background:#f7f3e6}
   </section>
 
   <section class="panel noprint" id="notes-panel">
-    <h2>٦) ملاحظات بعد الحصة</h2>
+    <h2>٧) ملاحظات بعد الحصة</h2>
     <p class="hint" style="margin-top:0">اكتب سطرين بعد ما تخلص الحصة: إيه اللي مشي كويس، وإيه اللي محتاج ترجع له تاني. الأداة بتحفظهم على جهازك، وبترجّعهم لك لما تفتح نفس الدرس تاني.</p>
     <label class="fld"><span>ملاحظاتك على الدرس ده</span>
       <textarea id="nt-text" rows="3" placeholder="مثال: الأنشطة خدت وقت أكتر من المتوقع — المرة الجاية أبدأ بنشاط ٣ قبل ٢."></textarea>
@@ -376,7 +383,7 @@ table.plan tr.now td{background:#f7f3e6}
   </section>
 
   <section class="panel noprint">
-    <h2>٧) الأرشيف وملف Word</h2>
+    <h2>٨) الأرشيف وملف Word</h2>
     <p class="hint" style="margin-top:0">احفظ التحضير في أرشيف على جهازك، وترجع تفتحه أو تعدّله في أي وقت من غير ما تعيد كتابته. وكمان نزّل أي ورقة كملف Word يفتح على الكمبيوتر وتعدّل فيه زي ما تحب.</p>
     <div class="row">
       <button class="btn small" id="arc-save">احفظ التحضير في الأرشيف</button>
@@ -1389,6 +1396,7 @@ table.plan tr.now td{background:#f7f3e6}
     });
     $('s-info').innerHTML = rowsHtml;
     if (typeof ntRender === 'function') ntRender();
+    if (typeof trackRender === 'function') trackRender();
     $('s-minfo').innerHTML = miniHtml;
 
     if (t) {
@@ -1765,6 +1773,99 @@ table.plan tr.now td{background:#f7f3e6}
   $('n-test').addEventListener('click', function () { checkNight(true); if (!$('nightbar').hidden) $('nightbar').scrollIntoView({ block: 'start' }); });
   $('nb-close').addEventListener('click', hideBar);
   $('nb-open').addEventListener('click', openFromBar);
+  /* ---------- متابعة الدروس ---------- */
+  var DONEKEY = 'tools.daftar.done.v1';
+  function doneLoad() {
+    try { return JSON.parse(localStorage.getItem(DONEKEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function doneStore(o) {
+    try { localStorage.setItem(DONEKEY, JSON.stringify(o)); return true; } catch (e) { return false; }
+  }
+  function trackKey() { return ($('f-grade').value || '') + '.' + ($('f-subject').value || ''); }
+  function doneMap() {
+    var k = trackKey(), m = doneLoad()[k] || {}, gName = state.grade ? state.grade.name : '', sName = state.subject ? state.subject.name : '';
+    arcLoad().forEach(function (it) {
+      if (!it || !it.t) return;
+      if (it.g && gName && it.g !== gName) return;
+      if (it.s && sName && it.s !== sName) return;
+      if (!m[it.t]) m[it.t] = 'arch';
+    });
+    var notes = ntLoad();
+    Object.keys(notes).forEach(function (nk) {
+      var parts = nk.split('.');
+      if (parts[0] + '.' + parts[1] !== k) return;
+      var tt = parts.slice(2).join('.');
+      if (tt && !m[tt]) m[tt] = 'notes';
+    });
+    return m;
+  }
+  function trackWeekEnd(d) {
+    if (!d) return null;
+    var m = String(d).match(/[٠-٩0-9]+\/[٠-٩0-9]+\/[٠-٩0-9]+/g);
+    if (!m || !m.length) return null;
+    var parts = toEn(m[m.length - 1]).split('/');
+    var dt = new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10), 23, 59);
+    return isNaN(dt.getTime()) ? null : dt;
+  }
+  function trackToggle(title) {
+    var k = trackKey(), all = doneLoad(), m = all[k] || {};
+    if (m[title]) delete m[title]; else m[title] = 'mark';
+    all[k] = m;
+    if (!doneStore(all)) { $('track-sum').textContent = 'المتصفح مش قادر يحفظ — المساحة ممكن تكون مليانة.'; return; }
+    trackRender();
+  }
+  function trackOpen(idx) {
+    $('f-lesson').value = String(idx);
+    $('f-lesson').dispatchEvent(new Event('change', { bubbles: true }));
+    var el = $('track-panel');
+    if (el) el.scrollIntoView({ block: 'start' });
+  }
+  function trackRender() {
+    var box = $('track-list'), sum = $('track-sum');
+    if (!box) return;
+    var g = gradeById($('f-grade').value), s = subjectById(g, $('f-subject').value);
+    var list = lessonsOf(g, s);
+    box.innerHTML = '';
+    if (!list.length) { if (sum) sum.textContent = 'اختار الصف والمادة الأول عشان تشوف دروس المنهج.'; return; }
+    var marks = doneMap(), doneCount = 0, nextIdx = -1, i;
+    for (i = 0; i < list.length; i++) {
+      if (marks[list[i].t]) doneCount++;
+      else if (nextIdx === -1) nextIdx = i;
+    }
+    if (sum) {
+      var nx = nextIdx > -1 ? list[nextIdx] : null;
+      sum.textContent = 'خلصت ' + ar(doneCount) + ' من ' + ar(list.length) + ' درس في المادة دي.' +
+        (nx ? ' واللي بعده: «' + nx.t + '»' + (nx.d ? ' — ' + nx.d : '') + (nx.p ? ' — صفحة ' + nx.p : '') : ' كل الدروس خلصت.');
+    }
+    list.forEach(function (L, idx) {
+      var done = !!marks[L.t];
+      var it = document.createElement('div');
+      it.className = 'it';
+      var h = document.createElement('h3');
+      h.textContent = L.t;
+      var isExam = /اختبار|امتحان|تقييم/.test(L.t);
+      var wkEnd = trackWeekEnd(L.d);
+      var past = !!(wkEnd && !done && !isExam && wkEnd.getTime() < Date.now());
+      var p = document.createElement('p');
+      p.textContent = (L.d ? L.d : 'الأسبوع مش محدد') + (L.p ? ' · صفحة ' + L.p : '') +
+        (isExam ? ' · ده تقييم مش درس' : (done ? (marks[L.t] === 'arch' ? ' · محفوظ في الأرشيف' : (marks[L.t] === 'notes' ? ' · عليه ملاحظات' : ' · علّمته إنه اتعمل')) : (past ? ' · أسبوعه فات' : ' · لسه')));
+      var row = document.createElement('div');
+      row.className = 'row';
+      var b1 = document.createElement('button');
+      b1.className = 'btn small' + (done ? ' ghost' : '');
+      b1.textContent = done ? 'شيل علامة «اتعمل»' : 'علّمه إنه اتعمل';
+      b1.addEventListener('click', function () { trackToggle(L.t); });
+      if (isExam) b1.style.display = 'none';
+      var b2 = document.createElement('button');
+      b2.className = 'btn small ghost';
+      b2.textContent = 'افتح الدرس';
+      b2.addEventListener('click', function () { trackOpen(idx); });
+      row.appendChild(b1); row.appendChild(b2);
+      it.appendChild(h); it.appendChild(p); it.appendChild(row);
+      box.appendChild(it);
+    });
+  }
+
   /* ---------- ملاحظات بعد الحصة ---------- */
   var NTKEY = 'tools.daftar.notes.v1';
   function ntLoad() {
@@ -2395,6 +2496,7 @@ table.plan tr.now td{background:#f7f3e6}
   renderApproaches();
   syncGrades();
   render();
+  trackRender();
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -1,5 +1,5 @@
 /* أدوات جمال — service worker: يخلي الأداة تفتح أوفلاين بالكامل */
-var CACHE = 'daftar-v10';
+var CACHE = 'daftar-v11';
 var FILES = [
   './daftar.html',
   './sijil.html',

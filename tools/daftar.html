@@ -361,8 +361,22 @@ table.plan tr.now td{background:#f7f3e6}
     <p class="hint" id="tm-msg"></p>
   </section>
 
+  <section class="panel noprint" id="notes-panel">
+    <h2>٦) ملاحظات بعد الحصة</h2>
+    <p class="hint" style="margin-top:0">اكتب سطرين بعد ما تخلص الحصة: إيه اللي مشي كويس، وإيه اللي محتاج ترجع له تاني. الأداة بتحفظهم على جهازك، وبترجّعهم لك لما تفتح نفس الدرس تاني.</p>
+    <label class="fld"><span>ملاحظاتك على الدرس ده</span>
+      <textarea id="nt-text" rows="3" placeholder="مثال: الأنشطة خدت وقت أكتر من المتوقع — المرة الجاية أبدأ بنشاط ٣ قبل ٢."></textarea>
+    </label>
+    <div class="row">
+      <button class="btn small" id="nt-save">احفظ الملاحظات</button>
+      <button class="btn small ghost" id="nt-clear">امسح اللي مكتوب</button>
+    </div>
+    <p class="hint" id="nt-msg"></p>
+    <div class="arclist" id="nt-list"></div>
+  </section>
+
   <section class="panel noprint">
-    <h2>٦) الأرشيف وملف Word</h2>
+    <h2>٧) الأرشيف وملف Word</h2>
     <p class="hint" style="margin-top:0">احفظ التحضير في أرشيف على جهازك، وترجع تفتحه أو تعدّله في أي وقت من غير ما تعيد كتابته. وكمان نزّل أي ورقة كملف Word يفتح على الكمبيوتر وتعدّل فيه زي ما تحب.</p>
     <div class="row">
       <button class="btn small" id="arc-save">احفظ التحضير في الأرشيف</button>
@@ -1374,6 +1388,7 @@ table.plan tr.now td{background:#f7f3e6}
       miniHtml += '<div><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></div>';
     });
     $('s-info').innerHTML = rowsHtml;
+    if (typeof ntRender === 'function') ntRender();
     $('s-minfo').innerHTML = miniHtml;
 
     if (t) {
@@ -1750,6 +1765,72 @@ table.plan tr.now td{background:#f7f3e6}
   $('n-test').addEventListener('click', function () { checkNight(true); if (!$('nightbar').hidden) $('nightbar').scrollIntoView({ block: 'start' }); });
   $('nb-close').addEventListener('click', hideBar);
   $('nb-open').addEventListener('click', openFromBar);
+  /* ---------- ملاحظات بعد الحصة ---------- */
+  var NTKEY = 'tools.daftar.notes.v1';
+  function ntLoad() {
+    try { return JSON.parse(localStorage.getItem(NTKEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function ntStore(o) {
+    try { localStorage.setItem(NTKEY, JSON.stringify(o)); return true; } catch (e) { return false; }
+  }
+  function ntKey() {
+    var t = topic();
+    if (!t) return '';
+    var g = state.grade ? state.grade.id : ($('f-grade').value || '');
+    var sub = state.subject ? state.subject.id : ($('f-subject').value || '');
+    return g + '.' + sub + '.' + t;
+  }
+  function ntMsg(m) { var el = $('nt-msg'); if (el) el.textContent = m || ''; }
+  function ntArDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return ar(d.getDate()) + '/' + ar(d.getMonth() + 1) + '/' + ar(d.getFullYear());
+  }
+  function ntRender() {
+    var box = $('nt-list');
+    if (!box) return;
+    box.innerHTML = '';
+    var k = ntKey();
+    if (!k) { return; }
+    var all = ntLoad(), list = all[k] || [];
+    if (!list.length) return;
+    var head = document.createElement('p');
+    head.className = 'hint';
+    head.style.margin = '4px 0';
+    head.textContent = 'ملاحظاتك السابقة على «' + topic() + '»:';
+    box.appendChild(head);
+    list.slice(0, 6).forEach(function (n) {
+      var d = document.createElement('div');
+      d.className = 'it';
+      var h = document.createElement('p');
+      h.style.margin = '0 0 2px';
+      h.textContent = ntArDate(n.at) + (n.d ? ' · حصة ' + n.d : '');
+      var p = document.createElement('p');
+      p.style.margin = '0';
+      p.style.whiteSpace = 'pre-wrap';
+      p.textContent = n.text;
+      d.appendChild(h);
+      d.appendChild(p);
+      box.appendChild(d);
+    });
+  }
+  function ntSave() {
+    var k = ntKey();
+    if (!k) { ntMsg('اختار الدرس أو اكتب عنوانه الأول، وبعدين احفظ الملاحظات.'); return; }
+    var txt = ($('nt-text').value || '').trim();
+    if (!txt) { ntMsg('مفيش حاجة مكتوبة تحفظها.'); return; }
+    var all = ntLoad();
+    var list = all[k] || [];
+    list.unshift({ at: new Date().toISOString(), d: $('f-date').value.trim(), text: txt });
+    all[k] = list.slice(0, 20);
+    if (!ntStore(all)) { ntMsg('المتصفح مش قادر يحفظ — المساحة ممكن تكون مليانة.'); return; }
+    $('nt-text').value = '';
+    ntRender();
+    ntMsg('اتحفظت ملاحظات الدرس ده.');
+  }
+  $('nt-save').addEventListener('click', ntSave);
+  $('nt-clear').addEventListener('click', function () { $('nt-text').value = ''; ntMsg(''); });
+
   /* ---------- مؤقت الحصة ---------- */
   var TM = { steps: [], i: 0, left: 0, on: false, tick: null };
   function tmMsg(m) { var el = $('tm-msg'); if (el) el.textContent = m || ''; }

@@ -78,7 +78,7 @@
     <a class="back" href="index.html">→ كل الأدوات</a>
     <h1>سجل الطلاب</h1>
     <p class="lede">اكتب أسماء الفصل مرة واحدة، وبعدها كل حصة دوس على اسم التلميذ عشان تسجّل حضوره أو غيابه أو واجبه أو سلوكه. وتقدر تفتح سجل أي تلميذ وتطبع تقريره على ورقة A4.</p>
-    <p class="sj-hint">كل حاجة بتتحفظ على جهازك لوحده، من غير تسجيل ومن غير نت بعد أول فتحة. نزّل نسخة احتياطية كل فترة من آخر الصفحة.</p>
+    <p class="sj-hint">كل حاجة بتتحفظ في المتصفح على الجهاز ده لوحده: مفيش سيرفر ومفيش حساب ومحدش بيستلم بياناتك. بس معناها كمان إن أي حد يستخدم الجهاز ده، أو يفتح ملف النسخة الاحتياطية، يقدر يقرا السجل. نزّل نسخة احتياطية كل فترة من آخر الصفحة.</p>
   </section>
 
   <section class="panel">
@@ -93,7 +93,11 @@
     <label class="fld"><span>أسماء التلاميذ — اسم في كل سطر</span>
       <textarea id="s-names" rows="6" placeholder="محمد أحمد&#10;فاطمة علي&#10;عبد الرحمن سيد"></textarea>
     </label>
-    <p class="row"><button class="btn" id="s-save" type="button">احفظ الأسماء</button></p>
+    <p class="row">
+      <button class="btn" id="s-save" type="button">احفظ الأسماء</button>
+      <button class="btn ghost small" id="s-demo" type="button">املأ أسماء تجريبية</button>
+    </p>
+    <p class="sj-hint">البداية فاضية، والأسماء اللي في المربع دي مثال للتجربة بس. اكتب أسماء فصلك مكانها، أو دوس «املأ أسماء تجريبية» لو عايز تشوف الأداة شغالة قبل ما تدخّل أسماء حقيقية.</p>
     <p class="sj-hint">لو غيّرت اسم أو شلت تلميذ، السجل القديم بتاعه بيفضل محفوظ ومش بيتمسح.</p>
   </section>
 
@@ -132,7 +136,7 @@
 
   <section class="panel">
     <h2>٤) نسخة احتياطية</h2>
-    <p class="sj-hint">السجل محفوظ في المتصفح على الجهاز ده بس. لو مسحت بيانات المتصفح أو غيّرت الموبايل، السجل بيضيع. نزّل نسخة من وقت للتاني.</p>
+    <p class="sj-hint">السجل محفوظ في المتصفح على الجهاز ده بس. لو مسحت بيانات المتصفح أو غيّرت الموبايل، السجل بيضيع. نزّل نسخة من وقت للتاني. وملف النسخة الاحتياطية ملف نصّي عادي فيه كل الأسماء والتسجيلات — أي حد يفتحه يقدر يقراه، فخليه في مكان أمين.</p>
     <p class="row">
       <button class="btn small" id="s-export" type="button">نزّل نسخة من السجل</button>
       <label class="btn ghost small" for="s-import" style="cursor:pointer">رجّع من ملف</label>
@@ -140,11 +144,13 @@
     </p>
     <p class="row"><button class="btn ghost small" id="s-wipe" type="button">امسح كل السجل</button></p>
     <p class="sj-toast" id="s-btoast" aria-live="polite"></p>
+    <p class="sj-warn" id="s-warn" hidden></p>
   </section>
 
   <section>
     <h2>أسئلة شائعة</h2>
-    <details><summary>السجل بيتحفظ فين؟</summary><p>جوه المتصفح على جهازك انت بس. مفيش سيرفر ومفيش حساب، ومحدش بيشوفه غيرك. وعلشان كده لو مسحت بيانات المتصفح السجل بيضيع، فنزّل نسخة احتياطية من وقت للتاني.</p></details>
+    <details><summary>السجل بيتحفظ فين بالظبط؟</summary><p>جوه المتصفح على الجهاز ده، في مساحة المتصفح الخاصة بالموقع (gamal215.github.io). يعني مفيش سيرفر ومفيش حساب ومحدش بيستلم البيانات. بس المتصفح بيحفظها للموقع كله، مش للصفحة دي لوحدها؛ فأي سكربت بيشتغل على أي صفحة تانية من نفس الموقع يقدر تقنيًا يوصلها، وأي حد يستخدم الجهاز ده يقدر يفتحها. علشان كده: استخدمه على جهازك انت، وخلي بالك من مين بيستخدم الموبايل، ونزّل نسخة احتياطية من وقت للتاني.</p></details>
+    <details><summary>ملف النسخة الاحتياطية آمن؟</summary><p>الملف ده نسخة من السجل كله بصيغة JSON، يعني ملف نصّي عادي يقدر أي حد يفتحه ويقرا الأسماء والدرجات والملاحظات. متبعتوش لحد مش محتاجه، ومتسيبهوش في مكان عام (زي واتساب أو درايف مشترك).</p></details>
     <details><summary>ينفع أفتح السجل على موبايل تاني؟</summary><p>ينفع عن طريق النسخة الاحتياطية: نزّل الملف من الجهاز الأول، وافتح الأداة على الجهاز التاني ودوس «رجّع من ملف».</p></details>
     <details><summary>التقرير بيطلع كام ورقة؟</summary><p>ورقة A4 واحدة: الملخص فوق، وتحتها التسجيلات. لو التسجيلات أكتر من ورقة، التقرير بيكمل على ورقة تانية.</p></details>
     <details><summary>ينفع أسجل الدرجات هنا بدل كشف الدرجات؟</summary><p>ينفع للدرجات الصغيرة زي النشاط والواجب. أما درجات الامتحانات الرسمية والمجموع، فاستخدم أداة «كشف الدرجات» لأنها بتحسب المجموع والتقدير.</p></details>
@@ -152,6 +158,10 @@
 </main>
 
 <div class="sj-rep" id="rep"></div>
+
+<style>
+  .sj-warn { background:#fff4e5; border:1px solid #e0a33e; border-radius:8px; padding:8px 12px; margin:10px 0 0; font-size:.9rem; color:#7a4a00; }
+</style>
 
 <footer class="noprint">
   <div class="wrap">
@@ -201,7 +211,19 @@
     save();
   }
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(DATA)); } catch (e) {}
+    try {
+      localStorage.setItem(KEY, JSON.stringify(DATA));
+      var w = $('s-warn');
+      if (w) { w.hidden = true; w.textContent = ''; }
+      return true;
+    } catch (e) {
+      var w2 = $('s-warn');
+      if (w2) {
+        w2.hidden = false;
+        w2.textContent = 'المتصفح مش قادر يحفظ السجل (مساحة المتصفح اتملّت أو التخزين متقفول). نزّل نسخة احتياطية دلوقتي من قسم «نسخة احتياطية»، وبعدها امسح تسجيلات قديمة.';
+      }
+      return false;
+    }
   }
   function classById(id) {
     for (var i = 0; i < DATA.classes.length; i++) if (DATA.classes[i].id === id) return DATA.classes[i];
@@ -507,6 +529,12 @@
   /* ---------- ربط ---------- */
   $('s-class').addEventListener('change', function () { cur = classById($('s-class').value); renderClasses(); });
   $('s-save').addEventListener('click', saveNames);
+  $('s-demo').addEventListener('click', function () {
+    var demo = ['تلميذ ١', 'تلميذة ٢', 'تلميذ ٣', 'تلميذة ٤', 'تلميذ ٥'].join('\n');
+    if ($('s-names').value.trim() && !window.confirm('هيتم استبدال الأسماء اللي في المربع بأسماء تجريبية. تمام؟')) return;
+    $('s-names').value = demo;
+    toast('دي أسماء تجريبية للتجربة بس — دوس «احفظ الأسماء» لو عايز تجرب، وبدّلها بأسماء فصلك بعد كده.', 's-toast');
+  });
   $('s-newclass').addEventListener('click', function () {
     var n = window.prompt('اسم الفصل الجديد:', 'فصل جديد');
     if (!n) return;

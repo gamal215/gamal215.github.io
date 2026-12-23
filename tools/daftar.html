@@ -160,6 +160,18 @@ table.plan tr.now td{background:#f7f3e6}
   .arclist .it h3{margin:0 0 2px;font-size:1rem;color:var(--acc)}
   .arclist .it p{margin:0 0 6px;font-size:.85rem;color:#5c6b68}
   .arclist .it .row{margin:0;gap:6px}
+  .tm{border:1px solid #cfd8d5;border-radius:12px;padding:10px 12px;margin-top:10px;background:#fbfdfc}
+  .tm-now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .tm-now .tm-lab{font-size:.8rem;color:#5c6b68}
+  .tm-now b{font-size:1.15rem;color:var(--acc)}
+  .tm-nums{display:flex;gap:10px;margin:8px 0 6px}
+  .tm-nums > div{flex:1;border:1px solid #e2eae6;border-radius:10px;padding:6px 8px;background:#fff;text-align:center}
+  .tm-nums span{display:block;font-size:.75rem;color:#5c6b68}
+  .tm-nums b{font-size:1.6rem;font-variant-numeric:tabular-nums;color:#123;font-family:"DejaVu Sans",Arial,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .tm-next{font-size:.85rem;color:#3b4a46}
+  .tm-next b{color:var(--acc)}
+  .tm-do{font-size:.85rem;color:#4a5854;margin-top:4px;line-height:1.45}
+  .tm.low .tm-nums b{color:#b3261e}
   .arclist .it button{border:1px solid #c9d3d0;background:transparent;color:#0f5c55;border-radius:8px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
   .arclist .it button.del{color:#8a3a3a;border-color:#dcc9c9}
   @media print{
@@ -328,8 +340,29 @@ table.plan tr.now td{background:#f7f3e6}
     <p class="hint" id="pmsg"></p>
   </section>
 
+  <section class="panel noprint" id="timer-panel">
+    <h2>٥) مؤقت الحصة</h2>
+    <p class="hint" style="margin-top:0">بيشتغل مع خطوات الدرس نفسه: يقولك إنت في أنهي خطوة، وفاضل كام دقيقة فيها، وفاضل كام للحصة كلها. شغال من غير نت.</p>
+    <div class="row">
+      <button class="btn small" id="tm-start">شغّل مؤقت الحصة</button>
+      <button class="btn small ghost" id="tm-next">الخطوة اللي بعدها</button>
+      <button class="btn small ghost" id="tm-reset">من الأول</button>
+    </div>
+    <div class="tm" id="tm-box" hidden>
+      <div class="tm-now"><span class="tm-lab">دلوقتي في</span><b id="tm-step">—</b></div>
+      <div class="tm-nums">
+        <div><span>فاضل في الخطوة</span><b id="tm-left">0:00</b></div>
+        <div><span>فاضل للحصة</span><b id="tm-total">0:00</b></div>
+      </div>
+      <div class="tm-next">بعد كده: <b id="tm-nx">—</b></div>
+      <div class="tm-do" id="tm-do"></div>
+      <div class="row" style="margin-top:8px"><button class="btn small ghost" id="tm-pause">وقف مؤقت</button></div>
+    </div>
+    <p class="hint" id="tm-msg"></p>
+  </section>
+
   <section class="panel noprint">
-    <h2>٥) الأرشيف وملف Word</h2>
+    <h2>٦) الأرشيف وملف Word</h2>
     <p class="hint" style="margin-top:0">احفظ التحضير في أرشيف على جهازك، وترجع تفتحه أو تعدّله في أي وقت من غير ما تعيد كتابته. وكمان نزّل أي ورقة كملف Word يفتح على الكمبيوتر وتعدّل فيه زي ما تحب.</p>
     <div class="row">
       <button class="btn small" id="arc-save">احفظ التحضير في الأرشيف</button>
@@ -1717,6 +1750,76 @@ table.plan tr.now td{background:#f7f3e6}
   $('n-test').addEventListener('click', function () { checkNight(true); if (!$('nightbar').hidden) $('nightbar').scrollIntoView({ block: 'start' }); });
   $('nb-close').addEventListener('click', hideBar);
   $('nb-open').addEventListener('click', openFromBar);
+  /* ---------- مؤقت الحصة ---------- */
+  var TM = { steps: [], i: 0, left: 0, on: false, tick: null };
+  function tmMsg(m) { var el = $('tm-msg'); if (el) el.textContent = m || ''; }
+  function tmFmt(sec) {
+    if (sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s2 = sec % 60;
+    /* أرقام عادية في المؤقت: «٠» في الأرقام العربية نقطة، والساعة بتتلخبط مع النقطتين */
+    return m + ':' + ('0' + s2).slice(-2);
+  }
+  function tmPaint() {
+    if (!TM.steps.length) return;
+    var cur = TM.steps[TM.i] || { n: '—', t: '' };
+    var rest = TM.left, i;
+    for (i = TM.i + 1; i < TM.steps.length; i++) rest += TM.steps[i].m * 60;
+    $('tm-box').hidden = false;
+    $('tm-box').className = 'tm' + (TM.left <= 60 ? ' low' : '');
+    $('tm-step').textContent = cur.n;
+    $('tm-do').textContent = cur.t || '';
+    $('tm-left').textContent = tmFmt(TM.left);
+    $('tm-total').textContent = tmFmt(rest);
+    $('tm-nx').textContent = (TM.steps[TM.i + 1] || {}).n || 'آخر خطوة';
+    $('tm-pause').textContent = TM.on ? 'وقف مؤقت' : 'كمّل';
+  }
+  function tmStart() {
+    if (!topic()) { tmMsg('اختار الدرس أو اكتب عنوانه الأول، وبعدين شغّل المؤقت.'); return; }
+    TM.steps = recipeSteps().map(function (x) { return { n: x[0], m: x[1], t: x[2] }; });
+    if (!TM.steps.length) { tmMsg('مفيش خطوات للدرس ده.'); return; }
+    TM.i = 0; TM.left = TM.steps[0].m * 60; TM.on = true;
+    if (TM.tick) clearInterval(TM.tick);
+    TM.tick = setInterval(tmTick, 1000);
+    tmMsg('المؤقت شغال. الخطوة الأولى: ' + TM.steps[0].n);
+    tmPaint();
+  }
+  function tmTick() {
+    if (!TM.on) return;
+    TM.left--;
+    if (TM.left <= 0) {
+      if (TM.i < TM.steps.length - 1) {
+        TM.i++; TM.left = TM.steps[TM.i].m * 60;
+        tmMsg('خلصت خطوة — دلوقتي: ' + TM.steps[TM.i].n);
+      } else {
+        TM.left = 0; TM.on = false;
+        if (TM.tick) clearInterval(TM.tick);
+        tmMsg('خلصت الحصة كلها. اقفل المؤقت.');
+      }
+    }
+    tmPaint();
+  }
+  function tmNext() {
+    if (!TM.steps.length) { tmMsg('شغّل المؤقت الأول.'); return; }
+    if (TM.i < TM.steps.length - 1) {
+      TM.i++; TM.left = TM.steps[TM.i].m * 60;
+      tmMsg('دلوقتي: ' + TM.steps[TM.i].n);
+    } else { tmMsg('دي آخر خطوة.'); }
+    tmPaint();
+  }
+  function tmReset() {
+    if (TM.tick) clearInterval(TM.tick);
+    TM.steps = []; TM.i = 0; TM.left = 0; TM.on = false;
+    $('tm-box').hidden = true; tmMsg('');
+  }
+  $('tm-start').addEventListener('click', tmStart);
+  $('tm-next').addEventListener('click', tmNext);
+  $('tm-reset').addEventListener('click', tmReset);
+  $('tm-pause').addEventListener('click', function () {
+    if (!TM.steps.length) return;
+    TM.on = !TM.on;
+    tmPaint();
+    tmMsg(TM.on ? 'المؤقت شغال تاني.' : 'المؤقت واقف — دوس «كمّل» لما ترجع.');
+  });
   $('arc-save').addEventListener('click', arcSave);
   $('arc-export').addEventListener('click', arcExportAll);
   $('w-go').addEventListener('click', function () { wordExport($('w-what').value); });
@@ -2061,9 +2164,9 @@ table.plan tr.now td{background:#f7f3e6}
   }
 
   /* ---------- وصفة الدرس ---------- */
-  function recipeHtml() {
-    var t = topic();
-    if (!t) return '<p class="hint">اختار الدرس الأول، والوصفة هتتظبط لوحدها.</p>';
+  /* خطوات الحصة في مكان واحد — بتستخدمها وصفة الدرس ومؤقت الحصة */
+  function recipeSteps() {
+    var t = topic() || '';
     var f = state.fields || {};
     var mins = parseInt(toEn($('f-min').value), 10);
     if (!mins || mins < 20) mins = 50;
@@ -2082,6 +2185,22 @@ table.plan tr.now td{background:#f7f3e6}
     steps.push(['العرض والشرح', T.show, 'اشرح «' + t + '» واقف على السبورة، بمثال من حياة التلاميذ' + (isQuran(t) ? '، واتلُ النص من المصحف.' : '.')]);
     steps.push([r.indexOf('act') > -1 ? 'الأنشطة في مجموعات' : 'التطبيق', T.apply, first('classwork') || 'تدريبات الكتاب في الكراسة.']);
     steps.push(['التقويم الختامي', T.ev, f.eval || 'سؤالين شفهيين: إيه أهم حاجة اتعلمتها؟']);
+    return steps;
+  }
+
+  function recipeHtml() {
+    var t = topic();
+    if (!t) return '<p class="hint">اختار الدرس الأول، والوصفة هتتظبط لوحدها.</p>';
+    var f = state.fields || {};
+    var mins = parseInt(toEn($('f-min').value), 10);
+    if (!mins || mins < 20) mins = 50;
+    var r = revs();
+    var T = splitTime(mins, r);
+    var first = function (k) {
+      var a = String(f[k] || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      return a.length ? a[0] : '';
+    };
+    var steps = recipeSteps();
 
     var must = [];
     if (f.mainq) must.push('السؤال الرئيسي: ' + f.mainq);

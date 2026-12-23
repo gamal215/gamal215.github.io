@@ -905,6 +905,8 @@ table.plan tr.now td{background:#f7f3e6}
   function syncGrades() {
     fillSelect($('f-grade'), grades().map(function (g) { return { id: g.id, name: g.name }; }));
     syncSubjects();
+    /* لو الصفحة اتفتحت بـ ?prep= قبل ما المنهج يوصل، بنعيد تثبيت التحضير بعد بناء القوائم */
+    if (PREP_CUR && PREP_LOCK) applyPrep(PREP_CUR);
   }
 
   function syncSubjects() {
@@ -1798,7 +1800,7 @@ table.plan tr.now td{background:#f7f3e6}
 
   /* ---------- الأرشيف ---------- */
   var ARCKEY = 'tools.daftar.archive.v1';
-  var LOCK = false, PREP_LOCK = false;
+  var LOCK = false, PREP_LOCK = false, PREP_CUR = null;
 
   function arcLoad() {
     try { return JSON.parse(localStorage.getItem(ARCKEY) || '[]') || []; } catch (e) { return []; }
@@ -1993,6 +1995,7 @@ table.plan tr.now td{background:#f7f3e6}
   var PREPS = null, PREPSKEY = 'tools.daftar.preps.v1';
   function applyPrep(p) {
     if (!p) return;
+    PREP_CUR = p;
     $('f-grade').value = p.grade;
     syncSubjects();
     $('f-subject').value = p.subject;

@@ -1,0 +1,345 @@
+<!doctype html>
+<!--
+  أدوات جمال — من عمل جمال أيمن.
+  أداة «افحص قبل ما تشارك» — نسخة أولى: ٢٣ ديسمبر ٢٠٢٦.
+  Built by Gamal Ayman.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>افحص قبل ما تشارك — أدوات جمال</title>
+<meta name="description" content="قبل ما تنشر نص أو ملف، افحصه: أرقام موبايل، إيميلات، رقم قومي، مفاتيح وكلمات سر، ولينكات فيها تتبّع. كل حاجة على جهازك.">
+<link rel="canonical" href="https://gamal215.github.io/tools/preflight.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات جمال">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://gamal215.github.io/tools/preflight.html">
+<meta property="og:title" content="افحص قبل ما تشارك — أدوات جمال">
+<meta property="og:description" content="قبل ما تنشر نص أو ملف، افحصه: أرقام موبايل، إيميلات، رقم قومي، مفاتيح وكلمات سر، ولينكات فيها تتبّع. كل حاجة على جهازك.">
+<meta name="theme-color" content="#0f5c55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23faf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* على الموبايل: عنوان البطاقة في سطر، والتفاصيل تحته، والكلمات الطويلة تتكسر بدل ما تكسر عرض الصفحة */
+#found li { display:block; }
+#found li b { display:block; margin-bottom:2px; }
+#found li span, #found li code { overflow-wrap:anywhere; word-break:break-word; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="index.html">كل الأدوات</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolhead">
+    <a class="back" href="index.html">→ كل الأدوات</a>
+    <h1>افحص قبل ما تشارك</h1>
+    <p class="lede">قبل ما تحط نص في بوست أو ورقة عمل أو ملف تبعته لحد، الصقه هنا. الأداة بتوريك الأرقام والإيميلات والرقم القومي والمفاتيح اللي مالهاش لازمة في النص، وبتشيلهم بنقرة.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop" tabindex="0">
+      <b>اختار ملف أو اسحبه هنا</b>
+      <small>نص أو HTML أو CSV أو JSON أو ترجمة SRT. الملف بيتقرا على جهازك، ومش بيترفع لأي سيرفر.</small>
+      <input type="file" id="inp" accept=".txt,.md,.html,.htm,.csv,.json,.srt,.vtt,.css,.js,text/*" multiple hidden>
+    </label>
+
+    <ul class="files" id="files" hidden></ul>
+
+    <label class="fld"><span>أو الصق النص هنا</span>
+      <textarea id="txt" rows="8" placeholder="الصق النص اللي هتنشره، أو كود الصفحة، أو نص رسالة، وبعدها دوس «افحص»."></textarea>
+    </label>
+
+    <div class="row">
+      <button class="btn" id="go" disabled>افحص النص</button>
+      <button class="btn ghost small" id="clear" hidden>امسح الكل</button>
+    </div>
+    <p class="hint">الأداة بتشتغل على جهازك بالكامل. مفيش أي كلمة من النص بتطلع من المتصفح.</p>
+    <p class="msg" id="msg" hidden></p>
+
+    <div class="result" id="res" hidden>
+      <p><b id="verdict"></b> <span id="verdict2"></span></p>
+      <ul class="files" id="found"></ul>
+      <div class="row">
+        <button class="btn" id="maskcopy">شيل الحاجات دي وانسخ النص</button>
+        <button class="btn ghost small" id="maskdl">نزّل النسخة النضيفة</button>
+      </div>
+      <label class="fld" id="cleanwrap" hidden><span>النص بعد التنضيف</span>
+        <textarea id="clean" rows="7" readonly></textarea>
+      </label>
+    </div>
+  </section>
+
+<section class="about noprint" aria-label="عن الأداة">
+<div class="related">
+  <p class="rh">أدوات ليها علاقة</p>
+  <ul><li><a href="pdf.html">دمج وتقسيم PDF</a></li><li><a href="images.html">ضغط الصور</a></li><li><a href="words.html">عدّ الكلمات</a></li></ul>
+</div>
+
+<h2>إيه اللي الأداة دي بتعمله</h2>
+<p>أي حاجة بتنشرها على النت بتبقى موجودة عند الناس، ومش بترجع. أشهر غلطة في النشر إن حد ينسى في النص رقم موبايل، أو إيميل، أو رقم قومي، أو مفتاح API، أو لينك جوّاه كود تتبّع بيقول مين بعت الرسالة.</p>
+<p>الأداة دي بتقرا النص وتدوّر على الأنواع دي، وتقولك كل نوع اتكرر كام مرة، وبعدين تشيلهم كلهم من نسخة جديدة بنقرة واحدة، وتنسخها أو تنزّلها. الأصل مش بيتغيّر، والنسخة النضيفة بس هي اللي بتطلع.</p>
+
+<h2>بتدوّر على إيه بالظبط</h2>
+<ul>
+<li><b>أرقام موبايل</b> مصرية (٠١٠ / ٠١١ / ٠١٢ / ٠١٥) وأرقام دولية بتبدأ بـ +.</li>
+<li><b>إيميلات</b> بأي صيغة.</li>
+<li><b>الرقم القومي</b> المصري (١٤ رقم).</li>
+<li><b>مفاتيح وتوكنات</b>: مفاتيح Google، OpenAI، Groq، GitHub، توكن بوت تلجرام، وتوكنات JWT.</li>
+<li><b>أسطر فيها كلمة سر أو مفتاح</b> في كود: <code>password=</code> أو <code>api_key:</code> أو <code>token</code>.</li>
+<li><b>لينكات فيها تتبّع</b>: <code>utm_</code> و<code>fbclid</code> و<code>gclid</code> و<code>igshid</code>، وهي اللي بتقول مين شارك اللينك.</li>
+<li><b>مسارات جهازك</b>: <code>C:\Users\...</code> أو <code>/Users/...</code> أو <code>/home/...</code>.</li>
+</ul>
+
+<h2>خطوات الاستخدام</h2>
+<ol>
+<li>الصق النص، أو اختار الملف من جهازك.</li>
+<li>دوس «افحص النص».</li>
+<li>شوف كل نوع اتكرر كام مرة، ولو حاجة منهم مقصودة سيبها.</li>
+<li>دوس «شيل الحاجات دي وانسخ النص»، وخد النسخة النضيفة وانشرها.</li>
+</ol>
+
+<h2>حاجات الأداة مش بتشوفها</h2>
+<p>الأداة بتقرا النص بس. الصور والملفات المرفوعة ممكن يكون جوّاها بيانات مخفية زي مكان التصوير واسم الجهاز، والملفات المضغوطة ممكن يكون جوّاها ملفات قديمة. القاعدة العملية: صورة الشيت اللي فيها اسم تلميذ أو رقم ولي أمر، متشاركهاش على النت أصلاً.</p>
+
+<h2>أسئلة شائعة</h2>
+<details><summary>النص بيتبعت لحد؟</summary><p>لأ. الأداة شغالة في المتصفح على جهازك، ومفيش أي اتصال بيتبعت بالنص.</p></details>
+<details><summary>الأداة بتشيل الرقم من الأصل؟</summary><p>لأ، الأصل زي ما هو. اللي بيتغيّر هو النسخة اللي بتنسخها أو تنزّلها.</p></details>
+<details><summary>ليه رقم موبايل ظهر مرتين؟</summary><p>لأنه مكتوب بصيغتين مختلفتين في النص، أو مكرر فعلاً في مكانين.</p></details>
+<details><summary>أقدر أفحص كود صفحة كاملة؟</summary><p>أيوه، الصق كود الـHTML أو الـJS، والأداة هتوريك المفاتيح والمسارات اللي جوّاه.</p></details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span data-year>2026</span></div>
+    <div>الأداة مجانية، ونصك ما بيطلعش من جهازك.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var inp = $('inp'), drop = $('drop'), files = $('files'), txt = $('txt'), go = $('go'),
+      clear = $('clear'), msg = $('msg'), res = $('res'), found = $('found'),
+      verdict = $('verdict'), verdict2 = $('verdict2'),
+      maskcopy = $('maskcopy'), maskdl = $('maskdl'), cleanwrap = $('cleanwrap'), clean = $('clean');
+
+  var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR.charAt(+d); }); }
+
+  var DET = [
+    { k: 'key', label: 'مفتاح أو توكن', why: 'أي حد يشوفه يقدر يستخدم حسابك.',
+      re: /AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9_-]{20,}|gsk_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|\b\d{8,10}:AA[A-Za-z0-9_-]{30,}\b|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g,
+      mask: '[مفتاح]' },
+    { k: 'secret', label: 'كلمة سر أو مفتاح في كود', why: 'لو دي كلمة سر حقيقية، شيلها وحطها في إعدادات السيرفر.',
+      re: /(?:password|passwd|pwd|api[_-]?key|apikey|secret|token|كلمة\s*السر|الرق\s*السري)\s*[:=]\s*["']?[^\s"'<>]{4,}/gi,
+      mask: '[كلمة سر]' },
+    { k: 'nid', label: 'رقم قومي', why: 'الرقم القومي بيفتح بياناتك الشخصية. متحطوش في أي حاجة عامة.',
+      re: /\b[23]\d{13}\b/g, mask: '[رقم قومي]' },
+    { k: 'mail', label: 'إيميل', why: 'الإيميل بيتجمّع ويتستخدم في السبام لو كان في صفحة عامة.',
+      re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, mask: '[إيميل]' },
+    { k: 'phone', label: 'رقم موبايل', why: 'لو الرقم ليك أو لولي أمر، شيله قبل النشر.',
+      re: /(?<!\d)(?:\+?20|0)?1[0125]\d{8}(?!\d)|(?<!\d)\+\d{9,14}(?!\d)/g, mask: '[رقم]' },
+    { k: 'track', label: 'كود تتبّع في لينك', why: 'الباراميتر ده بيقول مين شارك اللينك ومن فين.',
+      re: /[?&](?:utm_[a-z]+|fbclid|gclid|igshid|mc_cid|mc_eid|si)=[^\s&#"'<>]+/gi, mask: '' },
+    { k: 'path', label: 'مسار على جهازك', why: 'المسار بيكشف اسم المستخدم وترتيب فولدراتك.',
+      re: /[A-Za-z]:\\Users\\[^\s"'<>]+|\/Users\/[^\s"'<>]+|\/home\/[^\s"'<>]+/g, mask: '[مسار]' }
+  ];
+
+  var data = [];   /* {name, text} */
+
+  function show(el, on) { el.hidden = !on; }
+  function note(t) { msg.textContent = t; show(msg, !!t); }
+
+  function scan(text) {
+    var hits = [], taken = [];
+    DET.forEach(function (d) {
+      d.re.lastIndex = 0;
+      var m, n = 0, samples = [];
+      while ((m = d.re.exec(text)) !== null) {
+        var s = m.index, e = s + m[0].length;
+        if (m[0].length === 0) { d.re.lastIndex++; continue; }
+        var overlap = taken.some(function (r) { return s < r[1] && e > r[0]; });
+        if (overlap) continue;
+        taken.push([s, e]);
+        n++;
+        if (samples.length < 2) samples.push(m[0]);
+        hits.push({ start: s, end: e, mask: d.k === 'track' ? (text.charAt(s) === '?' ? '?' : '') : d.mask });
+      }
+      if (n) hits.push({ summary: true, k: d.k, label: d.label, why: d.why, count: n, samples: samples });
+    });
+    return hits;
+  }
+
+  function maskText(text, hits) {
+    var spans = hits.filter(function (h) { return !h.summary; })
+      .sort(function (a, b) { return b.start - a.start; });
+    var out = text;
+    spans.forEach(function (h) {
+      out = out.slice(0, h.start) + (h.mask || '') + out.slice(h.end);
+    });
+    return out.replace(/\?&/g, '?').replace(/&&/g, '&').replace(/([?&])(?=[\s"'<>)\]،.]|$)/g, '');
+  }
+
+  function joinText() {
+    return data.map(function (d) { return d.text; }).join('\n\n');
+  }
+
+  function render() {
+    var text = joinText();
+    if (!text.trim()) { note('مفيش نص نفحصه. الصق نص أو اختار ملف.'); show(res, false); return; }
+    note('');
+    var hits = scan(text);
+    var groups = hits.filter(function (h) { return h.summary; });
+
+    found.innerHTML = '';
+    if (!groups.length) {
+      verdict.textContent = 'تمام.';
+      verdict2.textContent = 'مفيش حاجة باينة في النص محتاجة تشيلها قبل النشر.';
+      show(maskcopy, false); show(maskdl, false); show(cleanwrap, false);
+    } else {
+      var total = groups.reduce(function (a, g) { return a + g.count; }, 0);
+      verdict.textContent = 'قف قبل ما تنشر.';
+      verdict2.textContent = 'فيه ' + ar(total) + ' حاجة في النص محتاجة قرار منك:';
+      groups.forEach(function (g) {
+        var li = document.createElement('li');
+        li.innerHTML = '<b>' + g.label + ' (' + ar(g.count) + ')</b><span>' + g.why +
+          ' — مثال: ' + g.samples.map(function (s) { return '<code>' + esc(s) + '</code>'; }).join('، ') + '</span>';
+        found.appendChild(li);
+      });
+      show(maskcopy, true); show(maskdl, true);
+      clean.value = maskText(text, hits);
+      show(cleanwrap, false);
+    }
+    show(res, true);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function addFiles(list) {
+    var arr = Array.prototype.slice.call(list || []);
+    if (!arr.length) return;
+    note('بنقرا الملفات…');
+    var left = arr.length;
+    arr.forEach(function (f) {
+      var r = new FileReader();
+      r.onload = function () {
+        data.push({ name: f.name, text: String(r.result || '') });
+        if (--left === 0) { paintFiles(); render(); }
+      };
+      r.onerror = function () {
+        if (--left === 0) { paintFiles(); render(); }
+      };
+      r.readAsText(f);
+    });
+  }
+
+  function paintFiles() {
+    files.innerHTML = '';
+    data.forEach(function (d, i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<b>' + esc(d.name) + '</b><span>' + ar(d.text.length) + ' حرف</span>' +
+        '<button class="iconbtn" data-i="' + i + '" aria-label="شيل">×</button>';
+      files.appendChild(li);
+    });
+    show(files, data.length > 0);
+    go.disabled = !data.length && !txt.value.trim();
+    show(clear, data.length > 0 || !!txt.value.trim());
+  }
+
+  txt.addEventListener('input', function () {
+    go.disabled = !data.length && !txt.value.trim();
+    show(clear, data.length > 0 || !!txt.value.trim());
+  });
+
+  files.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]');
+    if (!b) return;
+    data.splice(+b.dataset.i, 1);
+    paintFiles(); render();
+  });
+
+  drop.addEventListener('click', function (e) {
+    if (e.target.tagName !== 'INPUT') inp.click();
+  });
+  drop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); }
+  });
+  inp.addEventListener('change', function () { addFiles(inp.files); inp.value = ''; });
+
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+  });
+  drop.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+
+  go.addEventListener('click', function () {
+    var pasted = txt.value.trim();
+    var slot = null;
+    data.forEach(function (d) { if (d.name === 'النص الملصوق') slot = d; });
+    if (pasted) {
+      if (slot) slot.text = txt.value; else data.push({ name: 'النص الملصوق', text: txt.value });
+    } else if (slot) {
+      data.splice(data.indexOf(slot), 1);
+    }
+    paintFiles();
+    render();
+  });
+
+  clear.addEventListener('click', function () {
+    data = []; txt.value = ''; inp.value = '';
+    show(res, false); show(cleanwrap, false); note('');
+    paintFiles();
+  });
+
+  maskcopy.addEventListener('click', function () {
+    var out = maskText(joinText(), scan(joinText()));
+    clean.value = out; show(cleanwrap, true);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out).then(function () {
+        note('اتنسخ. النص النضيف في خانة تحت، والأصل زي ما هو.');
+      }, function () {
+        clean.select(); note('اختار النص من الخانة اللي تحت وانسخه.');
+      });
+    } else {
+      clean.select(); note('اختار النص من الخانة اللي تحت وانسخه.');
+    }
+  });
+
+  maskdl.addEventListener('click', function () {
+    var out = maskText(joinText(), scan(joinText()));
+    var blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'نص-نضيف.txt';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    note('الملف النضيف اتنزّل.');
+  });
+
+  paintFiles();
+})();
+</script>
+</body>
+</html>

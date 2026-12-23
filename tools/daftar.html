@@ -168,17 +168,17 @@ table.plan tr.now td{background:#f7f3e6}
     @page{size:A4 portrait;margin:7mm}
     .sheet-wrap{max-width:none;padding:0;margin:0}
     .sheet{border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
-    .sheet h2{font-size:13pt}
+    .sheet h2{font-size:12pt}
     .sheet .sub{font-size:8.5pt;margin:0 0 5px}
-    table.info{font-size:8.4pt;margin:0 0 6px}
-    table.info th,table.info td{padding:3px 5px}
-    .grid2{gap:6px}
-    .fldp{font-size:7.9pt;line-height:1.5;padding:3px 5px;min-height:0;border-radius:3px}
-    .fldp b{font-size:7.9pt;margin:0 0 1px}
+    table.info{font-size:8pt;margin:0 0 4px}
+    table.info th,table.info td{padding:2px 4px}
+    .grid2{gap:4px}
+    .fldp{font-size:7.5pt;line-height:1.42;padding:2px 4px;min-height:0;border-radius:3px}
+    .fldp b{font-size:7.4pt;margin:0 0 1px}
     .cards{display:none !important}
     .status{display:none !important}
-    .sheet .sign{margin-top:8px;font-size:8pt}
-    .sheet .foot{margin-top:5px;font-size:6.5pt}
+    .sheet .sign{margin-top:5px;font-size:7.5pt}
+    .sheet .foot{margin-top:3px;font-size:6.5pt}
     .fldp{break-inside:avoid;page-break-inside:avoid}
     .minute{font-size:8.6pt;line-height:1.6;padding:4px 6px;margin:0 0 5px;border-right-width:3px}
     .sheet h3{font-size:9pt;margin:6px 0 2px}
@@ -337,6 +337,8 @@ table.plan tr.now td{background:#f7f3e6}
     </div>
     <p class="hint" id="arc-msg"></p>
     <div class="arclist" id="arc-list"></div>
+    <p class="hint" style="margin-top:10px"><b>تحضيرات جاهزة من الكتاب:</b></p>
+    <div id="prep-list"></div>
     <div class="row" style="margin-top:10px">
       <label class="fld" style="margin:0"><span>الورقة اللي تحبها في ملف Word</span>
         <select id="w-what">
@@ -1344,8 +1346,8 @@ table.plan tr.now td{background:#f7f3e6}
       $('linfo').textContent = $('linfo').textContent.replace(/ · مجموع الأزمنة:.*$/, '') +
         ' · مجموع أزمنة الخطوات: ' + ar(mins) + ' دقيقة (' + ar(T2.warm) + ' تهيئة + ' + ar(T2.intro) + ' تمهيد + ' + ar(T2.show) + ' عرض + ' + ar(T2.apply) + ' تطبيق + ' + ar(T2.ev) + ' تقويم)';
     }
-    if (LOCK) {
-      /* بنرجّع تحضير محفوظ من الأرشيف — منسيبش الحقول المحفوظة تتمسح */
+    if (LOCK || PREP_LOCK) {
+      /* تحضير محفوظ (أرشيف أو جاهز من الكتاب) — منسيبش حقوله تتمسح */
       LOCK = false;
     } else {
     state.fields = t ? buildApproach(t, mins, revs(), approach) : {};
@@ -1718,6 +1720,15 @@ table.plan tr.now td{background:#f7f3e6}
   $('w-go').addEventListener('click', function () { wordExport($('w-what').value); });
   arcRender();
 
+  ['input', 'change'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var id = e.target && e.target.id;
+      if (id && /^f-(grade|subject|branch|lesson|topic|min|date|teacher)$/.test(id)) PREP_LOCK = false;
+    }, true);
+  });
+
+  loadPreps();
+
   (function () {
     var o = nLoad();
     if (o.time) $('n-time').value = o.time;
@@ -1787,7 +1798,7 @@ table.plan tr.now td{background:#f7f3e6}
 
   /* ---------- الأرشيف ---------- */
   var ARCKEY = 'tools.daftar.archive.v1';
-  var LOCK = false;
+  var LOCK = false, PREP_LOCK = false;
 
   function arcLoad() {
     try { return JSON.parse(localStorage.getItem(ARCKEY) || '[]') || []; } catch (e) { return []; }
@@ -1976,6 +1987,74 @@ table.plan tr.now td{background:#f7f3e6}
     if (window.AD && AD.download) AD.download(blob, nm);
     else { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nm; document.body.appendChild(a); a.click(); a.remove(); }
     arcMsg('اتنزّل ملف Word: ' + nm + ' — افتحه بـ Word أو Google Docs.');
+  }
+
+  /* ---------- تحضيرات جاهزة من الكتاب (?prep=id) ---------- */
+  var PREPS = null, PREPSKEY = 'tools.daftar.preps.v1';
+  function applyPrep(p) {
+    if (!p) return;
+    $('f-grade').value = p.grade;
+    syncSubjects();
+    $('f-subject').value = p.subject;
+    syncBranches(); syncLessons();
+    if (p.branch) $('f-branch').value = p.branch;
+    /* لو الدرس موجود في قائمة الدروس بنختاره، عشان الصفحات تطلع صح */
+    var idx = -1;
+    var gl = gradeById(p.grade), sl = subjectById(gl, p.subject);
+    var list0 = lessonsOf(gl, sl);
+    for (var i = 0; i < list0.length; i++) if (list0[i].t === p.title) { idx = i; break; }
+    if (idx > -1) $('f-lesson').value = String(idx);
+    $('f-topic').value = p.title || '';
+    if (p.date) $('f-date').value = p.date;
+    if (p.min) $('f-min').value = p.min;
+    if (p.teacher) $('f-teacher').value = p.teacher;
+    var rv = p.rev || {};
+    $('r-hifz').checked = !!rv.hifz; $('r-quick').checked = !!rv.quick;
+    $('r-words').checked = !!rv.words; $('r-act').checked = !!rv.act;
+    approach = p.approach || 'direct';
+    state.fields = p.fields || {};
+    renderApproaches();
+    PREP_LOCK = true;
+    render();
+  }
+  function prepList() {
+    var box = $('prep-list');
+    if (!box || !PREPS || !PREPS.items) return;
+    box.innerHTML = '';
+    PREPS.items.forEach(function (p) {
+      var a = document.createElement('a');
+      a.href = '?prep=' + encodeURIComponent(p.id);
+      a.textContent = p.title + (p.book_page ? ' — صفحة ' + p.book_page : '');
+      a.style.cssText = 'display:block;padding:6px 0;font-size:.92rem';
+      box.appendChild(a);
+    });
+  }
+  function loadPreps() {
+    try {
+      var raw = localStorage.getItem(PREPSKEY);
+      if (raw) { PREPS = JSON.parse(raw); prepList(); }
+    } catch (e) {}
+    fetch('data/preps.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        PREPS = j;
+        try { localStorage.setItem(PREPSKEY, JSON.stringify(j)); } catch (e) {}
+        prepList();
+        var m = /[?&]prep=([^&]+)/.exec(location.search);
+        if (m) {
+          var id = decodeURIComponent(m[1]);
+          var hit = (j.items || []).filter(function (x) { return x.id === id; })[0];
+          if (hit) applyPrep(hit);
+        }
+      })
+      .catch(function () {
+        var m = /[?&]prep=([^&]+)/.exec(location.search);
+        if (m && PREPS) {
+          var id = decodeURIComponent(m[1]);
+          var hit = (PREPS.items || []).filter(function (x) { return x.id === id; })[0];
+          if (hit) applyPrep(hit);
+        }
+      });
   }
 
   /* ---------- وصفة الدرس ---------- */

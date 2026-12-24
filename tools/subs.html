@@ -79,6 +79,7 @@ video#video{width:100%;border-radius:12px;background:#000;max-height:52vh;margin
       <b>دوس هنا تختار فيديو أو صوت</b>
       MP4 / MOV / WebM / MP3 / M4A / WAV — الملف بيفضل على جهازك
     </div>
+    <div class="warnbox" id="privacy-note"><b>الخصوصية:</b> الفيديو نفسه مش بيطلع من جهازك أبدًا. لو اخترت «على الجهاز»، مفيش أي حاجة بتطلع خالص والصوت بيتفرّغ جوه المتصفح. ولو اخترت «سيرفرنا» بنفسك، الصوت بس هو اللي بيتبعت لخدمة تحويل الكلام على <b>Cloudflare Workers AI</b> عشان يتفرّغ، ومش معروف عندنا مدة احتفاظهم بالتسجيل — مش معروف عندنا، ومش هنخترع رقم.</div>
     <input type="file" id="file" accept="video/*,audio/*" hidden>
     <div class="finfo" id="finfo"></div>
     <video id="video" playsinline controls preload="metadata" hidden></video>
@@ -87,19 +88,19 @@ video#video{width:100%;border-radius:12px;background:#000;max-height:52vh;margin
   <section class="panel">
     <h2>٢) نكتب الكابشن إزاي؟</h2>
     <div class="seg" id="seg">
-      <button id="mode-server" aria-pressed="true">تلقائي — سيرفرنا (أسرع وأدق)</button>
-      <button id="mode-local" aria-pressed="false">تلقائي — على الجهاز</button>
+      <button id="mode-server" aria-pressed="false">تلقائي — سيرفرنا (أسرع وأدق)</button>
+      <button id="mode-local" aria-pressed="true">تلقائي — على الجهاز</button>
       <button id="mode-text" aria-pressed="false">عندي النص</button>
     </div>
 
-    <div id="pane-server">
-      <p class="hint">الصوت بس هو اللي بيترفع للتفريغ، والفيديو بيفضل على جهازك. التليفون مش بيعمل أي مجهود.</p>
+    <div id="pane-server" hidden>
+      <p class="hint">ده اختيار صريح: الصوت بس هو اللي بيتبعت لخدمة Cloudflare Workers AI، والفيديو بيفضل على جهازك. التليفون مش بيعمل أي مجهود، والنتيجة أدق وأسرع من المسار اللي على الجهاز.</p><div class="warnbox"><b>قبل ما ترفع:</b> متـرفعش تسجيل فيه أصوات تلاميذ من غير موافقة. التسجيل بيتبعت لخدمة خارجية، ومدة احتفاظها بيه مش معروفة عندنا.</div>
       <div class="row">
-        <button class="btn" id="btn-go-server">ابدأ التفريغ التلقائي</button>
+        <button class="btn" id="btn-go-server">ارفع للسيرفر — أدق وأسرع</button>
       </div>
     </div>
 
-    <div id="pane-local" hidden>
+    <div id="pane-local">
       <div class="warnbox">المسار ده بيشغّل موديل تفريغ <b>جوه المتصفح</b>، من غير أي سيرفر. أول مرة بينزّل حوالي ٤٠ ميجا، وبيبقى محفوظ بعد كده. على تليفون ضعيف ممكن ياخد وقت أطول من الفيديو نفسه، فاستخدمه لو النت قاطع أو مش عايز ترفع حاجة.</div>
       <div class="opt">
         <div><label for="local-model">الموديل</label>
@@ -175,7 +176,7 @@ video#video{width:100%;border-radius:12px;background:#000;max-height:52vh;margin
     <h2>خطوات الاستخدام</h2>
     <ol>
       <li>اختار الفيديو أو الصوت من جهازك.</li>
-      <li>اختار طريقة الكتابة: تلقائي من السيرفر، أو على الجهاز، أو الصق نص جاهز.</li>
+      <li>اختار طريقة الكتابة: على الجهاز (الافتراضي)، أو تلقائي من السيرفر باختيارك، أو الصق نص جاهز.</li>
       <li>راجع الأسطر: عدّل النص، وظبّط البداية والنهاية، واقصّ أو ادمج.</li>
       <li>نزّل SRT أو VTT، أو احرق الكابشنز على الفيديو.</li>
     </ol>

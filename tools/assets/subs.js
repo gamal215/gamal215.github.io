@@ -198,7 +198,7 @@
   };
 
   /* ============ الحالة ============ */
-  var S = { file: null, dur: 0, cues: [], mode: 'server', busy: false, url: null };
+  var S = { file: null, dur: 0, cues: [], mode: 'local', busy: false, url: null };
   var API = 'https://satar-api.pages.dev/transcribe'; /* خدمة التفريغ — Cloudflare Pages + Workers AI */
 
   function setStatus(msg, kind) {
@@ -854,7 +854,17 @@
     wire();
     renderCues();
     var b;
-    if ((b = $('btn-go-server'))) b.addEventListener('click', transcribeServer);
+    if ((b = $('btn-go-server'))) b.addEventListener('click', function () {
+      if (!S.serverConsent) {
+        var ok = confirm('الصوت هيتبعت لخدمة تحويل الكلام على Cloudflare Workers AI عشان يتفرّغ.\n\n' +
+          'متـرفعش تسجيل فيه أصوات تلاميذ من غير موافقة.\n\n' +
+          'مدة احتفاظ الخدمة بالتسجيل مش معروفة عندنا.\n\n' +
+          'تكمل بالرفع للسيرفر؟');
+        if (!ok) { setStatus('تمام — لسه على مسار «على الجهاز»، مفيش حاجة اتبعتت.', 'ok'); return; }
+        S.serverConsent = true;
+      }
+      transcribeServer();
+    });
     if ((b = $('btn-go-local'))) b.addEventListener('click', transcribeLocal);
     if ((b = $('btn-burn'))) b.addEventListener('click', burn);
     /* بنشوف السيرفر شغال ولا لأ من غير ما نزعّج المستخدم */

@@ -130,7 +130,32 @@ const DISTRICTS=[
   bld:['#b9b6ae','#9fa3a2','#cfccc2','#8d9091','#dcd8cc'],win:'#ffe9b8',dens:1.15,
   traffic:1.0,landmark:'grid',water:'#3a5c68',wet:0.35}
 ];
-let D=DISTRICTS[0], distIdx=0, distT=0, distLen=D.len;
+
+/* ---------- مناطق فرعية داخل كل مدينة ---------- */
+DISTRICTS[0].zones=[{n:'وسط البلد',pal:['#c9b79b','#b8a488','#a89a86'],hmin:10,hmax:26,prop:'kiosk'},
+  {n:'كوبري الجلاء',pal:['#8f8272','#9c9184'],hmin:6,hmax:14,prop:'none'},
+  {n:'حَي سكني',pal:['#d8c9ad','#c2b295','#b0a48c'],hmin:8,hmax:18,prop:'laundry'},
+  {n:'سوق',pal:['#c9b79b','#a89a86'],hmin:5,hmax:11,prop:'market'},
+  {n:'كورنيش النيل',pal:['#d6c6a8','#bda98a'],hmin:12,hmax:24,prop:'food'}];
+DISTRICTS[1].zones=[{n:'الكورنيش',pal:['#dcd3c1','#c8bda6'],hmin:9,hmax:20,prop:'food'},
+  {n:'محطة الرمل',pal:['#e3d8c4','#cfc3ab'],hmin:10,hmax:22,prop:'kiosk'},
+  {n:'الأنفوشي',pal:['#b9ae99','#a89d88'],hmin:7,hmax:15,prop:'workshop'},
+  {n:'سيدي جابر',pal:['#efe6d2','#d8cdb6'],hmin:8,hmax:16,prop:'laundry'}];
+DISTRICTS[2].zones=[{n:'شارع الشيخ زايد',pal:['#cfd6da','#b9c2c8','#dfe4e6'],hmin:26,hmax:70,prop:'none'},
+  {n:'المرقبات',pal:['#c3ccd2','#aab4bb'],hmin:14,hmax:34,prop:'kiosk'},
+  {n:'سوق الذهب',pal:['#d9cbb4','#c4b49b'],hmin:6,hmax:14,prop:'market'},
+  {n:'المارينا',pal:['#e2e8ea','#cdd6da'],hmin:20,hmax:48,prop:'food'}];
+DISTRICTS[3].zones=[{n:'الجادة',pal:['#e0d6c2','#d2c7b0'],hmin:12,hmax:22,prop:'none'},
+  {n:'الحَي اللاتيني',pal:['#e8dfcd','#d6cab2'],hmin:8,hmax:16,prop:'kiosk'},
+  {n:'السوق',pal:['#c4b9a4','#d9cfb9'],hmin:6,hmax:12,prop:'market'},
+  {n:'السين',pal:['#efe6d2','#dcd1ba'],hmin:10,hmax:18,prop:'food'}];
+DISTRICTS[4].zones=[{n:'ميدتاون',pal:['#b9b6ae','#9fa3a2'],hmin:24,hmax:60,prop:'none'},
+  {n:'الجانب الغربي',pal:['#cfccc2','#b4b1a8'],hmin:12,hmax:28,prop:'kiosk'},
+  {n:'سوق الشارع',pal:['#8d9091','#a8a49a'],hmin:6,hmax:13,prop:'market'},
+  {n:'الهارلم',pal:['#dcd8cc','#c6c2b6'],hmin:9,hmax:18,prop:'laundry'}];
+
+let D=DISTRICTS[0], distIdx=0, distT=0, distLen=D.len, zoneIdx=0, zoneT=0, ZONE_LEN=210;
+function Z(){return (D.zones&&D.zones[zoneIdx])||{pal:D.bld,hmin:8,hmax:26,prop:'none',n:D.name};}
 
 /* ---------- سماء متغيّرة (نهار/غروب/ليل) ---------- */
 const skyCv=document.createElement('canvas'); skyCv.width=16; skyCv.height=512;
@@ -202,6 +227,52 @@ for(let i=0;i<SEGS*2;i++){ [-1.8,1.8].forEach(sx=>{
   const l=new THREE.Mesh(new THREE.PlaneGeometry(0.16,4.2),lineMat);
   l.rotation.x=-Math.PI/2; l.position.set(sx,0.012,SEG*i-SEG*SEGS/2); roadGroup.add(l); }); }
 
+
+/* ---------- حاجات على الرصيف ---------- */
+function propMesh(kind){
+  const g2=new THREE.Group();
+  if(kind==='kiosk'){
+    const b=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.2,1.4),mat('#e7dfc9')); b.position.y=1.1; g2.add(b);
+    const s=new THREE.Mesh(new THREE.PlaneGeometry(1.5,0.7),new THREE.MeshBasicMaterial({map:signTex('كشك','#c9503f','#fff8e6')}));
+    s.position.set(0,1.9,0.72); g2.add(s);
+    const a=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.08,1.7),mat('#8e8878')); a.position.y=2.35; g2.add(a);
+  } else if(kind==='food'){
+    const b=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.95,1.0),mat('#9aa7ae')); b.position.y=0.5; g2.add(b);
+    const u=new THREE.Mesh(new THREE.ConeGeometry(1.35,0.5,8),mat('#c9503f')); u.position.y=2.05; g2.add(u);
+    const p=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1.3,6),mat('#6e6a60')); p.position.y=1.4; g2.add(p);
+    const s=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.5),new THREE.MeshBasicMaterial({map:signTex('فول وطعمية','#e7dfc9','#3a3f45')}));
+    s.position.set(0,1.1,0.52); g2.add(s);
+  } else if(kind==='market'){
+    const t=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.1,1.2),mat('#8a7a5e')); t.position.y=0.9; g2.add(t);
+    const a=new THREE.Mesh(new THREE.PlaneGeometry(2.0,1.0),mat('#d8cfb8')); a.position.set(0,1.5,0); a.rotation.x=-0.5; g2.add(a);
+    for(let i=0;i<3;i++){ const cr=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.35,0.5),mat(['#c9503f','#7a8b4a','#c9a227'][i]));
+      cr.position.set(-0.5+i*0.5,0.5,0); g2.add(cr); }
+  } else if(kind==='workshop'){
+    const b=new THREE.Mesh(new THREE.BoxGeometry(3.2,2.4,1.6),mat('#b4ada0')); b.position.y=1.2; g2.add(b);
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.8),mat('#7c7a72')); sh.position.set(0,1.0,0.82); g2.add(sh);
+    const s=new THREE.Mesh(new THREE.PlaneGeometry(2.6,0.6),new THREE.MeshBasicMaterial({map:signTex('ورشة','#3a3f45','#e9e3d2')}));
+    s.position.set(0,2.2,0.83); g2.add(s);
+  } else if(kind==='laundry'){
+    const b=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.12,0.9),mat('#8e8878')); b.position.y=3.2; g2.add(b);
+    const r=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.05,0.05),mat('#6e6a60')); r.position.set(0,3.6,0.4); g2.add(r);
+    for(let i=0;i<5;i++){ const c=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.5),mat(['#e7dfc9','#c9d3d8','#c9503f','#d8cfb8','#9aa7ae'][i]));
+      c.position.set(-0.9+i*0.45,3.35,0.4); g2.add(c); }
+  }
+  return g2;
+}
+const props=[]; for(let i=0;i<26;i++){ const p=propMesh('kiosk'); p.visible=false; scene.add(p); props.push(p); }
+function placeProps(){
+  const z=Z();
+  props.forEach((p,i)=>{
+    if(z.prop==='none'){ p.visible=false; return; }
+    p.visible=true;
+    if(p.userData.kind!==z.prop){ scene.remove(p); const np=propMesh(z.prop); np.visible=true; np.userData.kind=z.prop; scene.add(np); props[i]=np; p=np; }
+    const sx=i%2?1:-1;
+    p.position.set(sx*(ROAD_W/2+WALK_W-1.1),0,-40-i*38);
+    p.rotation.y=sx>0?-Math.PI/2:Math.PI/2;
+  });
+}
+
 /* ---------- مبانٍ (pool) ---------- */
 const buildings=[]; const BLD_N=64;
 for(let i=0;i<BLD_N;i++){
@@ -209,11 +280,13 @@ for(let i=0;i<BLD_N;i++){
   m.castShadow=true; m.receiveShadow=true; scene.add(m); buildings.push({mesh:m,side:1,z:0});
 }
 function placeBuilding(b,zMin,side){
-  const dens=D.dens, h=(8+Math.random()*26)*dens, w=5+Math.random()*7, d=5+Math.random()*8;
+  const z=Z(), dens=D.dens;
+  const h=(z.hmin+Math.random()*(z.hmax-z.hmin))*dens, w=4+Math.random()*8, d=4+Math.random()*9;
   b.mesh.scale.set(w,h,d);
   const off=ROAD_W/2+WALK_W+1.6+w/2+Math.random()*4;
   b.mesh.position.set(side*off, h/2, zMin-(Math.random()*SEG*1.6));
-  b.mesh.material.color.set(D.bld[(Math.random()*D.bld.length)|0]);
+  b.mesh.material.color.set(z.pal[(Math.random()*z.pal.length)|0]);
+  b.mesh.rotation.y=(Math.random()-0.5)*0.06;
   b.side=side; b.z=b.mesh.position.z;
 }
 buildings.forEach((b,i)=>{ b.z=-i*(SEG*SEGS/BLD_N); placeBuilding(b,b.z,i%2?1:-1); });
@@ -417,6 +490,7 @@ function setDistrict(i){
   walkMat.color.set(D.walk); roadMat.color.set(0xffffff);
   buildings.forEach((b,k)=>placeBuilding(b,-k*(SEG*SEGS/BLD_N),k%2?1:-1));
   buildLandmarks(D.landmark);
+  placeProps();
   signs.forEach((s,k)=>{ s.position.x=(k%2?1:-1)*(ROAD_W/2+WALK_W+0.4);
     s.material.map=signTex(SIGN_TXT[(k+distIdx*3)%SIGN_TXT.length], k%3?'#f4efe2':'#2b3a46', k%3?'#3a3f45':'#f7f3e6');
     s.material.needsUpdate=true; });
@@ -456,7 +530,10 @@ function update(dt){
 
   /* مناطق */
   distT+=S.speed*dt;
-  if(distT>distLen) setDistrict(distIdx+1);
+  zoneT+=S.speed*dt;
+  if(zoneT>ZONE_LEN){ zoneT=0; zoneIdx=((zoneIdx||0)+1)%((D.zones&&D.zones.length)||1); buildings.forEach((b,k)=>placeBuilding(b,b.z,k%2?1:-1)); placeProps();
+    const zn=Z().n; const el=document.getElementById('dist'); if(el) el.textContent=D.name+' — '+zn; }
+  if(distT>distLen){ zoneIdx=0; zoneT=0; setDistrict(distIdx+1); }
 
   /* مبانٍ تتكرر */
   buildings.forEach(b=>{

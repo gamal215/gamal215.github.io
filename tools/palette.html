@@ -130,6 +130,15 @@ function analyse(){
   colors=cent.map((cc,k)=>({r:Math.round(cc[0]),g:Math.round(cc[1]),b:Math.round(cc[2]),n:counts[k]}))
     .filter(o=>o.n>0).sort((a,b)=>b.n-a.n)
     .map(o=>({hex:hex(o.r,o.g,o.b),rgb:[o.r,o.g,o.b],pct:Math.round(o.n/px.length*1000)/10}));
+  // merge near-duplicate clusters and drop noise under 1%
+  colors.sort((a,b)=>b.pct-a.pct);
+  const merged=[];
+  for(const c of colors){
+    const near=merged.find(m=>Math.abs(m.rgb[0]-c.rgb[0])+Math.abs(m.rgb[1]-c.rgb[1])+Math.abs(m.rgb[2]-c.rgb[2])<40);
+    if(near){ near.pct=Math.round((near.pct+c.pct)*10)/10; }
+    else if(c.pct>=1 || merged.length<4){ merged.push({...c}); }
+  }
+  colors=merged;
   sw.innerHTML=colors.map((c,i)=>`
     <button type="button" data-i="${i}" title="دوس للنسخ">
       <div class="chip" style="background:${c.hex}"></div>

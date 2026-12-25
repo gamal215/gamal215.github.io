@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ارسم عربيتك وسوقها</title>
+<style>
+  :root{--bg:#121114;--panel:#1F2220;--line:#2E2D2C;--lime:#D3FD37;--fg:#F4F5EF;--dim:#9AA093}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:Tahoma,system-ui,sans-serif}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;background:var(--bg);z-index:5}
+  .screen.on{display:flex}
+  h1{font-size:clamp(24px,7vw,34px);letter-spacing:1px}
+  p{font-size:13px;line-height:1.9;color:var(--dim);max-width:330px}
+  .btn{min-width:210px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);
+       font:700 15px Tahoma,sans-serif}
+  .btn.primary{background:var(--lime);color:#121114;border-color:var(--lime)}
+  .btn:active{transform:translateY(1px)}
+  #drawWrap{position:relative;width:min(92vw,420px);height:min(58vh,340px);border-radius:16px;background:#E9E1CE;border:1px solid var(--line);overflow:hidden}
+  #drawWrap canvas{width:100%;height:100%;background:#E9E1CE}
+  #camWrap{position:relative;width:min(92vw,420px);height:min(58vh,340px);border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+  #cam{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+  #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #camState{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:12px;
+            color:#F4F5EF;background:rgba(18,17,20,.66);border-radius:10px;padding:6px 8px}
+  .hint{font-size:12px;color:var(--dim)}
+  #hud{position:fixed;top:14px;right:14px;padding:8px 12px;border-radius:12px;background:rgba(18,17,20,.66);
+       border:1px solid rgba(211,253,55,.26);font-size:12px;color:var(--lime);z-index:3;display:none}
+  #credit{position:fixed;bottom:6px;left:14px;font-size:10px;color:rgba(154,160,147,.55);z-index:3}
+  .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">٠ متر</div>
+<div id="credit">© جمال أيمن</div>
+
+<!-- 1) choose how to make the car -->
+<div class="screen on" id="s-start">
+  <h1>ارسم عربيتك</h1>
+  <p>ارسم عربية على ورقة أو بإيدك على الشاشة، وهي اللي هتسوق بيها.</p>
+  <div class="row">
+    <button class="btn primary" id="goCam">صوّر ورقتك</button>
+    <button class="btn" id="goDraw">ارسم بإيدي</button>
+  </div>
+  <p class="hint">الكاميرا لو مش متاحة، الرسم بالإيد بيعمل نفس الحاجة.</p>
+</div>
+
+<!-- 2a) finger drawing -->
+<div class="screen" id="s-draw">
+  <h1>ارسم عربيتك</h1>
+  <div id="drawWrap"><canvas id="pad" width="840" height="680"></canvas></div>
+  <div class="row">
+    <button class="btn primary" id="useDraw">خلاص، سوق</button>
+    <button class="btn" id="clearDraw">امسح</button>
+  </div>
+</div>
+
+<!-- 2b) camera -->
+<div class="screen" id="s-cam">
+  <h1>صوّر ورقتك</h1>
+  <div id="camWrap"><video id="cam" playsinline muted></video><canvas id="overlay"></canvas><div id="camState">قرّب الورقة</div></div>
+  <div class="row">
+    <button class="btn primary" id="snap">صوّر</button>
+    <button class="btn" id="backCam">رجوع</button>
+  </div>
+  <p class="hint">حطّ الورقة في النور، وخلّي الأربع حواف بانتة في الكادر.</p>
+</div>
+
+<!-- 3) game over -->
+<div class="screen" id="s-over">
+  <h1 id="overTitle">خبطت!</h1>
+  <p id="overScore"></p>
+  <div class="row">
+    <button class="btn primary" id="again">تاني</button>
+    <button class="btn" id="newCar">ارسم عربية تانية</button>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const cv = document.getElementById('game');
+const ctx = cv.getContext('2d');
+const hud = document.getElementById('hud');
+let W=0,H=0,DPR=1;
+function resize(){
+  DPR = Math.min(devicePixelRatio||1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+addEventListener('resize', resize); resize();
+
+/* ---------- from a drawing to a car sprite ---------- */
+function spriteFromCanvas(src, threshold){
+  const w = src.width, h = src.height;
+  const sctx = src.getContext('2d');
+  const data = sctx.getImageData(0,0,w,h);
+  const px = data.data;
+  const T = threshold || 120;
+  const dark = new Uint8Array(w*h);
+  for(let i=0, p=0; i<px.length; i+=4, p++){
+    const lum = (px[i]*0.299 + px[i+1]*0.587 + px[i+2]*0.114);
+    dark[p] = lum < T ? 1 : 0;
+  }
+  // largest connected blob of ink
+  const seen = new Uint8Array(w*h);
+  let best = null;
+  const stack = new Int32Array(w*h);
+  for(let p=0;p<w*h;p++){
+    if(!dark[p] || seen[p]) continue;
+    let sp=0; stack[sp++]=p; seen[p]=1;
+    let minX=w, maxX=0, minY=h, maxY=0, count=0;
+    while(sp>0){
+      const q = stack[--sp]; const x = q%w, y = (q/w)|0;
+      count++;
+      if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y;
+      if(x>0   && dark[q-1] && !seen[q-1]){ seen[q-1]=1; stack[sp++]=q-1; }
+      if(x<w-1 && dark[q+1] && !seen[q+1]){ seen[q+1]=1; stack[sp++]=q+1; }
+      if(y>0   && dark[q-w] && !seen[q-w]){ seen[q-w]=1; stack[sp++]=q-w; }
+      if(y<h-1 && dark[q+w] && !seen[q+w]){ seen[q+w]=1; stack[sp++]=q+w; }
+    }
+    if(count > 200 && (!best || count > best.count)){
+      best = {minX,maxX,minY,maxY,count};
+    }
+  }
+  if(!best) return null;
+  const pad = 6;
+  const bx = Math.max(0,best.minX-pad), by = Math.max(0,best.minY-pad);
+  const bw = Math.min(w-bx, best.maxX-best.minX+1+pad*2);
+  const bh = Math.min(h-by, best.maxY-best.minY+1+pad*2);
+  // الخلفية = الورق المتصل بالحدود بس؛ اللي جوه الرسمة بيفضل معتم
+  const bg = new Uint8Array(bw*bh);
+  const q = new Int32Array(bw*bh); let qs=0, qe=0;
+  const isPaper = (lx,ly)=>{
+    const si = ((by+ly)*w + (bx+lx))*4;
+    const lum = px[si]*0.299 + px[si+1]*0.587 + px[si+2]*0.114;
+    return lum > 170;
+  };
+  for(let x=0;x<bw;x++){
+    if(isPaper(x,0)&&!bg[x]){ bg[x]=1; q[qe++]=x; }
+    if(isPaper(x,bh-1)&&!bg[(bh-1)*bw+x]){ bg[(bh-1)*bw+x]=1; q[qe++]=(bh-1)*bw+x; }
+  }
+  for(let y=0;y<bh;y++){
+    if(isPaper(0,y)&&!bg[y*bw]){ bg[y*bw]=1; q[qe++]=y*bw; }
+    if(isPaper(bw-1,y)&&!bg[y*bw+bw-1]){ bg[y*bw+bw-1]=1; q[qe++]=y*bw+bw-1; }
+  }
+  while(qs<qe){
+    const p2=q[qs++]; const x=p2%bw, y=(p2/bw)|0;
+    const nb=[[x-1,y],[x+1,y],[x,y-1],[x,y+1]];
+    for(const nb2 of nb){
+      const nx=nb2[0], ny=nb2[1];
+      if(nx<0||ny<0||nx>=bw||ny>=bh) continue;
+      const idx=ny*bw+nx;
+      if(bg[idx]) continue;
+      if(!isPaper(nx,ny)) continue;
+      bg[idx]=1; q[qe++]=idx;
+    }
+  }
+  const out = document.createElement('canvas');
+  out.width = bw; out.height = bh;
+  const octx = out.getContext('2d');
+  const od = octx.createImageData(bw,bh);
+  for(let y=0;y<bh;y++){
+    for(let x=0;x<bw;x++){
+      const si = ((by+y)*w + (bx+x))*4;
+      const di = (y*bw + x)*4;
+      od.data[di]   = px[si];
+      od.data[di+1] = px[si+1];
+      od.data[di+2] = px[si+2];
+      od.data[di+3] = bg[y*bw+x] ? 0 : 255;
+    }
+  }
+  octx.putImageData(od,0,0);
+  return out;
+}
+
+/* ---------- finger drawing pad ---------- */
+const pad = document.getElementById('pad');
+const pctx = pad.getContext('2d');
+function clearPad(){
+  pctx.setTransform(1,0,0,1,0,0);
+  pctx.fillStyle = '#E9E1CE'; pctx.fillRect(0,0,pad.width,pad.height);
+  pctx.strokeStyle = '#241F1B'; pctx.lineWidth = 9; pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+}
+function drawGuide(){
+  pctx.save();
+  pctx.strokeStyle = 'rgba(36,31,27,.16)';
+  pctx.lineWidth = 7; pctx.setLineDash([12,14]); pctx.lineJoin='round';
+  const cx = pad.width/2, cy = pad.height/2, w = pad.width*0.42, h = pad.height*0.40;
+  pctx.beginPath();
+  pctx.moveTo(cx-w/2, cy+h/2); pctx.lineTo(cx-w/2, cy-h*0.05);
+  pctx.lineTo(cx-w*0.26, cy-h/2); pctx.lineTo(cx+w*0.26, cy-h/2);
+  pctx.lineTo(cx+w/2, cy-h*0.05); pctx.lineTo(cx+w/2, cy+h/2); pctx.closePath(); pctx.stroke();
+  pctx.beginPath(); pctx.arc(cx-w*0.26, cy+h*0.62, h*0.16, 0, 6.3); pctx.stroke();
+  pctx.beginPath(); pctx.arc(cx+w*0.26, cy+h*0.62, h*0.16, 0, 6.3); pctx.stroke();
+  pctx.restore();
+  pctx.strokeStyle = '#241F1B'; pctx.lineWidth = 9; pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+  pctx.setLineDash([]);
+}
+clearPad();
+drawGuide();
+let drawing=false, lastX=0, lastY=0;
+function padPos(e){
+  const r = pad.getBoundingClientRect();
+  return { x:(e.clientX-r.left)*(pad.width/r.width), y:(e.clientY-r.top)*(pad.height/r.height) };
+}
+pad.addEventListener('pointerdown', e=>{ drawing=true; const p=padPos(e); lastX=p.x; lastY=p.y;
+  pctx.beginPath(); pctx.moveTo(p.x,p.y); pctx.lineTo(p.x+0.1,p.y); pctx.stroke(); pad.setPointerCapture(e.pointerId); });
+pad.addEventListener('pointermove', e=>{ if(!drawing) return; const p=padPos(e);
+  pctx.beginPath(); pctx.moveTo(lastX,lastY); pctx.lineTo(p.x,p.y); pctx.stroke(); lastX=p.x; lastY=p.y; });
+pad.addEventListener('pointerup', ()=>{ drawing=false; });
+pad.addEventListener('pointercancel', ()=>{ drawing=false; });
+
+/* ---------- camera + تصحيح المنظور ---------- */
+const video = document.getElementById('cam');
+const overlay = document.getElementById('overlay');
+const octx2 = overlay.getContext('2d');
+const camState = document.getElementById('camState');
+let stream = null, camTimer = null, lastQuad = null;
+
+async function openCam(){
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:960}}, audio:false});
+    video.srcObject = stream;
+    await video.play();
+    const vw = video.videoWidth || 4, vh = video.videoHeight || 3;
+    overlay.width = 320;
+    overlay.height = Math.round(320 * vh / vw);
+    return true;
+  }catch(err){ return false; }
+}
+function closeCam(){
+  if(camTimer){ clearInterval(camTimer); camTimer = null; }
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  lastQuad = null;
+  octx2.clearRect(0,0,overlay.width,overlay.height);
+}
+
+/* صورة مصغّرة للتحليل السريع */
+const work = document.createElement('canvas');
+const wctx = work.getContext('2d', {willReadFrequently:true});
+const DETW = 240;
+
+function grab(videoEl, maxW){
+  const vw = videoEl.videoWidth || 1280, vh = videoEl.videoHeight || 960;
+  const k = Math.min(1, maxW/vw);
+  work.width = Math.round(vw*k); work.height = Math.round(vh*k);
+  wctx.drawImage(videoEl, 0, 0, work.width, work.height);
+  return work;
+}
+
+/* أكبر بقعة فاتحة = الورقة */
+function paperQuad(src){
+  const w = src.width, h = src.height;
+  const d = wctx.getImageData(0,0,w,h).data;
+  const lum = new Uint8Array(w*h);
+  for(let i=0,p=0;i<d.length;i+=4,p++){
+    lum[p] = (d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114) | 0;
+  }
+  // عتبة: أفتح من متوسط الصورة بفرق معقول
+  let sum=0; for(let i=0;i<lum.length;i++) sum += lum[i];
+  const mean = sum/lum.length;
+  const T = Math.max(120, Math.min(215, mean*1.12));
+  const mask = new Uint8Array(w*h);
+  for(let i=0;i<lum.length;i++) mask[i] = lum[i] > T ? 1 : 0;
+
+  const seen = new Uint8Array(w*h);
+  const stack = new Int32Array(w*h);
+  let best = null;
+  for(let p=0;p<w*h;p++){
+    if(!mask[p] || seen[p]) continue;
+    let sp=0; stack[sp++]=p; seen[p]=1;
+    const pts=[];
+    while(sp>0){
+      const q = stack[--sp]; const x=q%w, y=(q/w)|0;
+      pts.push(x,y);
+      if(x>0   && mask[q-1] && !seen[q-1]){ seen[q-1]=1; stack[sp++]=q-1; }
+      if(x<w-1 && mask[q+1] && !seen[q+1]){ seen[q+1]=1; stack[sp++]=q+1; }
+      if(y>0   && mask[q-w] && !seen[q-w]){ seen[q-w]=1; stack[sp++]=q-w; }
+      if(y<h-1 && mask[q+w] && !seen[q+w]){ seen[q+w]=1; stack[sp++]=q+w; }
+    }
+    if(pts.length/2 > w*h*0.06 && (!best || pts.length > best.pts.length)) best = {pts};
+  }
+  if(!best) return null;
+
+  // هيكل محدّب
+  const P = [];
+  for(let i=0;i<best.pts.length;i+=2) P.push([best.pts[i], best.pts[i+1]]);
+  P.sort((a,b)=> a[0]-b[0] || a[1]-b[1]);
+  const cross=(o,a,b)=> (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0]);
+  const lower=[];
+  for(const pt of P){ while(lower.length>=2 && cross(lower[lower.length-2], lower[lower.length-1], pt) <= 0) lower.pop(); lower.push(pt); }
+  const upper=[];
+  for(let i=P.length-1;i>=0;i--){ const pt=P[i]; while(upper.length>=2 && cross(upper[upper.length-2], upper[upper.length-1], pt) <= 0) upper.pop(); upper.push(pt); }
+  const hull = lower.slice(0,-1).concat(upper.slice(0,-1));
+  if(hull.length < 4) return null;
+
+  // ٤ أركان: أبعد نقط في اتجاهات (س+ص) و(س−ص)
+  let tl=hull[0], br=hull[0], tr=hull[0], bl=hull[0];
+  let minS=1e9,maxS=-1e9,minD=1e9,maxD=-1e9;
+  for(const q of hull){
+    const s=q[0]+q[1], d2=q[0]-q[1];
+    if(s<minS){ minS=s; tl=q; }
+    if(s>maxS){ maxS=s; br=q; }
+    if(d2>maxD){ maxD=d2; tr=q; }
+    if(d2<minD){ minD=d2; bl=q; }
+  }
+  const quad=[tl,tr,br,bl];
+  // تحقق: مساحة معقولة + مش نقط متطابقة
+  const area = Math.abs((quad[0][0]*quad[1][1]-quad[1][0]*quad[0][1]) + (quad[1][0]*quad[2][1]-quad[2][0]*quad[1][1]) +
+                        (quad[2][0]*quad[3][1]-quad[3][0]*quad[2][1]) + (quad[3][0]*quad[0][1]-quad[0][0]*quad[3][1]))/2;
+  if(area < w*h*0.10) return null;
+  for(let i=0;i<4;i++){
+    const a=quad[i], b=quad[(i+1)%4];
+    if(Math.hypot(a[0]-b[0], a[1]-b[1]) < Math.min(w,h)*0.18) return null;
+  }
+  // ترتيب مضمون: tl أقرب للركن الشمال-غربي
+  const order = [tl,tr,br,bl];
+  return {quad: order, scale: video.videoWidth/work.width || 1, workW:w, workH:h};
+}
+
+/* homography من مستطيل الهدف إلى الورقة في الصورة */
+function solveH(src, dst){
+  // src, dst: 4 نقاط. بنحل 8 معادلات لـ h[0..7]
+  const A = [], b = [];
+  for(let i=0;i<4;i++){
+    const [u,v] = src[i], [x,y] = dst[i];
+    A.push([u,v,1,0,0,0,-u*x,-v*x]); b.push(x);
+    A.push([0,0,0,u,v,1,-u*y,-v*y]); b.push(y);
+  }
+  for(let c=0;c<8;c++){
+    let piv=c;
+    for(let r=c+1;r<8;r++) if(Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv=r;
+    if(Math.abs(A[piv][c]) < 1e-9) return null;
+    [A[c],A[piv]]=[A[piv],A[c]]; [b[c],b[piv]]=[b[piv],b[c]];
+    for(let r=0;r<8;r++){
+      if(r===c) continue;
+      const f = A[r][c]/A[c][c];
+      if(!f) continue;
+      for(let k=c;k<8;k++) A[r][k] -= f*A[c][k];
+      b[r] -= f*b[c];
+    }
+  }
+  const h = new Array(8);
+  for(let i=0;i<8;i++) h[i] = b[i]/A[i][i];
+  return h;
+}
+
+/* تقويم الورقة لمستطيل مستوي */
+function rectify(src, quad, outW){
+  const w = src.width, h = src.height;
+  const q = quad.map(pt=>[pt[0], pt[1]]);
+  const sideTop = Math.hypot(q[1][0]-q[0][0], q[1][1]-q[0][1]);
+  const sideBot = Math.hypot(q[2][0]-q[3][0], q[2][1]-q[3][1]);
+  const sideLeft = Math.hypot(q[3][0]-q[0][0], q[3][1]-q[0][1]);
+  const sideRight = Math.hypot(q[2][0]-q[1][0], q[2][1]-q[1][1]);
+  let ratio = ((sideTop+sideBot)/2) / Math.max(1, ((sideLeft+sideRight)/2));
+  ratio = Math.max(0.55, Math.min(1.9, ratio));
+  const W2 = outW || 700;
+  const H2 = Math.round(W2/ratio);
+
+  const dst = [[0,0],[W2,0],[W2,H2],[0,H2]];
+  const H = solveH(dst, q);           // من إحداثيات المستطيل إلى الصورة
+  if(!H) return null;
+
+  const sd = wctx.getImageData(0,0,w,h).data;
+  const out = document.createElement('canvas');
+  out.width = W2; out.height = H2;
+  const octx = out.getContext('2d');
+  const od = octx.createImageData(W2,H2);
+  const sample = (x,y,ch)=>{
+    if(x<0||y<0||x>w-1||y>h-1) return 255;
+    const x0=x|0, y0=y|0, x1=Math.min(w-1,x0+1), y1=Math.min(h-1,y0+1);
+    const fx=x-x0, fy=y-y0;
+    const i00=(y0*w+x0)*4+ch, i10=(y0*w+x1)*4+ch, i01=(y1*w+x0)*4+ch, i11=(y1*w+x1)*4+ch;
+    return (sd[i00]*(1-fx)+sd[i10]*fx)*(1-fy) + (sd[i01]*(1-fx)+sd[i11]*fx)*fy;
+  };
+  for(let y=0;y<H2;y++){
+    for(let x=0;x<W2;x++){
+      const den = H[6]*x + H[7]*y + 1;
+      const sx = (H[0]*x + H[1]*y + H[2]) / den;
+      const sy = (H[3]*x + H[4]*y + H[5]) / den;
+      const di = (y*W2+x)*4;
+      od.data[di]   = sample(sx,sy,0);
+      od.data[di+1] = sample(sx,sy,1);
+      od.data[di+2] = sample(sx,sy,2);
+      od.data[di+3] = 255;
+    }
+  }
+  octx.putImageData(od,0,0);
+  return out;
+}
+
+/* رسم حدود الورقة على الفيديو */
+function paintOverlay(info, ok){
+  const w = overlay.width, h = overlay.height;
+  octx2.clearRect(0,0,w,h);
+  if(!info){
+    camState.textContent = 'قرّب الورقة ومالها للنور — لازم الأربع حواف تبان';
+    camState.style.color = '#F4F5EF';
+    return;
+  }
+  const k = w/info.workW;
+  const offX = 0, offY = (h - info.workH*k)/2;
+  const pts = info.quad.map(pt=>[pt[0]*k+offX, pt[1]*k+offY]);
+  octx2.beginPath();
+  octx2.moveTo(pts[0][0], pts[0][1]);
+  for(let i=1;i<4;i++) octx2.lineTo(pts[i][0], pts[i][1]);
+  octx2.closePath();
+  octx2.lineWidth = 2;
+  octx2.strokeStyle = '#D3FD37';
+  octx2.stroke();
+  octx2.fillStyle = 'rgba(211,253,55,.10)';
+  octx2.fill();
+  for(const pt of pts){
+    octx2.beginPath(); octx2.arc(pt[0], pt[1], 4, 0, 6.3);
+    octx2.fillStyle = '#D3FD37'; octx2.fill();
+  }
+  camState.textContent = ok ? 'تمام — الورقة اتقفلت' : 'الورقة مش واضحة، جرّب تاني';
+  camState.style.color = ok ? '#D3FD37' : '#F4F5EF';
+}
+
+function detectNow(){
+  if(!video.videoWidth) return null;
+  const src = grab(video, DETW);
+  const info = paperQuad(src);
+  lastQuad = info;
+  paintOverlay(info, !!info);
+  return info;
+}
+
+/* ---------- screens ---------- */
+const screens = { start:document.getElementById('s-start'), draw:document.getElementById('s-draw'),
+                  cam:document.getElementById('s-cam'), over:document.getElementById('s-over') };
+function show(name){
+  Object.keys(screens).forEach(k=>screens[k].classList.toggle('on', k===name));
+}
+
+/* ---------- the game ---------- */
+const G = {
+  running:false, car:null, carImg:null, lanes:3, lane:1, laneX:0, y:0,
+  speed:0, dist:0, obstacles:[], t:0, best:0, crashFlash:0
+};
+
+function startGame(sprite){
+  G.carImg = sprite; G.running = true; G.dist = 0; G.speed = 150; G.obstacles = [];
+  G.lane = 1; G.crashFlash = 0;
+  show(null); hud.style.display = 'block';
+  last = performance.now();
+}
+
+function roadLeft(){ return Math.max(20, W/2 - Math.min(W*0.42, 215)); }
+function roadRight(){ return Math.min(W-20, W/2 + Math.min(W*0.42, 215)); }
+function laneCenter(i){
+  const l = roadLeft(), r = roadRight(), w = (r-l)/G.lanes;
+  return l + w*(i+0.5);
+}
+
+let last = 0;
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now-last)/1000 || 0.016); last = now;
+  if(!G.running){ drawIdle(); return; }
+
+  G.t += dt;
+  G.speed = Math.min(420, G.speed + dt*14);
+  G.dist += G.speed*dt*0.05;
+  G.y = H - 130;
+
+  // obstacles
+  if(Math.random() < dt*(0.8 + G.speed/900)){
+    const lane = (Math.random()*G.lanes)|0;
+    G.obstacles.push({ lane, z: -80, kind: Math.random()<0.75?'cone':'car', hue: Math.random() });
+  }
+  for(const o of G.obstacles){
+    o.z += G.speed*dt;
+    if(!o.hit && o.z > G.y-100 && o.z < G.y+20 && Math.abs(laneCenter(o.lane) - laneCenter(G.lane)) < 44){
+      o.hit = true; G.crashFlash = 1;
+    }
+  }
+  G.obstacles = G.obstacles.filter(o=>o.z < H+140);
+
+  if(G.crashFlash > 0){
+    G.crashFlash -= dt*1.2;
+    if(G.crashFlash <= 0){
+      G.running = false; hud.style.display='none';
+      document.getElementById('overScore').textContent = 'مشيت ' + Math.round(G.dist) + ' متر';
+      show('over');
+      return;
+    }
+  }
+
+  render(dt);
+  hud.textContent = Math.round(G.dist) + ' متر';
+}
+
+function render(dt){
+  const l = roadLeft(), r = roadRight();
+  // sky-ish top / ground
+  ctx.fillStyle = '#20262A'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#1A1E21'; ctx.fillRect(0,0,l,H); ctx.fillRect(r,0,W-r,H);
+  const scroll = (G.t*G.speed*0.9) % 160;
+  for(let i=-1;i<Math.ceil(H/160)+1;i++){
+    const y = i*160 + scroll;
+    const hh = 96 + ((i*37)%40);
+    [[0,l-14],[r+14,W]].forEach((seg,si)=>{
+      const x0 = seg[0], x1 = seg[1], w = x1-x0;
+      if(w < 8) return;
+      const tone = ((i+si)%3);
+      ctx.fillStyle = tone===0 ? '#6E6656' : (tone===1 ? '#5A5348' : '#7A7060');
+      ctx.fillRect(x0, y, w, hh);
+      ctx.fillStyle = 'rgba(226,203,128,.35)';
+      for(let k=0;k<3;k++) ctx.fillRect(x0+6+((k*13+si*5)%Math.max(1,w-18)), y+12+k*22, Math.min(10,w*0.3), 8);
+    });
+  }
+
+  // road
+  const grad = ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#3A3D42'); grad.addColorStop(1,'#4A4D53');
+  ctx.fillStyle = grad; ctx.fillRect(l,0,r-l,H);
+
+  // sidewalks
+  ctx.fillStyle = '#6E6656'; ctx.fillRect(l-10,0,10,H); ctx.fillRect(r,0,10,H);
+
+  // lane dashes scrolling
+  ctx.strokeStyle = 'rgba(233,225,206,.55)'; ctx.lineWidth = 4; ctx.setLineDash([26,26]);
+  ctx.lineDashOffset = -(G.t*G.speed*0.9)%52;
+  for(let i=1;i<G.lanes;i++){
+    const x = l + (r-l)*i/G.lanes;
+    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  // obstacles
+  for(const o of G.obstacles){
+    const x = laneCenter(o.lane);
+    if(o.kind === 'cone'){
+      ctx.fillStyle = '#E0603A';
+      ctx.beginPath(); ctx.moveTo(x, o.z-26); ctx.lineTo(x-15, o.z+16); ctx.lineTo(x+15, o.z+16); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#F4F5EF'; ctx.fillRect(x-10, o.z-4, 20, 6);
+    } else {
+      ctx.fillStyle = o.hue>0.5 ? '#2F4F63' : '#8E3B2A';
+      ctx.fillRect(x-19, o.z-28, 38, 56);
+      ctx.fillStyle = 'rgba(240,240,235,.75)'; ctx.fillRect(x-16, o.z-16, 32, 16);
+    }
+  }
+
+  // the drawn car
+  if(G.carImg){
+    const maxW = 96, maxH = 132;
+    const k = Math.min(maxW/G.carImg.width, maxH/G.carImg.height);
+    const w = G.carImg.width*k, h = G.carImg.height*k;
+    const x = laneCenter(G.lane) - w/2;
+    const y = G.y - h/2;
+    ctx.save();
+    ctx.globalAlpha = 0.22; ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.ellipse(laneCenter(G.lane), G.y+h*0.42, w*0.44, 12, 0, 0, 6.3); ctx.fill();
+    ctx.restore();
+    ctx.drawImage(G.carImg, x, y, w, h);
+  }
+
+  // crash flash
+  if(G.crashFlash > 0){
+    ctx.fillStyle = 'rgba(224,96,58,' + (0.45*G.crashFlash).toFixed(3) + ')';
+    ctx.fillRect(0,0,W,H);
+  }
+}
+
+function drawIdle(){
+  ctx.fillStyle = '#121114'; ctx.fillRect(0,0,W,H);
+}
+
+/* ---------- wiring ---------- */
+document.getElementById('goDraw').addEventListener('click', ()=>{ clearPad(); drawGuide(); show('draw'); });
+document.getElementById('clearDraw').addEventListener('click', ()=>{ clearPad(); drawGuide(); });
+document.getElementById('useDraw').addEventListener('click', ()=>{
+  const sprite = spriteFromCanvas(pad, 110);
+  if(!sprite){ alertBox('مفيش رسمة واضحة — ارسم خط أغمق.'); return; }
+  startGame(sprite);
+});
+document.getElementById('goCam').addEventListener('click', async ()=>{
+  const ok = await openCam();
+  if(!ok){ clearPad(); show('draw'); alertBox('الكاميرا مش متاحة هنا — ارسم بإيدك.'); return; }
+  show('cam');
+  setTimeout(()=>{ detectNow(); camTimer = setInterval(detectNow, 350); }, 400);
+});
+document.getElementById('backCam').addEventListener('click', ()=>{ closeCam(); show('start'); });
+document.getElementById('snap').addEventListener('click', ()=>{
+  if(!video.videoWidth){ alertBox('لسه الكاميرا بتفتح.'); return; }
+  // ١) نحاول نقفل الورقة ونعدّل المنظور، ٢) لو مفيش ورقة نستخدم الكادر كله
+  const src = grab(video, 720);
+  let flat = null;
+  const info = paperQuad(src);
+  if(info) flat = rectify(src, info.quad, 700);
+  if(!flat){
+    flat = document.createElement('canvas');
+    flat.width = src.width; flat.height = src.height;
+    flat.getContext('2d').drawImage(src, 0, 0);
+  }
+  const sprite = spriteFromCanvas(flat, 105);
+  closeCam();
+  if(!sprite){ alertBox('مالقيتش رسمة — قرّب الورقة للنور وحاول تاني.'); return; }
+  startGame(sprite);
+});
+document.getElementById('again').addEventListener('click', ()=>{ if(G.carImg) startGame(G.carImg); });
+document.getElementById('newCar').addEventListener('click', ()=>{ show('start'); });
+
+function alertBox(msg){
+  const d = document.createElement('div');
+  d.textContent = msg;
+  d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1F2220;border:1px solid #2E2D2C;'+
+    'color:#F4F5EF;padding:10px 14px;border-radius:12px;font:13px Tahoma,sans-serif;z-index:20;max-width:88vw;text-align:center';
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(), 2600);
+}
+
+// steering: drag anywhere on the game canvas
+let steerId=null, steerX=0;
+cv.addEventListener('pointerdown', e=>{ steerId=e.pointerId; steerX=e.clientX; });
+cv.addEventListener('pointermove', e=>{
+  if(e.pointerId!==steerId || !G.running) return;
+  const dx = e.clientX - steerX;
+  if(Math.abs(dx) > 40){
+    G.lane = Math.max(0, Math.min(G.lanes-1, G.lane + (dx<0? 1 : -1)));
+    steerX = e.clientX;
+  }
+});
+cv.addEventListener('pointerup', e=>{ if(e.pointerId===steerId) steerId=null; });
+addEventListener('keydown', e=>{
+  if(!G.running) return;
+  if(e.key==='ArrowLeft'||e.key==='a') G.lane = Math.max(0, G.lane-1);
+  if(e.key==='ArrowRight'||e.key==='d') G.lane = Math.min(G.lanes-1, G.lane+1);
+});
+
+/* ---------- demo / test hooks ---------- */
+function demoCarSprite(){
+  const c = document.createElement('canvas'); c.width=300; c.height=420;
+  const g = c.getContext('2d');
+  g.fillStyle='#E9E1CE'; g.fillRect(0,0,300,420);
+  g.strokeStyle='#241F1B'; g.lineWidth=9; g.lineJoin='round'; g.lineCap='round';
+  g.fillStyle='#E2CB80';
+  g.beginPath();
+  g.moveTo(60,300); g.lineTo(60,190); g.lineTo(105,120); g.lineTo(200,120); g.lineTo(240,190); g.lineTo(240,300); g.closePath();
+  g.fill(); g.stroke();
+  g.beginPath(); g.arc(105,315,30,0,6.3); g.stroke();
+  g.beginPath(); g.arc(195,315,30,0,6.3); g.stroke();
+  g.beginPath(); g.moveTo(120,190); g.lineTo(180,190); g.stroke();
+  return spriteFromCanvas(c, 110);
+}
+const qs = new URLSearchParams(location.search);
+if(qs.get('demo') === '1'){ setTimeout(()=>{ startGame(demoCarSprite()); }, 60); }
+if(qs.get('over') === '1'){ setTimeout(()=>{ G.running=false; hud.style.display='none'; document.getElementById('overScore').textContent='مشيت ٤١٢ متر'; show('over'); }, 700); }
+if(qs.get('crash') === '1'){ setTimeout(()=>{ G.crashFlash = 1; }, 1200); }
+if(qs.get('spawn') === '1'){ setTimeout(()=>{
+  G.obstacles = [{lane:0,z:180,kind:'cone'},{lane:1,z:420,kind:'car',hue:0.7},{lane:2,z:600,kind:'cone'},{lane:0,z:700,kind:'car',hue:0.2}];
+  G.dist = 340;
+}, 900); }
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

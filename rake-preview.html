@@ -415,6 +415,40 @@ const lamps=[]; for(let i=0;i<14;i++){
   g2.position.set(sx*(ROAD_W/2+WALK_W-0.6),0,-60-i*70); scene.add(g2); lamps.push(g2);
 }
 
+
+/* ---------- تأثيرات: دخان، شرر، أعلام، سحاب ---------- */
+const SMOKE_N=40;
+const smokeGeo=new THREE.BufferGeometry(); const smokePos=new Float32Array(SMOKE_N*3);
+const smokeLife=new Float32Array(SMOKE_N); for(let i=0;i<SMOKE_N;i++) smokeLife[i]=Math.random();
+smokeGeo.setAttribute('position',new THREE.BufferAttribute(smokePos,3));
+const smoke=new THREE.Points(smokeGeo,new THREE.PointsMaterial({color:0xb9b4a8,size:0.5,transparent:true,opacity:0.35}));
+scene.add(smoke);
+const SPARK_N=26;
+const sparkGeo=new THREE.BufferGeometry(); const sparkPos=new Float32Array(SPARK_N*3);
+const sparkVel=new Float32Array(SPARK_N*3); const sparkLife=new Float32Array(SPARK_N);
+sparkGeo.setAttribute('position',new THREE.BufferAttribute(sparkPos,3));
+const sparks=new THREE.Points(sparkGeo,new THREE.PointsMaterial({color:0xffc46a,size:0.22,transparent:true,opacity:0.9}));
+scene.add(sparks);
+function burstSparks(x,y,z,n){
+  for(let i=0;i<SPARK_N && n>0;i++){ if(sparkLife[i]>0) continue;
+    sparkPos[i*3]=x; sparkPos[i*3+1]=y; sparkPos[i*3+2]=z;
+    sparkVel[i*3]=(Math.random()-0.5)*5; sparkVel[i*3+1]=1+Math.random()*3.5; sparkVel[i*3+2]=(Math.random()-0.5)*5;
+    sparkLife[i]=0.5+Math.random()*0.3; n--; }
+}
+const flags=[]; for(let i=0;i<6;i++){
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,3.4,5),mat('#6e6a60'));
+  const cloth=new THREE.Mesh(new THREE.PlaneGeometry(1.3,0.7,6,3),new THREE.MeshLambertMaterial({color:0xc9503f,side:THREE.DoubleSide}));
+  cloth.position.set(0.65,0,0); pole.add(cloth); pole.position.set((i%2?1:-1)*(ROAD_W/2+WALK_W-0.4),1.7,-70-i*120);
+  scene.add(pole); flags.push({pole,cloth,ph:i});
+}
+const clouds=[]; for(let i=0;i<7;i++){
+  const c=new THREE.Mesh(new THREE.PlaneGeometry(40+Math.random()*50,14+Math.random()*10),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.18,depthWrite:false}));
+  c.position.set((Math.random()-0.5)*160,52+Math.random()*18,-Math.random()*400);
+  c.rotation.x=-Math.PI/2.1; scene.add(c); clouds.push(c);
+}
+const WHEELS=[]; bike.traverse(o=>{ if(o.geometry&&o.geometry.type==='TorusGeometry') WHEELS.push(o); });
+
 /* ---------- مشاة وأحداث ---------- */
 const peds=[]; for(let i=0;i<14;i++){
   const g=new THREE.Group();
@@ -513,7 +547,9 @@ function update(dt){
   const wetFactor=1-S.wet*0.28;
   S.speed+=accel*spec.acc*dt*wetFactor;
   if(!accel) S.speed-=2.4*dt;
+  const prevSpeed=S.speed;
   S.speed=Math.max(0,Math.min(S.max*(spec.grip>1?1.12:1),S.speed));
+  if(prevSpeed-S.speed>8*dt && S.speed>6 && Math.random()<0.4) burstSparks(bike.position.x,0.3,bike.position.z+0.5,2);
   const steer=((keys['d']||keys['arrowright'])?1:0)-((keys['a']||keys['arrowleft'])?1:0);
   S.steer+=(steer-S.steer)*Math.min(1,dt*7);
   S.lean+=((-S.steer*0.42)-S.lean)*Math.min(1,dt*6);
@@ -523,9 +559,33 @@ function update(dt){
   bike.rotation.z=S.lean; bike.rotation.y=-S.steer*0.12;
   bike.position.z-=S.speed*dt; S.dist+=S.speed*dt;
 
+  /* عجل بيلف + تعليق بيتنطط */
+  WHEELS.forEach(w=>{ w.rotation.x-=S.speed*dt*2.6; });
+  const bob=Math.sin(performance.now()/120)*0.012*(1+Math.min(1,S.speed/14));
+  bike.position.y=bob;
+  /* كاميرا: ميل في اللف + رجّة عند المطب/التصادم */
+  if(S.collideT>0){ S.collideT=Math.max(0,S.collideT-dt); }
+  const shake=S.collideT>0? (Math.random()-0.5)*0.22 : 0;
+  /* دخان من الشكمان */
+  { const a=smokeGeo.attributes.position.array;
+    for(let i=0;i<SMOKE_N;i++){ smokeLife[i]-=dt*0.9;
+      if(smokeLife[i]<=0){ smokeLife[i]=0.5+Math.random()*0.6;
+        a[i*3]=bike.position.x+(Math.random()-0.5)*0.3; a[i*3+1]=0.25; a[i*3+2]=bike.position.z+0.9; }
+      else { a[i*3+1]+=dt*0.55; a[i*3+2]+=dt*2.2; a[i*3]+=(Math.random()-0.5)*0.02; } }
+    smokeGeo.attributes.position.needsUpdate=true; smoke.material.opacity=0.28*(1-S.night*0.4); }
+  /* شرر */
+  { const a=sparkGeo.attributes.position.array;
+    for(let i=0;i<SPARK_N;i++){ if(sparkLife[i]<=0) continue; sparkLife[i]-=dt;
+      a[i*3]+=sparkVel[i*3]*dt; a[i*3+1]+=sparkVel[i*3+1]*dt; a[i*3+2]+=sparkVel[i*3+2]*dt;
+      sparkVel[i*3+1]-=9*dt; }
+    sparkGeo.attributes.position.needsUpdate=true; }
+  /* أعلام تترفرف + سحاب بيتحرك */
+  flags.forEach(f=>{ f.cloth.rotation.y=Math.sin(performance.now()/380+f.ph)*0.35;
+    f.cloth.rotation.z=Math.sin(performance.now()/300+f.ph)*0.12; });
+  clouds.forEach((c,i)=>{ c.position.z+=dt*(2.4+i*0.3); if(c.position.z>bike.position.z+60){ c.position.z-=420; c.position.x=(Math.random()-0.5)*160; } });
   /* كاميرا */
-  camera.position.set(bike.position.x*0.62,2.75+Math.sin(performance.now()/900)*0.02,bike.position.z+7.6);
-  camera.lookAt(bike.position.x*0.45,1.25,bike.position.z-13);
+  camera.position.set(bike.position.x*0.62+shake*0.5,2.75+Math.sin(performance.now()/900)*0.02+shake,bike.position.z+7.6);
+  camera.lookAt(bike.position.x*0.45+shake,1.25+shake*0.4,bike.position.z-13);
   camera.fov=58+Math.min(16,S.speed*0.55); camera.updateProjectionMatrix();
 
   /* مناطق */
@@ -551,7 +611,9 @@ function update(dt){
     t.g.rotation.y=t.lane>0?0:Math.PI;
     /* تصادم */
     if(Math.abs(t.z-bike.position.z)<3.2 && Math.abs(t.lane-bike.position.x)<1.9){
-      S.speed*=0.35; S.collideT=0.5; S.hp=Math.max(0,S.hp-6);
+      S.speed*=0.3; S.collideT=0.6; S.hp=Math.max(0,S.hp-6);
+      burstSparks(bike.position.x,0.7,bike.position.z-1.2,8);
+      bike.position.z+=0.5; bike.position.x+= (bike.position.x<t.lane? -0.35:0.35);
     }
   });
 
@@ -579,7 +641,7 @@ function update(dt){
   /* حفر وأقماع */
   potholes.forEach((p,i)=>{ if(p.position.z>bike.position.z+30) p.position.z-=330;
     p.visible=true;
-    if(Math.abs(p.position.z-bike.position.z)<1.4 && Math.abs(p.position.x-bike.position.x)<1.2){ S.speed*=0.9; S.collideT=0.3; } });
+    if(Math.abs(p.position.z-bike.position.z)<1.4 && Math.abs(p.position.x-bike.position.x)<1.2){ S.speed*=0.88; S.collideT=0.35; if(Math.random()<0.5) burstSparks(bike.position.x,0.3,bike.position.z,3); } });
   cones.forEach((c,i)=>{ if(c.position.z>bike.position.z+30) c.position.z-=380;
     c.visible=true; c.position.y=0.4; });
 

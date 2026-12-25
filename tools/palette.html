@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استخراج الألوان من صورة — أدوات جمال</title>
+<meta name="description" content="اسحب أي صورة وهتلاقي أهم ٨ ألوان فيها بكود HEX و RGB، جاهزة للنسخ كمتغيرات CSS. الصورة مش بتترفع لأي سيرفر.">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic&family=Cairo&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F0;--ink:#1D2A2A;--teal:#0F5C55;--line:#E2DCCB;--card:#FFFDF8;--dim:#5C6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",Amiri,Tahoma,"Segoe UI",serif;line-height:1.9}
+.top{position:sticky;top:0;z-index:5;background:rgba(250,247,240,.95);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;max-width:980px;margin:auto}
+.brand{display:flex;align-items:center;gap:8px;color:var(--teal);text-decoration:none;font-weight:700}
+.brand small{display:block;font-size:11px;color:var(--dim);font-weight:400}
+.top nav a{margin-inline-start:14px;color:var(--dim);text-decoration:none;font-size:14px}
+.wrap{max-width:980px;margin:auto;padding:22px 18px 60px}
+.back{color:var(--dim);text-decoration:none;font-size:14px}
+h1{color:var(--teal);font-size:28px;margin:6px 0 4px}
+.lead{color:var(--dim);margin:0 0 18px;max-width:60ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:30px 16px;text-align:center;color:var(--dim);cursor:pointer;transition:.15s}
+.drop.over{border-color:var(--teal);background:#F2F6F3;color:var(--teal)}
+.drop b{color:var(--teal)}
+.preview{display:none;margin-top:14px}
+.preview img{max-width:100%;max-height:320px;border-radius:12px;border:1px solid var(--line)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:6px}
+.sw button{border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;background:#fff;cursor:pointer;text-align:start;font:inherit}
+.sw .chip{height:64px}
+.sw .lbl{padding:8px 10px;font-size:13px;color:var(--ink)}
+.sw .lbl b{display:block;font-family:Cairo,sans-serif;letter-spacing:.4px;color:var(--teal)}
+.sw .lbl span{color:var(--dim);font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.btn{font:inherit;background:#fff;border:1.5px solid var(--teal);color:var(--teal);border-radius:10px;padding:8px 16px;cursor:pointer}
+button.btn:hover{background:var(--teal);color:#fff}
+.note{font-size:13px;color:var(--dim);margin-top:10px}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:13px;padding:18px}
+@media(max-width:520px){h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.9 9.1L28 16l-9.1 2.9L16 28l-2.9-9.1L4 16l9.1-2.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <nav aria-label="روابط"><a href="./">كل الأدوات</a><a href="https://t.me/noor_primary">قناة نور</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <a class="back" href="./">→ كل الأدوات</a>
+  <h1>استخراج الألوان من صورة</h1>
+  <p class="lead">اسحب أي صورة (أو الصقها)، وهتلاقي أهم ٨ ألوان فيها بكود HEX و RGB ونسبة كل لون. دوس على أي لون ينتسخ، أو خدهم كلهم كمتغيرات CSS جاهزة.</p>
+
+  <section class="panel">
+    <div class="drop" id="drop">
+      <b>اسحب صورة هنا</b> أو دوس تختار من جهازك<br>
+      <small>PNG · JPG · WebP — الصورة بتتعالج في متصفحك ومش بتترفع لأي مكان</small>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="preview" id="preview"><img id="img" alt="الصورة اللي اخترتها"></div>
+    <div class="actions" id="actions" style="display:none">
+      <button class="btn" id="copyCss" type="button">انسخهم كمتغيرات CSS</button>
+      <button class="btn" id="copyHex" type="button">انسخ أكواد HEX</button>
+      <button class="btn" id="reset" type="button">صورة تانية</button>
+    </div>
+  </section>
+
+  <section class="panel" id="result" style="display:none">
+    <h2 style="color:var(--teal);font-size:20px;margin:0 0 10px">البالِت</h2>
+    <div class="sw" id="sw"></div>
+    <p class="note">الألوان محسوبة من الصورة نفسها بعد تصغيرها، والنسبة دي قد إيه كل لون واخد من مساحة الصورة.</p>
+  </section>
+</main>
+<footer>© جمال أيمن ٢٠٢٦ · الأدوات بتشتغل جوه المتصفح، ومفيش حاجة بتترفع لأي سيرفر.</footer>
+<script>
+const drop=document.getElementById("drop"), file=document.getElementById("file"),
+      img=document.getElementById("img"), preview=document.getElementById("preview"),
+      actions=document.getElementById("actions"), result=document.getElementById("result"),
+      sw=document.getElementById("sw");
+let colors=[];
+drop.addEventListener("click",()=>file.click());
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0]; if(f) load(f);});
+file.addEventListener("change",()=>{if(file.files[0]) load(file.files[0]);});
+window.addEventListener("paste",e=>{const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith("image/")); if(it) load(it.getAsFile());});
+function load(f){
+  const url=URL.createObjectURL(f);
+  img.onload=()=>{ URL.revokeObjectURL(url); analyse(); };
+  img.src=url;
+  preview.style.display="block"; actions.style.display="flex"; result.style.display="block";
+}
+function analyse(){
+  const W=240, H=Math.max(1,Math.round(W*img.naturalHeight/img.naturalWidth));
+  const c=document.createElement("canvas"); c.width=W; c.height=H;
+  const g=c.getContext("2d",{willReadFrequently:true}); g.drawImage(img,0,0,W,H);
+  const d=g.getImageData(0,0,W,H).data;
+  const px=[];
+  for(let i=0;i<d.length;i+=4){ if(d[i+3]<128) continue; px.push([d[i],d[i+1],d[i+2]]); }
+  if(!px.length) return;
+  // k-means, 8 clusters, seeded from a coarse histogram of the most common buckets
+  const K=8, hist=new Map();
+  for(const p of px){ const k=(p[0]>>4)<<8|(p[1]>>4)<<4|(p[2]>>4); const e=hist.get(k)||{n:0,r:0,g:0,b:0};
+    e.n++; e.r+=p[0]; e.g+=p[1]; e.b+=p[2]; hist.set(k,e); }
+  let cent=[...hist.values()].sort((a,b)=>b.n-a.n).slice(0,K).map(e=>[e.r/e.n,e.g/e.n,e.b/e.n]);
+  while(cent.length<K) cent.push([Math.random()*255|0,Math.random()*255|0,Math.random()*255|0]);
+  const assign=new Array(px.length).fill(0);
+  for(let it=0; it<10; it++){
+    for(let i=0;i<px.length;i++){
+      let best=0, bd=1e9;
+      for(let k=0;k<cent.length;k++){
+        const dr=px[i][0]-cent[k][0], dg=px[i][1]-cent[k][1], db=px[i][2]-cent[k][2];
+        const dist=dr*dr+dg*dg+db*db;
+        if(dist<bd){bd=dist;best=k;}
+      }
+      assign[i]=best;
+    }
+    const sum=cent.map(()=>[0,0,0,0]);
+    for(let i=0;i<px.length;i++){ const s=sum[assign[i]]; s[0]+=px[i][0]; s[1]+=px[i][1]; s[2]+=px[i][2]; s[3]++; }
+    cent=sum.map((s,k)=> s[3]? [s[0]/s[3], s[1]/s[3], s[2]/s[3]] : cent[k]);
+  }
+  const counts=new Array(cent.length).fill(0);
+  for(const a of assign) counts[a]++;
+  colors=cent.map((cc,k)=>({r:Math.round(cc[0]),g:Math.round(cc[1]),b:Math.round(cc[2]),n:counts[k]}))
+    .filter(o=>o.n>0).sort((a,b)=>b.n-a.n)
+    .map(o=>({hex:hex(o.r,o.g,o.b),rgb:[o.r,o.g,o.b],pct:Math.round(o.n/px.length*1000)/10}));
+  sw.innerHTML=colors.map((c,i)=>`
+    <button type="button" data-i="${i}" title="دوس للنسخ">
+      <div class="chip" style="background:${c.hex}"></div>
+      <div class="lbl"><b>${c.hex}</b><span>rgb(${c.rgb.join(", ")}) · ${c.pct}%</span></div>
+    </button>`).join("");
+  [...sw.querySelectorAll("button")].forEach(b=>b.addEventListener("click",async()=>{
+    await copy(colors[+b.dataset.i].hex); const el=b.querySelector("b"); el.textContent="اتنسخ ✓";
+    setTimeout(()=>{el.textContent=colors[+b.dataset.i].hex;},1200);
+  }));
+}
+function hex(r,g,b){return "#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase()}
+async function copy(t){ try{await navigator.clipboard.writeText(t);}catch(e){prompt("انسخ من هنا:",t);} }
+document.getElementById("copyHex").addEventListener("click",()=>copy(colors.map(c=>c.hex).join("\n")));
+document.getElementById("copyCss").addEventListener("click",()=>copy(":root{\n"+colors.map((c,i)=>`  --c${i+1}: ${c.hex};`).join("\n")+"\n}"));
+document.getElementById("reset").addEventListener("click",()=>{file.value="";preview.style.display="none";actions.style.display="none";result.style.display="none";sw.innerHTML="";});
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* إلمارا — خدمة أوفلاين. كل BUILD جديد بياخد كاش جديد ويمسح اللي قبله. */
-var V = 'ilmara-2026-12-25-1';
+var V = 'ilmara-2026-12-26-1';
 var SHELL = ['./', './index.html', './app.css', './assets/kufi-black.ttf'];
 
 self.addEventListener('install', function (e) {

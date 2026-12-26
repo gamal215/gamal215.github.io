@@ -1,0 +1,495 @@
+<!doctype html>
+<!--
+  سَحْب — تنزيل فيديو وصوت من المتصفح.
+  جزء من «أدوات جمال». من عمل جمال أيمن.
+  أول نسخة: ٢٦ ديسمبر ٢٠٢٦.
+  مفيش سيرفر ومفيش تتبع: كل حاجة بتشتغل جوه متصفح الزائر.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سَحْب — نزّل فيديو وصوت من المتصفح | أدوات جمال</title>
+<meta name="description" content="نزّل فيديو أو صوت من رابط مباشر، أو من مكتبة الإنترنت وويكيميديا كومنز، أو استخرج الصوت من أي فيديو على جهازك. مجاني، من غير إعلانات ولا تسجيل، وكل حاجة بتحصل جوه متصفحك.">
+<meta name="theme-color" content="#0f5c55">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سَحْب — نزّل فيديو وصوت من المتصفح">
+<meta property="og:description" content="رابط فيديو أو صوت، اختار، ونزّل. ومن فيديو على جهازك تطلع الصوت لوحده. مجاني وبدون إعلانات.">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدوات جمال">
+<link rel="canonical" href="https://gamal215.github.io/tools/sahb.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M16 6v13m0 0l-5-5m5 5l5-5M8 25h16' stroke='%23faf7f0' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#faf7f0;--card:#fffdf8;--ink:#1d2a2a;--mut:#5c6b6b;
+  --acc:#0f5c55;--acc-2:#0b4a44;--soft:#e7f0ee;--line:#e2dccb;--warn:#8a3b1f;--amber:#a8691a;
+  --r:16px;--shadow:0 1px 2px rgba(29,42,42,.05),0 8px 24px rgba(29,42,42,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121a1a;--card:#182222;--ink:#e8efee;--mut:#9fb0ae;--acc:#5fd0c4;--acc-2:#8ce0d7;--soft:#1c2b2a;--line:#2a3838;--warn:#e8a58c;--amber:#e0b463;--shadow:none}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic","Cairo",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink)}
+.brand svg{flex:none}
+.brand small{display:block;font-size:.72rem;color:var(--mut);font-weight:400;line-height:1.3}
+.back{font-size:.9rem;color:var(--mut);font-weight:700}
+.hero{padding:30px 0 6px}
+h1{font-size:2rem;line-height:1.35;margin:0 0 .3em;color:var(--acc);text-wrap:balance}
+.lede{font-size:1.05rem;color:var(--mut);margin:0 0 1em;max-width:36em}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.badges li{font-size:.82rem;background:var(--soft);color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin:0 0 16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=url],input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0;flex:1 1 260px}
+input::placeholder{color:var(--mut);opacity:.8}
+.btn{font:inherit;font-weight:700;border:1px solid transparent;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--acc);color:#fff;display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:46px;transition:transform .06s ease,background .15s ease}
+@media (prefers-color-scheme:dark){.btn{color:#0c1414}}
+.btn:hover{background:var(--acc-2)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.btn.ghost{background:transparent;color:var(--acc);border-color:var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.sm{padding:9px 14px;min-height:40px;font-size:.92rem;border-radius:10px}
+.hint{color:var(--mut);font-size:.86rem;margin:10px 2px 0}
+.hint b{color:var(--ink)}
+.msg{margin:12px 0 0;padding:11px 14px;border-radius:12px;font-size:.93rem;border:1px solid var(--line);background:var(--soft)}
+.msg.err{background:color-mix(in srgb,var(--warn) 12%,var(--card));border-color:color-mix(in srgb,var(--warn) 35%,var(--line));color:var(--ink)}
+.msg b{color:var(--warn)}
+.items{display:grid;gap:12px;margin:4px 0 0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.item{grid-template-columns:180px 1fr}}
+.item .thumb{background:#000;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;position:relative}
+.item .thumb video,.item .thumb audio{width:100%;height:100%;display:block}
+.item .thumb.audio{aspect-ratio:auto;min-height:0;background:var(--bg);border:1px solid var(--line);padding:10px}
+.item .thumb.audio audio{height:38px}
+.item .thumb .ph{color:#9fb0ae;font-size:.8rem;letter-spacing:.02em}
+.item h3{margin:0 0 6px;font-size:1.02rem;line-height:1.45;word-break:break-word}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.facts li{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mut);background:var(--bg)}
+.facts li.k{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 30%,var(--line))}
+.src{font-size:.78rem;color:var(--mut);margin:0 0 10px;word-break:break-all}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 0}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .12s linear}
+.stat{font-size:.82rem;color:var(--mut);margin:6px 0 0;min-height:1.2em}
+.sec{font-size:1.14rem;margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:.25em}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.tile b{display:block;margin:0 0 4px}
+.tile span{color:var(--mut);font-size:.9rem}
+.tile.no{border-color:color-mix(in srgb,var(--warn) 30%,var(--line))}
+.tile.no b{color:var(--warn)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-inline-start:38px;color:var(--mut)}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--acc);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.steps b{color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 34px;color:var(--mut);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+footer a{color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.drop{position:fixed;inset:0;background:color-mix(in srgb,var(--acc) 18%,transparent);border:4px dashed var(--acc);display:grid;place-items:center;font-size:1.2rem;font-weight:700;color:var(--ink);z-index:50}
+@media(max-width:520px){.row .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v18m0 0l-7-7m7 7l7-7M6 28h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>أدوات جمال<small>مجانية، في المتصفح</small></span>
+    </a>
+    <a class="back" href="./">كل الأدوات ←</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>سَحْب — نزّل الفيديو والصوت</h1>
+    <p class="lede">الصق رابط ملف فيديو أو صوت، أو افتح رابط حاجة من مكتبة الإنترنت أو ويكيميديا كومنز، ونزّلها. وعندك فيديو على جهازك وعايز صوته لوحده؟ برضه من هنا.</p>
+    <ul class="badges">
+      <li>مجاني بالكامل</li>
+      <li>بدون إعلانات</li>
+      <li>بدون تسجيل</li>
+      <li>ملفاتك ما بتطلعش من جهازك</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="l1">
+    <h2 class="sr" id="l1">نزّل من رابط</h2>
+    <form class="row" id="scan-form" novalidate>
+      <label class="sr" for="url">رابط الفيديو أو الصوت</label>
+      <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="الصق الرابط هنا… مثال: https://archive.org/details/…" dir="ltr">
+      <button class="btn" id="scan-btn" type="submit">افحص ونزّل</button>
+    </form>
+    <p class="hint">بيشتغل مع أي <b>رابط ملف مباشر</b> (mp4، webm، mp3، m4a، ogg…)، ومع صفحات <b>مكتبة الإنترنت</b> و<b>ويكيميديا كومنز</b>. مش بيشتغل مع يوتيوب وتيك توك وإنستجرام — شروطهم بتمنع، والأداة مش بتكسر أي حماية. <a href="#sources">اعرف المسموح</a>.</p>
+    <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+    <div class="items" id="results"></div>
+  </section>
+
+  <section class="panel" id="local" aria-labelledby="l2">
+    <h2 class="sr" id="l2">من جهازك</h2>
+    <p style="margin:0 0 10px"><b>فيديو على جهازك؟</b> اختاره من هنا، ونطلّع منه الصوت لوحده (WAV) من غير أي رفع للنت.</p>
+    <div class="row">
+      <label class="btn ghost" for="file" style="cursor:pointer">اختار ملف من جهازك</label>
+      <input id="file" type="file" accept="video/*,audio/*" class="sr">
+      <select id="quality" aria-label="جودة الصوت" title="جودة الصوت">
+        <option value="44100">WAV كامل — 44.1 كيلو، ستيريو</option>
+        <option value="22050" selected>WAV خفيف — 22 كيلو، مونو (مناسب للكلام)</option>
+        <option value="16000">WAV أصغر — 16 كيلو، مونو</option>
+      </select>
+    </div>
+    <div class="msg" id="fmsg" role="status" aria-live="polite" hidden></div>
+    <div class="items" id="local-results"></div>
+    <p class="hint">الصوت بيتفك جوه المتصفح. الفيديو الطويل أوي (أكبر من ١٥٠ م.ب) ممكن ياخد وقت أو يزهّق الموبايل — سيب التاب مفتوح.</p>
+  </section>
+
+  <h2 class="sec" id="sources">بتنزّل منين؟</h2>
+  <ul class="grid2">
+    <li class="tile"><b>مكتبة الإنترنت — archive.org</b><span>ملايين تسجيل وكتب صوتي وفيلم مفتوح. الصق رابط الصفحة (archive.org/details/…) وهتطلعلك كل ملفات الفيديو والصوت اللي فيها بحجمها.</span></li>
+    <li class="tile"><b>ويكيميديا كومنز</b><span>ملفات برخص حرة (CC). الصق رابط صفحة الملف، والأداة تجيب الملف الأصلي وتوضّح الرخصة.</span></li>
+    <li class="tile"><b>بيكسلز وبيكساباي</b><span>الصق رابط الملف المباشر نفسه (بيبدأ بـ videos.pexels.com أو cdn.pixabay.com)، أو نزّل من زر التحميل عندهم وخُد الرابط.</span></li>
+    <li class="tile"><b>أي رابط ملف مباشر</b><span>لو الرابط بيفتح ملف فيديو أو صوت في المتصفح، يبقى الأداة هتنزّله. ولو الموقع مش بيسمح للمتصفح يقرا الملف، هنسيبلك رابط تفتحه بنفسك.</span></li>
+    <li class="tile"><b>من جهازك</b><span>فيديو أو تسجيل عندك: اختاره وهنطلّع منه الصوت، أو نحفظه زي ما هو.</span></li>
+    <li class="tile"><b>شغلك أنت</b><span>أي حاجة صورتّها أو كتبتها بنفسك — دي حقك، ونزّلها براحتك.</span></li>
+  </ul>
+
+  <h2 class="sec" id="legal">اللي مش بنعمله</h2>
+  <ul class="grid2">
+    <li class="tile no"><b>يوتيوب، تيك توك، إنستجرام، فيسبوك، إكس</b><span>شروط الخدمة عندهم بتمنع تنزيل المحتوى، وفيه محتوى مش من حق حد ينزّله أصلًا. الأداة مش بتكسر أي حماية ومش بتلف على القيود، فلو جربت رابط من دول هيقولك إنه مش مسموح.</span></li>
+    <li class="tile no"><b>أي حاجة مش من حقك</b><span>نزّل اللي تملكه، أو اللي صاحبه سامح فيه (رخصة حرة، أو محتوى مفتوح). ولو الملف عليه رخصة زي CC، الكارت هيوضّحها — واذكر المصدر لو الرخصة بتطلب كده.</span></li>
+  </ul>
+
+  <h2 class="sec">إزاي بتشتغل</h2>
+  <ol class="steps">
+    <li><b>الصق الرابط.</b> الأداة بتشوف الملف إيه نوعه وحجمه، ولو كانت صفحة من مكتبة الإنترنت بتجيب لك كل الملفات اللي فيها.</li>
+    <li><b>اختار.</b> معاينة سريعة، المدة، الحجم، والرخصة لو معروفة.</li>
+    <li><b>نزّل.</b> الملف بيتحمّل على جهازك بشريط تقدّم. مفيش سيرفر في النص، ومفيش حاجة بتترفع. على الموبايل بيتحفظ في «التنزيلات» أو تطبيق «الملفات».</li>
+  </ol>
+
+  <p class="hint" style="margin-top:22px">سَحْب جزء من <a href="./">أدوات جمال</a> — أدوات مجانية بالعربي بتشتغل جوه المتصفح.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© جمال أيمن <span id="year">2026</span></div>
+    <div><a href="./">أدوات جمال</a> · مجاني، بدون إعلانات</div>
+  </div>
+</footer>
+<div class="drop" id="drop" hidden>سيب الملف هنا</div>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var EXT={'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov','video/x-matroska':'mkv','video/ogg':'ogv','audio/mpeg':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/ogg':'ogg','application/ogg':'ogg','application/x-ogg':'ogg','audio/wav':'wav','audio/x-wav':'wav','audio/flac':'flac','audio/webm':'weba','audio/aac':'aac'};
+var results=$('#results'), msg=$('#msg'), localResults=$('#local-results'), fmsg=$('#fmsg');
+
+function fmtSize(n){ if(!n||!isFinite(n)) return 'حجمه مش معروف'; var u=['بايت','ك.ب','م.ب','ج.ب'],i=0; n=+n; while(n>=1024&&i<3){n/=1024;i++;} return (i?n.toFixed(n<10?1:0):Math.round(n))+' '+u[i]; }
+function fmtTime(s){ if(!s||!isFinite(s)||s<=0) return ''; s=Math.round(s); var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60; return (h?h+':'+('0'+m).slice(-2):m)+':'+('0'+x).slice(-2); }
+function kind(m,name){
+  m=(m||'').toLowerCase();
+  if(m.indexOf('video/')===0) return 'video';
+  if(m.indexOf('audio/')===0) return 'audio';
+  if(m==='application/ogg'||m==='application/x-ogg') return /\.ogv$/i.test(name||'')?'video':'audio';
+  var e=String(name||'').split('?')[0].split('.').pop().toLowerCase();
+  if(m==='application/octet-stream'||!m||m==='binary/octet-stream'){
+    if(['mp4','webm','ogv','mkv','mov','m4v','avi','mpg','mpeg'].indexOf(e)>-1) return 'video';
+    if(['mp3','m4a','ogg','oga','opus','flac','wav','aac','m4b'].indexOf(e)>-1) return 'audio';
+  }
+  return '';
+}
+function baseName(u){ try{ var p=new URL(u).pathname.split('/').filter(Boolean).pop()||'ملف'; return decodeURIComponent(p); }catch(e){ return 'ملف'; } }
+function cleanName(n,fb){ n=String(n||'').replace(/[\\/:*?"<>|\r\n\t]+/g,' ').replace(/\s+/g,' ').trim().replace(/^\.+/,''); if(n.length>110) n=n.slice(0,110); return n||fb||'ملف'; }
+function withExt(name,mime){ if(/\.[a-z0-9]{2,5}$/i.test(name)) return name; var e=EXT[(mime||'').toLowerCase()]; return e?name+'.'+e:name; }
+function show(el,text,cls){ el.className='msg'+(cls?' '+cls:''); el.textContent=text; el.hidden=false; }
+function hide(el){ el.hidden=true; }
+function save(blob,name){ var a=document.createElement('a'); var u=URL.createObjectURL(blob); a.href=u; a.download=name; a.rel='noopener'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); },15000); }
+
+/* فحص الرابط: بنجيب النوع والحجم من غير ما ننزّل الملف كله */
+async function probe(url){
+  var out={url:url,cors:false};
+  var ctl=new AbortController(); var t=setTimeout(function(){ctl.abort();},20000);
+  try{
+    var r=await fetch(url,{headers:{Range:'bytes=0-0'},mode:'cors',credentials:'omit',cache:'no-store',signal:ctl.signal});
+    clearTimeout(t);
+    out.cors=true; out.status=r.status;
+    out.mime=(r.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
+    var cr=r.headers.get('content-range');
+    if(cr&&cr.indexOf('/')>-1){ var tot=cr.split('/').pop(); if(tot&&tot!=='*') out.size=+tot; }
+    if(!out.size){ var cl=r.headers.get('content-length'); if(cl) out.size=+cl; }
+    var cd=r.headers.get('content-disposition')||'';
+    var m=cd.match(/filename\*=UTF-8''([^;]+)/i)||cd.match(/filename="?([^";]+)"?/i);
+    if(m) out.fname=decodeURIComponent(m[1].trim());
+    try{ if(r.body) await r.body.cancel(); }catch(e){}
+    if(!r.ok&&r.status!==206) out.bad='السيرفر رجّع '+r.status;
+  }catch(e){ clearTimeout(t); out.cors=false; out.bad=e.name==='AbortError'?'الموقع اتأخر في الرد':'المتصفح مش قادر يقرا الملف من الموقع ده'; }
+  return out;
+}
+
+function mediaMeta(url,k){ return new Promise(function(res){
+  var el=document.createElement(k==='audio'?'audio':'video');
+  el.preload='metadata'; el.muted=true; el.playsInline=true;
+  var done=false; function fin(v){ if(done) return; done=true; try{el.removeAttribute('src');el.load();}catch(e){} res(v); }
+  el.onloadedmetadata=function(){ fin({duration:el.duration,w:el.videoWidth,h:el.videoHeight}); };
+  el.onerror=function(){ fin(null); };
+  setTimeout(function(){ fin(null); },9000);
+  el.src=url;
+}); }
+
+function setStat(it,txt){ if(it._stat) it._stat.textContent=txt; }
+function setProg(it,got,total){
+  if(!it._bar) return;
+  var p=total>0?Math.min(1,got/total):0;
+  it._bar.firstChild.style.width=(p*100).toFixed(1)+'%';
+  if(total>0) setStat(it,fmtSize(got)+' من '+fmtSize(total)+' · '+Math.round(p*100)+'%');
+  else setStat(it,fmtSize(got)+' نزل…');
+}
+
+function card(it,host){
+  var el=document.createElement('article'); el.className='item';
+  var th=document.createElement('div'); th.className='thumb'+(kind(it.mime,it.url)==='audio'?' audio':'');
+  var k=kind(it.mime,it.url);
+  if(k==='video'){ var v=document.createElement('video'); v.src=it.url; v.controls=true; v.preload='metadata'; v.playsInline=true; th.appendChild(v); }
+  else if(k==='audio'){ var a=document.createElement('audio'); a.src=it.url; a.controls=true; a.preload='metadata'; th.appendChild(a); }
+  else { var ph=document.createElement('span'); ph.className='ph'; ph.textContent='ملف'; th.appendChild(ph); }
+
+  var body=document.createElement('div');
+  var h=document.createElement('h3'); h.textContent=it.title||cleanName(baseName(it.url),'ملف'); body.appendChild(h);
+
+  var facts=document.createElement('ul'); facts.className='facts';
+  function chip(t,cls){ var li=document.createElement('li'); if(cls) li.className=cls; li.textContent=t; facts.appendChild(li); }
+  chip(k==='video'?'فيديو':(k==='audio'?'صوت':'ملف'),'k');
+  if(it.size) chip(fmtSize(it.size));
+  if(it.duration) chip(fmtTime(it.duration));
+  if(it.license) chip(it.license,'k');
+  body.appendChild(facts);
+
+  var src=document.createElement('p'); src.className='src'; src.textContent=host||'';
+  if(!it.cors){ var lk=document.createElement('a'); lk.href=it.url; lk.target='_blank'; lk.rel='noopener'; lk.textContent=' · رابط الملف'; src.appendChild(lk); }
+  body.appendChild(src);
+
+  var acts=document.createElement('div'); acts.className='acts';
+  var btn=document.createElement('button'); btn.type='button'; btn.className='btn sm';
+  if(it.local){ btn.textContent='استخرج الصوت (WAV)'; btn.addEventListener('click',function(){ extractFromBlob(it.blob,it.title,it); }); }
+  else { btn.textContent=it.cors?'نزّل':'افتح في تاب جديد'; btn.addEventListener('click',function(){ if(it.cors) startDownload(it); else window.open(it.url,'_blank','noopener'); }); }
+  acts.appendChild(btn);
+
+  if(k==='video'&&it.cors&&!it.local&&it.size&&it.size<260*1024*1024){
+    var ab=document.createElement('button'); ab.type='button'; ab.className='btn sm ghost'; ab.textContent='الصوت لوحده (WAV)';
+    ab.addEventListener('click',function(){ extractFromUrl(it,ab); });
+    acts.appendChild(ab);
+  }
+  body.appendChild(acts);
+
+  var bar=document.createElement('div'); bar.className='prog'; bar.hidden=true; var fill=document.createElement('i'); bar.appendChild(fill); body.appendChild(bar);
+  var stat=document.createElement('p'); stat.className='stat'; body.appendChild(stat);
+
+
+  el.appendChild(th); el.appendChild(body);
+  it._bar=bar; it._stat=stat; it._btn=btn; it._el=el; it._chip=chip;
+  return el;
+}
+
+function addItem(it,where){
+  var host=''; try{ host=new URL(it.url).hostname; }catch(e){}
+  (where||results).appendChild(card(it,host));
+  if(it.mime&&!it.duration&&kind(it.mime)){
+    mediaMeta(it.url,kind(it.mime,it.url)).then(function(m){ if(m&&m.duration){ it.duration=m.duration; if(it._chip) it._chip(fmtTime(m.duration)); } });
+  }
+}
+/* التنزيل بشريط تقدّم */
+async function startDownload(it){
+  if(!it.cors){ window.open(it.url,'_blank','noopener'); return; }
+  var btn=it._btn; btn.disabled=true; if(it._bar) it._bar.hidden=false;
+  setStat(it,'بيبدأ…');
+  try{
+    var r=await fetch(it.url,{mode:'cors',credentials:'omit'});
+    if(!r.ok) throw new Error('السيرفر رجّع '+r.status);
+    var total=+(r.headers.get('content-length')||0)||it.size||0, got=0, chunks=[];
+    if(r.body&&r.body.getReader){
+      var rd=r.body.getReader();
+      for(;;){ var s=await rd.read(); if(s.done) break; chunks.push(s.value); got+=s.value.length; setProg(it,got,total); }
+    } else { var b=await r.blob(); chunks=[b]; got=b.size; setProg(it,got,got||b.size); }
+    var type=(r.headers.get('content-type')||'').split(';')[0]||it.mime||'application/octet-stream';
+    var blob=new Blob(chunks,{type:type});
+    save(blob, withExt(cleanName(it.title||baseName(it.url),'ملف'), it.mime));
+    setProg(it,1,1); setStat(it,'خلص ✓ الملف في التنزيلات');
+  }catch(e){ setStat(it,'مش عارف ينزّل: '+e.message); }
+  finally{ btn.disabled=false; }
+}
+
+/* استخراج الصوت */
+function encodeWav(buf){
+  var ch=buf.numberOfChannels, len=buf.length, rate=buf.sampleRate;
+  var ab=new ArrayBuffer(44+len*ch*2), v=new DataView(ab), o=0;
+  function w(s){ for(var i=0;i<s.length;i++) v.setUint8(o++,s.charCodeAt(i)); }
+  w('RIFF'); v.setUint32(o,36+len*ch*2,true); o+=4; w('WAVE'); w('fmt ');
+  v.setUint32(o,16,true); o+=4; v.setUint16(o,1,true); o+=2; v.setUint16(o,ch,true); o+=2;
+  v.setUint32(o,rate,true); o+=4; v.setUint32(o,rate*ch*2,true); o+=4; v.setUint16(o,ch*2,true); o+=2; v.setUint16(o,16,true); o+=2;
+  w('data'); v.setUint32(o,len*ch*2,true); o+=4;
+  var chans=[]; for(var c=0;c<ch;c++) chans.push(buf.getChannelData(c));
+  for(var i=0;i<len;i++){ for(var c2=0;c2<ch;c2++){ var s=Math.max(-1,Math.min(1,chans[c2][i])); v.setInt16(o, s<0?s*0x8000:s*0x7FFF, true); o+=2; } }
+  return ab;
+}
+async function extractFromBlob(blob,name,it){
+  try{
+    setStat(it,'بقرا الملف…'); if(it._bar) it._bar.hidden=false;
+    var buf=await blob.arrayBuffer();
+    var AC=window.AudioContext||window.webkitAudioContext;
+    var ac=new AC(); setStat(it,'بفك الصوت…');
+    var audio=await ac.decodeAudioData(buf);
+    try{ await ac.close(); }catch(e){}
+    var rate=+$('#quality').value||22050, ch=rate>=44100?2:1;
+    var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    var off=new OC(ch,Math.max(1,Math.ceil(audio.duration*rate)),rate);
+    var src=off.createBufferSource(); src.buffer=audio; src.connect(off.destination); src.start();
+    setStat(it,'بجهّز الـWAV…');
+    var rendered=await off.startRendering();
+    var wav=encodeWav(rendered);
+    save(new Blob([wav],{type:'audio/wav'}), cleanName(String(name).replace(/\.[^.]+$/,''),'صوت')+'.wav');
+    setStat(it,'خلص ✓ الصوت في التنزيلات');
+  }catch(e){ setStat(it,'مش عارف أطلع الصوت من الملف ده ('+e.name+'). جرّب ملف أصغر أو صيغة MP4.'); }
+}
+async function extractFromUrl(it,btn){
+  btn.disabled=true; if(it._bar) it._bar.hidden=false;
+  try{
+    setStat(it,'بنزّل الملف عشان نفك الصوت…');
+    var r=await fetch(it.url,{mode:'cors',credentials:'omit'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    var total=+(r.headers.get('content-length')||0)||it.size||0, got=0, chunks=[], rd=r.body.getReader();
+    for(;;){ var s=await rd.read(); if(s.done) break; chunks.push(s.value); got+=s.value.length; setProg(it,got,total); }
+    await extractFromBlob(new Blob(chunks),it.title||baseName(it.url),it);
+  }catch(e){ setStat(it,'مش عارف ينزّل الصوت: '+e.message); }
+  finally{ btn.disabled=false; }
+}
+
+/* المصادر الممنوعة */
+var BLOCKED=/^(m\.|vm\.|www\.)?(youtube\.com|youtu\.be|tiktok\.com|tiktokv\.com|instagram\.com|facebook\.com|fb\.watch|x\.com|twitter\.com|netflix\.com|spotify\.com|shahid\.net|anghami\.com)$/;
+var MIME={mp4:'video/mp4',webm:'video/webm',ogv:'video/ogg',mkv:'video/x-matroska',mov:'video/quicktime',m4v:'video/mp4',mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',flac:'audio/flac',wav:'audio/wav',aac:'audio/aac',m4b:'audio/mp4'};
+function mimeFromName(n){ var e=(String(n).split('.').pop()||'').toLowerCase(); return MIME[e]||''; }
+
+/* مكتبة الإنترنت */
+async function loadArchive(id,link){
+  show(msg,'بقرا الصفحة من مكتبة الإنترنت…');
+  var d;
+  try{
+    var r=await fetch('https://archive.org/metadata/'+encodeURIComponent(id),{mode:'cors',credentials:'omit'});
+    if(!r.ok) throw new Error('الصفحة مش موجودة');
+    d=await r.json();
+  }catch(e){ show(msg,'مش عارف أفتح الصفحة دي في المكتبة ('+e.message+').','err'); return; }
+  var title=(d.metadata&&d.metadata.title)||id;
+  var lic=(d.metadata&&(d.metadata.licenseurl||d.metadata.rights))||'';
+  if(typeof lic==='string'&&lic.indexOf('creativecommons.org')>-1){
+    var m=lic.match(/licenses\/([a-z-]+)(?:\/(\d\.\d))?/i);
+    lic=m?('CC '+m[1].toUpperCase()+(m[2]?' '+m[2]:'')):'رخصة حرة';
+  }
+  var files=(d.files||[]).filter(function(f){
+    var n=(f.name||'').toLowerCase();
+    if(n.indexOf('.thumbs/')>-1||n.indexOf('__ia_thumb')>-1) return false;
+    return /\.(mp4|webm|ogv|mkv|mov|m4v|mpg|mpeg|avi|mp3|m4a|ogg|oga|opus|flac|wav|aac|m4b)$/.test(n);
+  }).map(function(f){
+    return {name:f.name,size:+f.size||0,url:'https://archive.org/download/'+id+'/'+f.name.split('/').map(encodeURIComponent).join('/')};
+  });
+  if(!files.length){ show(msg,'الصفحة دي مفيهاش ملفات فيديو أو صوت تنزّلها.','err'); return; }
+  files.sort(function(a,b){ var av=kind(mimeFromName(a.name),a.name)==='video'?0:1, bv=kind(mimeFromName(b.name),b.name)==='video'?0:1; return av-bv||b.size-a.size; });
+  var shown=files.slice(0,40);
+  show(msg,'لقيت '+files.length+' ملف في «'+title+'»'+(files.length>40?' (بيعرض أول ٤٠)':'')+'. المكتبة مش بتسمح للمتصفح يقرا الملفات على طول، فكل زرار بيفتح الملف في تاب جديد وتنزّله من هناك (زر التحميل أو كليك يمين ← حفظ).');
+  shown.forEach(function(f){
+    addItem({url:f.url,mime:mimeFromName(f.name),size:f.size,cors:false,title:f.name.split('/').pop().replace(/[._]+/g,' ').replace(/\s+/g,' ').trim(),license:lic||''});
+  });
+}
+
+/* ويكيميديا كومنز */
+async function loadCommons(title,link){
+  show(msg,'بجيب بيانات الملف من كومنز…');
+  try{
+    var api='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|size|mime|extmetadata&titles='+encodeURIComponent(title);
+    var d=await (await fetch(api,{mode:'cors',credentials:'omit'})).json();
+    var pages=(d.query&&d.query.pages)||{}, k=Object.keys(pages)[0], p=pages[k];
+    if(!p||!p.imageinfo||!p.imageinfo[0]){ show(msg,'مش لاقي الملف ده في كومنز. تأكد إن الرابط صفحة ملف (فيها File:).','err'); return; }
+    var ii=p.imageinfo[0];
+    var em=ii.extmetadata||{};
+    var lic=(em.LicenseShortName&&em.LicenseShortName.value)||'';
+    hide(msg);
+    var pr=await probe(ii.url);
+    addItem({url:ii.url,mime:ii.mime||pr.mime,size:ii.size||pr.size,cors:pr.cors,title:String(p.title||title).replace(/^File:/,''),license:lic});
+    if(!pr.cors) show(msg,'الملف متعرّف عليه، بس كومنز مش سامح للمتصفح يقراه مباشرة من هنا — استعمل «افتح الملف».','err');
+  }catch(e){ show(msg,'مش عارف أجيب الملف من كومنز: '+e.message,'err'); }
+}
+
+/* المسار الرئيسي */
+async function handleUrl(raw){
+  var u;
+  try{ u=new URL(String(raw||'').trim()); }catch(e){ show(msg,'الرابط مش مظبوط. لازم يبدأ بـ https://','err'); return; }
+  if(!/^https?:$/.test(u.protocol)){ show(msg,'لينكات https بس.','err'); return; }
+  var host=u.hostname.replace(/^www\./,'').toLowerCase();
+  if(BLOCKED.test(u.hostname.toLowerCase())||BLOCKED.test(host)){
+    show(msg,'«'+host+'» شروطه بتمنع تنزيل المحتوى، فمش بنجيبه من هنا ومش بنكسر أي حماية. جرّب مصدر من «بتنزّل منين؟» تحت: مكتبة الإنترنت، ويكيميديا كومنز، أو رابط ملف مباشر.','err');
+    return;
+  }
+  hide(msg);
+  if(host==='archive.org'&&/^\/details\//.test(u.pathname)) return loadArchive(decodeURIComponent(u.pathname.split('/')[2]||''),u);
+  if((host==='commons.wikimedia.org'||host==='commons.m.wikimedia.org')&&u.pathname.indexOf('/wiki/')===0) return loadCommons(decodeURIComponent(u.pathname.slice(6)),u);
+  return direct(u.href);
+}
+async function direct(url){
+  show(msg,'بفحص الرابط…');
+  var p=await probe(url);
+  var guess=mimeFromName(baseName(url));
+  if(p.cors&&p.bad){ show(msg,'الموقع رجّع '+p.status+' للرابط ده — يمكن الملف اتشال أو محتاج تسجيل.','err'); return; }
+  if(!p.cors){
+    if(guess){
+      hide(msg);
+      addItem({url:url,mime:guess,cors:false,title:cleanName(baseName(url),'ملف')});
+      show(msg,'الموقع ده مش بيسمح للمتصفح يقرا الملف على طول، بس شكله فيديو/صوت — دوس «افتح الملف» وهيتفتح في تاب جديد وتنزّله من هناك.','');
+      return;
+    }
+    show(msg,'مش قادر أقرا الرابط ده ('+(p.bad||'مفيش رد')+'). لو الرابط صفحة مش ملف، افتح الصفحة وانسخ رابط الفيديو نفسه — بيكون بيخلص بـ .mp4 أو .mp3.','err');
+    return;
+  }
+  var it={url:url,mime:p.mime||guess,size:p.size,cors:true,title:cleanName(p.fname||baseName(url),'ملف')};
+  if(!kind(it.mime,url)){ show(msg,'الرابط ده مش ملف فيديو أو صوت — نوعه: '+(p.mime||'مش معروف')+'.','err'); return; }
+  hide(msg);
+  addItem(it);
+}
+
+/* من جهازك */
+function localFile(f){
+  if(!f) return;
+  localResults.textContent='';
+  hide(fmsg);
+  var it={url:URL.createObjectURL(f),blob:f,mime:f.type||mimeFromName(f.name),size:f.size,title:f.name,cors:true,local:true};
+  if(!kind(it.mime)){ show(fmsg,'الملف ده مش فيديو ولا صوت.','err'); return; }
+  localResults.appendChild(card(it));
+  if(!it.duration) mediaMeta(it.url,kind(it.mime,it.url)).then(function(m){ if(m&&m.duration) it.duration=m.duration; });
+}
+$('#file').addEventListener('change',function(e){ localFile(e.target.files&&e.target.files[0]); });
+
+/* سحب وإفلات */
+var drop=$('#drop'), dragN=0;
+document.addEventListener('dragenter',function(e){ if(e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],'Files')>-1){ dragN++; drop.hidden=false; } });
+document.addEventListener('dragover',function(e){ if(!drop.hidden) e.preventDefault(); });
+document.addEventListener('dragleave',function(){ dragN=Math.max(0,dragN-1); if(!dragN) drop.hidden=true; });
+document.addEventListener('drop',function(e){ if(drop.hidden) return; e.preventDefault(); dragN=0; drop.hidden=true; if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]) localFile(e.dataTransfer.files[0]); });
+
+/* واجهة */
+$('#scan-form').addEventListener('submit',function(e){ e.preventDefault(); var v=$('#url').value; if(v&&v.trim()){ handleUrl(v); $('#url').value=''; } else { show(msg,'الصق الرابط الأول.','err'); } });
+var yr=$('#year'); if(yr) yr.textContent=String(new Date().getFullYear());
+
+/* لينك جاهز: sahb.html?u=<الرابط> */
+try{ var q=new URLSearchParams(location.search).get('u'); if(q){ $('#url').value=q; setTimeout(function(){ handleUrl(q); $('#url').value=''; },60); } }catch(e){}
+})();
+</script>
+</body>
+</html>

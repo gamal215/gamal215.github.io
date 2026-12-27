@@ -36,7 +36,7 @@
     baseRock:{r:150, h:26, at:[0,0,0]},
     cone:    {rBottom:118, rTop:34, h:150, at:[0,13,0], segments:36},
     crater:  {rOuter:34, rInner:20, h:9, at:[0,163,0]},
-    lavaPool:{r:20, at:[0,158,0]},
+    lavaPool:{r:24, at:[0,157,0]},
     flows:   [{from:[0,158,-16], to:[0,120,-96], w:9}, {from:[-12,156,10], to:[-70,96,74], w:7}, {from:[14,154,6], to:[86,104,52], w:6}],
     smoke:   [{r:26, at:[0,196,-4]}, {r:34, at:[6,232,-10]}, {r:44, at:[14,274,-16]}],
     trees:   [{at:[-118,22,-58]},{at:[96,22,44]},{at:[-64,22,86]},{at:[122,22,-70]}]
@@ -56,8 +56,8 @@
   scene.fog = new THREE.Fog(0x0d0f12, 520, 900);
 
   var camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 1, 3000);
-  camera.position.set(250, 190, 330);
-  camera.lookAt(0, 120, 0);
+  camera.position.set(300, 265, 390);
+  camera.lookAt(0, 105, 0);
 
   var world = new THREE.Group(); scene.add(world);
 
@@ -67,7 +67,7 @@
     rock: new THREE.MeshStandardMaterial({color:0x6b5a4c, roughness:0.92, metalness:0.02, flatShading:true}),
     rockDark: new THREE.MeshStandardMaterial({color:0x4a3c33, roughness:0.95, metalness:0.02, flatShading:true}),
     lava: new THREE.MeshStandardMaterial({color:0xff5a1e, emissive:0xff3d05, emissiveIntensity:1.5, roughness:0.45, metalness:0.0}),
-    smoke: new THREE.MeshStandardMaterial({color:0x8a8f96, roughness:1, metalness:0, transparent:true, opacity:0.42, flatShading:true}),
+    smoke: new THREE.MeshStandardMaterial({color:0xc9cdd4, roughness:1, metalness:0, transparent:true, opacity:0.55, flatShading:true, emissive:0x2a2d33, emissiveIntensity:0.5}),
     leaf: new THREE.MeshStandardMaterial({color:0x2f6b3a, roughness:0.9, flatShading:true}),
     trunk: new THREE.MeshStandardMaterial({color:0x5a3f2a, roughness:0.95, flatShading:true}),
     ground: new THREE.MeshStandardMaterial({color:0x2b2f33, roughness:1, metalness:0})
@@ -115,12 +115,22 @@
   add(pool, MAT.grey, MAT.lava);
 
   // lava flows as tapered tubes
-  PARTS.flows.forEach(function(f){
-    var from = new THREE.Vector3(f.from[0], f.from[1], f.from[2]);
-    var to = new THREE.Vector3(f.to[0], f.to[1], f.to[2]);
-    var mid = from.clone().lerp(to, 0.5); mid.y += 6;
-    var curve = new THREE.QuadraticBezierCurve3(from, mid, to);
-    var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, f.w*0.5, 6, false), MAT.grey);
+  function coneRadiusAt(y){
+    var t = (y - PARTS.cone.at[1]) / PARTS.cone.h;
+    t = Math.max(0, Math.min(1, t));
+    return PARTS.cone.rBottom + (PARTS.cone.rTop - PARTS.cone.rBottom)*Math.pow(t,0.85);
+  }
+  PARTS.flows.forEach(function(f, fi){
+    var ang = fi*2.0 + 0.6;
+    var pts2 = [];
+    for(var k=0;k<=5;k++){
+      var y = 158 - k*24;
+      var r = coneRadiusAt(y) + 2.5;
+      var wob = Math.sin(k*1.7 + fi)*0.12 + 1;
+      pts2.push(new THREE.Vector3(Math.cos(ang+wob*0.15)*r, y, Math.sin(ang+wob*0.15)*r));
+    }
+    var curve = new THREE.CatmullRomCurve3(pts2);
+    var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, f.w*0.42, 6, false), MAT.grey);
     add(tube, MAT.grey, MAT.lava);
   });
 

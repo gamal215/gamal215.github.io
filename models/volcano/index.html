@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مجسم بركان — خط البرومبتات</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d0f12;overflow:hidden;font-family:Tahoma,'Segoe UI',Arial,sans-serif;color:#eee}
+  #c{display:block;width:100%;height:100%}
+  .bar{position:fixed;top:14px;right:16px;left:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px}
+  .title{background:rgba(12,14,18,.62);border:1px solid rgba(255,255,255,.12);padding:8px 14px;border-radius:10px}
+  .btns{display:flex;gap:8px}
+  button{cursor:pointer;background:rgba(20,24,30,.8);color:#e9e4d8;border:1px solid rgba(255,255,255,.18);
+    border-radius:9px;padding:8px 14px;font:600 13px Tahoma,sans-serif}
+  button.on{background:#c8622a;border-color:#e0834a;color:#fff}
+  .note{position:fixed;bottom:14px;right:16px;font-size:11.5px;opacity:.62;max-width:420px;line-height:1.8}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="bar">
+  <div class="title">مجسم بركان — أجزاء ← رمادي ← نهائي</div>
+  <div class="btns">
+    <button id="bGrey">رمادي</button>
+    <button id="bFinal" class="on">نهائي</button>
+    <button id="bSpin" class="on">دوران</button>
+  </div>
+</div>
+<div class="note">بُني بالأجزاء والمقاسات (parts) قبل الرسم، وبإضاءة ٣ مصادر: مفتاح دافي فوق شمال، تعبئة باردة يمين، وضوء خلفي.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  // ---- parts.json: الأجزاء والمقاسات والارتكاز (سم) قبل أي رسم ----
+  var PARTS = {
+    ground:  {r:260, at:[0,-2,0]},
+    baseRock:{r:150, h:26, at:[0,0,0]},
+    cone:    {rBottom:118, rTop:34, h:150, at:[0,13,0], segments:36},
+    crater:  {rOuter:34, rInner:20, h:9, at:[0,163,0]},
+    lavaPool:{r:20, at:[0,158,0]},
+    flows:   [{from:[0,158,-16], to:[0,120,-96], w:9}, {from:[-12,156,10], to:[-70,96,74], w:7}, {from:[14,154,6], to:[86,104,52], w:6}],
+    smoke:   [{r:26, at:[0,196,-4]}, {r:34, at:[6,232,-10]}, {r:44, at:[14,274,-16]}],
+    trees:   [{at:[-118,22,-58]},{at:[96,22,44]},{at:[-64,22,86]},{at:[122,22,-70]}]
+  };
+
+  var cv = document.getElementById('c');
+  var renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
+
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0d0f12);
+  scene.fog = new THREE.Fog(0x0d0f12, 520, 900);
+
+  var camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 1, 3000);
+  camera.position.set(250, 190, 330);
+  camera.lookAt(0, 120, 0);
+
+  var world = new THREE.Group(); scene.add(world);
+
+  // materials: grey mode / final mode
+  var MAT = {
+    grey: new THREE.MeshStandardMaterial({color:0x9aa0a6, roughness:0.75, metalness:0.0, flatShading:true}),
+    rock: new THREE.MeshStandardMaterial({color:0x6b5a4c, roughness:0.92, metalness:0.02, flatShading:true}),
+    rockDark: new THREE.MeshStandardMaterial({color:0x4a3c33, roughness:0.95, metalness:0.02, flatShading:true}),
+    lava: new THREE.MeshStandardMaterial({color:0xff5a1e, emissive:0xff3d05, emissiveIntensity:1.5, roughness:0.45, metalness:0.0}),
+    smoke: new THREE.MeshStandardMaterial({color:0x8a8f96, roughness:1, metalness:0, transparent:true, opacity:0.42, flatShading:true}),
+    leaf: new THREE.MeshStandardMaterial({color:0x2f6b3a, roughness:0.9, flatShading:true}),
+    trunk: new THREE.MeshStandardMaterial({color:0x5a3f2a, roughness:0.95, flatShading:true}),
+    ground: new THREE.MeshStandardMaterial({color:0x2b2f33, roughness:1, metalness:0})
+  };
+  var finalMats = [];
+
+  function add(mesh, mat, finalMat){
+    mesh.material = mat;
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    world.add(mesh);
+    if(finalMat) finalMats.push({mesh:mesh, mat:finalMat});
+    return mesh;
+  }
+
+  // ground
+  var g = new THREE.Mesh(new THREE.CircleGeometry(PARTS.ground.r, 64), MAT.ground);
+  g.rotation.x = -Math.PI/2; g.position.y = -2; g.receiveShadow = true; world.add(g);
+  finalMats.push({mesh:g, mat:MAT.ground});
+
+  // base rock ring
+  var base = new THREE.Mesh(new THREE.CylinderGeometry(PARTS.baseRock.r, PARTS.baseRock.r*1.08, PARTS.baseRock.h, 22, 1), MAT.grey);
+  base.position.set(0, PARTS.baseRock.at[1], 0);
+  add(base, MAT.grey, MAT.rockDark);
+
+  // cone as lathe with irregular profile (strata)
+  var pts = [];
+  var steps = 10;
+  for(var i=0;i<=steps;i++){
+    var t = i/steps;
+    var r = PARTS.cone.rBottom + (PARTS.cone.rTop - PARTS.cone.rBottom)*Math.pow(t,0.85);
+    var y = PARTS.cone.at[1] + PARTS.cone.h*t;
+    pts.push(new THREE.Vector2(r*(1 + Math.sin(i*2.3)*0.03), y));
+  }
+  var cone = new THREE.Mesh(new THREE.LatheGeometry(pts, PARTS.cone.segments), MAT.grey);
+  add(cone, MAT.grey, MAT.rock);
+
+  // crater rim
+  var rim = new THREE.Mesh(new THREE.TorusGeometry(PARTS.crater.rOuter*0.78, 7, 8, 26), MAT.grey);
+  rim.rotation.x = Math.PI/2; rim.position.set(0, 164, 0);
+  add(rim, MAT.grey, MAT.rockDark);
+
+  // lava pool
+  var pool = new THREE.Mesh(new THREE.CircleGeometry(PARTS.lavaPool.r, 26), MAT.grey);
+  pool.rotation.x = -Math.PI/2; pool.position.set(0, PARTS.lavaPool.at[1], 0);
+  add(pool, MAT.grey, MAT.lava);
+
+  // lava flows as tapered tubes
+  PARTS.flows.forEach(function(f){
+    var from = new THREE.Vector3(f.from[0], f.from[1], f.from[2]);
+    var to = new THREE.Vector3(f.to[0], f.to[1], f.to[2]);
+    var mid = from.clone().lerp(to, 0.5); mid.y += 6;
+    var curve = new THREE.QuadraticBezierCurve3(from, mid, to);
+    var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, f.w*0.5, 6, false), MAT.grey);
+    add(tube, MAT.grey, MAT.lava);
+  });
+
+  // smoke
+  PARTS.smoke.forEach(function(s){
+    var m = new THREE.Mesh(new THREE.IcosahedronGeometry(s.r, 1), MAT.smoke);
+    m.position.set(s.at[0], s.at[1], s.at[2]);
+    m.castShadow = false;
+    world.add(m);
+    finalMats.push({mesh:m, mat:MAT.smoke});
+    m.material = MAT.smoke;
+  });
+
+  // trees for scale
+  PARTS.trees.forEach(function(t){
+    var tr = new THREE.Group();
+    var trunk = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3, 16, 6), MAT.grey);
+    trunk.position.y = 8;
+    var leaf = new THREE.Mesh(new THREE.ConeGeometry(9, 26, 6), MAT.grey);
+    leaf.position.y = 26;
+    tr.add(trunk); tr.add(leaf);
+    tr.position.set(t.at[0], t.at[1], t.at[2]);
+    tr.traverse(function(o){ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
+    world.add(tr);
+    finalMats.push({mesh:trunk, mat:MAT.trunk});
+    finalMats.push({mesh:leaf, mat:MAT.leaf});
+  });
+
+  // ---- lighting: prompt 6 recipe ----
+  var key = new THREE.DirectionalLight(0xfff0dc, 2.1);
+  key.position.set(-320, 420, 260);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024,1024);
+  key.shadow.camera.left = -420; key.shadow.camera.right = 420;
+  key.shadow.camera.top = 420; key.shadow.camera.bottom = -420;
+  key.shadow.camera.near = 10; key.shadow.camera.far = 1400;
+  scene.add(key);
+
+  var fill = new THREE.DirectionalLight(0x9dc4ff, 0.55);
+  fill.position.set(380, 180, 140); scene.add(fill);
+
+  var rim = new THREE.DirectionalLight(0xffb070, 1.15);
+  rim.position.set(120, 220, -420); scene.add(rim);
+
+  scene.add(new THREE.HemisphereLight(0x6b7684, 0x14171a, 0.55));
+
+  // ---- mode switch ----
+  var grey = false, spin = true;
+  var bGrey = document.getElementById('bGrey'), bFinal = document.getElementById('bFinal'), bSpin = document.getElementById('bSpin');
+  function applyMode(){
+    finalMats.forEach(function(p){ p.mesh.material = grey ? MAT.grey : p.mat; });
+    bGrey.classList.toggle('on', grey);
+    bFinal.classList.toggle('on', !grey);
+  }
+  bGrey.onclick = function(){ grey = true; applyMode(); };
+  bFinal.onclick = function(){ grey = false; applyMode(); };
+  bSpin.onclick = function(){ spin = !spin; bSpin.classList.toggle('on', spin); };
+
+  var clock = new THREE.Clock();
+  function tick(){
+    requestAnimationFrame(tick);
+    var t = clock.getElapsedTime();
+    if(spin) world.rotation.y = t*0.16;
+    world.children.forEach(function(o){
+      if(o.geometry && o.geometry.type === 'IcosahedronGeometry'){
+        o.position.y += Math.sin(t*0.9 + o.position.x)*0.12;
+        o.rotation.y = t*0.2;
+      }
+    });
+    renderer.render(scene, camera);
+  }
+  applyMode(); tick();
+
+  addEventListener('resize', function(){
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+})();
+</script>
+</body>
+</html>

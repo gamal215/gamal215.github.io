@@ -420,6 +420,46 @@
     return t;
   };
 
+  /* cheap tiling value-noise texture (replaces per-pixel fbm on weak GPUs) */
+  TR.noiseTexture = function () {
+    const N = 128;
+    const c = document.createElement('canvas'); c.width = c.height = N;
+    const g = c.getContext('2d');
+    const img = g.createImageData(N, N);
+    const oct = [[8, 0.5], [16, 0.28], [32, 0.14], [64, 0.08]];
+    const grids = oct.map((o) => {
+      const n = o[0];
+      const a = new Float32Array(n * n);
+      for (let i = 0; i < n * n; i++) a[i] = Math.random();
+      return a;
+    });
+    const sm = (x) => x * x * (3 - 2 * x);
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        let v = 0;
+        for (let o = 0; o < oct.length; o++) {
+          const n = oct[o][0], amp = oct[o][1], gr = grids[o];
+          const fx = (x / N) * n, fy = (y / N) * n;
+          const x0 = Math.floor(fx), y0 = Math.floor(fy);
+          const tx = sm(fx - x0), ty = sm(fy - y0);
+          const i00 = ((y0 % n) * n) + (x0 % n);
+          const i10 = ((y0 % n) * n) + ((x0 + 1) % n);
+          const i01 = (((y0 + 1) % n) * n) + (x0 % n);
+          const i11 = (((y0 + 1) % n) * n) + ((x0 + 1) % n);
+          const a0 = gr[i00] * (1 - tx) + gr[i10] * tx;
+          const a1 = gr[i01] * (1 - tx) + gr[i11] * tx;
+          v += amp * (a0 * (1 - ty) + a1 * ty);
+        }
+        const k = (y * N + x) * 4;
+        const b = Math.max(0, Math.min(255, v * 255));
+        img.data[k] = img.data[k + 1] = img.data[k + 2] = b; img.data[k + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return t;
+  };
   /* ---------------- save ---------------- */
   const SAVE_KEY = 'tideRaiders.save.v1';
   TR.defaultSave = () => ({
@@ -1008,9 +1048,10 @@
 
   TR.makeOcean = function (scene, quality) {
     const size = 2200;
-    const segs = quality === 'low' ? 96 : 200;
+    const segs = quality === 'low' ? 56 : 190;
     const geo = new THREE.PlaneGeometry(size, size, segs, segs);
     geo.rotateX(-Math.PI / 2);
+    const NOISE = TR.NOISE || (TR.NOISE = TR.noiseTexture());
 
     const uniforms = {
       uTime: { value: 0 },
@@ -1018,14 +1059,16 @@
       uCam: { value: new THREE.Vector3() },
       uSunDir: { value: new THREE.Vector3(-0.5, 0.2, -0.8).normalize() },
       uSunCol: { value: new THREE.Color(0xffcf8a) },
-      uDeep: { value: new THREE.Color(0x08222f) },
-      uShallow: { value: new THREE.Color(0x2a7a80) },
+      uDeep: { value: new THREE.Color(0x0b2f3d) },
+      uShallow: { value: new THREE.Color(0x2f8d86) },
+      uTurq: { value: new THREE.Color(0x3fa79c) },
       uSkyTop: { value: new THREE.Color(0x2a3f72) },
       uHorizon: { value: new THREE.Color(0xffa268) },
       uFog: { value: new THREE.Color(0xc98a63) },
       uFogNear: { value: 110 },
       uFogFar: { value: 800 },
-      uStorm: { value: 0.55 }
+      uStorm: { value: 0.55 },
+      uNoise: { value: NOISE }
     };
 
     const vert = [
@@ -1045,47 +1088,72 @@
       '}'
     ].join('\n');
 
+    const foamN = quality === 'low'
+      ? "  float n = texture2D(uNoise, vWorld.xz * 0.038 + vec2(uTime * 0.010, uTime * 0.008)).r;"
+      : "  float n = fbm(vWorld.xz * 0.55 + vec2(uTime * 0.09, uTime * 0.05));";
+    const foamL = quality === 'low'
+      ? "  float lace = smoothstep(0.52, 0.88, texture2D(uNoise, vWorld.xz * 0.115 - vec2(uTime * 0.03, 0.0)).r);"
+      : "  float lace = smoothstep(0.62, 0.94, fbm(vWorld.xz * 1.7 - vec2(uTime * 0.15, 0.0)));";
+
+    const NSTR = quality === 'low' ? '0.55' : '0.30';
+    const SPEC = quality === 'low' ? '1.05' : '2.2';
     const frag = [
       W.decl,
       'uniform vec3 uCam; uniform vec3 uSunDir; uniform vec3 uSunCol;',
-      'uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uSkyTop; uniform vec3 uHorizon;',
+      'uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uTurq; uniform vec3 uSkyTop; uniform vec3 uHorizon;',
       'uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar; uniform float uTime; uniform float uStorm;',
+      'uniform sampler2D uNoise;',
       'varying vec3 vWorld; varying vec3 vNormal; varying float vCrest;',
       W.fn,
       'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }',
       'float vnoise(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f);',
       '  float a=hash(i), b=hash(i+vec2(1.0,0.0)), c=hash(i+vec2(0.0,1.0)), d=hash(i+vec2(1.0,1.0));',
       '  return mix(mix(a,b,f.x), mix(c,d,f.x), f.y); }',
-      'float fbm(vec2 p){ float s=0.0; float a=0.5; for(int i=0;i<4;i++){ s+=a*vnoise(p); p*=2.03; a*=0.5; } return s; }',
+      'float fbm(vec2 p){ float s=0.0; float a=0.5; for(int i=0;i<3;i++){ s+=a*vnoise(p); p*=2.03; a*=0.5; } return s; }',
       'void main(){',
-      '  vec3 N = waveNormalF(vWorld.xz);',
+      '  vec2 q = vWorld.xz;',
+      '  float d = length(uCam - vWorld);',
+      '  float h0 = texture2D(uNoise, q * 0.22 + vec2(uTime * 0.020, uTime * 0.014)).r;',
+      '  float hx = texture2D(uNoise, (q + vec2(0.9, 0.0)) * 0.22 + vec2(uTime * 0.020, uTime * 0.014)).r;',
+      '  float hz = texture2D(uNoise, (q + vec2(0.0, 0.9)) * 0.22 + vec2(uTime * 0.020, uTime * 0.014)).r;',
+      '  vec3 N = normalize(vNormal + vec3((h0 - hx) * ' + NSTR + ', 0.0, (h0 - hz) * ' + NSTR + '));',
       '  vec3 V = normalize(uCam - vWorld);',
       '  vec3 L = normalize(uSunDir);',
-      '  float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.0);',
-      '  vec3 sky = mix(uHorizon, uSkyTop, clamp(N.y * 0.85, 0.0, 1.0));',
-      '  vec3 col = mix(uDeep, uShallow, clamp((1.0 - N.y) * 3.2, 0.0, 1.0));',
-      '  col = mix(col, sky, clamp(fres * 0.85, 0.0, 0.85));',
+      '  float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 4.0);',
+      '  vec3 R = reflect(-V, N);',
+      '  float az = max(dot(normalize(vec3(R.x, 0.0, R.z)), normalize(vec3(L.x, 0.0, L.z))), 0.0);',
+      '  vec3 horizonCol = mix(vec3(0.20, 0.24, 0.36), uHorizon, pow(az, 2.2));',
+      '  vec3 sky = mix(horizonCol, uSkyTop, clamp(R.y * 1.8, 0.0, 1.0));',
+      '  vec3 col = mix(uDeep, uShallow, clamp((1.0 - N.y) * 1.7 + 0.18, 0.0, 1.0));',
+      '  col = mix(col, uTurq, (1.0 - smoothstep(6.0, 140.0, d)) * 0.34);',
+      '  col = mix(col, sky, clamp(fres * 0.85, 0.0, 0.55));',
       '  vec3 H = normalize(L + V);',
-      '  float spec = pow(max(dot(N, H), 0.0), 120.0);',
-      '  col += uSunCol * spec * 2.6;',
-      '  float streak = pow(max(dot(normalize(vec3(N.x, 0.0, N.z)), normalize(vec3(L.x, 0.0, L.z))), 0.0), 12.0);',
-      '  col += uSunCol * streak * pow(max(dot(N, V), 0.0), 1.5) * 0.22;',
-      '  float n = fbm(vWorld.xz * 0.55 + vec2(uTime * 0.09, uTime * 0.05));',
-      '  float crest = smoothstep(1.15, 2.1, vCrest + n * 0.5 - 0.25);',
-      '  float lace = smoothstep(0.72, 0.98, fbm(vWorld.xz * 1.7 - vec2(uTime * 0.15, 0.0)));',
-      '  float foam = clamp(crest * 0.9 + lace * crest * 1.6, 0.0, 1.0) * (0.5 + uStorm * 0.4);',
-      '  col = mix(col, vec3(0.82, 0.92, 0.96), foam * 0.62);',
-      '  float d = length(uCam - vWorld);',
+      '  col += uSunCol * pow(max(dot(N, H), 0.0), 90.0) * ' + SPEC + ';',
+      '  float glint = pow(max(dot(R, L), 0.0), 55.0);',
+      '  float spark = texture2D(uNoise, q * 0.85 + vec2(uTime * 0.09, uTime * 0.07)).r;',
+      '  col += uSunCol * glint * (0.55 + smoothstep(0.55, 0.95, spark) * 2.6);',
+      '  col += uSunCol * pow(max(dot(R, L), 0.0), 700.0) * (2.0 + spark * 9.0);',
+      foamN,
+      foamL,
+      '  float crest = smoothstep(0.86, 1.70, vCrest + n * 0.70 - 0.22);',
+      '  float foam = clamp(crest * 1.15 + lace * crest * 1.05, 0.0, 1.0) * (0.55 + uStorm * 0.45);',
+      '  foam *= 1.0 - smoothstep(240.0, 640.0, d);',
+      '  col = mix(col, vec3(0.92, 0.97, 1.0), foam * 0.80);',
       '  float f = smoothstep(uFogNear, uFogFar, d);',
       '  col = mix(col, uFog, f);',
-      '  gl_FragColor = vec4(col, 1.0);',
+      '  float alpha = mix(0.62, 0.96, clamp(fres * 1.5, 0.0, 1.0));',
+      '  alpha = max(alpha, foam * 0.96);',
+      '  gl_FragColor = vec4(col, alpha);',
       '}'
     ].join('\n');
 
-    const mat = new THREE.ShaderMaterial({ uniforms: uniforms, vertexShader: vert, fragmentShader: frag });
+    const mat = new THREE.ShaderMaterial({
+      uniforms: uniforms, vertexShader: vert, fragmentShader: frag,
+      transparent: true, depthWrite: false
+    });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.frustumCulled = false;
-    mesh.renderOrder = -1;
+    mesh.renderOrder = 1;
     scene.add(mesh);
     return { mesh: mesh, uniforms: uniforms };
   };
@@ -1100,8 +1168,15 @@
       uHorizon: { value: new THREE.Color(0xffa15e) },
       uSunCol: { value: new THREE.Color(0xffd9a0) },
       uTime: { value: 0 },
-      uFlash: { value: 0 }
+      uFlash: { value: 0 },
+      uNoise: { value: TR.NOISE || (TR.NOISE = TR.noiseTexture()) }
     };
+    const CLOUD_LINE = quality === 'low'
+      ? "  float cl = texture2D(uNoise, cuv * 0.10 + vec2(uTime * 0.002, uTime * 0.001)).r;"
+      : "  float cl = fbm(cuv * 0.9 + vec2(uTime * 0.006, uTime * 0.004));";
+    const DARK_LINE = quality === 'low'
+      ? "  float dark = smoothstep(0.42, 0.82, texture2D(uNoise, cuv * 0.06 + 0.37).r) * smoothstep(0.45, 0.0, h);"
+      : "  float dark = smoothstep(0.42, 0.82, fbm(cuv * 0.45 + 12.0)) * smoothstep(0.45, 0.0, h);";
     const mat = new THREE.ShaderMaterial({
       uniforms: uniforms,
       vertexShader: [
@@ -1110,7 +1185,7 @@
       ].join('\n'),
       fragmentShader: [
         'uniform vec3 uSunDir; uniform vec3 uTop; uniform vec3 uMid; uniform vec3 uHorizon; uniform vec3 uSunCol;',
-        'uniform float uTime; uniform float uFlash;',
+        'uniform float uTime; uniform float uFlash; uniform sampler2D uNoise;',
         'varying vec3 vDir;',
         'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }',
         'float vnoise(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f);',
@@ -1126,14 +1201,15 @@
         '  col += uSunCol * pow(sd, 26.0) * 0.55;',
         '  col += uSunCol * pow(sd, 1400.0) * 5.0;',
         '  vec2 cuv = d.xz / max(0.12, d.y + 0.25);',
-        '  float cl = fbm(cuv * 0.9 + vec2(uTime * 0.006, uTime * 0.004));',
+        CLOUD_LINE,
         '  float band = smoothstep(0.42, 0.05, h) * smoothstep(-0.02, 0.12, h);',
         '  float clouds = smoothstep(0.52, 0.86, cl) * band;',
         '  vec3 cloudCol = mix(vec3(0.22,0.2,0.27), vec3(0.95,0.62,0.45), pow(sd, 2.0));',
         '  col = mix(col, cloudCol, clouds * 0.85);',
-        '  float dark = smoothstep(0.42, 0.82, fbm(cuv * 0.45 + 12.0)) * smoothstep(0.45, 0.0, h);',
+        DARK_LINE,
         '  col = mix(col, vec3(0.16,0.16,0.22), dark * 0.4);',
         '  col += vec3(0.55,0.62,0.85) * uFlash * (0.35 + clouds);',
+        '  col = mix(vec3(0.010,0.035,0.055), col, smoothstep(-0.14, -0.004, h));',
         '  gl_FragColor = vec4(col, 1.0);',
         '}'
       ].join('\n'),
@@ -1205,13 +1281,16 @@
       scene.add(this.ring);
       this.fish = [];
       for (let i = 0; i < count; i++) {
-        const deep = Math.random() < 0.34;
+        const rr0 = Math.random();
+        const lift0 = rr0 < 0.28 ? (-0.05 + Math.random() * 0.09)
+          : rr0 < 0.74 ? (-0.16 - Math.random() * 0.20)
+            : (-0.40 - Math.random() * 0.45);
         this.fish.push({
           a: Math.random() * Math.PI * 2,
           r: (rMin === undefined ? 3 : rMin * 0.35) + Math.random() * (rMax === undefined ? 16 : rMax * 0.65),
           spd: (0.35 + Math.random() * 0.8) * (Math.random() < 0.5 ? 1 : -1),
           size: sizeMin + Math.pow(Math.random(), 1.8) * (sizeMax - sizeMin),
-          lift: deep ? (-0.30 - Math.random() * 0.25) : (-0.045 + Math.random() * 0.075),
+          lift: lift0,
           jumpT: Math.random() * 8,
           jumpDur: 0, jumpMax: 1,
           drift: Math.random() * 6.28,
@@ -3059,7 +3138,7 @@
       G.player = G.spawnBoat(TR.save.boat, { isPlayer: true, x: 0, z: 0, yaw: 0, name: 'YOU' });
       G.player.gadgetCd.drone = 0;
       const pool = TR.BOATS.concat(TR.AI_BOATS || []);
-      const aiCount = G.weak ? 19 : 29;
+      const aiCount = G.weak ? 12 : 29;
       for (let i = 0; i < aiCount; i++) {
         const a = (i / aiCount) * Math.PI * 2 + 0.7;
         const r = 250 + (i % 6) * 42 + Math.floor(i / 6) * 18;
@@ -3522,9 +3601,28 @@
       this.canvas = canvas;
       const w = window.innerWidth, h = window.innerHeight;
       const forcedLow = /[?&]low=1/.test(location.search);
-      const weak = isMobile || forcedLow;
+      // --- device detection: never rely on ?low=1 ---
+      let gpuName = '';
+      try {
+        const pc = document.createElement('canvas');
+        const pgl = pc.getContext('webgl') || pc.getContext('experimental-webgl');
+        if (pgl) {
+          const dbg = pgl.getExtension('WEBGL_debug_renderer_info');
+          gpuName = dbg ? String(pgl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+        }
+      } catch (e) { }
+      const cores = navigator.hardwareConcurrency || 4;
+      const mem = navigator.deviceMemory || 4;
+      const softwareGL = /swiftshader|software|basic render|llvmpipe/i.test(gpuName);
+      const weakGpu = /mali-[4t]|mali-g[0-5][0-9]|adreno[^0-9]*[3-5][0-9][0-9]|powervr|videocore|vivante/i.test(gpuName);
+      const smallScreen = Math.min(window.screen.width || 999, window.screen.height || 999) <= 740;
+      const forcedHigh = /[?&]high=1/.test(location.search);
+      const weak = forcedHigh ? false : !!(forcedLow || softwareGL || (isMobile && (weakGpu || smallScreen || cores <= 4 || mem <= 3)) || (weakGpu && cores <= 6));
       this.weak = weak;
-      this.renderScale = weak ? 0.8 : 1;
+      this.gpuName = gpuName;
+      this.renderScale = weak ? 0.6 : 1;
+      this.perfStep = 0;
+      this.perfT = 0;
       this.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !weak, alpha: false, powerPreference: 'high-performance' });
       this.renderer.setPixelRatio(weak ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
       this.renderer.setSize(Math.floor(w * this.renderScale), Math.floor(h * this.renderScale), false);
@@ -3554,7 +3652,7 @@
         blending: THREE.AdditiveBlending
       });
 
-      const fishCount = q === 'low' ? [54, 26, 12] : [96, 44, 20];
+      const fishCount = q === 'low' ? [20, 9, 5] : [96, 44, 20];
       this.fish = [
         new TR.FishSchool(this.scene, fishCount[0], [0x2b3f4a, 0x35505c, 0x496a72, 0x8fa8ad], 0.45, 0.85, 6, 15),
         new TR.FishSchool(this.scene, fishCount[1], [0x22343d, 0x2e4a55, 0x3d5c63, 0x6f8c93], 1.1, 1.9, 10, 26),
@@ -4026,6 +4124,15 @@
     }
     render() {
       this.renderer.render(this.scene, this.camera);
+    }
+    /* adaptive: if the device still can't hold a smooth frame, drop resolution again */
+    downgrade() {
+      this.perfStep++;
+      const s = this.perfStep === 1 ? 0.45 : 0.34;
+      this.renderScale = s;
+      this.renderer.setSize(Math.floor(window.innerWidth * s), Math.floor(window.innerHeight * s), false);
+      if (this.perfStep >= 2) this.fish.forEach((f) => { if (f.ring) f.ring.visible = false; });
+      if (TR.UI && TR.UI.toast) TR.UI.toast('LIGHT MODE ' + Math.round(s * 100) + '%');
     }
   };
   TR.isMobile = isMobile;
@@ -4550,6 +4657,10 @@
         game.fpsT = 0;
       }
       try {
+        if (game.weak && game.perfStep < 2 && game.state === 'playing' && game.fps > 0) {
+          game.perfT += dt;
+          if (game.perfT > 2.2) { game.perfT = 0; if (game.fps < 46) game.downgrade(); }
+        }
         game.update(dt);
         game.render();
         if (game.state === 'playing') UI.update(dt);

@@ -123,13 +123,13 @@
   }
   PARTS.flows.forEach(function(f, fi){
     var ang = fi*2.0 + 0.6;
-    var N = 15;
+    var N = 30;
     for(var k=0;k<N;k++){
       var t01 = k/(N-1);
-      var y = 156 - t01*72;
+      var y = 157 - t01*74;
       var r = coneRadiusAt(y) + 1.6;
       var wob = ang + Math.sin(t01*3.1 + fi*1.7)*0.09 + t01*0.05;
-      var rad = 5.6*(1-t01) + 2.0;
+      var rad = 6.4*(1-t01) + 2.4;
       var blob = new THREE.Mesh(new THREE.SphereGeometry(rad, 10, 8), MAT.grey);
       blob.position.set(Math.cos(wob)*r, y, Math.sin(wob)*r);
       blob.castShadow = false;

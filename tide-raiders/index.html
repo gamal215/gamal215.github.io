@@ -72,7 +72,9 @@
   #gadgets{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto;}
   .gslot{width:44px;height:44px;border:1px solid rgba(217,164,65,.3);background:rgba(8,20,28,.75);
     border-radius:3px;position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-  .gslot .ic{font-weight:800;font-size:15px;color:#dfe9ee;letter-spacing:0;}
+  .gslot .ic{font-weight:800;font-size:15px;color:#dfe9ee;letter-spacing:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;}
+  .gslot .ic svg{width:72%;height:72%;stroke:#dfe9ee;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9;}
+  .gslot.ready .ic svg{stroke:#ffffff;opacity:1;}
   .gslot .k{position:absolute;left:3px;top:1px;font-size:8px;color:var(--brass);}
   .gslot .cd{position:absolute;inset:0;background:rgba(4,10,14,.78);transform-origin:bottom;pointer-events:none;}
   .gslot.sel{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(127,227,255,.5),0 0 14px rgba(127,227,255,.25) inset;}
@@ -1307,14 +1309,16 @@
       [-s.w, 0, s.z], [-s.w * 0.99, -s.d * 0.42, s.z], [-s.w * 0.58, -s.d * 0.9, s.z],
       [0, -s.d, s.z], [s.w * 0.58, -s.d * 0.9, s.z], [s.w * 0.99, -s.d * 0.42, s.z], [s.w, 0, s.z]
     ];
-    const sidePos = [];
+    const upperPos = [];
+    const lowerPos = [];
     const deckPos = [];
     const tri = (arr, a, b, c) => { arr.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); };
     for (let i = 0; i < secs.length - 1; i++) {
       const A = ring(secs[i]), B2 = ring(secs[i + 1]);
       for (let k = 0; k < 6; k++) {
-        tri(sidePos, A[k], A[k + 1], B2[k + 1]);
-        tri(sidePos, A[k], B2[k + 1], B2[k]);
+        const target = (k === 0 || k === 5) ? upperPos : lowerPos;
+        tri(target, A[k], A[k + 1], B2[k + 1]);
+        tri(target, A[k], B2[k + 1], B2[k]);
       }
       // deck
       tri(deckPos, A[0], A[6], B2[6]);
@@ -1322,10 +1326,10 @@
     }
     // transom cap (stern)
     const S = ring(secs[0]);
-    for (let k = 1; k < 6; k++) tri(sidePos, S[0], S[k + 1], S[k]);
+    for (let k = 1; k < 6; k++) tri(lowerPos, S[0], S[k + 1], S[k]);
     // bow cap
     const Bw = ring(secs[secs.length - 1]);
-    for (let k = 1; k < 6; k++) tri(sidePos, Bw[0], Bw[k], Bw[k + 1]);
+    for (let k = 1; k < 6; k++) tri(lowerPos, Bw[0], Bw[k], Bw[k + 1]);
 
     const mk = (arr) => {
       const g = new THREE.BufferGeometry();
@@ -1333,7 +1337,7 @@
       g.computeVertexNormals();
       return g;
     };
-    return { sides: mk(sidePos), deck: mk(deckPos) };
+    return { upper: mk(upperPos), lower: mk(lowerPos), deck: mk(deckPos) };
   }
 
   /* ---------------- primitive helpers ---------------- */
@@ -1343,13 +1347,14 @@
   const cone = (r, h, s) => new THREE.ConeGeometry(r, h, s || 6);
 
   function crewFigure(parts, x, y, z, ry, skin, cloth) {
-    parts.push({ geo: cyl(0.17, 0.21, 0.72, 7), color: cloth, matrix: mat(x, y + 0.36, z, 0, ry, 0) });
-    parts.push({ geo: sph(0.17, 8), color: skin, matrix: mat(x, y + 0.84, z) });
-    // goggles
-    parts.push({ geo: cyl(0.19, 0.19, 0.09, 10), color: 0x8a6a2a, matrix: mat(x, y + 0.86, z, Math.PI / 2, ry, 0) });
-    parts.push({ geo: cyl(0.055, 0.055, 0.05, 8), color: 0x1a2a33, matrix: mat(x + Math.sin(ry) * 0.16, y + 0.86, z + Math.cos(ry) * 0.16, Math.PI / 2, ry, 0) });
-    // bandana / cap
-    parts.push({ geo: cone(0.2, 0.22, 7), color: cloth, matrix: mat(x, y + 1.0, z, 0, ry, 0) });
+    const s = 1.55;
+    parts.push({ geo: cyl(0.17 * s, 0.22 * s, 0.78 * s, 7), color: cloth, matrix: mat(x, y + 0.39 * s, z, 0, ry, 0) });
+    parts.push({ geo: sph(0.19 * s, 8), color: skin, matrix: mat(x, y + 0.9 * s, z) });
+    // brass goggles across the face
+    parts.push({ geo: cyl(0.2 * s, 0.2 * s, 0.1 * s, 10), color: 0xc79a44, matrix: mat(x, y + 0.93 * s, z, Math.PI / 2, ry, 0) });
+    parts.push({ geo: cyl(0.07 * s, 0.07 * s, 0.06 * s, 8), color: 0x0d1a22, matrix: mat(x + Math.sin(ry) * 0.19 * s, y + 0.93 * s, z + Math.cos(ry) * 0.19 * s, Math.PI / 2, ry, 0) });
+    // red bandana
+    parts.push({ geo: cone(0.22 * s, 0.26 * s, 7), color: 0xb2452a, matrix: mat(x, y + 1.07 * s, z, 0, ry, 0) });
   }
 
   /* ---------------- boat model builder ---------------- */
@@ -1359,8 +1364,11 @@
     const hull = paint.hull, trim = paint.trim, metal = paint.metal, accent = paint.accent;
     const parts = [];
     const hg = hullGeos(def, style);
-    parts.push({ geo: hg.sides, color: hull });
-    parts.push({ geo: hg.deck, color: 0x6a5f4e });
+    parts.push({ geo: hg.lower, color: hull });
+    parts.push({ geo: hg.upper, color: trim });
+    parts.push({ geo: hg.deck, color: 0x4f4436 });
+    // waterline stripe
+    parts.push({ geo: box(B * 0.99, D * 0.1, L * 0.9), color: 0x1a1614, matrix: mat(0, -D * 0.34, 0) });
 
     // deck planking strip
     parts.push({ geo: box(B * 0.42, 0.07, L * 0.72), color: 0x5c5346, matrix: mat(0, 0.05, -L * 0.02) });
@@ -1374,21 +1382,21 @@
     const teethN = 5;
     for (let i = 0; i < teethN; i++) {
       const t = i / (teethN - 1);
-      const zz = L * (0.3 + t * 0.17);
-      const ww = B * (0.34 - t * 0.22);
+      const zz = L * (0.26 + t * 0.19);
+      const ww = B * (0.44 - t * 0.3);
       for (const sgn of [-1, 1]) {
-        parts.push({ geo: cone(0.13, 0.3, 3), color: 0xe9e2cf, matrix: mat(sgn * ww, -D * 0.12, zz, Math.PI, 0, sgn * 0.35) });
+        parts.push({ geo: cone(0.26, 0.62, 3), color: 0xf4ecd8, matrix: mat(sgn * ww, -D * 0.56, zz, Math.PI, 0, sgn * 0.3) });
       }
     }
-    // dark mouth strip under the teeth
-    parts.push({ geo: box(B * 0.6, 0.16, 0.1), color: 0x2a1a16, matrix: mat(0, -D * 0.02, L * 0.34) });
+    // dark mouth band the teeth sit on
+    parts.push({ geo: box(B * 0.9, D * 0.34, 0.14), color: 0x160f0d, matrix: mat(0, -D * 0.5, L * 0.3) });
 
     // rivets along the deck edge
-    const rivetGeo = sph(0.055, 6);
+    const rivetGeo = sph(0.095, 6);
     for (let i = 0; i < 14; i++) {
       const zz = -L * 0.46 + (i / 13) * L * 0.86;
       for (const sgn of [-1, 1]) {
-        parts.push({ geo: rivetGeo, color: metal, matrix: mat(sgn * B * 0.45, 0.13, zz) });
+        parts.push({ geo: rivetGeo, color: 0x1e2226, matrix: mat(sgn * B * 0.455, -D * 0.16, zz) });
       }
     }
 
@@ -1397,7 +1405,7 @@
     let turretScale = 1;
     if (style === 'barge') {
       parts.push({ geo: box(B * 0.72, D * 0.9, L * 0.34), color: hull, matrix: mat(0, D * 0.45, -L * 0.24) });
-      parts.push({ geo: box(B * 0.74, 0.16, L * 0.36), color: trim, matrix: mat(0, D * 0.9, -L * 0.24) });
+      parts.push({ geo: box(B * 0.76, 0.2, L * 0.38), color: trim, matrix: mat(0, D * 0.92, -L * 0.24) });
       parts.push({ geo: box(B * 0.5, D * 0.5, L * 0.1), color: 0x2b3a42, matrix: mat(0, D * 0.75, -L * 0.1) });
       // bridge windows
       parts.push({ geo: box(B * 0.46, 0.14, 0.08), color: 0x9fd4e0, matrix: mat(0, D * 0.78, -L * 0.055) });
@@ -1436,7 +1444,7 @@
       parts.push({ geo: cone(B * 0.34, L * 0.2, 4), color: metal, matrix: mat(0, -D * 0.22, L * 0.46, Math.PI / 2, Math.PI / 4, 0) });
       // chunky wheelhouse
       parts.push({ geo: box(B * 0.6, D * 1.05, L * 0.3), color: hull, matrix: mat(0, D * 0.52, -L * 0.2) });
-      parts.push({ geo: box(B * 0.62, 0.14, L * 0.32), color: trim, matrix: mat(0, D * 1.06, -L * 0.2) });
+      parts.push({ geo: box(B * 0.64, 0.18, L * 0.34), color: trim, matrix: mat(0, D * 1.08, -L * 0.2) });
       parts.push({ geo: box(B * 0.52, 0.16, 0.08), color: 0x9fd4e0, matrix: mat(0, D * 0.92, -L * 0.05) });
       // fenders
       for (let i = 0; i < 3; i++) {
@@ -1600,15 +1608,15 @@
 
   /* ---------------- gadgets ---------------- */
   TR.GADGETS = [
-    { id: 'mine', name: 'SEA MINE', cd: 9, icon: 'M', desc: 'Drop a proximity mine behind you.' },
-    { id: 'harpoon', name: 'HARPOON', cd: 11, icon: 'H', desc: 'Hook a target and reel it in.' },
-    { id: 'drone', name: 'SCOUT DRONE', cd: 16, icon: 'D', desc: 'A drone orbits you and fires on its own.' },
-    { id: 'vortex', name: 'VORTEX', cd: 18, icon: 'V', desc: 'A whirlpool drags enemies in and grinds them.' },
-    { id: 'smoke', name: 'SMOKE SCREEN', cd: 12, icon: 'S', desc: 'Breaks enemy aim for eight seconds.' },
-    { id: 'armor', name: 'REACTIVE ARMOUR', cd: 14, icon: 'A', desc: 'Absorbs incoming damage for six seconds.' },
-    { id: 'repair', name: 'REPAIR CREW', cd: 20, icon: 'R', desc: 'Welds the hull back together over six seconds.' },
-    { id: 'emp', name: 'EMP BURST', cd: 17, icon: 'E', desc: 'Knocks out enemy guns in a wide radius.' },
-    { id: 'oil', name: 'OIL SLICK', cd: 13, icon: 'O', desc: 'Slick that ignites and burns chasers.' }
+    { id: 'mine', name: 'SEA MINE', cd: 9, icon: 'M', svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.4 5.4l2 2M16.6 16.6l2 2M18.6 5.4l-2 2M7.4 16.6l-2 2"/></svg>', desc: 'Drop a proximity mine behind you.' },
+    { id: 'harpoon', name: 'HARPOON', cd: 11, icon: 'H', svg: '<svg viewBox="0 0 24 24"><path d="M4 20L18 6"/><path d="M12 4h8v8"/><path d="M8.5 8.5h5"/></svg>', desc: 'Hook a target and reel it in.' },
+    { id: 'drone', name: 'SCOUT DRONE', cd: 16, icon: 'D', svg: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M5 5l3 3M19 5l-3 3M5 19l3-3M19 19l-3-3"/><circle cx="4.5" cy="4.5" r="1.8"/><circle cx="19.5" cy="4.5" r="1.8"/><circle cx="4.5" cy="19.5" r="1.8"/><circle cx="19.5" cy="19.5" r="1.8"/></svg>', desc: 'A drone orbits you and fires on its own.' },
+    { id: 'vortex', name: 'VORTEX', cd: 18, icon: 'V', svg: '<svg viewBox="0 0 24 24"><path d="M12 12a2.5 2.5 0 0 1 2.5 2.5A5 5 0 0 1 9.5 19 7.5 7.5 0 0 1 4 11.5 9 9 0 0 1 13 3a9.5 9.5 0 0 1 9 9.5"/></svg>', desc: 'A whirlpool drags enemies in and grinds them.' },
+    { id: 'smoke', name: 'SMOKE SCREEN', cd: 12, icon: 'S', svg: '<svg viewBox="0 0 24 24"><path d="M7 15a3.6 3.6 0 0 1 .6-7.1 4.6 4.6 0 0 1 8.7 1 3.2 3.2 0 0 1 .5 6.1z"/><path d="M4 20h14"/></svg>', desc: 'Breaks enemy aim for eight seconds.' },
+    { id: 'armor', name: 'REACTIVE ARMOUR', cd: 14, icon: 'A', svg: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>', desc: 'Absorbs incoming damage for six seconds.' },
+    { id: 'repair', name: 'REPAIR CREW', cd: 20, icon: 'R', svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/></svg>', desc: 'Welds the hull back together over six seconds.' },
+    { id: 'emp', name: 'EMP BURST', cd: 17, icon: 'E', svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5M12 18.5A6.5 6.5 0 0 1 5.5 12"/><path d="M12 2a10 10 0 0 1 10 10M12 22A10 10 0 0 1 2 12"/></svg>', desc: 'Knocks out enemy guns in a wide radius.' },
+    { id: 'oil', name: 'OIL SLICK', cd: 13, icon: 'O', svg: '<svg viewBox="0 0 24 24"><path d="M12 3.2c3.6 4.6 5.5 7 5.5 9.4a5.5 5.5 0 0 1-11 0c0-2.4 1.9-4.8 5.5-9.4z"/><path d="M9.2 14.6c1 1 4.6 1 5.6 0"/></svg>', desc: 'Slick that ignites and burns chasers.' }
   ];
 
   /* ---------------- Boat ---------------- */
@@ -3774,7 +3782,7 @@
         const d = document.createElement('div');
         d.className = 'gslot';
         d.title = g.name + ' - ' + g.desc;
-        d.innerHTML = '<span class="k">' + (i + 1) + '</span><span class="ic">' + g.icon + '</span><div class="cd"></div>';
+        d.innerHTML = '<span class="k">' + (i + 1) + '</span><span class="ic">' + (g.svg || g.icon) + '</span><div class="cd"></div>';
         d.addEventListener('pointerdown', (e) => {
           e.stopPropagation();
           if (this.game.player) {

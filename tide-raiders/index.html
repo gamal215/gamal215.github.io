@@ -1379,17 +1379,18 @@
     }
 
     // bow teeth (painted)
-    const teethN = 5;
+    // painted teeth: a repeated band along the bow, above the waterline
+    const teethN = 8;
     for (let i = 0; i < teethN; i++) {
       const t = i / (teethN - 1);
-      const zz = L * (0.26 + t * 0.19);
-      const ww = B * (0.44 - t * 0.3);
+      const zz = L * (0.16 + t * 0.29);
+      const ww = B * (0.485 - t * 0.35);
+      const yy = -D * 0.2;
       for (const sgn of [-1, 1]) {
-        parts.push({ geo: cone(0.26, 0.62, 3), color: 0xf4ecd8, matrix: mat(sgn * ww, -D * 0.56, zz, Math.PI, 0, sgn * 0.3) });
+        parts.push({ geo: box(0.12, D * 0.46, L * 0.055), color: 0x120c0a, matrix: mat(sgn * ww, yy, zz) });
+        parts.push({ geo: cone(0.23, 0.52, 3), color: 0xf6efdd, matrix: mat(sgn * (ww + 0.035), yy - 0.03, zz, Math.PI, 0, sgn * 0.18) });
       }
     }
-    // dark mouth band the teeth sit on
-    parts.push({ geo: box(B * 0.9, D * 0.34, 0.14), color: 0x160f0d, matrix: mat(0, -D * 0.5, L * 0.3) });
 
     // rivets along the deck edge
     const rivetGeo = sph(0.095, 6);
@@ -1495,9 +1496,10 @@
     propMesh.rotation.x = Math.PI / 2;
 
     // crew
-    const skin = 0xc99a72;
-    crewFigure(parts, -B * 0.12, D * 0.9, -L * 0.22, 0.4, skin, 0x2f3b44);
-    crewFigure(parts, B * 0.18, 0.1, L * 0.02, -0.6, skin, 0x5a3a2a);
+    const skin = 0xd8a878;
+    const crewCloth = 0xc0392b;
+    crewFigure(parts, -B * 0.1, D * 1.0, -L * 0.21, 0.4, skin, crewCloth);
+    crewFigure(parts, B * 0.19, D * 0.12, L * 0.04, -0.6, skin, crewCloth);
 
     const merged = TR.mergeParts(parts);
     const boatMat = new THREE.MeshStandardMaterial({

@@ -1089,14 +1089,20 @@
     ].join('\n');
 
     const foamN = quality === 'low'
-      ? "  float n = texture2D(uNoise, vWorld.xz * 0.038 + vec2(uTime * 0.010, uTime * 0.008)).r;"
+      ? "  float n = texture2D(uNoise, vWorld.xz * 0.058 + vec2(uTime * 0.012, uTime * 0.009)).r;"
       : "  float n = fbm(vWorld.xz * 0.55 + vec2(uTime * 0.09, uTime * 0.05));";
     const foamL = quality === 'low'
-      ? "  float lace = smoothstep(0.52, 0.88, texture2D(uNoise, vWorld.xz * 0.115 - vec2(uTime * 0.03, 0.0)).r);"
+      ? "  float lace = smoothstep(0.56, 0.90, texture2D(uNoise, vWorld.xz * 0.205 - vec2(uTime * 0.045, 0.0)).r);"
       : "  float lace = smoothstep(0.62, 0.94, fbm(vWorld.xz * 1.7 - vec2(uTime * 0.15, 0.0)));";
 
     const NSTR = quality === 'low' ? '0.55' : '0.30';
     const SPEC = quality === 'low' ? '1.05' : '2.2';
+    const NEARREFL = quality === 'low' ? '0.62' : '0.24';
+    const TURQW = quality === 'low' ? '0.44' : '0.34';
+    const FOAMMIX = quality === 'low' ? '0.74' : '0.80';
+    const BREAKW = quality === 'low' ? '0.72' : '0.0';
+    const FADEA = quality === 'low' ? '120.0' : '240.0';
+    const FADEB = quality === 'low' ? '330.0' : '640.0';
     const frag = [
       W.decl,
       'uniform vec3 uCam; uniform vec3 uSunDir; uniform vec3 uSunCol;',
@@ -1125,8 +1131,9 @@
       '  vec3 horizonCol = mix(vec3(0.20, 0.24, 0.36), uHorizon, pow(az, 2.2));',
       '  vec3 sky = mix(horizonCol, uSkyTop, clamp(R.y * 1.8, 0.0, 1.0));',
       '  vec3 col = mix(uDeep, uShallow, clamp((1.0 - N.y) * 1.7 + 0.18, 0.0, 1.0));',
-      '  col = mix(col, uTurq, (1.0 - smoothstep(6.0, 140.0, d)) * 0.34);',
-      '  col = mix(col, sky, clamp(fres * 0.85, 0.0, 0.55));',
+      '  float near = 1.0 - smoothstep(6.0, 150.0, d);',
+      '  col = mix(col, uTurq, near * ' + TURQW + ');',
+      '  col = mix(col, sky, clamp(fres * 0.85, 0.0, 0.55) * (1.0 - near * ' + NEARREFL + '));',
       '  vec3 H = normalize(L + V);',
       '  col += uSunCol * pow(max(dot(N, H), 0.0), 90.0) * ' + SPEC + ';',
       '  float glint = pow(max(dot(R, L), 0.0), 55.0);',
@@ -1137,8 +1144,10 @@
       foamL,
       '  float crest = smoothstep(0.86, 1.70, vCrest + n * 0.70 - 0.22);',
       '  float foam = clamp(crest * 1.15 + lace * crest * 1.05, 0.0, 1.0) * (0.55 + uStorm * 0.45);',
-      '  foam *= 1.0 - smoothstep(240.0, 640.0, d);',
-      '  col = mix(col, vec3(0.92, 0.97, 1.0), foam * 0.80);',
+      '  float brk = smoothstep(0.26, 0.74, texture2D(uNoise, q * 0.135 + vec2(uTime * 0.022, uTime * 0.010)).r);',
+      '  foam *= mix(1.0, brk, ' + BREAKW + ');',
+      '  foam *= 1.0 - smoothstep(' + FADEA + ', ' + FADEB + ', d);',
+      '  col = mix(col, vec3(0.92, 0.97, 1.0), foam * ' + FOAMMIX + ');',
       '  float f = smoothstep(uFogNear, uFogFar, d);',
       '  col = mix(col, uFog, f);',
       '  float alpha = mix(0.62, 0.96, clamp(fres * 1.5, 0.0, 1.0));',

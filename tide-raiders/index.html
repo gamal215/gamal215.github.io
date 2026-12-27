@@ -340,13 +340,85 @@
 
   /* ---------------- paints & boats ---------------- */
   TR.PAINTS = [
-    { name: 'SCUTTLE GREY', hull: 0x6d7378, trim: 0xb2452a, metal: 0x9c7d3c, accent: 0xdfe4e6 },
-    { name: 'RUST BLOOD', hull: 0x8d3a27, trim: 0x2a2422, metal: 0xa8863f, accent: 0xe8d6b0 },
-    { name: 'BRINE TEAL', hull: 0x2c6a66, trim: 0xd8c9a4, metal: 0x8f7433, accent: 0xd7f0ea },
-    { name: 'TAR BLACK', hull: 0x2b2e33, trim: 0xc0562c, metal: 0xb08a3c, accent: 0xcfd6da },
-    { name: 'BONE WHITE', hull: 0xd6cbb2, trim: 0x3a3330, metal: 0x9b7c34, accent: 0xf4ecd8 },
-    { name: 'SUNSET COPPER', hull: 0xb0653a, trim: 0x33292a, metal: 0xc79a44, accent: 0xf6dfae }
+    { name: 'WET OAK', hull: 0x5b4632, trim: 0x7d4a33, metal: 0x8f7434, accent: 0xc9bda6 },
+    { name: 'TARRED PINE', hull: 0x40372c, trim: 0x6e3f2c, metal: 0x8a6f34, accent: 0xb8ab92 },
+    { name: 'OXIDISED TEAL', hull: 0x39524e, trim: 0x7a4a35, metal: 0x8d7436, accent: 0xbfc3b4 },
+    { name: 'FADED OLIVE', hull: 0x4f4c35, trim: 0x6b3d2b, metal: 0x9a7f3a, accent: 0xc4bda2 },
+    { name: 'SALT BLEACHED', hull: 0x9d9480, trim: 0x5c4433, metal: 0x8b7034, accent: 0xd6cdb8 },
+    { name: 'RUST HULL', hull: 0x6d4230, trim: 0x4a3226, metal: 0xa07f38, accent: 0xc2b195 }
   ];
+  TR.woodTexture = function () {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    // neutral mid-grey base: this map MULTIPLIES the brown hull vertex colours
+    g.fillStyle = '#b4b4b4';
+    g.fillRect(0, 0, 256, 256);
+    // long grain streaks (light + dark) so planks read at 20-40 m
+    for (let i = 0; i < 340; i++) {
+      const y = Math.random() * 256;
+      const dark = Math.random() < 0.62;
+      const a = dark ? (0.20 + Math.random() * 0.42) : (0.14 + Math.random() * 0.34);
+      g.strokeStyle = dark
+        ? 'rgba(38,26,16,' + a.toFixed(2) + ')'
+        : 'rgba(255,246,232,' + a.toFixed(2) + ')';
+      g.lineWidth = 0.7 + Math.random() * 2.6;
+      g.beginPath();
+      g.moveTo(0, y);
+      for (let x = 0; x <= 256; x += 16) g.lineTo(x, y + Math.sin(x * 0.045 + i) * 2.8 + Math.sin(x * 0.14 + i * 2) * 0.9);
+      g.stroke();
+    }
+    // knot rings
+    for (let i = 0; i < 7; i++) {
+      const kx = Math.random() * 256, ky = Math.random() * 256, kr = 3 + Math.random() * 6;
+      for (let r = kr; r > 0; r -= 1.1) {
+        g.strokeStyle = 'rgba(30,20,12,' + (0.30 + Math.random() * 0.25).toFixed(2) + ')';
+        g.lineWidth = 0.9;
+        g.beginPath(); g.ellipse(kx, ky, r, r * 0.55, 0, 0, 6.283); g.stroke();
+      }
+    }
+    // wet dark streaks running down the grain
+    for (let i = 0; i < 30; i++) {
+      const x = Math.random() * 256;
+      const grad = g.createLinearGradient(x, 0, x + 20, 0);
+      grad.addColorStop(0, 'rgba(16,11,7,0)');
+      grad.addColorStop(0.5, 'rgba(16,11,7,0.30)');
+      grad.addColorStop(1, 'rgba(16,11,7,0)');
+      g.fillStyle = grad;
+      g.fillRect(x, 0, 20, 256);
+    }
+    // plank seams
+    for (let y = 0; y < 256; y += 52) {
+      g.strokeStyle = 'rgba(10,6,4,0.92)'; g.lineWidth = 2.6;
+      g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke();
+      g.strokeStyle = 'rgba(226,214,196,0.22)'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(0, y + 2.6); g.lineTo(256, y + 2.6); g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(2, 2);
+    t.anisotropy = 4;
+    return t;
+  };
+
+  TR.makeEnvTexture = function () {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 128;
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 0, 128);
+    grad.addColorStop(0.0, '#1c2c52');
+    grad.addColorStop(0.36, '#4a4468');
+    grad.addColorStop(0.47, '#8a5f5a');
+    grad.addColorStop(0.53, '#ffb072');
+    grad.addColorStop(0.60, '#6a4433');
+    grad.addColorStop(1.0, '#101a22');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 256, 128);
+    const t = new THREE.CanvasTexture(c);
+    t.mapping = THREE.EquirectangularReflectionMapping;
+    t.encoding = THREE.sRGBEncoding;
+    return t;
+  };
 
   /* ---------------- save ---------------- */
   const SAVE_KEY = 'tideRaiders.save.v1';
@@ -936,7 +1008,7 @@
 
   TR.makeOcean = function (scene, quality) {
     const size = 2200;
-    const segs = quality === 'low' ? 128 : 200;
+    const segs = quality === 'low' ? 96 : 200;
     const geo = new THREE.PlaneGeometry(size, size, segs, segs);
     geo.rotateX(-Math.PI / 2);
 
@@ -1019,7 +1091,8 @@
   };
 
   /* ---------- sky dome ---------- */
-  TR.makeSky = function (scene) {
+  TR.makeSky = function (scene, quality) {
+    const oct = quality === 'low' ? 3 : 5;
     const uniforms = {
       uSunDir: { value: new THREE.Vector3(-0.5, 0.18, -0.8).normalize() },
       uTop: { value: new THREE.Color(0x16255a) },
@@ -1043,7 +1116,7 @@
         'float vnoise(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f);',
         '  float a=hash(i), b=hash(i+vec2(1.0,0.0)), c=hash(i+vec2(0.0,1.0)), d=hash(i+vec2(1.0,1.0));',
         '  return mix(mix(a,b,f.x), mix(c,d,f.x), f.y); }',
-        'float fbm(vec2 p){ float s=0.0; float a=0.5; for(int i=0;i<5;i++){ s+=a*vnoise(p); p*=2.07; a*=0.5; } return s; }',
+        'float fbm(vec2 p){ float s=0.0; float a=0.5; for(int i=0;i<' + oct + ';i++){ s+=a*vnoise(p); p*=2.07; a*=0.5; } return s; }',
         'void main(){',
         '  vec3 d = normalize(vDir);',
         '  float h = clamp(d.y, -0.2, 1.0);',
@@ -1075,7 +1148,7 @@
 
   /* ---------- islands ---------- */
   function rockGeo(radius, rnd, rough) {
-    const g = new THREE.IcosahedronGeometry(radius, 3);
+    const g = new THREE.IcosahedronGeometry(radius, 2);
     const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
@@ -1087,6 +1160,138 @@
     return g;
   }
 
+  /* ---------------- fish ---------------- */
+  function fishGeo() {
+    // silhouette that still reads as a fish at 20-40 m: back hump, forked tail, tall dorsal
+    const parts = [];
+    parts.push({ geo: new THREE.ConeGeometry(0.13, 0.62, 6), color: 0x2a3b46, matrix: mat4(0, 0, 0.02, Math.PI / 2, 0, 0) });
+    parts.push({ geo: new THREE.ConeGeometry(0.10, 0.30, 6), color: 0x33454f, matrix: mat4(0, 0.01, 0.44, Math.PI / 2, 0, 0) });
+    parts.push({ geo: new THREE.ConeGeometry(0.085, 0.30, 3), color: 0x243440, matrix: mat4(0, 0.055, -0.40, -Math.PI / 2, 0, 0.32) });
+    parts.push({ geo: new THREE.ConeGeometry(0.085, 0.30, 3), color: 0x243440, matrix: mat4(0, -0.055, -0.40, -Math.PI / 2, 0, -0.32) });
+    parts.push({ geo: new THREE.ConeGeometry(0.10, 0.26, 3), color: 0x1f303b, matrix: mat4(0, 0.16, -0.02, 0.28, 0, 0) });
+    parts.push({ geo: new THREE.ConeGeometry(0.055, 0.16, 3), color: 0x2b3d48, matrix: mat4(0.11, -0.02, 0.06, 0, 0, -0.9) });
+    parts.push({ geo: new THREE.ConeGeometry(0.055, 0.16, 3), color: 0x2b3d48, matrix: mat4(-0.11, -0.02, 0.06, 0, 0, 0.9) });
+    return TR.mergeParts(parts);
+  }
+  function mat4(x, y, z, rx, ry, rz) {
+    const m = new THREE.Matrix4();
+    m.makeRotationFromEuler(new THREE.Euler(rx || 0, ry || 0, rz || 0));
+    m.setPosition(x || 0, y || 0, z || 0);
+    return m;
+  }
+  function ringGeo() {
+    const g = new THREE.RingGeometry(0.72, 0.95, 12);
+    g.rotateX(-Math.PI / 2);
+    return g;
+  }
+  TR.FishSchool = class {
+    constructor(scene, count, palette, sizeMin, sizeMax, rMin, rMax) {
+      this.count = count;
+      this.palette = palette;
+      const mat = new THREE.MeshStandardMaterial({
+        vertexColors: true, roughness: 0.72, metalness: 0.10, flatShading: true, envMapIntensity: 0.35
+      });
+      this.mesh = new THREE.InstancedMesh(fishGeo(), mat, count);
+      this.mesh.frustumCulled = false;
+      this.mesh.renderOrder = 3;
+      scene.add(this.mesh);
+      const rmat = new THREE.MeshBasicMaterial({
+        color: 0xbcd6de, transparent: true, opacity: 0.13, depthWrite: false,
+        blending: THREE.AdditiveBlending, side: THREE.DoubleSide
+      });
+      this.ring = new THREE.InstancedMesh(ringGeo(), rmat, count);
+      this.ring.frustumCulled = false;
+      this.ring.renderOrder = 4;
+      scene.add(this.ring);
+      this.fish = [];
+      for (let i = 0; i < count; i++) {
+        const deep = Math.random() < 0.34;
+        this.fish.push({
+          a: Math.random() * Math.PI * 2,
+          r: (rMin === undefined ? 3 : rMin * 0.35) + Math.random() * (rMax === undefined ? 16 : rMax * 0.65),
+          spd: (0.35 + Math.random() * 0.8) * (Math.random() < 0.5 ? 1 : -1),
+          size: sizeMin + Math.pow(Math.random(), 1.8) * (sizeMax - sizeMin),
+          lift: deep ? (-0.30 - Math.random() * 0.25) : (-0.045 + Math.random() * 0.075),
+          jumpT: Math.random() * 8,
+          jumpDur: 0, jumpMax: 1,
+          drift: Math.random() * 6.28,
+          col: new THREE.Color(palette[Math.floor(Math.random() * palette.length)]),
+          wob: Math.random() * 6.28
+        });
+      }
+      this.mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
+      this.ring.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
+      this._m = new THREE.Matrix4();
+      this._q = new THREE.Quaternion();
+      this._p = new THREE.Vector3();
+      this._s = new THREE.Vector3();
+      this._e = new THREE.Euler();
+      this._c = new THREE.Color();
+      this.center = new THREE.Vector3();
+      this.seeded = false;
+      this.shoalA = Math.random() * 6.28;
+      this.shoalR = 22 + Math.random() * 20;
+      this.t = 0;
+    }
+    update(dt, focus, world) {
+      if (!this.seeded) { this.seeded = true; this.center.copy(focus); }
+      this.center.x = TR.damp(this.center.x, focus.x, 0.25, dt);
+      this.center.z = TR.damp(this.center.z, focus.z, 0.25, dt);
+      this.shoalA += dt * 0.06;
+      this.t += dt;
+      const sx = this.center.x + Math.cos(this.shoalA) * this.shoalR;
+      const sz = this.center.z + Math.sin(this.shoalA) * this.shoalR;
+      const m = this._m, q = this._q, p = this._p, s = this._s, e = this._e, c = this._c;
+      const water = new THREE.Color(0x2b4c58);
+      for (let i = 0; i < this.count; i++) {
+        const f = this.fish[i];
+        f.a += (f.spd * dt) / Math.max(4, f.r) * 6;
+        f.drift += dt * 0.3;
+        f.wob += dt * (2.4 + f.size);
+        const rr = f.r * (1 + Math.sin(f.drift) * 0.06);
+        const x = sx + Math.cos(f.a) * rr;
+        const z = sz + Math.sin(f.a) * rr;
+        const wh = world.heightAt(x, z);
+        let y = wh + f.lift * f.size + Math.sin(f.wob) * 0.02 * f.size;
+        let pitch = 0;
+        let ringA = 0;
+        if (f.jumpDur > 0) {
+          f.jumpDur -= dt;
+          const tt = 1 - f.jumpDur / f.jumpMax;
+          y = wh + 0.1 + Math.sin(tt * Math.PI) * (1.1 + f.size * 1.2);
+          pitch = Math.cos(tt * Math.PI) * 0.9;
+          ringA = Math.sin(tt * Math.PI) * 0.9;
+          if (f.jumpDur <= 0) f.jumpT = 6 + Math.random() * 14;
+        } else {
+          f.jumpT -= dt;
+          if (f.jumpT <= 0 && f.size > 1.0) f.jumpMax = f.jumpDur = 0.9 + Math.random() * 0.5;
+          ringA = 0.35 + Math.sin(f.wob * 0.5) * 0.12;
+        }
+        const heading = Math.atan2(-Math.sin(f.a) * Math.sign(f.spd), Math.cos(f.a) * Math.sign(f.spd));
+        e.set(pitch, heading, 0);
+        q.setFromEuler(e);
+        p.set(x, y, z);
+        s.set(f.size, f.size * 1.05, f.size);
+        m.compose(p, q, s);
+        this.mesh.setMatrixAt(i, m);
+        const sub = TR.clamp((-f.lift) * 2.2, 0, 1);
+        c.copy(f.col).lerp(water, sub * 0.55);
+        this.mesh.setColorAt(i, c);
+        s.set(f.size * 1.9, 1, f.size * 1.9);
+        p.set(x, wh + 0.035, z);
+        e.set(0, heading, 0);
+        q.setFromEuler(e);
+        m.compose(p, q, s);
+        this.ring.setMatrixAt(i, m);
+        this.ring.setColorAt(i, c.setRGB(ringA * 0.55, ringA * 0.62, ringA * 0.62));
+      }
+      this.mesh.instanceMatrix.needsUpdate = true;
+      this.ring.instanceMatrix.needsUpdate = true;
+      if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
+      if (this.ring.instanceColor) this.ring.instanceColor.needsUpdate = true;
+    }
+  };
+
   TR.World = class {
     constructor(scene, quality) {
       this.scene = scene;
@@ -1095,14 +1300,14 @@
       this.sunDir = new THREE.Vector3(-0.5, 0.18, -0.8).normalize();
 
       this.ocean = TR.makeOcean(scene, quality);
-      this.sky = TR.makeSky(scene);
+      this.sky = TR.makeSky(scene, quality);
 
-      this.hemi = new THREE.HemisphereLight(0x9fb4d6, 0x1c2c36, 0.55);
+      this.hemi = new THREE.HemisphereLight(0x9fb4d6, 0x1c2c36, 0.40);
       scene.add(this.hemi);
-      this.sun = new THREE.DirectionalLight(0xffb27a, 0.95);
+      this.sun = new THREE.DirectionalLight(0xffb27a, 0.72);
       this.sun.position.copy(this.sunDir).multiplyScalar(400);
       scene.add(this.sun);
-      this.fill = new THREE.DirectionalLight(0x8fb0dc, 0.6);
+      this.fill = new THREE.DirectionalLight(0x8fb0dc, 0.44);
       this.fill.position.set(120, 90, 160);
       scene.add(this.fill);
 
@@ -1240,8 +1445,19 @@
       const count = g.attributes.position.count;
       const col = new Float32Array(count * 3);
       const c = new THREE.Color(p.color === undefined ? 0x888888 : p.color);
+      // pre-compensate the ACES tone map (it lifts mid-tones and desaturates):
+      // keep the authored palette dark and saturated so it survives the curve
+      if (TR.GRADE !== false) {
+        const _hsl = {};
+        c.getHSL(_hsl);
+        c.setHSL(_hsl.h, Math.min(1, _hsl.s * 1.55), Math.max(0, _hsl.l * 0.46));
+      }
       for (let i = 0; i < count; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      if (!g.attributes.uv) {
+        const uv0 = new Float32Array(count * 2);
+        g.setAttribute('uv', new THREE.BufferAttribute(uv0, 2));
+      }
       if (!g.attributes.normal) g.computeVertexNormals();
       prepped.push(g);
       total += count;
@@ -1249,10 +1465,12 @@
     const pos = new Float32Array(total * 3);
     const nor = new Float32Array(total * 3);
     const col = new Float32Array(total * 3);
+    const uvs = new Float32Array(total * 2);
     let o = 0;
     for (const g of prepped) {
       const pa = g.attributes.position.array, na = g.attributes.normal.array, ca = g.attributes.color.array;
-      pos.set(pa, o * 3); nor.set(na, o * 3); col.set(ca, o * 3);
+      const ua = g.attributes.uv.array;
+      pos.set(pa, o * 3); nor.set(na, o * 3); col.set(ca, o * 3); uvs.set(ua, o * 2);
       o += g.attributes.position.count;
       g.dispose();
     }
@@ -1260,6 +1478,7 @@
     out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
     out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    out.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
     out.computeBoundingSphere();
     return out;
   };
@@ -1312,17 +1531,27 @@
     const upperPos = [];
     const lowerPos = [];
     const deckPos = [];
+    const upperUv = [], lowerUv = [], deckUv = [];
     const tri = (arr, a, b, c) => { arr.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); };
+    const triUV = (arr, ua, ub, uc) => { arr.push(ua[0], ua[1], ub[0], ub[1], uc[0], uc[1]); };
     for (let i = 0; i < secs.length - 1; i++) {
       const A = ring(secs[i]), B2 = ring(secs[i + 1]);
       for (let k = 0; k < 6; k++) {
-        const target = (k === 0 || k === 5) ? upperPos : lowerPos;
+        const up = (k === 0 || k === 5);
+        const target = up ? upperPos : lowerPos;
+        const uvt = up ? upperUv : lowerUv;
+        const v0 = k / 6, v1 = (k + 1) / 6;
+        const z0 = secs[i].z / L, z1 = secs[i + 1].z / L;
         tri(target, A[k], A[k + 1], B2[k + 1]);
+        triUV(uvt, [z0 * 3, v0], [z0 * 3, v1], [z1 * 3, v1]);
         tri(target, A[k], B2[k + 1], B2[k]);
+        triUV(uvt, [z0 * 3, v0], [z1 * 3, v1], [z1 * 3, v0]);
       }
       // deck
       tri(deckPos, A[0], A[6], B2[6]);
+      triUV(deckUv, [0, secs[i].z / L * 3], [1, secs[i].z / L * 3], [1, secs[i + 1].z / L * 3]);
       tri(deckPos, A[0], B2[6], B2[0]);
+      triUV(deckUv, [0, secs[i].z / L * 3], [1, secs[i + 1].z / L * 3], [0, secs[i + 1].z / L * 3]);
     }
     // transom cap (stern)
     const S = ring(secs[0]);
@@ -1331,13 +1560,17 @@
     const Bw = ring(secs[secs.length - 1]);
     for (let k = 1; k < 6; k++) tri(lowerPos, Bw[0], Bw[k], Bw[k + 1]);
 
-    const mk = (arr) => {
+    const mk = (arr, uvs) => {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(arr), 3));
+      const vN = arr.length / 3;
+      const uvArr = new Float32Array(vN * 2);
+      if (uvs) { const n = Math.min(uvs.length, uvArr.length); for (let i = 0; i < n; i++) uvArr[i] = uvs[i]; }
+      g.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
       g.computeVertexNormals();
       return g;
     };
-    return { upper: mk(upperPos), lower: mk(lowerPos), deck: mk(deckPos) };
+    return { upper: mk(upperPos, upperUv), lower: mk(lowerPos, lowerUv), deck: mk(deckPos, deckUv) };
   }
 
   /* ---------------- primitive helpers ---------------- */
@@ -1364,14 +1597,29 @@
     const hull = paint.hull, trim = paint.trim, metal = paint.metal, accent = paint.accent;
     const parts = [];
     const hg = hullGeos(def, style);
-    parts.push({ geo: hg.lower, color: hull });
-    parts.push({ geo: hg.upper, color: trim });
-    parts.push({ geo: hg.deck, color: 0x4f4436 });
+    const hullParts = [];
+    hullParts.push({ geo: hg.lower, color: 0x6b4c30 });
+    hullParts.push({ geo: hg.upper, color: 0xc89a66 });
+    hullParts.push({ geo: hg.deck, color: 0xd2a877 });
+    if (!TR.ENV) TR.ENV = TR.makeEnvTexture();
+    if (!TR.WOOD) TR.WOOD = TR.woodTexture();
+    const hullMat = new THREE.MeshPhysicalMaterial({
+      map: TR.WOOD, vertexColors: true, flatShading: true,
+      metalness: 0.1, roughness: 0.22, clearcoat: 0.85, clearcoatRoughness: 0.09,
+      envMap: TR.ENV, envMapIntensity: 0.55
+    });
+    const hullMesh = new THREE.Mesh(TR.mergeParts(hullParts), hullMat);
     // waterline stripe
     parts.push({ geo: box(B * 0.99, D * 0.1, L * 0.9), color: 0x1a1614, matrix: mat(0, -D * 0.34, 0) });
 
-    // deck planking strip
-    parts.push({ geo: box(B * 0.42, 0.07, L * 0.72), color: 0x5c5346, matrix: mat(0, 0.05, -L * 0.02) });
+    // wet deck planks (individual boards, slight colour variation)
+    const plankN = 11;
+    for (let i = 0; i < plankN; i++) {
+      const t = (i + 0.5) / plankN;
+      const w = (B * 0.9) / plankN * 0.88;
+      const shade = [0x5b4632, 0x6a5238, 0x4e3b2a, 0x634c34][i % 4];
+      parts.push({ geo: box(w, 0.07, L * 0.86), color: shade, matrix: mat(-B * 0.45 + t * B * 0.9, 0.045, 0) });
+    }
 
     // gunwale rails
     for (const sgn of [-1, 1]) {
@@ -1502,8 +1750,11 @@
     crewFigure(parts, B * 0.19, D * 0.12, L * 0.04, -0.6, skin, crewCloth);
 
     const merged = TR.mergeParts(parts);
-    const boatMat = new THREE.MeshStandardMaterial({
-      vertexColors: true, flatShading: true, metalness: 0.1, roughness: 0.62
+    if (!TR.WOOD2) { TR.WOOD2 = TR.woodTexture(); TR.WOOD2.repeat.set(3, 3); }
+    const boatMat = new THREE.MeshPhysicalMaterial({
+      map: TR.WOOD2, vertexColors: true, flatShading: true, metalness: 0.16, roughness: 0.38,
+      clearcoat: 0.3, clearcoatRoughness: 0.2, envMapIntensity: 0.22,
+      envMap: TR.ENV
     });
     const mesh = new THREE.Mesh(merged, boatMat);
     mesh.castShadow = false;
@@ -1513,6 +1764,7 @@
     body.position.y = D * 0.55;
     group.add(body);
     body.add(mesh);
+    body.add(hullMesh);
     body.add(propMesh);
 
     // ---- turret ----
@@ -1522,7 +1774,7 @@
     tParts.push({ geo: box(1.0 * ts, 0.5 * ts, 1.15 * ts), color: trim, matrix: mat(0, 0.5 * ts, 0.05 * ts) });
     tParts.push({ geo: box(1.05 * ts, 0.1 * ts, 1.2 * ts), color: hull, matrix: mat(0, 0.78 * ts, 0.05 * ts) });
     const turretMesh = new THREE.Mesh(TR.mergeParts(tParts),
-      new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, metalness: 0.18, roughness: 0.5 }));
+      new THREE.MeshPhysicalMaterial({ vertexColors: true, flatShading: true, metalness: 0.35, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.2, envMapIntensity: 1.0 }));
     const turret = new THREE.Group();
     turret.position.copy(turretPos);
     turret.add(turretMesh);
@@ -1555,11 +1807,42 @@
     body.add(turret);
 
     return {
-      group: group, body: body, hullMesh: mesh, turret: turret, barrels: barrelPivot,
+      group: group, body: body, hullMesh: hullMesh, deckMesh: mesh, turret: turret, barrels: barrelPivot,
       muzzle: muzzle, flash: flash, prop: propMesh, exhausts: exhausts,
       material: boatMat, turretScale: ts
     };
   }
+
+  TR.AI_BOATS = [
+    {
+      id: 'gunboat', name: 'GUNBOAT', role: 'PATROL', style: 'tug',
+      length: 12, beam: 4.6, depth: 2.0, maxSpeed: 26, accel: 11, turn: 0.92, mass: 1.1, hull: 195,
+      primary: { type: 'revolver', label: 'DECK GUN', dmg: 15, rof: 0.7, speed: 230, spread: 0.03, count: 1, life: 1.2 },
+      special: { type: 'mortar', label: 'MORTAR', cd: 12, dmg: 40, radius: 12, speed: 110 },
+      desc: 'Cheap patrol hull with a deck gun.'
+    },
+    {
+      id: 'torpboat', name: 'TORPEDO SKIFF', role: 'RAIDER', style: 'skiff',
+      length: 10, beam: 3.8, depth: 1.6, maxSpeed: 34, accel: 14, turn: 1.2, mass: 0.7, hull: 150,
+      primary: { type: 'gatling', label: 'SPRAYER', dmg: 5, rof: 0.11, speed: 250, spread: 0.05, count: 1, life: 0.9 },
+      special: { type: 'torpedo', label: 'TORPEDO', cd: 11, dmg: 90, speed: 58, radius: 9 },
+      desc: 'Fast, thin, carries one torpedo.'
+    },
+    {
+      id: 'rammer', name: 'RAM BARGE', role: 'BRUISER', style: 'barge',
+      length: 13, beam: 5.4, depth: 2.4, maxSpeed: 22, accel: 9, turn: 0.7, mass: 1.8, hull: 300,
+      primary: { type: 'scatter', label: 'SCATTER', dmg: 11, rof: 1.4, speed: 190, spread: 0.13, count: 5, life: 0.6 },
+      special: { type: 'ram', label: 'RAM', cd: 9, dmg: 55, radius: 16 },
+      desc: 'Armoured nose, closes and rams.'
+    },
+    {
+      id: 'longgun', name: 'LONG GUN', role: 'SNIPER', style: 'needle',
+      length: 15, beam: 3.2, depth: 1.8, maxSpeed: 28, accel: 11, turn: 0.95, mass: 0.9, hull: 175,
+      primary: { type: 'rail', label: 'LONG RAIL', dmg: 40, rof: 2.0, speed: 400, spread: 0.004, count: 1, life: 1.6, pierce: true },
+      special: { type: 'lance', label: 'HARPOON', cd: 12, dmg: 40, speed: 230 },
+      desc: 'Stays far and hits hard once every two seconds.'
+    }
+  ];
 
   TR.TITAN_PAINT = { name: 'IRON TITAN', hull: 0x2b3036, trim: 0x5e241c, metal: 0x7a6428, accent: 0xff6a3a };
   TR.CONVOY_PAINT = { name: 'IRON CONVOY', hull: 0x353b42, trim: 0x8a3a22, metal: 0x9a7b3a, accent: 0xdfe4e6 };
@@ -1868,6 +2151,7 @@
       if (this.mesh.parent) this.mesh.parent.remove(this.mesh);
       this.wake.dispose(TR.G.scene);
       this.model.hullMesh.geometry.dispose();
+      if (this.model.deckMesh) this.model.deckMesh.geometry.dispose();
       this.model.material.dispose();
     }
   };
@@ -2687,7 +2971,10 @@
   const CAPTAIN_NAMES = [
     'CAPT. VOSS', 'CAPT. MIRA KADE', 'CAPT. ODIN GRELL', 'CAPT. SABLE',
     'CAPT. RUKH', 'CAPT. TANNER VEX', 'CAPT. ILSA BRINE', 'CAPT. DORN',
-    'CAPT. HALVARD', 'CAPT. NEERA'
+    'CAPT. HALVARD', 'CAPT. NEERA', 'CAPT. BRASK', 'CAPT. OYEL',
+    'CAPT. MARLOW', 'CAPT. KESH', 'CAPT. DRAVEN', 'CAPT. SOLA',
+    'CAPT. GRIM', 'CAPT. TAVISH', 'CAPT. NOX', 'CAPT. REDD',
+    'CAPT. YARA', 'CAPT. SKAL', 'CAPT. PIK', 'CAPT. HOLLOW'
   ];
 
   const TITAN_DEFS = [
@@ -2771,14 +3058,18 @@
       }
       G.player = G.spawnBoat(TR.save.boat, { isPlayer: true, x: 0, z: 0, yaw: 0, name: 'YOU' });
       G.player.gadgetCd.drone = 0;
-      for (let i = 0; i < 4; i++) {
-        const a = (i / 4) * Math.PI * 2 + 0.7;
-        const r = 330 + i * 32;
-        const b = G.spawnBoat(i % TR.BOATS.length, {
+      const pool = TR.BOATS.concat(TR.AI_BOATS || []);
+      const aiCount = G.weak ? 19 : 29;
+      for (let i = 0; i < aiCount; i++) {
+        const a = (i / aiCount) * Math.PI * 2 + 0.7;
+        const r = 250 + (i % 6) * 42 + Math.floor(i / 6) * 18;
+        const def = i < 5 ? TR.BOATS[i] : pool[5 + (i * 7) % (pool.length - 5)];
+        const b = G.spawnBoatDef(def, {
           x: Math.cos(a) * r, z: Math.sin(a) * r, yaw: a + Math.PI,
-          name: CAPTAIN_NAMES[i], faction: 'enemy' + i
+          name: CAPTAIN_NAMES[i % CAPTAIN_NAMES.length], faction: 'enemy' + i,
+          paint: i % 6
         });
-        b.ai = new TR.AI(b, { skill: 0.5 + i * 0.1 });
+        b.ai = new TR.AI(b, { skill: 0.42 + (i % 6) * 0.08 });
         b.boostFuel = 1;
       }
       G.storm = { x: 0, z: 0, radius: 900, target: 150, active: true, shrink: 0 };
@@ -2872,9 +3163,9 @@
       G.player.raceIndex = 0;
       G.player.lap = 0;
       G.racers = [G.player];
-      for (let i = 0; i < 9; i++) {
-        const row = Math.floor(i / 5), col = (i % 5) - 2;
-        const off = col * 17;
+      for (let i = 0; i < 11; i++) {
+        const row = Math.floor(i / 6), col = (i % 6) - 2.5;
+        const off = col * 15;
         const back = 22 + row * 20;
         const bx = Math.cos(startA) * 268 + Math.cos(startA + Math.PI / 2) * off;
         const bz = Math.sin(startA) * 268 + Math.sin(startA + Math.PI / 2) * off;
@@ -2993,10 +3284,10 @@
       for (const wp of cv.weakPoints) if (wp.kind === 'reactor') wp.shielded = true;
       G.convoyShip = cv;
       G.escorts = [];
-      for (let i = 0; i < 4; i++) {
-        const a = (i / 4) * Math.PI * 2;
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
         const b = G.spawnBoat((i + 1) % TR.BOATS.length, {
-          x: Math.cos(a) * 90, z: Math.sin(a) * 90, yaw: a,
+          x: Math.cos(a) * (86 + (i % 2) * 26), z: Math.sin(a) * (86 + (i % 2) * 26), yaw: a,
           name: 'ESCORT ' + (i + 1), faction: 'escort'
         });
         b.ai = new TR.AI(b, { skill: 0.58 + i * 0.05 });
@@ -3054,7 +3345,7 @@
       return {
         title: 'IRON CONVOY',
         items: [
-          { text: 'Escorts sunk: ' + (4 - (G.escorts ? G.escorts.filter((b) => b.alive).length : 4)) + ' / 4', done: G.escorts && G.escorts.filter((b) => b.alive).length === 0 },
+          { text: 'Escorts sunk: ' + (G.escorts ? G.escorts.length - G.escorts.filter((b) => b.alive).length : 0) + ' / ' + (G.escorts ? G.escorts.length : 8), done: G.escorts && G.escorts.filter((b) => b.alive).length === 0 },
           { text: 'Gun decks: ' + decks.filter((d) => d.dead).length + ' / 2', done: decks.length && decks.every((d) => d.dead) },
           { text: 'Reactor: ' + (reactor && reactor.dead ? 'DESTROYED' : 'ONLINE'), done: !!(reactor && reactor.dead) }
         ]
@@ -3230,19 +3521,24 @@
     constructor(canvas) {
       this.canvas = canvas;
       const w = window.innerWidth, h = window.innerHeight;
-      this.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !isMobile, alpha: false, powerPreference: 'high-performance' });
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-      this.renderer.setSize(w, h, false);
+      const forcedLow = /[?&]low=1/.test(location.search);
+      const weak = isMobile || forcedLow;
+      this.weak = weak;
+      this.renderScale = weak ? 0.8 : 1;
+      this.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !weak, alpha: false, powerPreference: 'high-performance' });
+      this.renderer.setPixelRatio(weak ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
+      this.renderer.setSize(Math.floor(w * this.renderScale), Math.floor(h * this.renderScale), false);
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      this.renderer.toneMappingExposure = 1.24;
+      this.renderer.toneMappingExposure = 1.12;
       this.renderer.outputEncoding = THREE.LinearEncoding;
 
       this.scene = new THREE.Scene();
       this.camera = new THREE.PerspectiveCamera(64, w / h, 0.6, 4200);
       this.camera.position.set(0, 18, -40);
 
-      const q = TR.save.quality === 'low' ? 'low' : 'high';
+      const q = (weak || TR.save.quality === 'low') ? 'low' : 'high';
       this.quality = q;
+      this.scene.environment = null;
       this.world = new TR.World(this.scene, q);
 
       this.smoke = new TR.Particles(this.scene, {
@@ -3258,6 +3554,12 @@
         blending: THREE.AdditiveBlending
       });
 
+      const fishCount = q === 'low' ? [54, 26, 12] : [96, 44, 20];
+      this.fish = [
+        new TR.FishSchool(this.scene, fishCount[0], [0x2b3f4a, 0x35505c, 0x496a72, 0x8fa8ad], 0.45, 0.85, 6, 15),
+        new TR.FishSchool(this.scene, fishCount[1], [0x22343d, 0x2e4a55, 0x3d5c63, 0x6f8c93], 1.1, 1.9, 10, 26),
+        new TR.FishSchool(this.scene, fishCount[2], [0x1c2c34, 0x27404a, 0x35545c], 2.0, 3.2, 16, 40)
+      ];
       this.boats = [];
       this.projectiles = [];
       this.entities = [];
@@ -3287,10 +3589,10 @@
     }
     resize() {
       const w = window.innerWidth, h = window.innerHeight;
-      this.renderer.setSize(w, h, false);
+      this.renderer.setSize(Math.floor(w * this.renderScale), Math.floor(h * this.renderScale), false);
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
-      const pr = this.renderer.getPixelRatio();
+      const pr = this.renderer.getPixelRatio() * this.renderScale;
       this.smoke.setProjection(h * pr, this.camera.fov);
       this.fire.setProjection(h * pr, this.camera.fov);
       this.spray.setProjection(h * pr, this.camera.fov);
@@ -3574,6 +3876,9 @@
       TR.updateDebris(dt);
       this.updateEffects(dt);
       this.world.update(dt, this.camera, this.renderer);
+      if (this.player && this.fish) {
+        for (const fs of this.fish) fs.update(dt, this.player.pos, this.world);
+      }
       this.smoke.update(dt); this.fire.update(dt); this.spray.update(dt);
       this.updateCamera(dt);
       // storm damage vignette
@@ -3675,6 +3980,7 @@
         this.showBoat = this.spawnBoat(this.menuIdx, { x: this.showBoat ? this.showBoat.pos.x : 0, z: 30, yaw: 2.4, name: 'TIDE RAIDERS' });
       }
       this.world.update(dt, this.camera, this.renderer);
+      if (this.fish) for (const fs of this.fish) fs.update(dt, { x: 0, z: 30 }, this.world);
       this.smoke.update(dt); this.fire.update(dt); this.spray.update(dt);
       this.updateEffects(dt);
     }
@@ -3683,9 +3989,9 @@
       if (!p) return;
       const fwd = p.forward(_v);
       const len = p.def.length;
-      const back = 21 + len * 0.8;
-      const up = 8.5 + len * 0.3;
       const speedK = TR.clamp(p.speed / (p.def.maxSpeed || 26), 0, 1.3);
+      const back = (19 + len * 0.75) * (1 - speedK * 0.08);
+      const up = 7.2 + len * 0.26;
       _v2.copy(p.pos).addScaledVector(fwd, -back).setY(p.pos.y + up + speedK * 2.5);
       const wh = this.world.heightAt(_v2.x, _v2.z);
       _v2.y = Math.max(_v2.y, wh + 4.5);
@@ -3699,21 +4005,23 @@
       this.camLook.z = TR.damp(this.camLook.z, _v3.z, 5, dt);
       this.world.resolve(this.camPos, 7);
       this.camera.position.copy(this.camPos);
-      if (this.shakeAmt > 0.001) {
-        const s = this.shakeAmt;
+      const spdShake = p.alive ? TR.clamp((p.speed / (p.def.maxSpeed || 26) - 0.55) * 0.22, 0, 0.16) : 0;
+      if (this.shakeAmt > 0.001 || spdShake > 0.001) {
+        const s = this.shakeAmt + spdShake;
         this.camera.position.x += TR.rand(-s, s) * 1.6;
         this.camera.position.y += TR.rand(-s, s) * 1.2;
         this.camera.position.z += TR.rand(-s, s) * 1.6;
       }
       this.camera.lookAt(this.camLook);
       this.camera.rotation.z += -p.roll * 0.35;
-      const targetFov = 64 + speedK * 6 + (p.boost ? 4 : 0);
+      const targetFov = 62 + speedK * 16 + (p.boost ? 5 : 0);
       if (Math.abs(this.camera.fov - targetFov) > 0.05) {
         this.camera.fov = TR.damp(this.camera.fov, targetFov, 4, dt);
         this.camera.updateProjectionMatrix();
-        this.smoke.setProjection(window.innerHeight * this.renderer.getPixelRatio(), this.camera.fov);
-        this.fire.setProjection(window.innerHeight * this.renderer.getPixelRatio(), this.camera.fov);
-        this.spray.setProjection(window.innerHeight * this.renderer.getPixelRatio(), this.camera.fov);
+        const pr2 = window.innerHeight * this.renderer.getPixelRatio() * this.renderScale;
+        this.smoke.setProjection(pr2, this.camera.fov);
+        this.fire.setProjection(pr2, this.camera.fov);
+        this.spray.setProjection(pr2, this.camera.fov);
       }
     }
     render() {
@@ -4230,9 +4538,17 @@
     } catch (e) { }
     let last = performance.now();
     let frames = 0, fpsT = 0;
+    game.fps = 0; game.frames = 0; game.fpsT = 0;
     function frame(t) {
       const dt = Math.min(0.05, Math.max(0.0005, (t - last) / 1000));
       last = t;
+      game.frames++;
+      game.fpsT += dt;
+      if (game.fpsT >= 0.5) {
+        game.fps = game.frames / game.fpsT;
+        game.frames = 0;
+        game.fpsT = 0;
+      }
       try {
         game.update(dt);
         game.render();

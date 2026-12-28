@@ -224,12 +224,20 @@
       playKey("good");
       state.round++; state.done++;
       renderDots(state.done);
-      setTimeout(nextRound, 1250);
+      var advanced = false;
+      var go = function(){ if(advanced){ return; } advanced = true; nextRound(); };
+      var g = cache["good"];
+      if(g){
+        try{ g.addEventListener("ended", go, {once:true}); }catch(e){}
+        setTimeout(go, 3200);
+      }else{
+        setTimeout(go, 900);
+      }
     }else{
       btn.classList.add("wrong");
       setTimeout(function(){ btn.classList.remove("wrong"); }, 450);
       playKey("again");
-      setTimeout(function(){ playKey(state.target); }, 900);
+      setTimeout(function(){ playKey(state.target); }, 1700);
     }
   }
 

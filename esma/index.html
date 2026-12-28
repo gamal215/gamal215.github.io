@@ -24,7 +24,7 @@
   }
   .app{
     min-height:100dvh; max-width:520px; margin:0 auto;
-    padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+    padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
     display:flex; flex-direction:column; gap:10px;
   }
   /* ---------- top bar ---------- */
@@ -34,6 +34,7 @@
   .dot.on{background:var(--ring); transform:scale(1.12);}
   .back{width:44px;height:44px;border:0;border-radius:14px;background:#fff;box-shadow:var(--shadow);
         display:grid;place-items:center;cursor:pointer;}
+  .back[hidden]{display:none;}
   .back svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
   /* ---------- intro ---------- */
   .screen{flex:1;display:flex;flex-direction:column;}
@@ -52,8 +53,8 @@
   /* ---------- play ---------- */
   .play{justify-content:flex-start;gap:0;}
   .listen{
-    align-self:center; margin-top:6px;
-    width:96px;height:96px;border-radius:50%;border:0;background:#fff;
+    align-self:center; margin-top:2px;
+    width:104px;height:104px;border-radius:50%;border:0;background:#fff;
     box-shadow:var(--shadow); display:grid;place-items:center;cursor:pointer;
     transition:transform .12s;
   }
@@ -63,13 +64,13 @@
   @keyframes pulse{0%,100%{box-shadow:var(--shadow);}50%{box-shadow:0 0 0 10px rgba(63,158,98,.14),var(--shadow);}}
   .grid{
     margin-top:auto; margin-bottom:auto;
-    display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:9px;
   }
   .tile{
-    aspect-ratio:1/1; min-height:104px; border:0; border-radius:26px;
+    aspect-ratio:1/1; min-height:106px; border:0; border-radius:24px;
     display:grid; place-items:center; cursor:pointer;
     font-family:"Noto Naskh Arabic","Amiri","Noto Sans Arabic",serif;
-    font-size:clamp(52px,16vw,74px); font-weight:700; color:var(--ink);
+    font-size:clamp(60px,19vw,84px); font-weight:800; color:var(--ink);
     box-shadow:var(--shadow); transition:transform .12s, box-shadow .2s, opacity .25s;
     touch-action:manipulation;
   }

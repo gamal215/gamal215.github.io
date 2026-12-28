@@ -192,3 +192,37 @@ h1,.brand{font-family:'Tajawal',"Noto Kufi Arabic",system-ui,sans-serif;letter-s
   .top nav{gap:11px}
   .top nav a{font-size:.84rem}
 }
+
+/* ---- polish v1: ضوء ناعم، bloom، حبيبة، عمق ---- */
+:root{
+  --sh-a:0 1px 2px rgba(20,25,22,.06);
+  --sh-b:0 14px 30px -18px rgba(20,25,22,.45);
+  --sh-in:inset 0 1px 0 rgba(255,255,255,.75);
+}
+body{
+  background:
+    radial-gradient(140% 60% at 50% -10%, #fffdf6 0%, rgba(255,253,246,0) 55%) fixed,
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:9; pointer-events:none; opacity:.04;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23g)'/></svg>"); background-size:120px 120px; mix-blend-mode:multiply;
+}
+.card,.panel,.linkcard,.xlinks a,.about details,.result,.note{
+  box-shadow:var(--sh-a),var(--sh-b),var(--sh-in);
+  border-color:rgba(226,220,203,.65);
+}
+.btn{box-shadow:0 8px 20px -10px rgba(15,92,85,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+@media (prefers-color-scheme:dark){
+  body{
+    background:
+      radial-gradient(140% 60% at 50% -10%, #1b2a29 0%, rgba(27,42,41,0) 55%) fixed,
+      var(--bg);
+  }
+  body::after{opacity:.05; mix-blend-mode:screen}
+  .card,.panel,.linkcard,.xlinks a,.about details,.result,.note{
+    box-shadow:0 1px 2px rgba(0,0,0,.35),0 16px 32px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+    border-color:rgba(42,56,56,.9);
+  }
+  .btn{box-shadow:0 10px 24px -12px rgba(95,208,196,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+}

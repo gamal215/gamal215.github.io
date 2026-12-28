@@ -126,6 +126,10 @@
   function playKey(k){
     var v = VOICE[k];
     if(!v || !v.file){ return; }
+    for(var key in cache){
+      var o = cache[key];
+      if(key !== k && o && !o.paused){ try{ o.pause(); o.currentTime = 0; }catch(e){} }
+    }
     var a = cache[k];
     if(!a){ a = cache[k] = new Audio(v.file); a.preload = "auto"; }
     try{

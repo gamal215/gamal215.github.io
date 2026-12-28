@@ -110,7 +110,7 @@
 
   /* ============================================================
      الأصوات: كل مفتاح بيشاور على ملف مسجّل في مجلد audio/.
-     لو الملف مش موجود، بيقع على صوت الجهاز مؤقتًا.
+     لو مقطع ناقص، مفيش صوت خالص — مفيش صوت روبوت بديل.
      ============================================================ */
   var VOICE = {
     "أ": {file:"audio/a-alef.m4a", say:"أين حرف الألف؟"},
@@ -121,44 +121,18 @@
     "good": {file:"audio/good.m4a", say:"أحسنت!"},
     "again":{file:"audio/again.m4a",say:"حاول تاني."}
   };
-  var cache = {}, useFiles = true;
+  var cache = {};
 
   function playKey(k){
     var v = VOICE[k];
-    if(!v){ return; }
-    if(useFiles && v.file){
-      var a = cache[k];
-      if(!a){ a = cache[k] = new Audio(v.file); a.preload = "auto"; }
-      try{
-        a.currentTime = 0;
-        var p = a.play();
-        if(p && p.catch){ p.catch(function(){ speak(v.say); }); }
-        return;
-      }catch(e){ /* fall through */ }
-    }
-    speak(v.say);
-  }
-  function speak(txt){
-    if(!("speechSynthesis" in window)){ return; }
+    if(!v || !v.file){ return; }
+    var a = cache[k];
+    if(!a){ a = cache[k] = new Audio(v.file); a.preload = "auto"; }
     try{
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(txt);
-      u.lang = "ar-EG"; u.rate = 0.82; u.pitch = 1.08;
-      var ar = (speechSynthesis.getVoices()||[]).filter(function(x){return /ar/i.test(x.lang);})[0];
-      if(ar){ u.voice = ar; }
-      speechSynthesis.speak(u);
+      a.currentTime = 0;
+      var p = a.play();
+      if(p && p.catch){ p.catch(function(){}); }
     }catch(e){}
-  }
-  /* لو مفيش ولا ملف صوت، منستخدمش صوت الجهاز من أول لحظة */
-  function probeFiles(){
-    var keys = Object.keys(VOICE).filter(function(k){return VOICE[k].file;});
-    if(!keys.length){ useFiles = false; return; }
-    var missing = 0;
-    keys.forEach(function(k){
-      var a = new Audio();
-      a.addEventListener("error", function(){ missing++; if(missing >= 2){ useFiles = false; } });
-      a.src = VOICE[k].file; a.load();
-    });
   }
 
   /* ============================================================
@@ -202,7 +176,6 @@
       '</button>' +
       '<p class="foot">بيشتغل من غير إنترنت بعد أول تحميل · من غير حساب</p>';
     document.getElementById("start").addEventListener("click", function(){
-      probeFiles();
       state.round = 0;
       nextRound();
     });

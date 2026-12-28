@@ -1,5 +1,7 @@
-var C = "esma-v2";
-var ASSETS = ["./", "index.html"];
+var C = "esma-v3";
+var ASSETS = ["./", "index.html",
+  "audio/a-alef.m4a", "audio/a-baa.m4a", "audio/a-taa.m4a", "audio/a-thaa.m4a", "audio/a-jeem.m4a",
+  "audio/good.m4a", "audio/again.m4a"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(C).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); }));
 });

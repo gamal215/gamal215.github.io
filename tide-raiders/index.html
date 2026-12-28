@@ -1046,9 +1046,9 @@
   }
   const W = waveGLSL();
 
-  TR.makeOcean = function (scene, quality) {
+  TR.makeOcean = function (scene, quality, segsOverride) {
     const size = 2200;
-    const segs = quality === 'low' ? 56 : 190;
+    const segs = segsOverride || (quality === 'low' ? 96 : 190);
     const geo = new THREE.PlaneGeometry(size, size, segs, segs);
     geo.rotateX(-Math.PI / 2);
     const NOISE = TR.NOISE || (TR.NOISE = TR.noiseTexture());
@@ -1095,14 +1095,17 @@
       ? "  float lace = smoothstep(0.56, 0.90, texture2D(uNoise, vWorld.xz * 0.205 - vec2(uTime * 0.045, 0.0)).r);"
       : "  float lace = smoothstep(0.62, 0.94, fbm(vWorld.xz * 1.7 - vec2(uTime * 0.15, 0.0)));";
 
-    const NSTR = quality === 'low' ? '0.55' : '0.30';
-    const SPEC = quality === 'low' ? '1.05' : '2.2';
+    const NSTR = quality === 'low' ? '0.62' : '0.30';
+    const NFRQ = quality === 'low' ? '0.105' : '0.22';
+    const NDEL = quality === 'low' ? '2.0' : '0.9';
+    const SPEC = quality === 'low' ? '1.7' : '2.2';
     const NEARREFL = quality === 'low' ? '0.62' : '0.24';
-    const TURQW = quality === 'low' ? '0.44' : '0.34';
+    const TURQW = quality === 'low' ? '0.36' : '0.34';
     const FOAMMIX = quality === 'low' ? '0.74' : '0.80';
-    const BREAKW = quality === 'low' ? '0.72' : '0.0';
-    const FADEA = quality === 'low' ? '120.0' : '240.0';
-    const FADEB = quality === 'low' ? '330.0' : '640.0';
+    const BREAKW = quality === 'low' ? '0.36' : '0.0';
+    const FADEA = quality === 'low' ? '160.0' : '240.0';
+    const FADEB = quality === 'low' ? '460.0' : '640.0';
+    const STREAKW = quality === 'low' ? '0.26' : '0.0';
     const frag = [
       W.decl,
       'uniform vec3 uCam; uniform vec3 uSunDir; uniform vec3 uSunCol;',
@@ -1119,9 +1122,9 @@
       'void main(){',
       '  vec2 q = vWorld.xz;',
       '  float d = length(uCam - vWorld);',
-      '  float h0 = texture2D(uNoise, q * 0.22 + vec2(uTime * 0.020, uTime * 0.014)).r;',
-      '  float hx = texture2D(uNoise, (q + vec2(0.9, 0.0)) * 0.22 + vec2(uTime * 0.020, uTime * 0.014)).r;',
-      '  float hz = texture2D(uNoise, (q + vec2(0.0, 0.9)) * 0.22 + vec2(uTime * 0.020, uTime * 0.014)).r;',
+      '  float h0 = texture2D(uNoise, q * ' + NFRQ + ' + vec2(uTime * 0.020, uTime * 0.014)).r;',
+      '  float hx = texture2D(uNoise, (q + vec2(' + NDEL + ', 0.0)) * ' + NFRQ + ' + vec2(uTime * 0.020, uTime * 0.014)).r;',
+      '  float hz = texture2D(uNoise, (q + vec2(0.0, ' + NDEL + ')) * ' + NFRQ + ' + vec2(uTime * 0.020, uTime * 0.014)).r;',
       '  vec3 N = normalize(vNormal + vec3((h0 - hx) * ' + NSTR + ', 0.0, (h0 - hz) * ' + NSTR + '));',
       '  vec3 V = normalize(uCam - vWorld);',
       '  vec3 L = normalize(uSunDir);',
@@ -1136,6 +1139,8 @@
       '  col = mix(col, sky, clamp(fres * 0.85, 0.0, 0.55) * (1.0 - near * ' + NEARREFL + '));',
       '  vec3 H = normalize(L + V);',
       '  col += uSunCol * pow(max(dot(N, H), 0.0), 90.0) * ' + SPEC + ';',
+      '  float streak = pow(max(dot(normalize(vec3(N.x, 0.0, N.z)), normalize(vec3(L.x, 0.0, L.z))), 0.0), 12.0);',
+      '  col += uSunCol * streak * pow(max(dot(N, V), 0.0), 1.5) * ' + STREAKW + ';',
       '  float glint = pow(max(dot(R, L), 0.0), 55.0);',
       '  float spark = texture2D(uNoise, q * 0.85 + vec2(uTime * 0.09, uTime * 0.07)).r;',
       '  col += uSunCol * glint * (0.55 + smoothstep(0.55, 0.95, spark) * 2.6);',
@@ -1291,9 +1296,9 @@
       this.fish = [];
       for (let i = 0; i < count; i++) {
         const rr0 = Math.random();
-        const lift0 = rr0 < 0.28 ? (-0.05 + Math.random() * 0.09)
-          : rr0 < 0.74 ? (-0.16 - Math.random() * 0.20)
-            : (-0.40 - Math.random() * 0.45);
+        const lift0 = rr0 < 0.15 ? (-0.05 + Math.random() * 0.09)
+          : rr0 < 0.70 ? (-0.16 - Math.random() * 0.22)
+            : (-0.42 - Math.random() * 0.50);
         this.fish.push({
           a: Math.random() * Math.PI * 2,
           r: (rMin === undefined ? 3 : rMin * 0.35) + Math.random() * (rMax === undefined ? 16 : rMax * 0.65),
@@ -3626,10 +3631,11 @@
       const weakGpu = /mali-[4t]|mali-g[0-5][0-9]|adreno[^0-9]*[3-5][0-9][0-9]|powervr|videocore|vivante/i.test(gpuName);
       const smallScreen = Math.min(window.screen.width || 999, window.screen.height || 999) <= 740;
       const forcedHigh = /[?&]high=1/.test(location.search);
+      this.adaptOff = /[?&]noadapt=1/.test(location.search);
       const weak = forcedHigh ? false : !!(forcedLow || softwareGL || (isMobile && (weakGpu || smallScreen || cores <= 4 || mem <= 3)) || (weakGpu && cores <= 6));
       this.weak = weak;
       this.gpuName = gpuName;
-      this.renderScale = weak ? 0.6 : 1;
+      this.renderScale = weak ? 0.8 : 1;
       this.perfStep = 0;
       this.perfT = 0;
       this.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !weak, alpha: false, powerPreference: 'high-performance' });
@@ -3661,7 +3667,7 @@
         blending: THREE.AdditiveBlending
       });
 
-      const fishCount = q === 'low' ? [20, 9, 5] : [96, 44, 20];
+      const fishCount = q === 'low' ? [30, 14, 6] : [96, 44, 20];
       this.fish = [
         new TR.FishSchool(this.scene, fishCount[0], [0x2b3f4a, 0x35505c, 0x496a72, 0x8fa8ad], 0.45, 0.85, 6, 15),
         new TR.FishSchool(this.scene, fishCount[1], [0x22343d, 0x2e4a55, 0x3d5c63, 0x6f8c93], 1.1, 1.9, 10, 26),
@@ -4134,14 +4140,39 @@
     render() {
       this.renderer.render(this.scene, this.camera);
     }
-    /* adaptive: if the device still can't hold a smooth frame, drop resolution again */
-    downgrade() {
-      this.perfStep++;
-      const s = this.perfStep === 1 ? 0.45 : 0.34;
+    /* adaptive: resolution is NEVER touched. When frames drop, cut scene detail in this order:
+       fish -> sea segments. The picture stays sharp at 80%; only the extras go. */
+    setScale(s) {
       this.renderScale = s;
       this.renderer.setSize(Math.floor(window.innerWidth * s), Math.floor(window.innerHeight * s), false);
-      if (this.perfStep >= 2) this.fish.forEach((f) => { if (f.ring) f.ring.visible = false; });
-      if (TR.UI && TR.UI.toast) TR.UI.toast('LIGHT MODE ' + Math.round(s * 100) + '%');
+    }
+    oceanSegs(segs) {
+      const w = this.world;
+      if (!w || !w.ocean) return;
+      const old = w.ocean;
+      const nu = TR.makeOcean(this.scene, 'low', segs);
+      this.scene.remove(old.mesh);
+      if (old.mesh.geometry) old.mesh.geometry.dispose();
+      if (old.mesh.material) old.mesh.material.dispose();
+      w.ocean = nu;
+    }
+    downgrade() {
+      if (this.perfStep === 0) {
+        this.perfStep = 1;
+        if (this.fish) this.fish.forEach((f) => { if (f.mesh) f.mesh.visible = false; if (f.ring) f.ring.visible = false; });
+        if (TR.UI && TR.UI.toast) TR.UI.toast('LIGHT: NO FISH');
+      } else if (this.perfStep === 1) {
+        this.perfStep = 2;
+        this.oceanSegs(56);
+        if (TR.UI && TR.UI.toast) TR.UI.toast('LIGHT: SEA');
+      }
+    }
+    /* frames recovered: climb back toward full quality instead of staying stuck low */
+    upgrade() {
+      if (this.perfStep <= 0) return;
+      this.perfStep--;
+      if (this.perfStep < 1 && this.fish) this.fish.forEach((f) => { if (f.mesh) f.mesh.visible = true; if (f.ring) f.ring.visible = true; });
+      if (this.perfStep < 2) this.oceanSegs(this.weak ? 96 : 190);
     }
   };
   TR.isMobile = isMobile;
@@ -4666,9 +4697,13 @@
         game.fpsT = 0;
       }
       try {
-        if (game.weak && game.perfStep < 2 && game.state === 'playing' && game.fps > 0) {
+        if (game.weak && !game.adaptOff && game.state === 'playing' && game.fps > 0) {
           game.perfT += dt;
-          if (game.perfT > 2.2) { game.perfT = 0; if (game.fps < 46) game.downgrade(); }
+          if (game.perfT > 2.2) {
+            game.perfT = 0;
+            if (game.fps < 38) game.downgrade();
+            else if (game.fps > 52 && game.perfStep > 0) game.upgrade();
+          }
         }
         game.update(dt);
         game.render();

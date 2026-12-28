@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- build: 2026-12-28-1 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
@@ -702,8 +703,18 @@ window.Art = (function () {
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
   }
   function shadow(ctx, w, h) {
-    ctx.save(); ctx.globalAlpha = 0.30; ctx.fillStyle = '#40261a';
-    ctx.beginPath(); ctx.ellipse(0, 2, w, h, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.save();
+    // ظل مُلقى ناعم باتجاه الشمال الغربي (الشمس من أعلى اليمين)
+    const g = ctx.createRadialGradient(-w * 0.5, h * 0.3, 1, -w * 0.5, h * 0.3, w * 2.0);
+    g.addColorStop(0, 'rgba(64,38,26,0.30)');
+    g.addColorStop(0.55, 'rgba(64,38,26,0.13)');
+    g.addColorStop(1, 'rgba(64,38,26,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(-w * 0.5, h * 0.3, w * 2.0, h * 1.7, 0, 0, Math.PI * 2); ctx.fill();
+    // ظل التلامس
+    ctx.globalAlpha = 0.34; ctx.fillStyle = '#3a2216';
+    ctx.beginPath(); ctx.ellipse(0, 2, w * 0.9, h * 0.78, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
   function flag(ctx, x, y, h, t, col) {
     ctx.strokeStyle = P.ink; ctx.lineWidth = 1.6;
@@ -857,6 +868,12 @@ window.Art = (function () {
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    // ضوء اتجاهي واحد على الأرض: الشمس من أعلى اليمين، والظل يغمق ناحية الشمال الغربي
+    const lg = ctx.createLinearGradient(W, horizon, 0, H);
+    lg.addColorStop(0, 'rgba(255,226,170,0.11)');
+    lg.addColorStop(0.5, 'rgba(255,200,140,0.02)');
+    lg.addColorStop(1, 'rgba(56,28,16,0.16)');
+    ctx.fillStyle = lg; ctx.fillRect(0, horizon, W, H - horizon);
   }
 
   // ---------- السور ----------

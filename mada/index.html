@@ -108,6 +108,20 @@ body.hurt::after{opacity:1}
 #go:active{transform:scale(.97)}
 body.playing #foot{opacity:0;transition:opacity .4s}
 #foot{position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:11px;opacity:.5;z-index:6;pointer-events:none}
+#gfxBtn{position:fixed;right:14px;top:56px;z-index:60;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(18,17,20,.72);color:#fff;font-size:16px;line-height:1}
+#gfxPanel{position:fixed;right:14px;top:102px;z-index:60;width:224px;padding:10px 12px;display:none;
+  background:rgba(14,15,17,.95);border:1px solid rgba(255,255,255,.22);border-radius:6px;color:#f2f2f2;
+  font:12px/1.7 system-ui,sans-serif;direction:rtl}
+#gfxPanel.show{display:block}
+#gfxPanel .gh{font-size:11px;letter-spacing:1px;color:#9fe0ff;margin-bottom:7px}
+#gfxPanel label{display:flex;align-items:center;gap:8px;padding:3px 0}
+#gfxPanel input{width:15px;height:15px;accent-color:#7fd0ff}
+#gfxPanel .gf{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.16);font-size:11px;color:#aaa;direction:ltr;text-align:right}
+#gfxToast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:61;padding:6px 14px;
+  background:rgba(14,15,17,.92);border:1px solid rgba(159,224,255,.6);border-radius:4px;color:#fff;
+  font:12px system-ui,sans-serif;opacity:0;transition:opacity .3s;pointer-events:none}
+#gfxToast.show{opacity:1}
 </style>
 </head>
 <body>
@@ -922,6 +936,226 @@ function tickToast(now){if(toastT&&now>toastT){toastEl.classList.remove('on');to
 
 // ---------------- resize / quality ----------------
 let dpr=Math.min(window.devicePixelRatio||1,1.5);
+
+// ================= graphics kit: bloom · volumetric light · grading =================
+const GFX={bloom:true,grade:true,vol:true,auto:true,lite:false,on:true};
+try{const sv=JSON.parse(localStorage.getItem('mada_gfx_v1')||'null');
+  if(sv)for(const k in sv){if(k in GFX)GFX[k]=sv[k];}}catch(e){}
+function gfxToast(msg){const t=document.getElementById('gfxToast');if(!t)return;
+  t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+if(!localStorage.getItem('mada_gfx_v1')){
+  try{ if(window.innerWidth<900||(navigator.hardwareConcurrency||8)<=4) GFX.lite=true; }catch(e){}
+}
+function gfxSave(){try{localStorage.setItem('mada_gfx_v1',JSON.stringify({bloom:GFX.bloom,grade:GFX.grade,vol:GFX.vol,auto:GFX.auto}));}catch(e){}}
+
+const POST_VS=`#version 300 es
+layout(location=0) in vec2 aP; out vec2 vUv;
+void main(){vUv=aP*0.5+0.5;gl_Position=vec4(aP,0.0,1.0);}`;
+
+const BRIGHT_FS=`#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform sampler2D uT; uniform vec2 uTexel; uniform float uThresh;
+void main(){
+  vec3 c=texture(uT,vUv).rgb;
+  c+=texture(uT,vUv+vec2(uTexel.x,uTexel.y)).rgb;
+  c+=texture(uT,vUv+vec2(-uTexel.x,uTexel.y)).rgb;
+  c+=texture(uT,vUv+vec2(uTexel.x,-uTexel.y)).rgb;
+  c+=texture(uT,vUv+vec2(-uTexel.x,-uTexel.y)).rgb;
+  c*=0.2;
+  float l=max(max(c.r,c.g),c.b);
+  float k=max(0.0,l-uThresh)/max(l,1e-4);
+  o=vec4(c*k,1.0);
+}`;
+
+const BLUR_FS=`#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform sampler2D uT; uniform vec2 uDir;
+void main(){
+  vec3 s=texture(uT,vUv).rgb*0.227027;
+  s+=(texture(uT,vUv+uDir*1.3846).rgb+texture(uT,vUv-uDir*1.3846).rgb)*0.316216;
+  s+=(texture(uT,vUv+uDir*3.2308).rgb+texture(uT,vUv-uDir*3.2308).rgb)*0.070270;
+  o=vec4(s,1.0);
+}`;
+
+const SHAFT_FS=`#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform sampler2D uT; uniform vec2 uSun;
+void main(){
+  vec2 d=(vUv-uSun)*0.045;
+  vec3 s=vec3(0.0); vec2 uv=vUv; float w=1.0, tot=0.0;
+  for(int i=0;i<10;i++){ uv-=d; s+=texture(uT,uv).rgb*w; tot+=w; w*=0.90; }
+  o=vec4(s/tot,1.0);
+}`;
+
+const COMP_FS=`#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform sampler2D uScene,uBloom,uShaft;
+uniform float uBloomK,uShaftK,uSat,uContrast,uVig;
+uniform vec3 uLift,uGain;
+void main(){
+  vec3 c=texture(uScene,vUv).rgb;
+  c+=texture(uBloom,vUv).rgb*uBloomK;
+  c+=texture(uShaft,vUv).rgb*uShaftK;
+  c=c*uGain+uLift*(1.0-c);                       // lift / gain
+  float l=dot(c,vec3(0.299,0.587,0.114));
+  c=mix(vec3(l),c,uSat);                          // saturation
+  c=(c-0.5)*uContrast+0.5;                        // contrast
+  vec2 q=vUv-0.5;
+  c*=clamp(1.0-uVig*dot(q,q)*2.0,0.0,1.0);        // vignette
+  o=vec4(clamp(c,0.0,1.0),1.0);
+}`;
+
+const pBright=prog(POST_VS,BRIGHT_FS), pBlur=prog(POST_VS,BLUR_FS),
+      pShaft=prog(POST_VS,SHAFT_FS), pComp=prog(POST_VS,COMP_FS);
+const uBright={uT:gl.getUniformLocation(pBright,'uT'),uTexel:gl.getUniformLocation(pBright,'uTexel'),uThresh:gl.getUniformLocation(pBright,'uThresh')};
+const uBlur={uT:gl.getUniformLocation(pBlur,'uT'),uDir:gl.getUniformLocation(pBlur,'uDir')};
+const uShaft={uT:gl.getUniformLocation(pShaft,'uT'),uSun:gl.getUniformLocation(pShaft,'uSun')};
+const uComp={uScene:gl.getUniformLocation(pComp,'uScene'),uBloom:gl.getUniformLocation(pComp,'uBloom'),
+  uShaft:gl.getUniformLocation(pComp,'uShaft'),uBloomK:gl.getUniformLocation(pComp,'uBloomK'),
+  uShaftK:gl.getUniformLocation(pComp,'uShaftK'),uSat:gl.getUniformLocation(pComp,'uSat'),
+  uContrast:gl.getUniformLocation(pComp,'uContrast'),uVig:gl.getUniformLocation(pComp,'uVig'),
+  uLift:gl.getUniformLocation(pComp,'uLift'),uGain:gl.getUniformLocation(pComp,'uGain')};
+
+const qVao=gl.createVertexArray();
+gl.bindVertexArray(qVao);
+const qBuf=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,qBuf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);
+gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+gl.bindVertexArray(null);
+
+let gfxScene=null,gfxBright=null,gfxA=null,gfxB=null,gfxShaft=null,gfxSize='';
+function gfxTarget(w,h,depth){
+  const fb=gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+  const tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+  let dep=null;
+  if(depth){
+    dep=gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER,dep);
+    gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,dep);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  return {fb,tex,dep,w,h};
+}
+function gfxFree(t){ if(!t)return; gl.deleteFramebuffer(t.fb); gl.deleteTexture(t.tex); if(t.dep)gl.deleteRenderbuffer(t.dep); }
+function gfxEnsure(){
+  const w=cv.width,h=cv.height;
+  const key=w+'x'+h+(GFX.lite?'L':'');
+  if(key===gfxSize&&gfxScene) return;
+  gfxSize=key;
+  gfxFree(gfxScene);gfxFree(gfxBright);gfxFree(gfxA);gfxFree(gfxB);gfxFree(gfxShaft);
+  const d=GFX.lite?4:3;
+  gfxScene=gfxTarget(w,h,true);
+  const bw=Math.max(32,Math.floor(w/d)), bh=Math.max(32,Math.floor(h/d));
+  gfxBright=gfxTarget(bw,bh,false);
+  gfxA=gfxTarget(bw,bh,false);
+  gfxB=gfxTarget(bw,bh,false);
+  gfxShaft=gfxTarget(Math.max(32,Math.floor(w/(d*2))),Math.max(32,Math.floor(h/(d*2))),false);
+}
+function gfxQuad(){
+  gl.bindVertexArray(qVao);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.bindVertexArray(null);
+}
+function gfxSceneBind(){
+  if(!GFX.on||(!GFX.bloom&&!GFX.grade&&!GFX.vol)) return false;
+  gfxEnsure();
+  gl.bindFramebuffer(gl.FRAMEBUFFER,gfxScene.fb);
+  return true;
+}
+let gfxFps=0,gfxAutoN=0;
+function gfxPost(eye,VP){
+  if(!gfxScene) return;
+  if(!GFX.on||(!GFX.bloom&&!GFX.grade&&!GFX.vol)){ return; }
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.disable(gl.DEPTH_TEST);
+  gl.disable(gl.BLEND);
+
+  // sun in screen space -> where the shafts come from
+  let sx=0.5,sy=0.5,ok=1;
+  {
+    const P=[eye[0]+SUN[0]*300,eye[1]+SUN[1]*300,eye[2]+SUN[2]*300,1];
+    const x=VP[0]*P[0]+VP[4]*P[1]+VP[8]*P[2]+VP[12]*P[3];
+    const y=VP[1]*P[0]+VP[5]*P[1]+VP[9]*P[2]+VP[13]*P[3];
+    const w=VP[3]*P[0]+VP[7]*P[1]+VP[11]*P[2]+VP[15]*P[3];
+    if(w>0.001){ sx=x/w*0.5+0.5; sy=y/w*0.5+0.5; if(sx<-0.6||sx>1.6||sy<-0.6||sy>1.6) ok=0.0; }
+    else ok=0.0;
+  }
+
+  const bw=gfxBright.w, bh=gfxBright.h;
+  if(GFX.bloom){
+    gl.bindFramebuffer(gl.FRAMEBUFFER,gfxBright.fb);
+    gl.viewport(0,0,bw,bh);
+    gl.useProgram(pBright);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,gfxScene.tex);
+    gl.uniform1i(uBright.uT,0);
+    gl.uniform2f(uBright.uTexel,1/cv.width,1/cv.height);
+    gl.uniform1f(uBright.uThresh,GFX.lite?0.96:0.93);
+    gfxQuad();
+    // horizontal + vertical blur, ping-pong
+    gl.useProgram(pBlur);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,gfxA.fb); gl.viewport(0,0,bw,bh);
+    gl.bindTexture(gl.TEXTURE_2D,gfxBright.tex);
+    gl.uniform1i(uBlur.uT,0); gl.uniform2f(uBlur.uDir,1.4/bw,0);
+    gfxQuad();
+    gl.bindFramebuffer(gl.FRAMEBUFFER,gfxB.fb);
+    gl.bindTexture(gl.TEXTURE_2D,gfxA.tex);
+    gl.uniform2f(uBlur.uDir,0,1.4/bh);
+    gfxQuad();
+  }
+  if(GFX.vol&&ok>0.5){
+    const sw=gfxShaft.w, sh2=gfxShaft.h;
+    gl.bindFramebuffer(gl.FRAMEBUFFER,gfxShaft.fb); gl.viewport(0,0,sw,sh2);
+    gl.useProgram(pShaft);
+    gl.bindTexture(gl.TEXTURE_2D,GFX.bloom?gfxBright.tex:gfxScene.tex);
+    gl.uniform1i(uShaft.uT,0);
+    gl.uniform2f(uShaft.uSun,sx,sy);
+    gfxQuad();
+  }
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.useProgram(pComp);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,gfxScene.tex); gl.uniform1i(uComp.uScene,0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,(GFX.bloom?gfxB:gfxScene).tex); gl.uniform1i(uComp.uBloom,1);
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,(GFX.vol&&ok>0.5?gfxShaft:gfxScene).tex); gl.uniform1i(uComp.uShaft,2);
+  gl.uniform1f(uComp.uBloomK,GFX.bloom?(GFX.lite?0.16:0.28):0.0);
+  gl.uniform1f(uComp.uShaftK,(GFX.vol&&ok>0.5)?(GFX.lite?0.035:0.070):0.0);
+  gl.uniform1f(uComp.uSat,GFX.grade?1.05:1.0);
+  gl.uniform1f(uComp.uContrast,GFX.grade?1.02:1.0);
+  gl.uniform1f(uComp.uVig,GFX.grade?0.09:0.0);
+  gl.uniform3f(uComp.uLift,0.002,0.005,0.008);
+  gl.uniform3f(uComp.uGain,1.022,1.014,1.000);
+  if(GFX.pass){gl.uniform1f(uComp.uBloomK,0.0);gl.uniform1f(uComp.uShaftK,0.0);
+    gl.uniform1f(uComp.uSat,1.0);gl.uniform1f(uComp.uContrast,1.0);gl.uniform1f(uComp.uVig,0.0);
+    gl.uniform3f(uComp.uLift,0,0,0);gl.uniform3f(uComp.uGain,1,1,1);}
+  gfxQuad();
+  gl.enable(gl.DEPTH_TEST);
+}
+window.__gfxDbg=function(){
+  if(!gfxScene) return {none:true,size:gfxSize,cv:[cv.width,cv.height]};
+  gl.bindFramebuffer(gl.FRAMEBUFFER,gfxScene.fb);
+  const st=gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  return {size:gfxSize,status:st,want:gl.FRAMEBUFFER_COMPLETE,cv:[cv.width,cv.height],
+          bw:gfxBright&&[gfxBright.w,gfxBright.h],err:gl.getError()};
+};
+
 function resize(){
   const w=Math.floor(window.innerWidth*dpr),h=Math.floor(window.innerHeight*dpr);
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
@@ -944,6 +1178,12 @@ function frame(now){
   if(fpsAcc>0.5){
     fpsShown=Math.round(fpsN/fpsAcc);
     if(SHOW_FPS)fpsEl.textContent=fpsShown+' fps';
+    gfxFps=fpsShown;
+    const fl=document.getElementById('gfxFpsLine');
+    if(fl)fl.textContent=fpsShown+' fps'+(GFX.lite?' · lite':'');
+    if(GFX.auto&&!GFX.lite&&state.started){gfxAutoN++;
+      if(gfxAutoN>2&&fpsShown<30){GFX.lite=true;gfxSize='';gfxEnsure();gfxToast('وضع خفيف تلقائي');}
+    } else gfxAutoN=0;
     if(state.started&&fpsAcc>0.5&&fpsShown<26&&qualityStep<2){
       qualityStep++;
       dpr=qualityStep===1?Math.min(dpr,1.35):1;
@@ -1068,6 +1308,7 @@ function draw(){
       FOGC[i]=FOGC[i]*(1-dz2)+[0.905,0.850,0.760][i]*dz2;
     }
   }
+  gfxSceneBind();
   gl.viewport(0,0,W,H);
   gl.clearColor(FOGC[0],FOGC[1],FOGC[2],1);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -1123,6 +1364,7 @@ function draw(){
   gl.disable(gl.BLEND);
 
   gl.bindVertexArray(null);
+  gfxPost(eye,VP);
 }
 
 // seeds rendered via a small dynamic instance buffer
@@ -1750,8 +1992,31 @@ window.__mada={player,state,seeds,ZONES,terrainH,enemies,SKILLS,attack,hurt,BELL
     draws:8,cubes:cubeMesh.count,spheres:sphMesh.count,billboards:bbMesh.count};},
   setDpr(v){dpr=v;resize();},
   setCam(y,p,d){camYaw=y;if(p!==undefined)camPitch=p;if(d!==undefined)camDist=d;}};
+/* graphics panel wiring */
+(function(){
+  const btn=document.getElementById('gfxBtn'), pan=document.getElementById('gfxPanel');
+  const map={bloom:'sw-bloom',vol:'sw-vol',grade:'sw-grade',auto:'sw-auto'};
+  function sync(){for(const k in map){const el=document.getElementById(map[k]);if(el)el.checked=!!GFX[k];}}
+  if(btn&&pan){
+    btn.addEventListener('click',()=>pan.classList.toggle('show'));
+    for(const k in map){const el=document.getElementById(map[k]);if(!el)continue;
+      el.addEventListener('change',()=>{GFX[k]=el.checked;if(k==='auto'&&!el.checked)GFX.lite=false;gfxSave();gfxSize='';sync();});}
+    sync();
+  }
+  window.__gfx=GFX;
+})();
 })();
 </script>
 <p style="text-align:center;font-size:13px;padding:16px 12px 22px"><a href="https://gamal215.github.io/games/" style="color:inherit;opacity:.75;text-decoration:none">دُكّان — كل ألعابي في مكان واحد</a></p>
+<button id="gfxBtn" type="button" aria-label="graphics">&#9881;</button>
+<div id="gfxPanel">
+  <div class="gh">الجرافيكس</div>
+  <label><input type="checkbox" id="sw-bloom"><span>توهّج · Emissive Bloom</span></label>
+  <label><input type="checkbox" id="sw-vol"><span>ضوء حجمي · Volumetric</span></label>
+  <label><input type="checkbox" id="sw-grade"><span>تدريج ألوان · Grading</span></label>
+  <label><input type="checkbox" id="sw-auto"><span>وضع خفيف تلقائي</span></label>
+  <div class="gf" id="gfxFpsLine">—</div>
+</div>
+<div id="gfxToast"></div>
 </body>
 </html>

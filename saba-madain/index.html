@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- build: 2026-12-28-3 -->
+<!-- build: 2026-12-28-4 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
@@ -2466,7 +2466,7 @@ window.App = (function () {
     const h = hero ? D.HEROES[hero] : null;
     box.innerHTML = `
       <button data-ab="hero"><span class="k">${h ? h.active : 'بطل'}</span>${h ? h.name : 'مفيش بطل'}<span class="cd"></span></button>
-      <button data-ab="rally"><span class="k">حمية</span>+٣٥٪ هجوم<span class="cd"></span></button>
+      <button data-ab="rally"><span class="k">+٣٥٪</span>هجوم<span class="cd"></span></button>
       <button data-ab="shield"><span class="k">درع</span>−٤٥٪ ضرر<span class="cd"></span></button>`;
     box.querySelectorAll('[data-ab]').forEach(b => {
       b.onclick = () => {
